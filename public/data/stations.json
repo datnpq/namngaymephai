@@ -1,0 +1,3601 @@
+{
+  "updatedAt": "2026-07-04T15:47:25.248Z",
+  "stations": [
+    {
+      "id": "sev-5",
+      "brand": "SolarEV",
+      "owner": "SolarEV",
+      "name": "Trạm Sạc SOLAREV 1 Đường 48",
+      "address": "1 Đường 48, Phường Phước Long B, Thủ Đức, Thành Phố Hồ Chí Minh",
+      "type": "Cá nhân",
+      "mapAddress": "1 Đường 48, Phường Phước Long B, Thủ Đức, Thành Phố Hồ Chí Minh",
+      "status": "Đang hoạt động",
+      "lat": 10.8082352,
+      "lng": 106.7786112,
+      "chargers": 1,
+      "pillars": []
+    },
+    {
+      "id": "sev-7",
+      "brand": "SolarEV",
+      "owner": "SolarEV",
+      "name": "Trạm Sạc SOLAREV 14 Duong 32",
+      "address": "14 Đường 32, Phường Phước Long B, Thủ Đức,Thành Phố Hồ Chí Minh",
+      "type": "Công cộng",
+      "mapAddress": "14 Đường 32, Phường Phước Long B, Thủ Đức,Thành Phố Hồ Chí Minh",
+      "status": "Đang hoạt động",
+      "lat": 10.8080454,
+      "lng": 106.7795091,
+      "chargers": 2,
+      "pillars": []
+    },
+    {
+      "id": "sev-10",
+      "brand": "SolarEV",
+      "owner": "SolarEV",
+      "name": "Trường ĐH HUTECH (Hitech Park Campus)",
+      "address": "Khu Công nghệ cao TP.HCM, Đường D1, P.Long Thạnh Mỹ, Thành phố Hồ Chí Minh",
+      "type": "Công cộng",
+      "mapAddress": "Khuôn viên trường",
+      "status": "Tạm dừng",
+      "lat": 10.8408088,
+      "lng": 106.808255,
+      "chargers": 1,
+      "pillars": []
+    },
+    {
+      "id": "sev-23",
+      "brand": "SolarEV",
+      "owner": "SolarEV",
+      "name": "Trạm Sạc SOLAREV Phú Quốc",
+      "address": "150 Đường Trần Hưng đạo , ấp Cửa lấp, Xã Dương Tơ, Phu Quoc, Vietnam",
+      "type": "Công cộng",
+      "mapAddress": "150 Đường Trần Hưng đạo , ấp Cửa lấp, Xã Dương Tơ, Phu Quoc, Vietnam",
+      "status": "Tạm dừng",
+      "lat": 10.18605,
+      "lng": 103.96852,
+      "chargers": 1,
+      "pillars": []
+    },
+    {
+      "id": "sev-24",
+      "brand": "SolarEV",
+      "owner": "Auto Phước An",
+      "name": "Trạm Sạc SOLAREV Ninh Thuận",
+      "address": "HXHX+6J4 Phan Rang-Tháp Chàm, Ninh Thuận",
+      "type": "Công cộng",
+      "mapAddress": "HXHX+6J4 Phan Rang-Tháp Chàm, Ninh Thuận",
+      "status": "Đang hoạt động",
+      "lat": 11.578276596463715,
+      "lng": 108.99902628026462,
+      "chargers": 2,
+      "pillars": []
+    },
+    {
+      "id": "sev-25",
+      "brand": "SolarEV",
+      "owner": "FCBinhPhuoc",
+      "name": "Trạm Sạc SOLAREV Bình Phước",
+      "address": "Đường Lý Thái Tổ, Tổ 8, Khu Phố 3, Phường Tân Đồng, Thành phố Đồng Xoài, Tỉnh Bình Phước, Việt Nam",
+      "type": "Công cộng",
+      "mapAddress": "Đường Lý Thái Tổ, Tổ 8, Khu Phố 3, Phường Tân Đồng, Thành phố Đồng Xoài, Tỉnh Bình Phước, Việt Nam",
+      "status": "Đang hoạt động",
+      "lat": 11.5442142503687,
+      "lng": 106.90697588267265,
+      "chargers": 1,
+      "pillars": []
+    },
+    {
+      "id": "sev-31",
+      "brand": "SolarEV",
+      "owner": "SolarEV",
+      "name": "Trạm Sạc SOLAREV Cao Đẳng Điện Lực",
+      "address": "554 Hà Huy Giáp - Phường Thạnh Lộc - Quận 12 - Thành phố Hồ Chí Minh",
+      "type": "Công cộng",
+      "mapAddress": "554 Hà Huy Giáp - Phường Thạnh Lộc - Quận 12 - Thành phố Hồ Chí Minh",
+      "status": "Tạm dừng",
+      "lat": 10.879738993207832,
+      "lng": 106.67952444988185,
+      "chargers": 1,
+      "pillars": []
+    },
+    {
+      "id": "sev-36",
+      "brand": "SolarEV",
+      "owner": "TRẠM SẠC HIỀN HƯƠNG MA LÂM BÌNH THUẬN",
+      "name": "Trạm Sạc SOLAREV- Hiền Hương - Ma Lâm",
+      "address": "4/8 kp Lâm Hòa, TT Ma Lâm, Huyện Hàm Thuận Bắc, Bình Thuận",
+      "type": "Công cộng",
+      "mapAddress": "34PJ+QXJ, QL28, Ma Lâm, Hàm Thuận Bắc, Bình Thuận, Việt Nam",
+      "status": "Đang hoạt động",
+      "lat": 11.08698395659692,
+      "lng": 108.132399161971,
+      "chargers": 1,
+      "pillars": []
+    },
+    {
+      "id": "sev-39",
+      "brand": "SolarEV",
+      "owner": "SolarEV Ninh Thuận",
+      "name": "Trạm Sạc GLOBAL-EV Ninh Thuận",
+      "address": "Thôn phước khánh xã phước thuận huyện nonh phước tỉnh ninh thuận",
+      "type": "Công cộng",
+      "mapAddress": "Thôn phước khánh xã phước thuận huyện nonh phước tỉnh ninh thuận",
+      "status": "Đang hoạt động",
+      "lat": 11.566333981908649,
+      "lng": 108.9757213755409,
+      "chargers": 1,
+      "pillars": []
+    },
+    {
+      "id": "sev-41",
+      "brand": "SolarEV",
+      "owner": "Trà Thanh Long Bình Thuận",
+      "name": "Trạm Sạc SOLAREV Trà Thanh Long Bình Thuận",
+      "address": "QL1A, Hàm Thắng, Hàm Thuận Bắc, Bình Thuận 800000, Việt Nam",
+      "type": "Công cộng",
+      "mapAddress": "QL1A, Hàm Thắng, Hàm Thuận Bắc, Bình Thuận 800000, Việt Nam",
+      "status": "Đang hoạt động",
+      "lat": 10.96609675546971,
+      "lng": 108.12780355082243,
+      "chargers": 1,
+      "pillars": []
+    },
+    {
+      "id": "sev-42",
+      "brand": "SolarEV",
+      "owner": "CTCP CON ONG",
+      "name": "Trạm Sạc Con Ong Đà Nẵng",
+      "address": "Lô H3, Khu Hậu cần, logistics và dịch vụ công nghệ cao thuộc, Xã Hoà Liên, Huyện Hoà Vang, Thành phố Đà Nẵng, Việt Nam",
+      "type": "Cá nhân",
+      "mapAddress": "Lô H3, Khu Hậu cần, logistics và dịch vụ công nghệ cao thuộc, Xã Hoà Liên, Huyện Hoà Vang, Thành phố Đà Nẵng, Việt Nam",
+      "status": "Đang hoạt động",
+      "lat": 16.087557065027674,
+      "lng": 108.08186801601605,
+      "chargers": 1,
+      "pillars": []
+    },
+    {
+      "id": "sev-44",
+      "brand": "SolarEV",
+      "owner": "SOLAREV - TAXI HÙNG VƯƠNG HẢI PHÒNG",
+      "name": "Trạm Sạc SOLAREV Hùng Vương Hải Phòng",
+      "address": "WMR8+FX7 Thủy Nguyên, Hải Phòng",
+      "type": "Công cộng",
+      "mapAddress": "WMR8+FX7 Thủy Nguyên, Hải Phòng",
+      "status": "Tạm dừng",
+      "lat": 20.941177117689026,
+      "lng": 106.66742448230113,
+      "chargers": 3,
+      "pillars": []
+    },
+    {
+      "id": "sev-46",
+      "brand": "SolarEV",
+      "owner": "SOLAREV - TAXI HÙNG VƯƠNG HẢI PHÒNG",
+      "name": "Trạm Sạc SOLAREV-HỒNG BÀNG-HẢI PHÒNG",
+      "address": "VJGR+54H Hồng Bàng, Hải Phòng",
+      "type": "Cá nhân",
+      "mapAddress": "VJGR+54H Hồng Bàng, Hải Phòng",
+      "status": "Tạm dừng",
+      "lat": 20.875651108759747,
+      "lng": 106.64031005144906,
+      "chargers": 2,
+      "pillars": []
+    },
+    {
+      "id": "sev-48",
+      "brand": "SolarEV",
+      "owner": "ÔTô Việt Hải Nha Trang",
+      "name": "Trạm Sạc SOLAREV Nha Trang",
+      "address": "1104 Đ. 23 Tháng 10, Vĩnh Thạnh, Nha Trang, Khánh Hòa 57121, Việt Nam",
+      "type": "Cá nhân",
+      "mapAddress": "1104 Đ. 23 Tháng 10, Vĩnh Thạnh, Nha Trang, Khánh Hòa 57121, Việt Nam",
+      "status": "Đang hoạt động",
+      "lat": 12.25730749830777,
+      "lng": 109.14536197620879,
+      "chargers": 1,
+      "pillars": []
+    },
+    {
+      "id": "sev-56",
+      "brand": "SolarEV",
+      "owner": "SolarEV",
+      "name": "Trạm sạc Bàu Trắng Phan Thiết",
+      "address": "392V+VVP Bắc Bình, Bình Thuận, Việt Nam",
+      "type": "Công cộng",
+      "mapAddress": "392V+VVP Bắc Bình, Bình Thuận, Việt Nam",
+      "status": "Đang hoạt động",
+      "lat": 11.052222,
+      "lng": 108.394694,
+      "chargers": 1,
+      "pillars": []
+    },
+    {
+      "id": "sev-57",
+      "brand": "SolarEV",
+      "owner": "Ms.Thùy Núi Thành",
+      "name": "Trạm sạc SOLAREV ĐÀ NẴNG",
+      "address": "Đường Lê Hồng Phong, Phố 5, xã Núi Thành,TP. Đà Nẵng",
+      "type": "Công cộng",
+      "mapAddress": "15°26'48.2\"N 108°41'03.6\"E",
+      "status": "Đang hoạt động",
+      "lat": 15.446927167085127,
+      "lng": 108.68432254232948,
+      "chargers": 1,
+      "pillars": []
+    },
+    {
+      "id": "sev-58",
+      "brand": "SolarEV",
+      "owner": "SolarEV",
+      "name": "TRẠM SẠC SOLAREV CAO TỐC HÀM NGHI - VŨNG ẮNG HÀ TĨNH",
+      "address": "6227+VH8 Cẩm Xuyên, Hà Tĩnh",
+      "type": "Công cộng",
+      "mapAddress": "6227+VH8 Cẩm Xuyên, Hà Tĩnh",
+      "status": "Tạm dừng",
+      "lat": 18.202165,
+      "lng": 106.013962,
+      "chargers": 1,
+      "pillars": []
+    },
+    {
+      "id": "sev-60",
+      "brand": "SolarEV",
+      "owner": "CHARM LONG HAI RESORT",
+      "name": "SOLAREV LONG HẢI",
+      "address": "Đ. Võ Thị Sáu, street, Long Điền, Bà Rịa - Vũng Tàu 78412, Vietnam",
+      "type": "Cá nhân",
+      "mapAddress": "Đ. Võ Thị Sáu, street, Long Điền, Bà Rịa - Vũng Tàu 78412, Vietnam",
+      "status": "Tạm dừng",
+      "lat": 10.382403,
+      "lng": 107.238934,
+      "chargers": 2,
+      "pillars": []
+    },
+    {
+      "id": "sev-62",
+      "brand": "SolarEV",
+      "owner": "Bcons Bình Dương",
+      "name": "Bcons Bình Dương",
+      "address": "57-60 Đ. Thống Nhất, Xã Bình Thắng, Dĩ An, Bình Dương",
+      "type": "Công cộng",
+      "mapAddress": "57-60 Đ. Thống Nhất, Xã Bình Thắng, Dĩ An, Bình Dương",
+      "status": "Đang hoạt động",
+      "lat": 10.89105338928852,
+      "lng": 106.79426758600744,
+      "chargers": 1,
+      "pillars": []
+    },
+    {
+      "id": "sev-63",
+      "brand": "SolarEV",
+      "owner": "SolarEV",
+      "name": "Trụ Sạc SolarEV VNPay Hà Nội",
+      "address": "Trụ Sạc SolarEV VNPay Hà Nội",
+      "type": "Công cộng",
+      "mapAddress": "30 Phố Huỳnh Thúc Kháng, Láng, Hà Nội",
+      "status": "Đang hoạt động",
+      "lat": 21.02142553,
+      "lng": 105.8041084,
+      "chargers": 1,
+      "pillars": []
+    },
+    {
+      "id": "sev-65",
+      "brand": "SolarEV",
+      "owner": "SolarEV",
+      "name": "Trạm sạc SolarEV Bắc Giang",
+      "address": "64V9+5MR Việt Yên District, Bac Giang, Vietnam",
+      "type": "Công cộng",
+      "mapAddress": "64V9+5MR Việt Yên District, Bac Giang, Vietnam",
+      "status": "Đang hoạt động",
+      "lat": 21.242984,
+      "lng": 106.119134,
+      "chargers": 1,
+      "pillars": []
+    },
+    {
+      "id": "sev-66",
+      "brand": "SolarEV",
+      "owner": "SolarEV",
+      "name": "Trạm sạc SolarEV Việt Hàn",
+      "address": "Số 47 - 49 Đường số 2, Phường Hiệp Bình, TP.HCM",
+      "type": "Công cộng",
+      "mapAddress": "Số 47 - 49 Đường số 2, Phường Hiệp Bình, TP.HCM",
+      "status": "Đang hoạt động",
+      "lat": 10.838025,
+      "lng": 106.716525,
+      "chargers": 1,
+      "pillars": []
+    },
+    {
+      "id": "sev-67",
+      "brand": "SolarEV",
+      "owner": "Auto Phước An",
+      "name": "Trạm sạc SolarEV Ninh Thuận 2",
+      "address": "H3PX+HX4, ĐT702, Nhơn Hải, Ninh Hải, Ninh Thuận, Việt Nam",
+      "type": "Công cộng",
+      "mapAddress": "H3PX+HX4, ĐT702, Nhơn Hải, Ninh Hải, Ninh Thuận, Việt Nam",
+      "status": "Đang hoạt động",
+      "lat": 11.586864849178594,
+      "lng": 109.09999783984404,
+      "chargers": 1,
+      "pillars": []
+    },
+    {
+      "id": "sev-68",
+      "brand": "SolarEV",
+      "owner": "SolarEV",
+      "name": "Trạm sạc SolarEV Bia Ông Sành",
+      "address": "545 Nguyễn Xiển, Long Thạnh Mỹ, Thủ Đức, Thành phố Hồ Chí Minh",
+      "type": "Công cộng",
+      "mapAddress": "545 Nguyễn Xiển, Long Thạnh Mỹ, Thủ Đức, Thành phố Hồ Chí Minh 00000, Vietnam",
+      "status": "Đang hoạt động",
+      "lat": 10.836257652223496,
+      "lng": 106.82993054080329,
+      "chargers": 1,
+      "pillars": []
+    },
+    {
+      "id": "sev-69",
+      "brand": "SolarEV",
+      "owner": "SolarEV",
+      "name": "Trạm sạc SolarEV Cao Tốc Vũng Áng Hàm Nghi (hướng về HCM)",
+      "address": "V937+Q4, Quảng Thạch, Quảng Trạch, Quảng Bình, Việt Nam",
+      "type": "Công cộng",
+      "mapAddress": "V937+Q4, Quảng Thạch, Quảng Trạch, Quảng Bình, Việt Nam",
+      "status": "Tạm dừng",
+      "lat": 17.854453863833722,
+      "lng": 106.36276470295792,
+      "chargers": 1,
+      "pillars": []
+    },
+    {
+      "id": "sev-70",
+      "brand": "SolarEV",
+      "owner": "SolarEV",
+      "name": "Trạm SolarEV Cao Tốc Bắc Nam Hầm Cù Mông",
+      "address": "M57H+VRH Sông Cầu, Phú Yên, Việt Nam",
+      "type": "Công cộng",
+      "mapAddress": "M57H+VRH Sông Cầu, Phú Yên, Việt Nam",
+      "status": "Tạm dừng",
+      "lat": 13.664913328149343,
+      "lng": 109.17961109999999,
+      "chargers": 2,
+      "pillars": []
+    },
+    {
+      "id": "sev-71",
+      "brand": "SolarEV",
+      "owner": "SolarEV",
+      "name": "Trạm sạc SolarEV Cao Tốc Vĩnh Hảo Phan Thiết Trạm dừng nghỉ TTC Châu Thành",
+      "address": "4584+V34, Hàm trí, Hàm Thuận Bắc, Bình Thuận, Việt Nam",
+      "type": "Công cộng",
+      "mapAddress": "4584+V34, Hàm trí, Hàm Thuận Bắc, Bình Thuận, Việt Nam",
+      "status": "Đang hoạt động",
+      "lat": 11.116437855106733,
+      "lng": 108.15423040110846,
+      "chargers": 3,
+      "pillars": []
+    },
+    {
+      "id": "sev-73",
+      "brand": "SolarEV",
+      "owner": "SolarEV",
+      "name": "Trạm sạc SolarEV Cao Tốc Vũng Áng Hàm Nghi (hướng ra HN)",
+      "address": "V937+Q4, Quảng Thạch, Quảng Trạch, Quảng Bình, Việt Nam",
+      "type": "Công cộng",
+      "mapAddress": "V937+Q4, Quảng Thạch, Quảng Trạch, Quảng Bình, Việt Nam",
+      "status": "Tạm dừng",
+      "lat": 17.854727,
+      "lng": 106.363263,
+      "chargers": 1,
+      "pillars": []
+    },
+    {
+      "id": "sev-75",
+      "brand": "SolarEV",
+      "owner": "SolarEV",
+      "name": "Trạm dừng nghỉ Xuân Khiêm CT01 - Hà Tĩnh (hướng đi HN)",
+      "address": "Trạm dừng nghỉ Xuân Khiêm CT01 - Hà Tĩnh",
+      "type": "Công cộng",
+      "mapAddress": "",
+      "status": "Đang hoạt động",
+      "lat": 18.2019375,
+      "lng": 106.0159219,
+      "chargers": 3,
+      "pillars": []
+    },
+    {
+      "id": "sev-76",
+      "brand": "SolarEV",
+      "owner": "SolarEV",
+      "name": "Trạm dừng nghỉ Xuân Khiêm CT01 - Hà Tĩnh (hướng đi HCM)",
+      "address": "",
+      "type": "Công cộng",
+      "mapAddress": "",
+      "status": "Đang hoạt động",
+      "lat": 18.2003125,
+      "lng": 106.0166875,
+      "chargers": 3,
+      "pillars": []
+    },
+    {
+      "id": "evc-3793",
+      "brand": "EverCharge",
+      "owner": "EverCharge",
+      "name": "Sạc Nhanh 120KW ĐÔNG HÒA ,TÂN UYÊN",
+      "address": "Đông Hòa, Tân Uyên, Hồ Chí Minh",
+      "type": "Công cộng",
+      "mapAddress": "Đông Hòa, Tân Uyên, Hồ Chí Minh",
+      "status": "Đang hoạt động",
+      "lat": 11.086768,
+      "lng": 106.77877,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "SN2604190116",
+          "vendor": "Starcharge",
+          "model": "DC1200EN195012",
+          "power": 120,
+          "current": "DC",
+          "status": "available",
+          "connectors": [
+            {
+              "id": 1,
+              "status": "available"
+            },
+            {
+              "id": 2,
+              "status": "available"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evc-3792",
+      "brand": "EverCharge",
+      "owner": "EverCharge",
+      "name": "EVION VILLA AN PHÚ ĐÔNG",
+      "address": "1677/3C, đường An Phú Đông,Q.12,TP.Hồ Chí Minh(Bãi giữ xe VILLA AN PHÚ ĐÔNG)",
+      "type": "Công cộng",
+      "mapAddress": "1677/3C, đường An Phú Đông,Q.12,TP.Hồ Chí Minh(Bãi giữ xe VILLA AN PHÚ ĐÔNG)",
+      "status": "Đang hoạt động",
+      "lat": 10.854457,
+      "lng": 106.708977,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "SN2510292133",
+          "vendor": "Starcharge",
+          "model": "DC0600EN052-C",
+          "power": 60,
+          "current": "DC",
+          "status": "available",
+          "connectors": [
+            {
+              "id": 1,
+              "status": "available"
+            },
+            {
+              "id": 2,
+              "status": "available"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evc-3791",
+      "brand": "EverCharge",
+      "owner": "EverCharge",
+      "name": "FRUIT 76 Tiền Giang DC20kw",
+      "address": "Ấp 7, Tam Hiệp, Châu Thành, Tiền Giang",
+      "type": "Công cộng",
+      "mapAddress": "Ấp 7, Tam Hiệp, Châu Thành, Tiền Giang",
+      "status": "Đang hoạt động",
+      "lat": 10.439705,
+      "lng": 106.301628,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "20250020510010",
+          "vendor": "Udian",
+          "model": "DC_1_Charge",
+          "power": 20,
+          "current": "DC",
+          "status": "available",
+          "connectors": [
+            {
+              "id": 1,
+              "status": "faulted"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evc-3790",
+      "brand": "EverCharge",
+      "owner": "EverCharge",
+      "name": "TRẠM SẠC SÂN BAY PHÚ BÀI - 120KW",
+      "address": "Thủy Phù, Hương Thủy, Huế, Việt Nam",
+      "type": "Công cộng",
+      "mapAddress": "Thủy Phù, Hương Thủy, Huế, Việt Nam",
+      "status": "Đang hoạt động",
+      "lat": 16.383465,
+      "lng": 107.705574,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "HUE001",
+          "vendor": "WillDigit",
+          "model": "CCS2-CCS2",
+          "power": 120,
+          "current": "DC",
+          "status": "available",
+          "connectors": [
+            {
+              "id": 1,
+              "status": "available"
+            },
+            {
+              "id": 2,
+              "status": "available"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evc-3789",
+      "brand": "EverCharge",
+      "owner": "EverCharge",
+      "name": "Sạc Nhanh 120kw GOLDEN PLAZA",
+      "address": "308 Hoàng Diệu, Phủ Hà, Phan Rang-Tháp Chàm, Ninh Thuận",
+      "type": "Công cộng",
+      "mapAddress": "308 Hoàng Diệu, Phủ Hà, Phan Rang-Tháp Chàm, Ninh Thuận",
+      "status": "Đang hoạt động",
+      "lat": 11.563778,
+      "lng": 108.997932,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "20260117002",
+          "vendor": "Juhang",
+          "model": "MultiSocketCharger",
+          "power": 120,
+          "current": "DC",
+          "status": "available",
+          "connectors": [
+            {
+              "id": 1,
+              "status": "available"
+            },
+            {
+              "id": 2,
+              "status": "available"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evc-3788",
+      "brand": "EverCharge",
+      "owner": "EverCharge",
+      "name": "Trạm sạc EV Station An Khánh",
+      "address": "Đường 12A, Phường Bình Trưng, TP. Hồ Chí Minh",
+      "type": "Công cộng",
+      "mapAddress": "Đường 12A, Phường Bình Trưng, TP. Hồ Chí Minh",
+      "status": "Đang hoạt động",
+      "lat": 10.791061,
+      "lng": 106.738022,
+      "chargers": 3,
+      "pillars": [
+        {
+          "name": "SN2509180374",
+          "vendor": "StarCharge",
+          "model": "DC1200EN195012",
+          "power": 120,
+          "current": "DC",
+          "status": "available",
+          "connectors": [
+            {
+              "id": 1,
+              "status": "available"
+            },
+            {
+              "id": 2,
+              "status": "available"
+            }
+          ]
+        },
+        {
+          "name": "SN2509180372",
+          "vendor": "StarCharge",
+          "model": "DC1200EN195012",
+          "power": 120,
+          "current": "DC",
+          "status": "available",
+          "connectors": [
+            {
+              "id": 1,
+              "status": "available"
+            },
+            {
+              "id": 2,
+              "status": "finishing"
+            }
+          ]
+        },
+        {
+          "name": "SN2509180365",
+          "vendor": "StarCharge",
+          "model": "DC1200EN195012",
+          "power": 120,
+          "current": "DC",
+          "status": "available",
+          "connectors": [
+            {
+              "id": 1,
+              "status": "available"
+            },
+            {
+              "id": 2,
+              "status": "available"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evc-3787",
+      "brand": "EverCharge",
+      "owner": "EverCharge",
+      "name": "Trạm sạc Nghĩa Võ - 120KW",
+      "address": "KDC Mẫu Trạch 2, Bình Sơn, Quảng Ngãi",
+      "type": "Công cộng",
+      "mapAddress": "KDC Mẫu Trạch 2, Bình Sơn, Quảng Ngãi",
+      "status": "Đang hoạt động",
+      "lat": 15.360359,
+      "lng": 108.728645,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "nghiavo120",
+          "vendor": "Beny",
+          "model": "BDC120-D",
+          "power": 120,
+          "current": "DC",
+          "status": "available",
+          "connectors": [
+            {
+              "id": 1,
+              "status": "available"
+            },
+            {
+              "id": 2,
+              "status": "available"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evc-3786",
+      "brand": "EverCharge",
+      "owner": "EverCharge",
+      "name": "Trạm Sạc 60kw King Palace",
+      "address": "342 Võ Việt Tân, TT. Cai Lậy, Cai Lậy, Tiền Giang, Việt Nam",
+      "type": "Công cộng",
+      "mapAddress": "342 Võ Việt Tân, TT. Cai Lậy, Cai Lậy, Tiền Giang, Việt Nam",
+      "status": "Đang hoạt động",
+      "lat": 10.405045,
+      "lng": 106.127434,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "20240726DC002",
+          "vendor": "MD",
+          "model": "DC",
+          "power": 60,
+          "current": "DC",
+          "status": "available",
+          "connectors": [
+            {
+              "id": 1,
+              "status": "available"
+            },
+            {
+              "id": 2,
+              "status": "available"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evc-3785",
+      "brand": "EverCharge",
+      "owner": "EverCharge",
+      "name": "Sạc nhanh 20kw Hoàng Nam Phương",
+      "address": "240 Lý Nhân Tông, Hương Xuân, Hương Trà, TP. Huế",
+      "type": "Công cộng",
+      "mapAddress": "240 Lý Nhân Tông, Hương Xuân, Hương Trà, TP. Huế",
+      "status": "Đang hoạt động",
+      "lat": 16.507265,
+      "lng": 107.506752,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "nghiavo20",
+          "vendor": "Juhang",
+          "model": "01",
+          "power": 20,
+          "current": "DC",
+          "status": "unavailable",
+          "connectors": [
+            {
+              "id": 1,
+              "status": "available"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evc-3784",
+      "brand": "EverCharge",
+      "owner": "EverCharge",
+      "name": "Bình Dương 02",
+      "address": "25C khu phố Hoà Long, Lái Thiêu, Thuận An, Bình Dương",
+      "type": "Công cộng",
+      "mapAddress": "25C khu phố Hoà Long, Lái Thiêu, Thuận An, Bình Dương",
+      "status": "Đang hoạt động",
+      "lat": 10.887278,
+      "lng": 106.699623,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "2024",
+          "vendor": "com.cnchargepoint",
+          "model": "JuiceBox7kWv1EastG1",
+          "power": 30,
+          "current": "DC",
+          "status": "available",
+          "connectors": [
+            {
+              "id": 1,
+              "status": "available"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evc-3782",
+      "brand": "EverCharge",
+      "owner": "EverCharge",
+      "name": "Taxi Xuân Quỳnh Hải Dương",
+      "address": "38 Bùi Thị Xuân, Lê Thanh Nghị, Hải Phòng",
+      "type": "Công cộng",
+      "mapAddress": "38 Bùi Thị Xuân, Lê Thanh Nghị, Hải Phòng",
+      "status": "Tạm dừng",
+      "lat": 20.932077,
+      "lng": 106.32872,
+      "chargers": 3,
+      "pillars": [
+        {
+          "name": "juhang003",
+          "vendor": "CN.WY",
+          "model": "01",
+          "power": 120,
+          "current": "DC",
+          "status": "unavailable",
+          "connectors": [
+            {
+              "id": 1,
+              "status": "available"
+            },
+            {
+              "id": 2,
+              "status": "available"
+            }
+          ]
+        },
+        {
+          "name": "20240726DC001",
+          "vendor": "MD",
+          "model": "DC",
+          "power": 60,
+          "current": "DC",
+          "status": "unavailable",
+          "connectors": [
+            {
+              "id": 1,
+              "status": "available"
+            },
+            {
+              "id": 2,
+              "status": "available"
+            }
+          ]
+        },
+        {
+          "name": "20240726DC003",
+          "vendor": "MD",
+          "model": "DC",
+          "power": 60,
+          "current": "DC",
+          "status": "unavailable",
+          "connectors": [
+            {
+              "id": 1,
+              "status": "available"
+            },
+            {
+              "id": 2,
+              "status": "available"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evc-3780",
+      "brand": "EverCharge",
+      "owner": "EverCharge",
+      "name": "Trạm sạc nhanh Hội An Tây 40KW",
+      "address": "Số 1 đường 28-3, Hội An Tây, Đà Nẵng",
+      "type": "Công cộng",
+      "mapAddress": "Số 1 đường 28-3, Hội An Tây, Đà Nẵng",
+      "status": "Đang hoạt động",
+      "lat": 15.890577,
+      "lng": 108.31369,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "EVDCY4011",
+          "vendor": "Juhang",
+          "model": "01",
+          "power": 40,
+          "current": "DC",
+          "status": "unavailable",
+          "connectors": [
+            {
+              "id": 1,
+              "status": "available"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evc-3779",
+      "brand": "EverCharge",
+      "owner": "EverCharge",
+      "name": "Trạm Sạc Anh Hải",
+      "address": "Số 152 Đường Pắc Bó, Tổ 1, TP. Cao Bằng",
+      "type": "Công cộng",
+      "mapAddress": "Số 152 Đường Pắc Bó, Tổ 1, TP. Cao Bằng",
+      "status": "Đang hoạt động",
+      "lat": 22.669664,
+      "lng": 106.262161,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "caobang001",
+          "vendor": "Juhang",
+          "model": "01",
+          "power": 30,
+          "current": "DC",
+          "status": "available",
+          "connectors": [
+            {
+              "id": 1,
+              "status": "available"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evc-3773",
+      "brand": "EverCharge",
+      "owner": "EverCharge",
+      "name": "Trạm sạc Nguyễn Hồng Lĩnh",
+      "address": "V3-09, đường V3, Vinhome Grand Park, Quận 9, TP. Thủ Đức",
+      "type": "Công cộng",
+      "mapAddress": "V3-09, đường V3, Vinhome Grand Park, Quận 9, TP. Thủ Đức",
+      "status": "Tạm dừng",
+      "lat": 10.838505,
+      "lng": 106.842125,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "Evcjh30kdc_002",
+          "vendor": "Juhang",
+          "model": "01",
+          "power": 30,
+          "current": "DC",
+          "status": "unavailable",
+          "connectors": [
+            {
+              "id": 1,
+              "status": "available"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evc-3772",
+      "brand": "EverCharge",
+      "owner": "EverCharge",
+      "name": "A Linh Hà Đô",
+      "address": "LK7-10,khu đô thị Hà Đô Charm Villas, An Thượng, Hoài Đức, Hà Nội",
+      "type": "Cá nhân",
+      "mapAddress": "LK7-10,khu đô thị Hà Đô Charm Villas, An Thượng, Hoài Đức, Hà Nội",
+      "status": "Đang hoạt động",
+      "lat": 21.006124,
+      "lng": 105.70739,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "udian20kdc_001",
+          "vendor": "Udian",
+          "model": "01",
+          "power": 20,
+          "current": "DC",
+          "status": "unavailable",
+          "connectors": [
+            {
+              "id": 1,
+              "status": "available"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evc-3770",
+      "brand": "EverCharge",
+      "owner": "EverCharge",
+      "name": "KS Quang Phương 3",
+      "address": "QL91, Bình Hoà, Châu Thành, An Giang",
+      "type": "Công cộng",
+      "mapAddress": "QL91, Bình Hoà, Châu Thành, An Giang",
+      "status": "Đang hoạt động",
+      "lat": 10.446275,
+      "lng": 105.364731,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "20240726DC004",
+          "vendor": "MD",
+          "model": "DC",
+          "power": 60,
+          "current": "DC",
+          "status": "unavailable",
+          "connectors": [
+            {
+              "id": 1,
+              "status": "preparing"
+            },
+            {
+              "id": 2,
+              "status": "available"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evc-3765",
+      "brand": "EverCharge",
+      "owner": "EverCharge",
+      "name": "TRẠM SẠC SÂN BAY ĐÀ NẴNG - 180KW",
+      "address": "152 Duy Tân, Phường Hòa Thuận Nam, Quận Hải Châu, TP Đà Nẵng",
+      "type": "Công cộng",
+      "mapAddress": "152 Duy Tân, Phường Hòa Thuận Nam, Quận Hải Châu, TP Đà Nẵng",
+      "status": "Đang hoạt động",
+      "lat": 16.051798,
+      "lng": 108.204849,
+      "chargers": 2,
+      "pillars": [
+        {
+          "name": "WD001",
+          "vendor": "EV",
+          "model": "CCS2-CCS2",
+          "power": 180,
+          "current": "DC",
+          "status": "available",
+          "connectors": [
+            {
+              "id": 1,
+              "status": "charging"
+            },
+            {
+              "id": 2,
+              "status": "available"
+            }
+          ]
+        },
+        {
+          "name": "WD002",
+          "vendor": "EV",
+          "model": "01",
+          "power": 180,
+          "current": "DC",
+          "status": "available",
+          "connectors": [
+            {
+              "id": 1,
+              "status": "available"
+            },
+            {
+              "id": 2,
+              "status": "available"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evc-3763",
+      "brand": "EverCharge",
+      "owner": "EverCharge",
+      "name": "Trạm sạc anh Sâm",
+      "address": "Bãi xe Bà Dậu, Cầu Vật,Quỳnh Phụ, Thái Bình",
+      "type": "Công cộng",
+      "mapAddress": "Bãi xe Bà Dậu, Cầu Vật,Quỳnh Phụ, Thái Bình",
+      "status": "Tạm dừng",
+      "lat": 20.621346,
+      "lng": 106.387566,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "gsz2401180104",
+          "vendor": "quan",
+          "model": "1",
+          "power": 22,
+          "current": "AC",
+          "status": "available",
+          "connectors": [
+            {
+              "id": 1,
+              "status": "available"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evc-3762",
+      "brand": "EverCharge",
+      "owner": "EverCharge",
+      "name": "Trạm sạc Dân Ôn Food",
+      "address": "Đường NE 5A, Thới Hoà, Bến Cát, Bình Dương",
+      "type": "Công cộng",
+      "mapAddress": "Đường NE 5A, Thới Hoà, Bến Cát, Bình Dương",
+      "status": "Tạm dừng",
+      "lat": 11.129245,
+      "lng": 106.653648,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "BYDC202406150903",
+          "vendor": "ZJBENY",
+          "model": "BDC90",
+          "power": 60,
+          "current": "DC",
+          "status": "available",
+          "connectors": [
+            {
+              "id": 1,
+              "status": "available"
+            },
+            {
+              "id": 2,
+              "status": "available"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evc-3758",
+      "brand": "EverCharge",
+      "owner": "EverCharge",
+      "name": "Xưởng gỗ Đồng Hành",
+      "address": "KDT Dương Nội, Hà Đông, Hà Nội",
+      "type": "Công cộng",
+      "mapAddress": "KDT Dương Nội, Hà Đông, Hà Nội",
+      "status": "Đang hoạt động",
+      "lat": 20.98616,
+      "lng": 105.751564,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "evcjh20kdc001",
+          "vendor": "CN.WY",
+          "model": "01",
+          "power": 20,
+          "current": "DC",
+          "status": "available",
+          "connectors": [
+            {
+              "id": 1,
+              "status": "available"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evc-3755",
+      "brand": "EverCharge",
+      "owner": "EverCharge",
+      "name": "Trung tâm độ xe MT29 - Auto365 Hà Nội",
+      "address": "43/5,ngõ 14 Quang Trung, Hà Đông",
+      "type": "Công cộng",
+      "mapAddress": "43/5,ngõ 14 Quang Trung, Hà Đông",
+      "status": "Tạm dừng",
+      "lat": 20.958418,
+      "lng": 105.757362,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "gsz2401180116",
+          "vendor": "quan",
+          "model": "1",
+          "power": 22,
+          "current": "AC",
+          "status": "unavailable",
+          "connectors": [
+            {
+              "id": 1,
+              "status": "available"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evc-3753",
+      "brand": "EverCharge",
+      "owner": "EverCharge",
+      "name": "Quảng Ninh 01, Trạm sạc Đông Triều",
+      "address": "Coffee Mộc, 26 Hoàng Quốc Việt,Mạo Khê, Đông Triều,Quảng Ninh",
+      "type": "Công cộng",
+      "mapAddress": "Coffee Mộc, 26 Hoàng Quốc Việt,Mạo Khê, Đông Triều,Quảng Ninh",
+      "status": "Đang hoạt động",
+      "lat": 21.058144,
+      "lng": 106.601753,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "evcjh40_002",
+          "vendor": "CN.WY",
+          "model": "01",
+          "power": 40,
+          "current": "DC",
+          "status": "available",
+          "connectors": [
+            {
+              "id": 1,
+              "status": "available"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evc-3752",
+      "brand": "EverCharge",
+      "owner": "EverCharge",
+      "name": "Đồng Nai 04, trạm sạc Lôi Anh",
+      "address": "Phòng khám đa khoa Lê Thành, 55-57 Nguyễn Văn Cừ, TT. Long Thành, Long Thành, Đồng Nai",
+      "type": "Công cộng",
+      "mapAddress": "Phòng khám đa khoa Lê Thành, 55-57 Nguyễn Văn Cừ, TT. Long Thành, Long Thành, Đồng Nai",
+      "status": "Đang hoạt động",
+      "lat": 10.779567,
+      "lng": 106.949944,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "evcjh30_001",
+          "vendor": "CN.WY",
+          "model": "01",
+          "power": 30,
+          "current": "DC",
+          "status": "unavailable",
+          "connectors": [
+            {
+              "id": 1,
+              "status": "available"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evc-3747",
+      "brand": "EverCharge",
+      "owner": "EverCharge",
+      "name": "AEON MALL LONG BIÊN",
+      "address": "Số 5 Cổ Linh, Thạch Bàn,Long Biên, Hà Nội",
+      "type": "Công cộng",
+      "mapAddress": "Số 5 Cổ Linh, Thạch Bàn,Long Biên, Hà Nội",
+      "status": "Tạm dừng",
+      "lat": 21.026791,
+      "lng": 105.898384,
+      "chargers": 2,
+      "pillars": [
+        {
+          "name": "AE0007A1GR3C00062F",
+          "vendor": "Autel",
+          "model": "MaxiChargerAC",
+          "power": 7,
+          "current": "AC",
+          "status": "unavailable",
+          "connectors": [
+            {
+              "id": 1,
+              "status": "available"
+            }
+          ]
+        },
+        {
+          "name": "AE0007A1GR3C00064H",
+          "vendor": "Autel",
+          "model": "MaxiChargerAC",
+          "power": 7,
+          "current": "AC",
+          "status": "unavailable",
+          "connectors": [
+            {
+              "id": 1,
+              "status": "available"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evc-3746",
+      "brand": "EverCharge",
+      "owner": "EverCharge",
+      "name": "HAN_MeLinh_001",
+      "address": "Xóm Bàng Lăng, thôn Trung Hậu Đoài, Mê Linh, Hà Nội",
+      "type": "Công cộng",
+      "mapAddress": "Xóm Bàng Lăng, thôn Trung Hậu Đoài, Mê Linh, Hà Nội",
+      "status": "Tạm dừng",
+      "lat": 21.155584,
+      "lng": 105.756012,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "20240620DC001",
+          "vendor": "MD",
+          "model": "DC",
+          "power": 60,
+          "current": "DC",
+          "status": "unavailable",
+          "connectors": [
+            {
+              "id": 1,
+              "status": "faulted"
+            },
+            {
+              "id": 2,
+              "status": "charging"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evc-3745",
+      "brand": "EverCharge",
+      "owner": "EverCharge",
+      "name": "Nhà hàng Dũng Út, Thanh Hoá 01",
+      "address": "Nhà hàng Dũng Út, đường Hồ Chí Minh, Kiên Thọ, Ngọc Lặc, Thanh Hoá",
+      "type": "Công cộng",
+      "mapAddress": "Nhà hàng Dũng Út, đường Hồ Chí Minh, Kiên Thọ, Ngọc Lặc, Thanh Hoá",
+      "status": "Đang hoạt động",
+      "lat": 19.985682,
+      "lng": 105.406235,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "BYDC202406271012",
+          "vendor": "ZJBENY",
+          "model": "BDC60-D",
+          "power": 60,
+          "current": "DC",
+          "status": "available",
+          "connectors": [
+            {
+              "id": 1,
+              "status": "available"
+            },
+            {
+              "id": 2,
+              "status": "available"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evc-3741",
+      "brand": "EverCharge",
+      "owner": "EverCharge",
+      "name": "Wink Hotel Can Tho",
+      "address": "Ninh kiều, cần thơ",
+      "type": "Công cộng",
+      "mapAddress": "Ninh kiều, cần thơ",
+      "status": "Tạm dừng",
+      "lat": 10.037403,
+      "lng": 105.786621,
+      "chargers": 2,
+      "pillars": [
+        {
+          "name": "gsz2401180103",
+          "vendor": "quan",
+          "model": "1",
+          "power": 22,
+          "current": "AC",
+          "status": "unavailable",
+          "connectors": [
+            {
+              "id": 1,
+              "status": "charging"
+            }
+          ]
+        },
+        {
+          "name": "gsz2401180133",
+          "vendor": "quan",
+          "model": "1",
+          "power": 22,
+          "current": "AC",
+          "status": "unavailable",
+          "connectors": [
+            {
+              "id": 1,
+              "status": "available"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evc-3731",
+      "brand": "EverCharge",
+      "owner": "EverCharge",
+      "name": "Đông Triều, Quảng Ninh 01",
+      "address": "Chợ Mao Khê, phường Mao Khê, tx Đông Triều, tỉnh Quảng Ninh",
+      "type": "Cá nhân",
+      "mapAddress": "Chợ Mao Khê, phường Mao Khê, tx Đông Triều, tỉnh Quảng Ninh",
+      "status": "Đang hoạt động",
+      "lat": 21.052698,
+      "lng": 105.77813,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "GSZ2401180120",
+          "vendor": "quan",
+          "model": "1",
+          "power": 22,
+          "current": "AC",
+          "status": "unavailable",
+          "connectors": [
+            {
+              "id": 1,
+              "status": "available"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evc-3730",
+      "brand": "EverCharge",
+      "owner": "EverCharge",
+      "name": "Bà Rịa - Vũng Tàu 01",
+      "address": "541 Võ Thị Sáu, xã Long Hải, Tp. Hồ Chí Minh",
+      "type": "Công cộng",
+      "mapAddress": "541 Võ Thị Sáu, xã Long Hải, Tp. Hồ Chí Minh",
+      "status": "Đang hoạt động",
+      "lat": 10.404247,
+      "lng": 107.222923,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "20240327DC001",
+          "vendor": "MD",
+          "model": "DC",
+          "power": 60,
+          "current": "DC",
+          "status": "available",
+          "connectors": [
+            {
+              "id": 1,
+              "status": "charging"
+            },
+            {
+              "id": 2,
+              "status": "charging"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evc-3729",
+      "brand": "EverCharge",
+      "owner": "EverCharge",
+      "name": "Bình Dương 01",
+      "address": "25C khu phố Hoà Long, Lái Thiêu, Thuận An, Bình Dương",
+      "type": "Công cộng",
+      "mapAddress": "25C khu phố Hoà Long, Lái Thiêu, Thuận An, Bình Dương",
+      "status": "Tạm dừng",
+      "lat": 10.887278,
+      "lng": 106.699623,
+      "chargers": 1,
+      "pillars": []
+    },
+    {
+      "id": "evc-3727",
+      "brand": "EverCharge",
+      "owner": "EverCharge",
+      "name": "Mê Linh, Hà Nội 01",
+      "address": "KCN Quang Minh - Mê Linh - Hà Nội",
+      "type": "Công cộng",
+      "mapAddress": "KCN Quang Minh - Mê Linh - Hà Nội",
+      "status": "Tạm dừng",
+      "lat": 21.197678,
+      "lng": 105.77375,
+      "chargers": 1,
+      "pillars": []
+    },
+    {
+      "id": "evc-3721",
+      "brand": "EverCharge",
+      "owner": "EverCharge",
+      "name": "FPT, Hà Nội 03",
+      "address": "10 Phạm Văn Bạch - Dịch Vọng - Cầu Giấy - Hà Nội",
+      "type": "Công cộng",
+      "mapAddress": "10 Phạm Văn Bạch - Dịch Vọng - Cầu Giấy - Hà Nội",
+      "status": "Tạm dừng",
+      "lat": 21.026754,
+      "lng": 105.788193,
+      "chargers": 3,
+      "pillars": [
+        {
+          "name": "002A00233231511139343338",
+          "vendor": "DAHUA",
+          "model": "DHI-ITSDY-5201-22",
+          "power": 22,
+          "current": "AC",
+          "status": "available",
+          "connectors": [
+            {
+              "id": 1,
+              "status": "available"
+            }
+          ]
+        },
+        {
+          "name": "5D45CFF03B1849D750010094",
+          "vendor": "DAHUA",
+          "model": "DHI-ITSDY-5101-07",
+          "power": 7,
+          "current": "AC",
+          "status": "unavailable",
+          "connectors": [
+            {
+              "id": 1,
+              "status": "available"
+            }
+          ]
+        },
+        {
+          "name": "5D45CFF0142041D750010097",
+          "vendor": "DAHUA",
+          "model": "DHI-ITSDY-5201-22",
+          "power": 22,
+          "current": "AC",
+          "status": "unavailable",
+          "connectors": [
+            {
+              "id": 1,
+              "status": "available"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evc-3720",
+      "brand": "EverCharge",
+      "owner": "EverCharge",
+      "name": "Carvivu, Hà Nội 02",
+      "address": "Ngõ 3, Phố Duy Tân, Cầu Giấy, Hà Nội",
+      "type": "Công cộng",
+      "mapAddress": "Ngõ 3, Phố Duy Tân, Cầu Giấy, Hà Nội",
+      "status": "Đang hoạt động",
+      "lat": 21.030104,
+      "lng": 105.78244,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "BYDC202310210208",
+          "vendor": "SimpleCharge",
+          "model": "MultiSocketCharger",
+          "power": 60,
+          "current": "DC",
+          "status": "available",
+          "connectors": [
+            {
+              "id": 1,
+              "status": "charging"
+            },
+            {
+              "id": 2,
+              "status": "charging"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evc-3713",
+      "brand": "EverCharge",
+      "owner": "EverCharge",
+      "name": "Xanh Sapa, Lào Cai 01",
+      "address": "TX.SAPA - LÀO CAI",
+      "type": "Công cộng",
+      "mapAddress": "TX.SAPA - LÀO CAI",
+      "status": "Đang hoạt động",
+      "lat": 22.352463,
+      "lng": 103.858185,
+      "chargers": 3,
+      "pillars": [
+        {
+          "name": "BYDC202309220161",
+          "vendor": "SimpleCharge",
+          "model": "MultiSocketCharger",
+          "power": 120,
+          "current": "DC",
+          "status": "unavailable",
+          "connectors": [
+            {
+              "id": 1,
+              "status": "available"
+            },
+            {
+              "id": 2,
+              "status": "available"
+            }
+          ]
+        },
+        {
+          "name": "BYDC202308090118",
+          "vendor": "SimpleCharge",
+          "model": "MultiSocketCharger",
+          "power": 180,
+          "current": "DC",
+          "status": "available",
+          "connectors": [
+            {
+              "id": 1,
+              "status": "available"
+            },
+            {
+              "id": 2,
+              "status": "available"
+            }
+          ]
+        },
+        {
+          "name": "BYDC202308090117",
+          "vendor": "SimpleCharge",
+          "model": "MultiSocketCharger",
+          "power": 180,
+          "current": "DC",
+          "status": "unavailable",
+          "connectors": [
+            {
+              "id": 1,
+              "status": "available"
+            },
+            {
+              "id": 2,
+              "status": "available"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evc-3696",
+      "brand": "EverCharge",
+      "owner": "EverCharge",
+      "name": "Duy Thịnh, Đà Nẵng 01",
+      "address": "Hoà Liên, Hoà Vang,Đà Nẵng",
+      "type": "Công cộng",
+      "mapAddress": "Hoà Liên, Hoà Vang,Đà Nẵng",
+      "status": "Đang hoạt động",
+      "lat": 16.079967,
+      "lng": 108.12178,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "BYDC202307130091",
+          "vendor": "SimpleCharge",
+          "model": "MultiSocketCharger",
+          "power": 90,
+          "current": "DC",
+          "status": "available",
+          "connectors": [
+            {
+              "id": 1,
+              "status": "available"
+            },
+            {
+              "id": 2,
+              "status": "available"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00062",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - TUI BLUE Nam Hội An",
+      "address": "Thôn Ngọc An, Xã Tam Tiến, Huyện Núi Thành, Tỉnh Quảng Nam",
+      "type": "Công cộng",
+      "mapAddress": "Thôn Ngọc An, Xã Tam Tiến, Huyện Núi Thành, Tỉnh Quảng Nam",
+      "status": "Đang hoạt động",
+      "lat": 15.5610218,
+      "lng": 108.5703868,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "01 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 22,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00108",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Hoàng Gia Cát Tường Bình Dương",
+      "address": "45B Yersin, Phường Phú Cường, Thành phố Thủ Dầu Một, Tỉnh Bình Dương",
+      "type": "Công cộng",
+      "mapAddress": "45B Yersin, Phường Phú Cường, Thành phố Thủ Dầu Một, Tỉnh Bình Dương",
+      "status": "Đang hoạt động",
+      "lat": 10.985115,
+      "lng": 106.661659,
+      "chargers": 2,
+      "pillars": [
+        {
+          "name": "01 (DC)",
+          "vendor": null,
+          "model": null,
+          "power": 120,
+          "current": "DC",
+          "status": "available",
+          "connectors": []
+        },
+        {
+          "name": "02 (DC)",
+          "vendor": null,
+          "model": null,
+          "power": 120,
+          "current": "DC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00070",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Mekong Star Vĩnh Long",
+      "address": "18 Hùng Vương, Phường 1, Thành phố Vĩnh Long, Tỉnh Vĩnh Long",
+      "type": "Công cộng",
+      "mapAddress": "18 Hùng Vương, Phường 1, Thành phố Vĩnh Long, Tỉnh Vĩnh Long",
+      "status": "Đang hoạt động",
+      "lat": 10.2527731,
+      "lng": 105.9756118,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "01 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 22,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00087",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Mường Thanh Đà Nẵng",
+      "address": "51 Trần Bạch Đằng, Phường Mỹ An, Quận Ngũ Hành Sơn, Thành phố Đà Nẵng",
+      "type": "Công cộng",
+      "mapAddress": "51 Trần Bạch Đằng, Phường Mỹ An, Quận Ngũ Hành Sơn, Thành phố Đà Nẵng",
+      "status": "Đang hoạt động",
+      "lat": 16.0536206,
+      "lng": 108.2466477,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "01 (DC)",
+          "vendor": null,
+          "model": null,
+          "power": 60,
+          "current": "DC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00001",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Six Senses Côn Đảo",
+      "address": "Bãi Đất Dốc Thị trấn Côn Đảo, Huyện Côn Đảo, Tỉnh Bà Rịa - Vũng Tàu",
+      "type": "Công cộng",
+      "mapAddress": "Bãi Đất Dốc Thị trấn Côn Đảo, Huyện Côn Đảo, Tỉnh Bà Rịa - Vũng Tàu",
+      "status": "Đang hoạt động",
+      "lat": 8.7009522,
+      "lng": 106.6338684,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "01 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 11,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00006",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Audi Hồ Chí Minh",
+      "address": "6B Tôn Đức Thắng, Phường Bến Nghé, Quận 1, Thành phố Hồ Chí Minh",
+      "type": "Công cộng",
+      "mapAddress": "6B Tôn Đức Thắng, Phường Bến Nghé, Quận 1, Thành phố Hồ Chí Minh",
+      "status": "Đang hoạt động",
+      "lat": 10.785072215796356,
+      "lng": 106.70364601383069,
+      "chargers": 3,
+      "pillars": [
+        {
+          "name": "02 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 11,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        },
+        {
+          "name": "01 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 11,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        },
+        {
+          "name": "03 (DC)",
+          "vendor": null,
+          "model": null,
+          "power": 180,
+          "current": "DC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00044",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Trung Du Vĩnh Phúc",
+      "address": "Quất Lưu, Huyện Bình Xuyên, Tỉnh Vĩnh Phúc",
+      "type": "Công cộng",
+      "mapAddress": "Quất Lưu, Huyện Bình Xuyên, Tỉnh Vĩnh Phúc",
+      "status": "Đang hoạt động",
+      "lat": 21.2963414,
+      "lng": 105.6297357,
+      "chargers": 2,
+      "pillars": [
+        {
+          "name": "01 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 22,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        },
+        {
+          "name": "02 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 22,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00094",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Mường Thanh Grand Phương Đông Nghệ An",
+      "address": "Số 02 Trường Thi, Phường Trường Thi, Thành phố Vinh, Tỉnh Nghệ An",
+      "type": "Công cộng",
+      "mapAddress": "Số 02 Trường Thi, Phường Trường Thi, Thành phố Vinh, Tỉnh Nghệ An",
+      "status": "Đang hoạt động",
+      "lat": 18.6658675,
+      "lng": 105.6902424,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "01 (DC)",
+          "vendor": null,
+          "model": null,
+          "power": 60,
+          "current": "DC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00088",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Mường Thanh Holiday Đà Lạt",
+      "address": "42 Phan Bội Châu, Phường 2, Thành phố Đà Lạt, Tỉnh Lâm Đồng",
+      "type": "Công cộng",
+      "mapAddress": "42 Phan Bội Châu, Phường 2, Thành phố Đà Lạt, Tỉnh Lâm Đồng",
+      "status": "Đang hoạt động",
+      "lat": 11.9438404,
+      "lng": 108.4373802,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "01 (DC)",
+          "vendor": null,
+          "model": null,
+          "power": 60,
+          "current": "DC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00012",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Minh Thu Bình Thuận",
+      "address": "Đường DT 716B, Khu Phố Phú Thủy, Thị trấn Phan Rí Cửa, Huyện Tuy Phong, Tỉnh Bình Thuận",
+      "type": "Công cộng",
+      "mapAddress": "Đường DT 716B, Khu Phố Phú Thủy, Thị trấn Phan Rí Cửa, Huyện Tuy Phong, Tỉnh Bình Thuận",
+      "status": "Đang hoạt động",
+      "lat": 11.1641111,
+      "lng": 108.54506417,
+      "chargers": 2,
+      "pillars": [
+        {
+          "name": "01 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 22,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        },
+        {
+          "name": "02 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 22,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00101",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Hải Triều Car Service Hoàng Hữu Nam",
+      "address": "1B Hoàng Hữu Nam, Phường Long Thạnh Mỹ, Thành phố Thủ Đức, Thành phố Hồ Chí Minh",
+      "type": "Công cộng",
+      "mapAddress": "1B Hoàng Hữu Nam, Phường Long Thạnh Mỹ, Thành phố Thủ Đức, Thành phố Hồ Chí Minh",
+      "status": "Đang hoạt động",
+      "lat": 10.8510811,
+      "lng": 106.8138154,
+      "chargers": 2,
+      "pillars": [
+        {
+          "name": "02 (DC)",
+          "vendor": null,
+          "model": null,
+          "power": 60,
+          "current": "DC",
+          "status": "available",
+          "connectors": []
+        },
+        {
+          "name": "01 (DC)",
+          "vendor": null,
+          "model": null,
+          "power": 60,
+          "current": "DC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00086",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Mường Thanh Vũng Tàu",
+      "address": "Số 9 Thống Nhất, Phường 1, Thành phố Vũng Tàu, Tỉnh Bà Rịa - Vũng Tàu",
+      "type": "Công cộng",
+      "mapAddress": "Số 9 Thống Nhất, Phường 1, Thành phố Vũng Tàu, Tỉnh Bà Rịa - Vũng Tàu",
+      "status": "Đang hoạt động",
+      "lat": 10.3456113,
+      "lng": 107.0747924,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "01 (DC)",
+          "vendor": null,
+          "model": null,
+          "power": 60,
+          "current": "DC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00050",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Pandanus Phan Thiết",
+      "address": "Số 3 Đường Nguyễn Hữu Thọ, Phường Mũi Né, Thành phố Phan Thiết, Tỉnh Bình Thuận",
+      "type": "Công cộng",
+      "mapAddress": "Số 3 Đường Nguyễn Hữu Thọ, Phường Mũi Né, Thành phố Phan Thiết, Tỉnh Bình Thuận",
+      "status": "Đang hoạt động",
+      "lat": 10.9450034,
+      "lng": 108.297035705,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "01 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 22,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00067",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Audi Hà Nội",
+      "address": "Số 8 Phạm Hùng, Phường Mễ Trì, Quận Nam Từ Liêm, Thành phố Hà Nội",
+      "type": "Công cộng",
+      "mapAddress": "Số 8 Phạm Hùng, Phường Mễ Trì, Quận Nam Từ Liêm, Thành phố Hà Nội",
+      "status": "Đang hoạt động",
+      "lat": 21.010215,
+      "lng": 105.788649,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "01 (DC)",
+          "vendor": null,
+          "model": null,
+          "power": 180,
+          "current": "DC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00109",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Garage Tùng Hà Cần Thơ",
+      "address": "QL91B Đường Nguyễn Văn Linh, Phường Thới An Đông, Quận Bình Thuỷ, Thành phố Cần Thơ",
+      "type": "Công cộng",
+      "mapAddress": "QL91B Đường Nguyễn Văn Linh, Phường Thới An Đông, Quận Bình Thuỷ, Thành phố Cần Thơ",
+      "status": "Đang hoạt động",
+      "lat": 10.060303,
+      "lng": 105.699948,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "01 (DC)",
+          "vendor": null,
+          "model": null,
+          "power": 60,
+          "current": "DC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00015",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Trần Khánh Dư HCMC",
+      "address": "75 Trần Khánh Dư, Phường Tân Định, Quận 1, Thành phố Hồ Chí Minh",
+      "type": "Công cộng",
+      "mapAddress": "75 Trần Khánh Dư, Phường Tân Định, Quận 1, Thành phố Hồ Chí Minh",
+      "status": "Đang hoạt động",
+      "lat": 10.7937213,
+      "lng": 106.6873981,
+      "chargers": 3,
+      "pillars": [
+        {
+          "name": "02 (DC)",
+          "vendor": null,
+          "model": null,
+          "power": 90,
+          "current": "DC",
+          "status": "available",
+          "connectors": []
+        },
+        {
+          "name": "01 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 11,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        },
+        {
+          "name": "01 (DC)",
+          "vendor": null,
+          "model": null,
+          "power": 60,
+          "current": "DC",
+          "status": "unavailable",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00096",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Mường Thanh Hạ Long",
+      "address": "Tiểu khu 2, Đường Hạ Long, Phường Bãi Cháy, Thành phố Hạ Long, Tỉnh Quảng Ninh",
+      "type": "Công cộng",
+      "mapAddress": "Tiểu khu 2, Đường Hạ Long, Phường Bãi Cháy, Thành phố Hạ Long, Tỉnh Quảng Ninh",
+      "status": "Đang hoạt động",
+      "lat": 20.9557105,
+      "lng": 107.0480095,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "01 (DC)",
+          "vendor": null,
+          "model": null,
+          "power": 60,
+          "current": "DC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00102",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Mường Thanh Cà Mau",
+      "address": "C3A Khu trung tâm hành chính chính trị, Phường 9, Thành phố Cà Mau, Tỉnh Cà Mau",
+      "type": "Công cộng",
+      "mapAddress": "C3A Khu trung tâm hành chính chính trị, Phường 9, Thành phố Cà Mau, Tỉnh Cà Mau",
+      "status": "Đang hoạt động",
+      "lat": 9.1897313,
+      "lng": 105.1423377,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "01 (DC)",
+          "vendor": null,
+          "model": null,
+          "power": 30,
+          "current": "DC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00051",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Hồ Nam Bạc Liêu",
+      "address": "2 Trần Quang Diệu, Khóm 10, Thành phố Bạc Liêu, Tỉnh Bạc Liêu",
+      "type": "Công cộng",
+      "mapAddress": "2 Trần Quang Diệu, Khóm 10, Thành phố Bạc Liêu, Tỉnh Bạc Liêu",
+      "status": "Đang hoạt động",
+      "lat": 9.3029014,
+      "lng": 105.7320433,
+      "chargers": 2,
+      "pillars": [
+        {
+          "name": "02 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 22,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        },
+        {
+          "name": "01 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 22,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00022",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Hòn Cò Cà Ná",
+      "address": "QL1A, Xã Cà Ná, Huyện Thuận Nam, Tỉnh Ninh Thuận",
+      "type": "Công cộng",
+      "mapAddress": "QL1A, Xã Cà Ná, Huyện Thuận Nam, Tỉnh Ninh Thuận",
+      "status": "Đang hoạt động",
+      "lat": 11.3341479,
+      "lng": 108.8704076,
+      "chargers": 2,
+      "pillars": [
+        {
+          "name": "02 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 22,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        },
+        {
+          "name": "01 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 22,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00060",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - EV ION Bình Dương",
+      "address": "Số 25C, Khu Phố Hòa Long, Phường Lái Thiêu, Thành phố Thuận An, Tỉnh Bình Dương",
+      "type": "Công cộng",
+      "mapAddress": "Số 25C, Khu Phố Hòa Long, Phường Lái Thiêu, Thành phố Thuận An, Tỉnh Bình Dương",
+      "status": "Đang hoạt động",
+      "lat": 10.8873668,
+      "lng": 106.6995773,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "01 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 22,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00079",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Hyundai Trường Chinh HCMC",
+      "address": "Số 2450 Đường Quốc Lộ 1A, Xưởng Z735, Phường Trung Mỹ Tây, Quận 12, Thành phố Hồ Chí Minh",
+      "type": "Công cộng",
+      "mapAddress": "Số 2450 Đường Quốc Lộ 1A, Xưởng Z735, Phường Trung Mỹ Tây, Quận 12, Thành phố Hồ Chí Minh",
+      "status": "Đang hoạt động",
+      "lat": 10.8441074,
+      "lng": 106.6163929127,
+      "chargers": 2,
+      "pillars": [
+        {
+          "name": "02 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 22,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        },
+        {
+          "name": "01 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 22,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00057",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Lakeside II Nam Định",
+      "address": "168 đường Đại Lộ Đông A, Phường Lộc Vượng, Thành phố Nam Định, Tỉnh Nam Định",
+      "type": "Công cộng",
+      "mapAddress": "168 đường Đại Lộ Đông A, Phường Lộc Vượng, Thành phố Nam Định, Tỉnh Nam Định",
+      "status": "Đang hoạt động",
+      "lat": 20.4377657,
+      "lng": 106.1360906,
+      "chargers": 2,
+      "pillars": [
+        {
+          "name": "02 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 22,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        },
+        {
+          "name": "01 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 22,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00076",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Tru By Hilton Bắc Giang City Center",
+      "address": "Số 8 Nguyễn Văn Cừ, Phường Trần Phú, Thành phố Bắc Giang, Tỉnh Bắc Giang",
+      "type": "Công cộng",
+      "mapAddress": "Số 8 Nguyễn Văn Cừ, Phường Trần Phú, Thành phố Bắc Giang, Tỉnh Bắc Giang",
+      "status": "Đang hoạt động",
+      "lat": 21.2766819,
+      "lng": 106.1919365,
+      "chargers": 2,
+      "pillars": [
+        {
+          "name": "02 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 22,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        },
+        {
+          "name": "01 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 22,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00068",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Long's Home Đắk Nông",
+      "address": "QL 14, Huyện Đắk Song, Tỉnh Đắk Nông",
+      "type": "Công cộng",
+      "mapAddress": "QL 14, Huyện Đắk Song, Tỉnh Đắk Nông",
+      "status": "Đang hoạt động",
+      "lat": 12.273765,
+      "lng": 107.60169,
+      "chargers": 2,
+      "pillars": [
+        {
+          "name": "02 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 22,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        },
+        {
+          "name": "01 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 22,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00098",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Mường Thanh Cần Thơ",
+      "address": "Khu E1, Phường Cái Khế, Quận Ninh Kiều, Thành phố Cần Thơ",
+      "type": "Công cộng",
+      "mapAddress": "Khu E1, Phường Cái Khế, Quận Ninh Kiều, Thành phố Cần Thơ",
+      "status": "Đang hoạt động",
+      "lat": 10.0424859,
+      "lng": 105.7903348,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "01 (DC)",
+          "vendor": null,
+          "model": null,
+          "power": 60,
+          "current": "DC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00040",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Legend Hill Thái Nguyên",
+      "address": "Thịnh Đức, Thành phố Thái Nguyên, Tỉnh Thái Nguyên",
+      "type": "Công cộng",
+      "mapAddress": "Thịnh Đức, Thành phố Thái Nguyên, Tỉnh Thái Nguyên",
+      "status": "Đang hoạt động",
+      "lat": 21.5626305,
+      "lng": 105.796201,
+      "chargers": 2,
+      "pillars": [
+        {
+          "name": "02 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 22,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        },
+        {
+          "name": "01 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 22,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00106",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Mường Thanh Buôn Ma Thuột",
+      "address": "81 Nguyễn Tất Thành, Phường Tân An, Thành phố Buôn Ma Thuột, Tỉnh Đắk Lắk",
+      "type": "Công cộng",
+      "mapAddress": "81 Nguyễn Tất Thành, Phường Tân An, Thành phố Buôn Ma Thuột, Tỉnh Đắk Lắk",
+      "status": "Đang hoạt động",
+      "lat": 12.6926802,
+      "lng": 108.0632612,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "01 (DC)",
+          "vendor": null,
+          "model": null,
+          "power": 60,
+          "current": "DC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00103",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Mường Thanh Thanh Hóa",
+      "address": "Khu OC1, KĐT Nam, Phường Đông Vệ, Thành phố Thanh Hóa, Tỉnh Thanh Hóa",
+      "type": "Công cộng",
+      "mapAddress": "Khu OC1, KĐT Nam, Phường Đông Vệ, Thành phố Thanh Hóa, Tỉnh Thanh Hóa",
+      "status": "Đang hoạt động",
+      "lat": 19.7822419,
+      "lng": 105.7781794,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "01 (DC)",
+          "vendor": null,
+          "model": null,
+          "power": 60,
+          "current": "DC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00032",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Audi Đà Nẵng",
+      "address": "Số 86C Duy Tân, Phường Hòa Thuận Tây, Quận Hải Châu, Thành phố Đà Nẵng",
+      "type": "Công cộng",
+      "mapAddress": "Số 86C Duy Tân, Phường Hòa Thuận Tây, Quận Hải Châu, Thành phố Đà Nẵng",
+      "status": "Đang hoạt động",
+      "lat": 16.0499804,
+      "lng": 108.2109064,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "01 (DC)",
+          "vendor": null,
+          "model": null,
+          "power": 180,
+          "current": "DC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00100",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Mường Thanh Bắc Ninh",
+      "address": "394 Đường Ngô Gia Tự, Phường Tiền An, Thành phố Bắc Ninh, Tỉnh Bắc Ninh",
+      "type": "Công cộng",
+      "mapAddress": "394 Đường Ngô Gia Tự, Phường Tiền An, Thành phố Bắc Ninh, Tỉnh Bắc Ninh",
+      "status": "Đang hoạt động",
+      "lat": 21.1831223,
+      "lng": 106.0659652,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "01 (DC)",
+          "vendor": null,
+          "model": null,
+          "power": 30,
+          "current": "DC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00083",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Mường Thanh Sài Gòn",
+      "address": "261C Nguyễn Văn Trỗi, Phường 10, Quận Phú Nhuận, Thành phố Hồ Chí Minh",
+      "type": "Công cộng",
+      "mapAddress": "261C Nguyễn Văn Trỗi, Phường 10, Quận Phú Nhuận, Thành phố Hồ Chí Minh",
+      "status": "Đang hoạt động",
+      "lat": 10.7972454,
+      "lng": 106.6720181705,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "01 (DC)",
+          "vendor": null,
+          "model": null,
+          "power": 60,
+          "current": "DC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00095",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Vững Cường Thịnh Sóc Trăng",
+      "address": "1099 Trần Hưng Đạo, Khóm 1, Phường 10, Thành phố Sóc Trăng, Tỉnh Sóc Trăng",
+      "type": "Công cộng",
+      "mapAddress": "1099 Trần Hưng Đạo, Khóm 1, Phường 10, Thành phố Sóc Trăng, Tỉnh Sóc Trăng",
+      "status": "Đang hoạt động",
+      "lat": 9.5691793,
+      "lng": 105.9532422,
+      "chargers": 2,
+      "pillars": [
+        {
+          "name": "01 (DC)",
+          "vendor": null,
+          "model": null,
+          "power": 60,
+          "current": "DC",
+          "status": "available",
+          "connectors": []
+        },
+        {
+          "name": "02 (DC)",
+          "vendor": null,
+          "model": null,
+          "power": 60,
+          "current": "DC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00004",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Lavida+ Quận 7 HCMC",
+      "address": "Khu dân cư Lavida, Phường Tân Phong, Quận 7, Thành phố Hồ Chí Minh",
+      "type": "Công cộng",
+      "mapAddress": "Khu dân cư Lavida, Phường Tân Phong, Quận 7, Thành phố Hồ Chí Minh",
+      "status": "Đang hoạt động",
+      "lat": 10.7276721,
+      "lng": 106.7018163,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "02 (DC)",
+          "vendor": null,
+          "model": null,
+          "power": 60,
+          "current": "DC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00099",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Công Viên Sáng Tạo HCMC",
+      "address": "Bãi đậu xe công viên sáng tạo, Nguyễn Thiện Thành, Phường Thủ Thiêm, Thành phố Thủ Đức, Thành phố Hồ Chí Minh",
+      "type": "Công cộng",
+      "mapAddress": "Bãi đậu xe công viên sáng tạo, Nguyễn Thiện Thành, Phường Thủ Thiêm, Thành phố Thủ Đức, Thành phố Hồ Chí Minh",
+      "status": "Đang hoạt động",
+      "lat": 10.781078,
+      "lng": 106.714418,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "01 (DC)",
+          "vendor": null,
+          "model": null,
+          "power": 60,
+          "current": "DC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00003",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Audi Tân Bình",
+      "address": "Lô IV-22 KCN Tân Bình, Phường Tây Thạnh, Quận Tân Phú, Thành phố Hồ Chí Minh",
+      "type": "Công cộng",
+      "mapAddress": "Lô IV-22 KCN Tân Bình, Phường Tây Thạnh, Quận Tân Phú, Thành phố Hồ Chí Minh",
+      "status": "Đang hoạt động",
+      "lat": 10.816921,
+      "lng": 106.6257239,
+      "chargers": 2,
+      "pillars": [
+        {
+          "name": "02 (DC)",
+          "vendor": null,
+          "model": null,
+          "power": 160,
+          "current": "DC",
+          "status": "available",
+          "connectors": []
+        },
+        {
+          "name": "01 (DC)",
+          "vendor": null,
+          "model": null,
+          "power": 180,
+          "current": "DC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00073",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Vườn Cau Tây Ninh",
+      "address": "18A Khu phố 3, Phường 4, Thành phố Tây Ninh, Tỉnh Tây Ninh",
+      "type": "Công cộng",
+      "mapAddress": "18A Khu phố 3, Phường 4, Thành phố Tây Ninh, Tỉnh Tây Ninh",
+      "status": "Đang hoạt động",
+      "lat": 11.3007245,
+      "lng": 106.1210147,
+      "chargers": 2,
+      "pillars": [
+        {
+          "name": "01 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 22,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        },
+        {
+          "name": "02 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 22,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00019",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Chùa Dơi Sóc Trăng",
+      "address": "Đường Văn Ngọc Chính, Phường 3, Thành phố Sóc Trăng, Tỉnh Sóc Trăng",
+      "type": "Công cộng",
+      "mapAddress": "Đường Văn Ngọc Chính, Phường 3, Thành phố Sóc Trăng, Tỉnh Sóc Trăng",
+      "status": "Đang hoạt động",
+      "lat": 9.5790718,
+      "lng": 105.9718999,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "01 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 11,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00041",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Azerai La Residence Huế",
+      "address": "5 Lê Lợi, Thành phố Huế, Tỉnh Thừa Thiên Huế",
+      "type": "Công cộng",
+      "mapAddress": "5 Lê Lợi, Thành phố Huế, Tỉnh Thừa Thiên Huế",
+      "status": "Đang hoạt động",
+      "lat": 16.4590472,
+      "lng": 107.5803121,
+      "chargers": 2,
+      "pillars": [
+        {
+          "name": "01 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 22,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        },
+        {
+          "name": "02 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 22,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00085",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Emerald Residences Phan Thiết",
+      "address": "Phạm Thanh Tùng, Khu phố 5, Phường Phú Hài, Thành phố Phan Thiết, Tỉnh Bình Thuận",
+      "type": "Công cộng",
+      "mapAddress": "Phạm Thanh Tùng, Khu phố 5, Phường Phú Hài, Thành phố Phan Thiết, Tỉnh Bình Thuận",
+      "status": "Đang hoạt động",
+      "lat": 10.940766,
+      "lng": 108.17697,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "01 (DC)",
+          "vendor": null,
+          "model": null,
+          "power": 60,
+          "current": "DC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00078",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Etown 6 Cộng Hòa HCMC",
+      "address": "Cổng số 3, 364 Đường Cộng Hòa, Phường 13, Quận Tân Bình, Thành phố Hồ Chí Minh",
+      "type": "Công cộng",
+      "mapAddress": "Cổng số 3, 364 Đường Cộng Hòa, Phường 13, Quận Tân Bình, Thành phố Hồ Chí Minh",
+      "status": "Đang hoạt động",
+      "lat": 10.8023909,
+      "lng": 106.6403961,
+      "chargers": 7,
+      "pillars": [
+        {
+          "name": "06 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 22,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        },
+        {
+          "name": "07 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 22,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        },
+        {
+          "name": "03 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 22,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        },
+        {
+          "name": "01 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 22,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        },
+        {
+          "name": "05 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 22,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        },
+        {
+          "name": "02 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 22,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        },
+        {
+          "name": "04 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 22,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00097",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Sài Gòn Phú Yên",
+      "address": "541 Trần Hưng Đạo, Phường 6, Thành phố Tuy Hoà, Tỉnh Phú Yên",
+      "type": "Công cộng",
+      "mapAddress": "541 Trần Hưng Đạo, Phường 6, Thành phố Tuy Hoà, Tỉnh Phú Yên",
+      "status": "Đang hoạt động",
+      "lat": 13.0897992,
+      "lng": 109.3207361,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "01 (DC)",
+          "vendor": null,
+          "model": null,
+          "power": 30,
+          "current": "DC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00113",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - GO! Dĩ An ",
+      "address": "Quốc lộ 1K, Phường Đông Hòa, Thành phố Dĩ An, Tỉnh Bình Dương",
+      "type": "Công cộng",
+      "mapAddress": "Quốc lộ 1K, Phường Đông Hòa, Thành phố Dĩ An, Tỉnh Bình Dương",
+      "status": "Đang hoạt động",
+      "lat": 10.889352730746475,
+      "lng": 106.77643108778788,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "01 (DC)",
+          "vendor": null,
+          "model": null,
+          "power": 60,
+          "current": "DC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00007",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Hiệp Thu Số 2 Đắk Nông",
+      "address": "Quốc Lộ 14, Thôn 8, Xã Nam Bình, Huyện Đắk Song, Tỉnh Đắk Nông",
+      "type": "Công cộng",
+      "mapAddress": "Quốc Lộ 14, Thôn 8, Xã Nam Bình, Huyện Đắk Song, Tỉnh Đắk Nông",
+      "status": "Đang hoạt động",
+      "lat": 12.3066583,
+      "lng": 107.587512317,
+      "chargers": 2,
+      "pillars": [
+        {
+          "name": "02 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 22,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        },
+        {
+          "name": "01 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 22,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00114",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Novaworld Phan Thiết",
+      "address": "Novaworld Phan Thiết, Xã Tiến Thành, Thành phố Phan Thiết, Tỉnh Bình Thuận",
+      "type": "Công cộng",
+      "mapAddress": "Novaworld Phan Thiết, Xã Tiến Thành, Thành phố Phan Thiết, Tỉnh Bình Thuận",
+      "status": "Đang hoạt động",
+      "lat": 10.8507762,
+      "lng": 108.0440468,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "01 (DC)",
+          "vendor": null,
+          "model": null,
+          "power": 60,
+          "current": "DC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00107",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Green Flow Bình Thuận",
+      "address": "Đường tỉnh 766, Xã Nam Chính, Huyện Đức Linh, Tỉnh Bình Thuận",
+      "type": "Công cộng",
+      "mapAddress": "Đường tỉnh 766, Xã Nam Chính, Huyện Đức Linh, Tỉnh Bình Thuận",
+      "status": "Đang hoạt động",
+      "lat": 11.16979,
+      "lng": 107.521366,
+      "chargers": 2,
+      "pillars": [
+        {
+          "name": "02 (DC)",
+          "vendor": null,
+          "model": null,
+          "power": 60,
+          "current": "DC",
+          "status": "available",
+          "connectors": []
+        },
+        {
+          "name": "01 (DC)",
+          "vendor": null,
+          "model": null,
+          "power": 60,
+          "current": "DC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00056",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - ÊMM Huế",
+      "address": "15 Lý Thường Kiệt, Phường Phú Nhuận, Thành phố Huế, Tỉnh Thừa Thiên Huế",
+      "type": "Công cộng",
+      "mapAddress": "15 Lý Thường Kiệt, Phường Phú Nhuận, Thành phố Huế, Tỉnh Thừa Thiên Huế",
+      "status": "Đang hoạt động",
+      "lat": 16.4608245,
+      "lng": 107.5890015,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "01 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 22,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00054",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Victoria Núi Sam",
+      "address": "Vinh Dong , Phường Núi Sam, Thành phố Châu Đốc, Tỉnh An Giang",
+      "type": "Công cộng",
+      "mapAddress": "Vinh Dong , Phường Núi Sam, Thành phố Châu Đốc, Tỉnh An Giang",
+      "status": "Đang hoạt động",
+      "lat": 10.6718379,
+      "lng": 105.0767934,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "01 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 22,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00116",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Mường Thanh Quảng Trị",
+      "address": "68 Lê Duẩn, Phường 1, Thành phố Đông Hà, Tỉnh Quảng Trị",
+      "type": "Công cộng",
+      "mapAddress": "68 Lê Duẩn, Phường 1, Thành phố Đông Hà, Tỉnh Quảng Trị",
+      "status": "Đang hoạt động",
+      "lat": 16.818243,
+      "lng": 107.104979,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "01 (DC)",
+          "vendor": null,
+          "model": null,
+          "power": 60,
+          "current": "DC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00080",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - EVO Detailing HCMC",
+      "address": "51 Lê Hiến Mai, Phường Thạnh Mỹ Lợi, Thành phố Thủ Đức, Thành phố Hồ Chí Minh",
+      "type": "Công cộng",
+      "mapAddress": "51 Lê Hiến Mai, Phường Thạnh Mỹ Lợi, Thành phố Thủ Đức, Thành phố Hồ Chí Minh",
+      "status": "Tạm dừng",
+      "lat": 10.7781995,
+      "lng": 106.755087564,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "01 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 22,
+          "current": "AC",
+          "status": "unavailable",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00110",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Trụ Sở Mường Thanh Linh Đàm Hà Nội",
+      "address": "Lô CC2, Khu đô thị Bắc Linh Đàm, Phường Hoàng Liệt, Quận Hoàng Mai, Thành phố Hà Nội",
+      "type": "Công cộng",
+      "mapAddress": "Lô CC2, Khu đô thị Bắc Linh Đàm, Phường Hoàng Liệt, Quận Hoàng Mai, Thành phố Hà Nội",
+      "status": "Đang hoạt động",
+      "lat": 20.962959,
+      "lng": 105.833204,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "01 (DC)",
+          "vendor": null,
+          "model": null,
+          "power": 60,
+          "current": "DC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00115",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Mường Thanh Nhật Lệ ",
+      "address": "121 Trương Pháp, Phường Hải Thành, Thành Phố Đồng Hới, Tỉnh Quảng Bình",
+      "type": "Công cộng",
+      "mapAddress": "121 Trương Pháp, Phường Hải Thành, Thành Phố Đồng Hới, Tỉnh Quảng Bình",
+      "status": "Đang hoạt động",
+      "lat": 17.486524,
+      "lng": 106.626962,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "01 (DC)",
+          "vendor": null,
+          "model": null,
+          "power": 60,
+          "current": "DC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00059",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Sài Gòn Phú Thọ",
+      "address": "Số 17A Trần Phú, Phường Gia Cẩm, Thành phố Việt Trì, Tỉnh Phú Thọ",
+      "type": "Công cộng",
+      "mapAddress": "Số 17A Trần Phú, Phường Gia Cẩm, Thành phố Việt Trì, Tỉnh Phú Thọ",
+      "status": "Đang hoạt động",
+      "lat": 21.3204095,
+      "lng": 105.4007645121,
+      "chargers": 2,
+      "pillars": [
+        {
+          "name": "01 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 22,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        },
+        {
+          "name": "02 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 22,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00061",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Huỳnh Kha Trà Vinh",
+      "address": "Chu Văn An, Phường 4, Thành phố Trà Vinh, Tỉnh Trà Vinh",
+      "type": "Công cộng",
+      "mapAddress": "Chu Văn An, Phường 4, Thành phố Trà Vinh, Tỉnh Trà Vinh",
+      "status": "Đang hoạt động",
+      "lat": 9.9567207,
+      "lng": 106.3462491,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "01 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 22,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00018",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Hoàn Mỹ Ninh Chử",
+      "address": "Đường Yên Ninh, khu phố 3, Phường Mỹ Bình, Thành phố Phan Rang-Tháp Chàm, Tỉnh Ninh Thuận",
+      "type": "Công cộng",
+      "mapAddress": "Đường Yên Ninh, khu phố 3, Phường Mỹ Bình, Thành phố Phan Rang-Tháp Chàm, Tỉnh Ninh Thuận",
+      "status": "Đang hoạt động",
+      "lat": 11.5748122,
+      "lng": 109.0239583,
+      "chargers": 2,
+      "pillars": [
+        {
+          "name": "02 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 22,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        },
+        {
+          "name": "01 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 22,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00020",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Lan Rừng Phước Hải",
+      "address": "Tỉnh lộ 44A, Thị trấn Phước Hải, Huyện Đất Đỏ, Tỉnh Bà Rịa - Vũng Tàu",
+      "type": "Công cộng",
+      "mapAddress": "Tỉnh lộ 44A, Thị trấn Phước Hải, Huyện Đất Đỏ, Tỉnh Bà Rịa - Vũng Tàu",
+      "status": "Đang hoạt động",
+      "lat": 10.3998351,
+      "lng": 107.2729147,
+      "chargers": 2,
+      "pillars": [
+        {
+          "name": "02 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 11,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        },
+        {
+          "name": "01 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 11,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00023",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Sài Gòn Rạch Giá",
+      "address": "844 Nguyễn Trung Trực, Phường An Hòa, Thành phố Rạch Giá, Tỉnh Kiên Giang",
+      "type": "Công cộng",
+      "mapAddress": "844 Nguyễn Trung Trực, Phường An Hòa, Thành phố Rạch Giá, Tỉnh Kiên Giang",
+      "status": "Đang hoạt động",
+      "lat": 9.9816042,
+      "lng": 105.1006298,
+      "chargers": 2,
+      "pillars": [
+        {
+          "name": "02 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 11,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        },
+        {
+          "name": "01 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 22,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00065",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - VHL Hà Nam",
+      "address": "Ngã tư Lê Chân - Lý Thái Tổ, Phường Châu Sơn, Thành phố Phủ Lý, Tỉnh Hà Nam",
+      "type": "Công cộng",
+      "mapAddress": "Ngã tư Lê Chân - Lý Thái Tổ, Phường Châu Sơn, Thành phố Phủ Lý, Tỉnh Hà Nam",
+      "status": "Đang hoạt động",
+      "lat": 20.5293961,
+      "lng": 105.904722,
+      "chargers": 2,
+      "pillars": [
+        {
+          "name": "02 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 22,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        },
+        {
+          "name": "01 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 22,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00031",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Chương Dương Mỹ Tho",
+      "address": "Số 10 đường 30/4, Phường 1, Thành phố Mỹ Tho, Tỉnh Tiền Giang",
+      "type": "Công cộng",
+      "mapAddress": "Số 10 đường 30/4, Phường 1, Thành phố Mỹ Tho, Tỉnh Tiền Giang",
+      "status": "Đang hoạt động",
+      "lat": 10.3523163,
+      "lng": 106.3643388,
+      "chargers": 2,
+      "pillars": [
+        {
+          "name": "02 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 22,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        },
+        {
+          "name": "01 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 22,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00028",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Victoria Cần Thơ",
+      "address": "Sông Hậu, Phường Cái Khế, Quận Ninh Kiều, Thành phố Cần Thơ",
+      "type": "Công cộng",
+      "mapAddress": "Sông Hậu, Phường Cái Khế, Quận Ninh Kiều, Thành phố Cần Thơ",
+      "status": "Đang hoạt động",
+      "lat": 10.0397209,
+      "lng": 105.7929781,
+      "chargers": 2,
+      "pillars": [
+        {
+          "name": "01 (DC)",
+          "vendor": null,
+          "model": null,
+          "power": 30,
+          "current": "DC",
+          "status": "available",
+          "connectors": []
+        },
+        {
+          "name": "01 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 22,
+          "current": "AC",
+          "status": "unavailable",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00072",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Lara Long Xuyên",
+      "address": "46-48 Đ. Hùng Vương, Phường Mỹ Phước, Thành phố Long Xuyên, Tỉnh An Giang",
+      "type": "Công cộng",
+      "mapAddress": "46-48 Đ. Hùng Vương, Phường Mỹ Phước, Thành phố Long Xuyên, Tỉnh An Giang",
+      "status": "Đang hoạt động",
+      "lat": 10.3790347,
+      "lng": 105.4417915,
+      "chargers": 2,
+      "pillars": [
+        {
+          "name": "01 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 22,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        },
+        {
+          "name": "02 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 22,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00013",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Lilac Lâm Đồng",
+      "address": "127 Yersin, Phường 9, Thành phố Đà Lạt, Tỉnh Lâm Đồng",
+      "type": "Công cộng",
+      "mapAddress": "127 Yersin, Phường 9, Thành phố Đà Lạt, Tỉnh Lâm Đồng",
+      "status": "Đang hoạt động",
+      "lat": 11.9496786,
+      "lng": 108.455343719,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "01 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 11,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00063",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Victoria Hội An ",
+      "address": "Biển Cửa Đại, Phường Cửa Đại, Thành phố Hội An, Tỉnh Quảng Nam",
+      "type": "Công cộng",
+      "mapAddress": "Biển Cửa Đại, Phường Cửa Đại, Thành phố Hội An, Tỉnh Quảng Nam",
+      "status": "Đang hoạt động",
+      "lat": 15.895191,
+      "lng": 108.3696752,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "01 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 22,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00058",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Long Beach Center Phú Quốc",
+      "address": "124 Đường Trần Hưng Đạo, Xã Dương Tơ, Thành phố Phú Quốc, Tỉnh Kiên Giang",
+      "type": "Công cộng",
+      "mapAddress": "124 Đường Trần Hưng Đạo, Xã Dương Tơ, Thành phố Phú Quốc, Tỉnh Kiên Giang",
+      "status": "Đang hoạt động",
+      "lat": 10.190918,
+      "lng": 103.966763,
+      "chargers": 2,
+      "pillars": [
+        {
+          "name": "02 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 22,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        },
+        {
+          "name": "01 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 22,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00053",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Victoria Châu Đốc",
+      "address": "Victoria Châu Đốc, Số 1 Lê Lợi, Khóm Châu Quới 3, Thành phố Châu Đốc, Tỉnh An Giang",
+      "type": "Công cộng",
+      "mapAddress": "Victoria Châu Đốc, Số 1 Lê Lợi, Khóm Châu Quới 3, Thành phố Châu Đốc, Tỉnh An Giang",
+      "status": "Đang hoạt động",
+      "lat": 10.7081905,
+      "lng": 105.1240142,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "01 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 22,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00030",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Cao Lãnh Đồng Tháp",
+      "address": "Số 8, đường 30/4, Khóm Mỹ Tây, Thị trấn Mỹ Thọ, Huyện Cao Lãnh, Tỉnh Đồng Tháp",
+      "type": "Công cộng",
+      "mapAddress": "Số 8, đường 30/4, Khóm Mỹ Tây, Thị trấn Mỹ Thọ, Huyện Cao Lãnh, Tỉnh Đồng Tháp",
+      "status": "Đang hoạt động",
+      "lat": 10.4409214,
+      "lng": 105.6973418,
+      "chargers": 2,
+      "pillars": [
+        {
+          "name": "02 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 22,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        },
+        {
+          "name": "01 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 22,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    },
+    {
+      "id": "evo-TRA-00081",
+      "brand": "EV-One",
+      "owner": "EV-One",
+      "name": "EV ONE - Blu Bean Coffee HCMC",
+      "address": "132 đường B2, Phường An Lợi Đông, Thành phố Thủ Đức, Thành phố Hồ Chí Minh",
+      "type": "Công cộng",
+      "mapAddress": "132 đường B2, Phường An Lợi Đông, Thành phố Thủ Đức, Thành phố Hồ Chí Minh",
+      "status": "Đang hoạt động",
+      "lat": 10.7745849,
+      "lng": 106.7288384255,
+      "chargers": 1,
+      "pillars": [
+        {
+          "name": "01 (AC)",
+          "vendor": null,
+          "model": null,
+          "power": 22,
+          "current": "AC",
+          "status": "available",
+          "connectors": []
+        }
+      ]
+    }
+  ]
+}
