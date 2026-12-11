@@ -1,5 +1,5 @@
-import { ChevronDown, LocateFixed, RotateCcw, Search } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { CheckCircle2, ChevronDown, LocateFixed, RotateCcw, Search, Zap } from 'lucide-react'
+import type { ReactNode, RefObject } from 'react'
 import type { StationFilter } from '../types'
 
 export const RADIUS_OPTIONS = [5, 15, 50] as const
@@ -7,6 +7,7 @@ export const RADIUS_OPTIONS = [5, 15, 50] as const
 interface FilterBarProps {
   filter: StationFilter
   brands: string[]
+  searchInputRef?: RefObject<HTMLInputElement | null>
   onChange: (filter: StationFilter) => void
   onNearMe: () => void
   onReset: () => void
@@ -42,6 +43,7 @@ function Select({
 export function FilterBar({
   filter,
   brands,
+  searchInputRef,
   onChange,
   onNearMe,
   onReset,
@@ -55,6 +57,8 @@ export function FilterBar({
     filter.status === 'all' &&
     filter.type === 'all' &&
     filter.brand === 'all' &&
+    !filter.onlyDc &&
+    !filter.onlyAvailable &&
     !nearMeActive
 
   return (
@@ -62,9 +66,10 @@ export function FilterBar({
       <div className="search-field">
         <Search className="search-field__icon" size={16} strokeWidth={2.2} aria-hidden="true" />
         <input
+          ref={searchInputRef}
           type="search"
           className="search-field__input"
-          placeholder="Tìm theo tên hoặc địa chỉ…"
+          placeholder="Tìm theo tên, địa chỉ, hãng… (/)"
           value={filter.query}
           onChange={(e) => onChange({ ...filter, query: e.target.value })}
           aria-label="Tìm trạm sạc"
@@ -101,6 +106,26 @@ export function FilterBar({
           <option value="Công cộng">Công cộng</option>
           <option value="Cá nhân">Cá nhân</option>
         </Select>
+      </div>
+      <div className="filter-toggles" role="group" aria-label="Lọc nhanh trụ sạc">
+        <button
+          type="button"
+          className={`toggle-pill ${filter.onlyDc ? 'toggle-pill--active' : ''}`}
+          aria-pressed={filter.onlyDc}
+          onClick={() => onChange({ ...filter, onlyDc: !filter.onlyDc })}
+        >
+          <Zap size={13} strokeWidth={2.3} aria-hidden="true" />
+          Sạc nhanh DC
+        </button>
+        <button
+          type="button"
+          className={`toggle-pill ${filter.onlyAvailable ? 'toggle-pill--active' : ''}`}
+          aria-pressed={filter.onlyAvailable}
+          onClick={() => onChange({ ...filter, onlyAvailable: !filter.onlyAvailable })}
+        >
+          <CheckCircle2 size={13} strokeWidth={2.3} aria-hidden="true" />
+          Còn trụ trống
+        </button>
       </div>
       <div className="filter-bar__row">
         <button

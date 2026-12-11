@@ -1,4 +1,4 @@
-import { ChevronDown, LocateFixed, RotateCcw, Search } from 'lucide-react'
+import { CheckCircle2, ChevronDown, LocateFixed, RotateCcw, Search, Zap } from 'lucide-react'
 import type { ReactNode } from 'react'
 import type { StationFilter } from '../../types'
 import { RADIUS_OPTIONS } from '../FilterBar'
@@ -58,6 +58,8 @@ export function MobileTopBar({
     filter.status === 'all' &&
     filter.type === 'all' &&
     filter.brand === 'all' &&
+    !filter.onlyDc &&
+    !filter.onlyAvailable &&
     !nearMeActive
 
   return (
@@ -97,6 +99,24 @@ export function MobileTopBar({
             ))}
           </ChipSelect>
         )}
+        <button
+          type="button"
+          className={`m-chip m-chip--btn ${filter.onlyDc ? 'm-chip--active' : ''}`}
+          aria-pressed={filter.onlyDc}
+          onClick={() => onChange({ ...filter, onlyDc: !filter.onlyDc })}
+        >
+          <Zap size={13} strokeWidth={2.4} aria-hidden="true" />
+          <span>Sạc nhanh DC</span>
+        </button>
+        <button
+          type="button"
+          className={`m-chip m-chip--btn ${filter.onlyAvailable ? 'm-chip--active' : ''}`}
+          aria-pressed={filter.onlyAvailable}
+          onClick={() => onChange({ ...filter, onlyAvailable: !filter.onlyAvailable })}
+        >
+          <CheckCircle2 size={13} strokeWidth={2.4} aria-hidden="true" />
+          <span>Còn trụ trống</span>
+        </button>
         <ChipSelect
           label={filter.brand === 'all' ? 'Hãng' : filter.brand}
           active={filter.brand !== 'all'}

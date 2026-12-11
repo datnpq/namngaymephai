@@ -15,19 +15,14 @@ export function StationCard({ station, distanceKm, selected, onClick }: StationC
   const active = station.status === 'Đang hoạt động'
 
   return (
-    <article
-      className={`station-card ${selected ? 'station-card--selected' : ''}`}
-      onClick={onClick}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault()
-          onClick()
-        }
-      }}
-      tabIndex={0}
-      role="button"
-      aria-pressed={selected}
-    >
+    <article className={`station-card ${selected ? 'station-card--selected' : ''}`}>
+      <button
+        type="button"
+        className="station-card__trigger"
+        onClick={onClick}
+        aria-pressed={selected}
+        aria-label={`Chọn trạm ${station.name}`}
+      />
       <header className="station-card__header">
         <h3 className="station-card__name">{station.name}</h3>
         {distanceKm !== undefined && (
@@ -63,7 +58,6 @@ export function StationCard({ station, distanceKm, selected, onClick }: StationC
           href={directionsUrl(station)}
           target="_blank"
           rel="noopener noreferrer"
-          onClick={(e) => e.stopPropagation()}
         >
           <Navigation size={13} strokeWidth={2.2} aria-hidden="true" />
           Chỉ đường

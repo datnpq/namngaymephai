@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { RotateCcw, Zap } from 'lucide-react'
+import { RotateCcw, WifiOff, Zap } from 'lucide-react'
 import type { StationFilter, StationsData, UserLocation } from './types'
 import { fetchStations } from './data/stations'
 import { formatKm, haversineKm } from './utils/distance'
@@ -22,7 +22,14 @@ function normalizeText(value: string): string {
     .replace(/đ/g, 'd')
 }
 
-const DEFAULT_FILTER: StationFilter = { query: '', status: 'all', type: 'all', brand: 'all' }
+const DEFAULT_FILTER: StationFilter = {
+  query: '',
+  status: 'all',
+  type: 'all',
+  brand: 'all',
+  onlyDc: false,
+  onlyAvailable: false
+}
 
 export default function App() {
   const [data, setData] = useState<StationsData | null>(null)
@@ -32,7 +39,9 @@ export default function App() {
   const [nearMe, setNearMe] = useState(false)
   const [nearMeRadiusKm, setNearMeRadiusKm] = useState<number>(RADIUS_OPTIONS[0])
   const [sheetSnap, setSheetSnap] = useState<SheetSnap>('half')
+  const [isOnline, setIsOnline] = useState(() => navigator.onLine)
   const initialUrlHandledRef = useRef(false)
+  const searchInputRef = useRef<HTMLInputElement>(null)
   const geo = useGeolocation()
   const isMobile = useIsMobile()
 
@@ -44,6 +53,38 @@ export default function App() {
   useEffect(() => {
     loadStations()
   }, [loadStations])
+
+  useEffect(() => {
+    const onOnline = () => setIsOnline(true)
+    const onOffline = () => setIsOnline(false)
+    window.addEventListener('online', onOnline)
+    window.addEventListener('offline', onOffline)
+    return () => {
+      window.removeEventListener('online', onOnline)
+      window.removeEventListener('offline', onOffline)
+    }
+  }, [])
+
+  // Phím tắt desktop: "/" hoặc Ctrl/Cmd+K để tìm, Escape để bỏ chọn / rời ô tìm
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.key === 'k' && (e.ctrlKey || e.metaKey)) || (e.key === '/' && !isMobile)) {
+        const tag = (e.target as HTMLElement | null)?.tagName
+        if (e.key === '/' && (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT')) return
+        e.preventDefault()
+        searchInputRef.current?.focus()
+        searchInputRef.current?.select()
+      } else if (e.key === 'Escape') {
+        if (document.activeElement === searchInputRef.current) {
+          searchInputRef.current?.blur()
+        } else {
+          setSelection(null)
+        }
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [isMobile])
 
   const stations = data?.stations ?? null
 
@@ -80,19 +121,20 @@ export default function App() {
       if (filter.brand !== 'all' && s.brand !== filter.brand) return false
       if (filter.status !== 'all' && s.status !== filter.status) return false
       if (filter.type !== 'all' && s.type !== filter.type) return false
-      if (query && !normalizeText(`${s.name} ${s.address}`).includes(query)) return false
+      if (filter.onlyDc && !s.pillars.some((p) => p.current === 'DC')) return false
+      if (filter.onlyAvailable && !s.pillars.some((p) => p.status === 'available')) return false
+      if (query && !normalizeText(`${s.name} ${s.address} ${s.brand}`).includes(query)) return false
       return true
     })
   }, [stations, filter])
 
   const filtered = useMemo(() => {
-    if (nearMe && geo.location) {
-      const from = geo.location
-      return baseFiltered
-        .filter((s) => haversineKm(from, s) <= nearMeRadiusKm)
-        .sort((a, b) => haversineKm(from, a) - haversineKm(from, b))
-    }
-    return baseFiltered
+    if (!geo.location) return baseFiltered
+    const from = geo.location
+    const list = nearMe
+      ? baseFiltered.filter((s) => haversineKm(from, s) <= nearMeRadiusKm)
+      : [...baseFiltered]
+    return list.sort((a, b) => haversineKm(from, a) - haversineKm(from, b))
   }, [baseFiltered, nearMe, nearMeRadiusKm, geo.location])
 
   // Bỏ chọn nếu trạm đang chọn bị bộ lọc ẩn đi
@@ -213,6 +255,12 @@ export default function App() {
           nearMeRadiusKm={nearMeRadiusKm}
           onRadiusChange={setNearMeRadiusKm}
         />
+        {!isOnline && (
+          <div className="offline-pill" role="status">
+            <WifiOff size={13} strokeWidth={2.2} aria-hidden="true" />
+            <span>Ngoại tuyến — dữ liệu đã lưu</span>
+          </div>
+        )}
         <MobileSheet
           snap={sheetSnap}
           onSnapChange={setSheetSnap}
@@ -258,16 +306,28 @@ export default function App() {
     <div className="app">
       <aside className="panel">
         <header className="panel__header">
-          <h1 className="panel__title">
-            <span className="panel__title-icon" aria-hidden="true">
-              <Zap size={17} strokeWidth={2.4} fill="currentColor" />
-            </span>
-            Bản đồ trạm sạc
-          </h1>
+          <div className="panel__brand-row">
+            <h1 className="panel__title">
+              <span className="panel__title-icon" aria-hidden="true">
+                <Zap size={17} strokeWidth={2.4} fill="currentColor" />
+              </span>
+              Bản đồ trạm sạc
+            </h1>
+            <a className="panel__home-link" href="/" title="Trang giới thiệu Nằm Ngay Mé Phải">
+              namngaymephai
+            </a>
+          </div>
+          {!isOnline && (
+            <p className="panel__offline" role="status">
+              <WifiOff size={13} strokeWidth={2.2} aria-hidden="true" />
+              <span>Đang ngoại tuyến — dùng dữ liệu trạm đã lưu</span>
+            </p>
+          )}
           <StatsBar stations={filtered} />
           <FilterBar
             filter={filter}
             brands={brands}
+            searchInputRef={searchInputRef}
             onChange={setFilter}
             onNearMe={handleNearMe}
             onReset={handleReset}

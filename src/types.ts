@@ -51,6 +51,8 @@ export interface StationFilter {
   status: 'all' | StationStatus
   type: 'all' | StationType
   brand: string
+  onlyDc: boolean
+  onlyAvailable: boolean
 }
 
 export interface UserLocation {

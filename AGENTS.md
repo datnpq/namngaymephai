@@ -12,9 +12,10 @@ A Vietnam EV charging station map web app and installable PWA (`namngaymephai.co
 - `npm run dev` — start local Vite dev server
 - `npm run build` — type-check and build production bundle (`tsc -b && vite build`, outputs to `dist/`)
 - `npm run preview` — preview production build locally
+- `npm test` — run Node unit tests (`tests/*.test.ts` via `--experimental-strip-types`)
 - `node scripts/build-stations.mjs` — regenerate `public/data/stations.json` from `scripts/raw/` snapshots
 
-There is no test runner or lint script configured in `package.json`. Run `npm run build` after code changes to verify TypeScript compilation (`tsconfig.app.json` and `tsconfig.node.json`) and the Vite build.
+Run `npm test` and `npm run build` after code changes to verify utilities, TypeScript compilation (`tsconfig.app.json` and `tsconfig.node.json`), and the Vite build.
 
 ## Architecture
 
@@ -33,7 +34,7 @@ There is no test runner or lint script configured in `package.json`. Run `npm ru
 
 - `src/types.ts` — domain types (`Station`, `StationsData`, `Pillar`, `PillarConnector`, `StationFilter`, `UserLocation`)
 - `src/data/stations.ts` — `fetchStations()` (fetches `/data/stations.json`), `toGeoJSON()` (offsets coincident coordinates slightly so overlapping stations remain clickable), `brandKey()`
-- `src/App.tsx` — root state (stations, filters, accent-insensitive Vietnamese search, configurable `nearMe` radius `5`/`15`/`50 km` via `RADIUS_OPTIONS`, `?station=<id>` URL deep-link sync, geolocation, selection) and responsive layout switching via `useIsMobile()` (`<= 900px`):
+- `src/App.tsx` — root state (stations, filters including `onlyDc`/`onlyAvailable`, accent-insensitive Vietnamese search, configurable `nearMe` radius `5`/`15`/`50 km` via `RADIUS_OPTIONS`, distance sorting when location is available, `?station=<id>` URL deep-link sync, offline detection, geolocation, selection) and responsive layout switching via `useIsMobile()` (`<= 900px`):
   - Desktop: sidebar (`StatsBar`, `FilterBar`, `StationList`) + `MapView`
   - Mobile: fullscreen `MapView` + `MobileTopBar` + draggable `MobileSheet` (`StationList` or `StationDetail`)
 - `src/hooks/useMapLibre.ts` & `src/components/MapView.tsx` — MapLibre GL initialization, GeoJSON clustering (`clusterMaxZoom: 14`, `clusterRadius: 50`), brand icon sprites (`/icons/brands/{solarev,evercharge,evone}.png`), map styles (`light` and `dark` via OpenFreeMap, `satellite` via Esri World Imagery), `mercator`/`globe` projection toggle, and desktop HTML popups (`popupHtml`). Note that `setStyle` clears sources/layers, so `style.load` re-runs `setupStationLayers` and increments `styleGeneration`.
