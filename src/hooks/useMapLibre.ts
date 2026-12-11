@@ -4,6 +4,7 @@ import type { GeoJSONSource, MapLayerMouseEvent, StyleSpecification } from 'mapl
 import type { Pillar, Station, UserLocation } from '../types'
 import { toGeoJSON } from '../data/stations'
 import { directionsUrl } from '../utils/directions'
+import { shareStation } from '../utils/share'
 import {
   availableCount,
   CONNECTOR_STATUS_LABEL,
@@ -13,6 +14,7 @@ import {
 
 const VIETNAM_CENTER: [number, number] = [108.2772, 14.0583]
 const SOURCE_ID = 'stations'
+const USER_SOURCE_ID = 'user-location'
 const BRAND_KEYS = ['solarev', 'evercharge', 'evone']
 
 export type MapStyleKey = 'light' | 'dark' | 'satellite'
@@ -48,7 +50,10 @@ export interface Selection {
 interface UseMapLibreOptions {
   stations: Station[]
   selection: Selection | null
+  userLocation: UserLocation | null
+  nearMe: boolean
   onSelect: (selection: Selection) => void
+  onClearSelection: () => void
   onUserLocation: (location: UserLocation) => void
   isMobile: boolean
 }
@@ -99,21 +104,98 @@ function popupHtml(station: Station): string {
         <span class="badge badge--neutral">${station.type}</span>
       </div>
       ${pillarsSection}
-      <a class="popup__directions" href="${directionsUrl(station)}" target="_blank" rel="noopener noreferrer">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
-        Chỉ đường
-      </a>
+      <div class="popup__actions">
+        <a class="popup__directions" href="${directionsUrl(station)}" target="_blank" rel="noopener noreferrer">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+          Chỉ đường
+        </a>
+        <button type="button" class="popup__share" data-share-station="${escapeHtml(station.id)}">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          <span>Chia sẻ</span>
+        </button>
+      </div>
     </div>`
 }
 
-async function setupStationLayers(map: maplibregl.Map, data: GeoJSON.GeoJSON) {
-  await Promise.all(
+function userLocationGeoJSON(loc: UserLocation | null): GeoJSON.FeatureCollection<GeoJSON.Point> {
+  return {
+    type: 'FeatureCollection',
+    features: loc
+      ? [
+          {
+            type: 'Feature',
+            geometry: { type: 'Point', coordinates: [loc.lng, loc.lat] },
+            properties: {}
+          }
+        ]
+      : []
+  }
+}
+
+function applySelectedStyle(map: maplibregl.Map, selectedId: string | null) {
+  if (!map.getLayer('unclustered-point')) return
+  const id = selectedId ?? ''
+  map.setPaintProperty('unclustered-point', 'circle-radius', [
+    'case',
+    ['==', ['get', 'id'], id],
+    18,
+    14
+  ])
+  map.setPaintProperty('unclustered-point', 'circle-stroke-width', [
+    'case',
+    ['==', ['get', 'id'], id],
+    3.5,
+    2.5
+  ])
+  map.setPaintProperty('unclustered-point', 'circle-color', [
+    'case',
+    ['==', ['get', 'id'], id],
+    '#ccfbf1',
+    '#ffffff'
+  ])
+}
+
+async function setupStationLayers(
+  map: maplibregl.Map,
+  data: GeoJSON.GeoJSON,
+  userLoc: UserLocation | null,
+  selectedId: string | null
+) {
+  await Promise.allSettled(
     BRAND_KEYS.map(async (key) => {
       const image = await map.loadImage(`/icons/brands/${key}.png`)
       if (!map.hasImage(`brand-${key}`)) map.addImage(`brand-${key}`, image.data)
     })
   )
   if (map.getSource(SOURCE_ID)) return
+
+  map.addSource(USER_SOURCE_ID, {
+    type: 'geojson',
+    data: userLocationGeoJSON(userLoc)
+  })
+
+  map.addLayer({
+    id: 'user-location-halo',
+    type: 'circle',
+    source: USER_SOURCE_ID,
+    paint: {
+      'circle-radius': 18,
+      'circle-color': '#0ea5e9',
+      'circle-opacity': 0.18
+    }
+  })
+
+  map.addLayer({
+    id: 'user-location-dot',
+    type: 'circle',
+    source: USER_SOURCE_ID,
+    paint: {
+      'circle-radius': 7,
+      'circle-color': '#0284c7',
+      'circle-stroke-width': 2.5,
+      'circle-stroke-color': '#ffffff'
+    }
+  })
 
   map.addSource(SOURCE_ID, {
     type: 'geojson',
@@ -176,18 +258,25 @@ async function setupStationLayers(map: maplibregl.Map, data: GeoJSON.GeoJSON) {
       'icon-opacity': ['case', ['get', 'active'], 1, 0.55]
     }
   })
+
+  applySelectedStyle(map, selectedId)
 }
 
 export function useMapLibre({
   stations,
   selection,
+  userLocation,
+  nearMe,
   onSelect,
+  onClearSelection,
   onUserLocation,
   isMobile
 }: UseMapLibreOptions) {
   const containerRef = useRef<HTMLDivElement>(null)
   const mapRef = useRef<maplibregl.Map | null>(null)
   const popupRef = useRef<maplibregl.Popup | null>(null)
+  const programmaticCloseRef = useRef(false)
+  const wasNearMeActiveRef = useRef(false)
   const [styleKey, setStyleKey] = useState<MapStyleKey>('light')
   const [globe, setGlobe] = useState(false)
   // tăng sau mỗi lần style load xong để effect dữ liệu chạy lại (setStyle xóa source)
@@ -195,14 +284,28 @@ export function useMapLibre({
 
   const onSelectRef = useRef(onSelect)
   onSelectRef.current = onSelect
+  const onClearSelectionRef = useRef(onClearSelection)
+  onClearSelectionRef.current = onClearSelection
   const onUserLocationRef = useRef(onUserLocation)
   onUserLocationRef.current = onUserLocation
   const stationsRef = useRef(stations)
   stationsRef.current = stations
+  const selectionRef = useRef(selection)
+  selectionRef.current = selection
+  const userLocationRef = useRef(userLocation)
+  userLocationRef.current = userLocation
   const globeRef = useRef(globe)
   globeRef.current = globe
   const isMobileRef = useRef(isMobile)
   isMobileRef.current = isMobile
+
+  const closePopup = () => {
+    if (!popupRef.current) return
+    programmaticCloseRef.current = true
+    popupRef.current.remove()
+    popupRef.current = null
+    programmaticCloseRef.current = false
+  }
 
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return
@@ -233,30 +336,41 @@ export function useMapLibre({
     // chạy cho style đầu tiên và mỗi lần setStyle
     map.on('style.load', async () => {
       map.setProjection({ type: globeRef.current ? 'globe' : 'mercator' })
-      await setupStationLayers(map, toGeoJSON(stationsRef.current))
+      await setupStationLayers(
+        map,
+        toGeoJSON(stationsRef.current),
+        userLocationRef.current,
+        selectionRef.current?.id ?? null
+      )
       setStyleGeneration((g) => g + 1)
     })
 
-    map.on('click', 'clusters', async (e: MapLayerMouseEvent) => {
-      const feature = map.queryRenderedFeatures(e.point, { layers: ['clusters'] })[0]
-      const clusterId = feature.properties.cluster_id as number
-      const source = map.getSource(SOURCE_ID) as GeoJSONSource
-      const zoom = await source.getClusterExpansionZoom(clusterId)
-      map.easeTo({
-        center: (feature.geometry as GeoJSON.Point).coordinates as [number, number],
-        zoom,
-        duration: 900,
-        easing: (t) => 1 - Math.pow(1 - t, 3)
-      })
-    })
+    map.on('click', async (e: MapLayerMouseEvent) => {
+      if (!map.getLayer('clusters')) return
+      const stationFeature = map.queryRenderedFeatures(e.point, {
+        layers: ['unclustered-icon', 'unclustered-point']
+      })[0]
+      if (stationFeature) {
+        onSelectRef.current({ id: stationFeature.properties.id as string, origin: 'map' })
+        return
+      }
 
-    for (const layer of ['unclustered-point', 'unclustered-icon']) {
-      map.on('click', layer, (e: MapLayerMouseEvent) => {
-        const feature = e.features?.[0]
-        if (!feature) return
-        onSelectRef.current({ id: feature.properties.id as string, origin: 'map' })
-      })
-    }
+      const clusterFeature = map.queryRenderedFeatures(e.point, { layers: ['clusters'] })[0]
+      if (clusterFeature) {
+        const clusterId = clusterFeature.properties.cluster_id as number
+        const source = map.getSource(SOURCE_ID) as GeoJSONSource
+        const zoom = await source.getClusterExpansionZoom(clusterId)
+        map.easeTo({
+          center: (clusterFeature.geometry as GeoJSON.Point).coordinates as [number, number],
+          zoom,
+          duration: 900,
+          easing: (t) => 1 - Math.pow(1 - t, 3)
+        })
+        return
+      }
+
+      onClearSelectionRef.current()
+    })
 
     for (const layer of ['clusters', 'unclustered-point', 'unclustered-icon']) {
       map.on('mouseenter', layer, () => (map.getCanvas().style.cursor = 'pointer'))
@@ -264,6 +378,7 @@ export function useMapLibre({
     }
 
     return () => {
+      closePopup()
       map.remove()
       mapRef.current = null
       setStyleGeneration(0)
@@ -279,9 +394,38 @@ export function useMapLibre({
 
   useEffect(() => {
     const map = mapRef.current
-    if (!map || styleGeneration === 0 || !selection) return
+    if (!map || styleGeneration === 0) return
+    const source = map.getSource(USER_SOURCE_ID) as GeoJSONSource | undefined
+    source?.setData(userLocationGeoJSON(userLocation))
+
+    const nearMeActive = nearMe && !!userLocation
+    if (nearMeActive && !wasNearMeActiveRef.current && userLocation && !selectionRef.current) {
+      map.flyTo({
+        center: [userLocation.lng, userLocation.lat],
+        zoom: 12.6,
+        duration: 1200,
+        essential: true
+      })
+    }
+    wasNearMeActiveRef.current = nearMeActive
+  }, [userLocation, nearMe, styleGeneration])
+
+  useEffect(() => {
+    const map = mapRef.current
+    if (!map || styleGeneration === 0) return
+
+    applySelectedStyle(map, selection?.id ?? null)
+
+    if (!selection) {
+      closePopup()
+      return
+    }
+
     const station = stationsRef.current.find((s) => s.id === selection.id)
-    if (!station) return
+    if (!station) {
+      closePopup()
+      return
+    }
 
     // mobile: bottom sheet che nửa dưới → đẩy tâm camera lên vùng còn thấy được
     const padding = isMobileRef.current
@@ -313,11 +457,31 @@ export function useMapLibre({
 
     // mobile không dùng popup — chi tiết trạm hiện trong bottom sheet
     if (!isMobileRef.current) {
-      popupRef.current?.remove()
-      popupRef.current = new maplibregl.Popup({ offset: 14, maxWidth: '340px' })
+      closePopup()
+      const popup = new maplibregl.Popup({ offset: 14, maxWidth: '340px' })
         .setLngLat([station.lng, station.lat])
         .setHTML(popupHtml(station))
         .addTo(map)
+      popup.on('close', () => {
+        if (!programmaticCloseRef.current) {
+          popupRef.current = null
+          onClearSelectionRef.current()
+        }
+      })
+      const shareBtn = popup.getElement()?.querySelector<HTMLButtonElement>('[data-share-station]')
+      shareBtn?.addEventListener('click', async () => {
+        const result = await shareStation(station)
+        if (result === 'copied') {
+          const label = shareBtn.querySelector('span')
+          if (label) {
+            label.textContent = 'Đã chép link'
+            setTimeout(() => {
+              label.textContent = 'Chia sẻ'
+            }, 2000)
+          }
+        }
+      })
+      popupRef.current = popup
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selection, styleGeneration])

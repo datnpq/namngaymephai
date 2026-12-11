@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Check, Globe2, Layers, Moon, Satellite, Sun } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { useMapLibre, type MapStyleKey, type Selection } from '../hooks/useMapLibre'
@@ -7,7 +7,10 @@ import type { Station, UserLocation } from '../types'
 interface MapViewProps {
   stations: Station[]
   selection: Selection | null
+  userLocation: UserLocation | null
+  nearMe: boolean
   onSelect: (selection: Selection) => void
+  onClearSelection: () => void
   onUserLocation: (location: UserLocation) => void
   variant?: 'desktop' | 'mobile'
 }
@@ -24,6 +27,25 @@ export function MapView({ variant = 'desktop', ...props }: MapViewProps) {
     isMobile: variant === 'mobile'
   })
   const [layersOpen, setLayersOpen] = useState(false)
+  const fabStackRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (!layersOpen) return
+    const onPointerDown = (e: PointerEvent) => {
+      if (!fabStackRef.current?.contains(e.target as Node)) {
+        setLayersOpen(false)
+      }
+    }
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLayersOpen(false)
+    }
+    document.addEventListener('pointerdown', onPointerDown)
+    document.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown)
+      document.removeEventListener('keydown', onKeyDown)
+    }
+  }, [layersOpen])
 
   return (
     <>
@@ -57,7 +79,7 @@ export function MapView({ variant = 'desktop', ...props }: MapViewProps) {
           </button>
         </div>
       ) : (
-        <div className="m-fab-stack">
+        <div className="m-fab-stack" ref={fabStackRef}>
           {layersOpen && (
             <div className="m-layers-menu" role="menu">
               {STYLE_OPTIONS.map(({ key, label, Icon }) => (

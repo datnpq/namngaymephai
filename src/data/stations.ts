@@ -11,12 +11,30 @@ export async function fetchStations(): Promise<StationsData> {
 }
 
 export function toGeoJSON(stations: Station[]): GeoJSON.FeatureCollection<GeoJSON.Point> {
+  const coordGroups = new Map<string, Station[]>()
+  for (const s of stations) {
+    const key = `${s.lat.toFixed(6)},${s.lng.toFixed(6)}`
+    const group = coordGroups.get(key)
+    if (group) group.push(s)
+    else coordGroups.set(key, [s])
+  }
+
+  const offsets = new Map<string, [number, number]>()
+  for (const group of coordGroups.values()) {
+    if (group.length < 2) continue
+    const radius = 0.00016
+    group.forEach((s, i) => {
+      const angle = (2 * Math.PI * i) / group.length
+      offsets.set(s.id, [s.lng + Math.cos(angle) * radius, s.lat + Math.sin(angle) * radius])
+    })
+  }
+
   return {
     type: 'FeatureCollection',
     features: stations.map((s) => ({
       type: 'Feature',
       id: s.id,
-      geometry: { type: 'Point', coordinates: [s.lng, s.lat] },
+      geometry: { type: 'Point', coordinates: offsets.get(s.id) ?? [s.lng, s.lat] },
       properties: {
         id: s.id,
         brand: s.brand,

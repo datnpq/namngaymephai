@@ -3,11 +3,13 @@ import type { ReactNode } from 'react'
 
 export type SheetSnap = 'peek' | 'half' | 'full'
 
+const SNAP_ORDER: SheetSnap[] = ['peek', 'half', 'full']
 const PEEK_PX = 128
 
-function snapHeights(): Record<SheetSnap, number> {
+function snapHeights(fullHeight?: number): Record<SheetSnap, number> {
   const h = window.innerHeight
-  return { peek: PEEK_PX, half: Math.round(h * 0.5), full: Math.round(h * 0.92) }
+  const full = fullHeight && fullHeight > 0 ? fullHeight : Math.round(h * 0.92)
+  return { peek: PEEK_PX, half: Math.round(h * 0.5), full }
 }
 
 interface MobileSheetProps {
@@ -24,35 +26,49 @@ interface MobileSheetProps {
 export function MobileSheet({ snap, onSnapChange, header, children }: MobileSheetProps) {
   const sheetRef = useRef<HTMLDivElement>(null)
   const drag = useRef<{ startY: number; startVisible: number; moved: boolean } | null>(null)
+  const wasMovedRef = useRef(false)
 
   const applyVisible = useCallback((visible: number, animate: boolean) => {
     const el = sheetRef.current
     if (!el) return
-    const full = snapHeights().full
+    const full = snapHeights(el.offsetHeight).full
     el.style.transition = animate ? '' : 'none'
     el.style.transform = `translateY(${Math.max(full - visible, 0)}px)`
   }, [])
 
   useEffect(() => {
-    applyVisible(snapHeights()[snap], true)
+    const el = sheetRef.current
+    applyVisible(snapHeights(el?.offsetHeight)[snap], true)
   }, [snap, applyVisible])
 
   useEffect(() => {
-    const onResize = () => applyVisible(snapHeights()[snap], false)
+    const onResize = () => {
+      const el = sheetRef.current
+      applyVisible(snapHeights(el?.offsetHeight)[snap], false)
+    }
     window.addEventListener('resize', onResize)
     return () => window.removeEventListener('resize', onResize)
   }, [snap, applyVisible])
 
-  const onPointerDown = (e: React.PointerEvent) => {
-    drag.current = { startY: e.clientY, startVisible: snapHeights()[snap], moved: false }
-    ;(e.target as HTMLElement).setPointerCapture?.(e.pointerId)
+  const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    const el = sheetRef.current
+    drag.current = {
+      startY: e.clientY,
+      startVisible: snapHeights(el?.offsetHeight)[snap],
+      moved: false
+    }
+    wasMovedRef.current = false
+    e.currentTarget.setPointerCapture?.(e.pointerId)
   }
 
-  const onPointerMove = (e: React.PointerEvent) => {
+  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!drag.current) return
     const delta = drag.current.startY - e.clientY
-    if (Math.abs(delta) > 4) drag.current.moved = true
-    const heights = snapHeights()
+    if (Math.abs(delta) > 4) {
+      drag.current.moved = true
+      wasMovedRef.current = true
+    }
+    const heights = snapHeights(sheetRef.current?.offsetHeight)
     const visible = Math.min(
       Math.max(drag.current.startVisible + delta, heights.peek * 0.6),
       heights.full
@@ -60,17 +76,25 @@ export function MobileSheet({ snap, onSnapChange, header, children }: MobileShee
     applyVisible(visible, false)
   }
 
-  const endDrag = (e: React.PointerEvent) => {
+  const endDrag = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!drag.current) return
     const delta = drag.current.startY - e.clientY
     const visible = drag.current.startVisible + delta
     drag.current = null
-    const heights = snapHeights()
-    const nearest = (Object.entries(heights) as [SheetSnap, number][]).reduce((best, cur) =>
+    const heights = snapHeights(sheetRef.current?.offsetHeight)
+    let target = (Object.entries(heights) as [SheetSnap, number][]).reduce((best, cur) =>
       Math.abs(cur[1] - visible) < Math.abs(best[1] - visible) ? cur : best
     )[0]
-    if (nearest === snap) applyVisible(heights[snap], true)
-    else onSnapChange(nearest)
+
+    // Vuốt nhanh vượt ngưỡng 48px: chuyển nấc theo hướng vuốt
+    if (target === snap && Math.abs(delta) > 48) {
+      const idx = SNAP_ORDER.indexOf(snap)
+      const nextIdx = delta > 0 ? Math.min(idx + 1, SNAP_ORDER.length - 1) : Math.max(idx - 1, 0)
+      target = SNAP_ORDER[nextIdx]
+    }
+
+    if (target === snap) applyVisible(heights[snap], true)
+    else onSnapChange(target)
   }
 
   return (
@@ -82,6 +106,10 @@ export function MobileSheet({ snap, onSnapChange, header, children }: MobileShee
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
         onClick={() => {
+          if (wasMovedRef.current) {
+            wasMovedRef.current = false
+            return
+          }
           if (snap === 'peek') onSnapChange('half')
         }}
       >

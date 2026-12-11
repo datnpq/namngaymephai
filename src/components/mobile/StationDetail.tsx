@@ -1,7 +1,9 @@
-import { ArrowLeft, MapPin, Navigation, PlugZap } from 'lucide-react'
+import { useState } from 'react'
+import { ArrowLeft, Check, MapPin, Navigation, PlugZap, Share2 } from 'lucide-react'
 import type { Station } from '../../types'
 import { directionsUrl } from '../../utils/directions'
 import { formatKm } from '../../utils/distance'
+import { shareStation } from '../../utils/share'
 import {
   availableCount,
   CONNECTOR_STATUS_LABEL,
@@ -18,6 +20,15 @@ interface StationDetailProps {
 export function StationDetail({ station, distanceKm, onBack }: StationDetailProps) {
   const active = station.status === 'Đang hoạt động'
   const pillars = station.pillars
+  const [copied, setCopied] = useState(false)
+
+  const handleShare = async () => {
+    const result = await shareStation(station)
+    if (result === 'copied') {
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    }
+  }
 
   return (
     <div className="m-detail">
@@ -45,15 +56,30 @@ export function StationDetail({ station, distanceKm, onBack }: StationDetailProp
         )}
       </div>
 
-      <a
-        className="m-detail__directions"
-        href={directionsUrl(station)}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <Navigation size={16} strokeWidth={2.2} aria-hidden="true" />
-        Chỉ đường tới trạm
-      </a>
+      <div className="m-detail__actions">
+        <a
+          className="m-detail__directions"
+          href={directionsUrl(station)}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Navigation size={16} strokeWidth={2.2} aria-hidden="true" />
+          Chỉ đường tới trạm
+        </a>
+        <button
+          type="button"
+          className="m-detail__share"
+          onClick={handleShare}
+          aria-label="Chia sẻ trạm sạc"
+        >
+          {copied ? (
+            <Check size={16} strokeWidth={2.4} aria-hidden="true" />
+          ) : (
+            <Share2 size={16} strokeWidth={2.2} aria-hidden="true" />
+          )}
+          <span>{copied ? 'Đã chép' : 'Chia sẻ'}</span>
+        </button>
+      </div>
 
       {pillars.length > 0 ? (
         <>

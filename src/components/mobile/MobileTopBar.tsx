@@ -1,17 +1,19 @@
 import { ChevronDown, LocateFixed, RotateCcw, Search } from 'lucide-react'
 import type { ReactNode } from 'react'
 import type { StationFilter } from '../../types'
+import { RADIUS_OPTIONS } from '../FilterBar'
 
 interface MobileTopBarProps {
   filter: StationFilter
   brands: string[]
   onChange: (filter: StationFilter) => void
   onNearMe: () => void
+  onReset: () => void
   locating: boolean
   nearMeActive: boolean
+  nearMeRadiusKm: number
+  onRadiusChange: (km: number) => void
 }
-
-const DEFAULT_FILTER: StationFilter = { query: '', status: 'all', type: 'all', brand: 'all' }
 
 /** Chip bọc <select> gốc: label hiển thị giá trị, tap mở picker native của hệ điều hành */
 function ChipSelect({
@@ -45,11 +47,18 @@ export function MobileTopBar({
   brands,
   onChange,
   onNearMe,
+  onReset,
   locating,
-  nearMeActive
+  nearMeActive,
+  nearMeRadiusKm,
+  onRadiusChange
 }: MobileTopBarProps) {
   const isDefault =
-    filter.query === '' && filter.status === 'all' && filter.type === 'all' && filter.brand === 'all'
+    filter.query === '' &&
+    filter.status === 'all' &&
+    filter.type === 'all' &&
+    filter.brand === 'all' &&
+    !nearMeActive
 
   return (
     <div className="m-topbar">
@@ -73,6 +82,21 @@ export function MobileTopBar({
           <LocateFixed size={13} strokeWidth={2.4} aria-hidden="true" />
           <span>{locating ? 'Đang định vị…' : 'Gần tôi'}</span>
         </button>
+        {nearMeActive && (
+          <ChipSelect
+            label={`${nearMeRadiusKm} km`}
+            active
+            value={String(nearMeRadiusKm)}
+            onChange={(v) => onRadiusChange(Number(v))}
+            ariaLabel="Bán kính gần tôi"
+          >
+            {RADIUS_OPTIONS.map((km) => (
+              <option key={km} value={km}>
+                Bán kính {km} km
+              </option>
+            ))}
+          </ChipSelect>
+        )}
         <ChipSelect
           label={filter.brand === 'all' ? 'Hãng' : filter.brand}
           active={filter.brand !== 'all'}
@@ -110,7 +134,7 @@ export function MobileTopBar({
           <option value="Cá nhân">Cá nhân</option>
         </ChipSelect>
         {!isDefault && (
-          <button type="button" className="m-chip m-chip--btn" onClick={() => onChange(DEFAULT_FILTER)}>
+          <button type="button" className="m-chip m-chip--btn" onClick={onReset}>
             <RotateCcw size={13} strokeWidth={2.4} aria-hidden="true" />
             <span>Đặt lại</span>
           </button>

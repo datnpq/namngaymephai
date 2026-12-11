@@ -2,30 +2,35 @@ import { ChevronDown, LocateFixed, RotateCcw, Search } from 'lucide-react'
 import type { ReactNode } from 'react'
 import type { StationFilter } from '../types'
 
+export const RADIUS_OPTIONS = [5, 15, 50] as const
+
 interface FilterBarProps {
   filter: StationFilter
   brands: string[]
   onChange: (filter: StationFilter) => void
   onNearMe: () => void
+  onReset: () => void
   locating: boolean
   nearMeActive: boolean
+  nearMeRadiusKm: number
+  onRadiusChange: (km: number) => void
 }
-
-const DEFAULT_FILTER: StationFilter = { query: '', status: 'all', type: 'all', brand: 'all' }
 
 function Select({
   value,
   onChange,
   ariaLabel,
+  className = 'select',
   children
 }: {
   value: string
   onChange: (value: string) => void
   ariaLabel: string
+  className?: string
   children: ReactNode
 }) {
   return (
-    <label className="select">
+    <label className={className}>
       <select value={value} onChange={(e) => onChange(e.target.value)} aria-label={ariaLabel}>
         {children}
       </select>
@@ -39,11 +44,18 @@ export function FilterBar({
   brands,
   onChange,
   onNearMe,
+  onReset,
   locating,
-  nearMeActive
+  nearMeActive,
+  nearMeRadiusKm,
+  onRadiusChange
 }: FilterBarProps) {
   const isDefault =
-    filter.query === '' && filter.status === 'all' && filter.type === 'all' && filter.brand === 'all'
+    filter.query === '' &&
+    filter.status === 'all' &&
+    filter.type === 'all' &&
+    filter.brand === 'all' &&
+    !nearMeActive
 
   return (
     <div className="filter-bar">
@@ -100,10 +112,24 @@ export function FilterBar({
           <LocateFixed size={15} strokeWidth={2.2} aria-hidden="true" />
           {locating ? 'Đang định vị…' : 'Gần tôi'}
         </button>
+        {nearMeActive && (
+          <Select
+            className="select select--compact"
+            value={String(nearMeRadiusKm)}
+            onChange={(v) => onRadiusChange(Number(v))}
+            ariaLabel="Bán kính gần tôi"
+          >
+            {RADIUS_OPTIONS.map((km) => (
+              <option key={km} value={km}>
+                {km} km
+              </option>
+            ))}
+          </Select>
+        )}
         <button
           type="button"
           className="btn btn--reset"
-          onClick={() => onChange(DEFAULT_FILTER)}
+          onClick={onReset}
           disabled={isDefault}
         >
           <RotateCcw size={14} strokeWidth={2.2} aria-hidden="true" />

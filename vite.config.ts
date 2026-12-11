@@ -4,10 +4,17 @@ import { VitePWA } from 'vite-plugin-pwa'
 
 export default defineConfig({
   build: {
+    chunkSizeWarningLimit: 1100,
     rollupOptions: {
       input: {
         landing: 'index.html',
         app: 'app/index.html'
+      },
+      output: {
+        manualChunks: {
+          maplibre: ['maplibre-gl'],
+          react: ['react', 'react-dom']
+        }
       }
     }
   },
@@ -15,11 +22,10 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['data/stations.json', 'icons/noodle.svg', 'icons/apple-touch-icon.png'],
       manifest: {
-        name: 'Bản đồ trạm sạc EV',
-        short_name: 'EV Map',
-        description: 'Bản đồ trạm sạc xe điện SolarEV & EverCharge trên toàn quốc',
+        name: 'Nằm Ngay Mé Phải — Bản đồ trạm sạc EV',
+        short_name: 'Mé Phải EV',
+        description: 'Bản đồ trạm sạc xe điện SolarEV, EverCharge & EV-One trên toàn quốc',
         lang: 'vi',
         start_url: '/app/',
         scope: '/',
@@ -27,13 +33,17 @@ export default defineConfig({
         background_color: '#ffffff',
         display: 'standalone',
         icons: [
-          { src: 'icons/pwa-192.png', sizes: '192x192', type: 'image/png' },
-          { src: 'icons/pwa-512.png', sizes: '512x512', type: 'image/png' },
-          { src: 'icons/pwa-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+          { src: '/icons/pwa-192.png', sizes: '192x192', type: 'image/png' },
+          { src: '/icons/pwa-512.png', sizes: '512x512', type: 'image/png' },
+          { src: '/icons/pwa-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
         ]
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,json}'],
+        globIgnores: ['og-mephai.png'],
+        navigateFallback: 'app/index.html',
+        navigateFallbackAllowlist: [/^\/app(\/|$)/],
+        ignoreURLParametersMatching: [/.*/],
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/tiles\.openfreemap\.org\/.*/i,

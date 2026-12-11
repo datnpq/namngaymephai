@@ -9,7 +9,10 @@
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <meta name="theme-color" content="#b3282d" />
 
+    <link rel="canonical" href="https://namngaymephai.com/" />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="vi_VN" />
+    <meta property="og:site_name" content="Nằm Ngay Mé Phải" />
     <meta property="og:url" content="https://namngaymephai.com/" />
     <meta property="og:title" content="Trạm sạc gần bạn? NẰM NGAY MÉ PHẢI 👉" />
     <meta property="og:description" content="Bản đồ trạm sạc xe điện toàn quốc — coi trụ gì, bao nhiêu kW, chỉ đường liền. Có cái hẻm đi vô là thấy!" />
@@ -111,7 +114,7 @@
       }
 
       h1 {
-        font-size: clamp(2rem, 6.5vw, 4.2rem);
+        font-size: clamp(1.75rem, 6.2vw, 4.2rem);
         line-height: 1.06;
         letter-spacing: -0.015em;
         text-transform: uppercase;
@@ -131,6 +134,10 @@
         color: var(--do);
         text-shadow: 4px 4px 0 var(--nghe);
         white-space: nowrap;
+      }
+
+      @media (max-width: 390px) {
+        h1 .mephai { white-space: normal; }
       }
 
       .arrow {
@@ -288,6 +295,13 @@
       footer a { color: var(--nghe); }
 
       .disclaimer { opacity: 0.65; font-size: 0.75rem; margin-top: 8px; }
+
+      @media (prefers-reduced-motion: reduce) {
+        .arrow,
+        .ticker__track {
+          animation: none;
+        }
+      }
     </style>
   </head>
   <body>
@@ -336,9 +350,9 @@
     </section>
 
     <section class="stats">
-      <div><strong>132</strong><span>Trạm sạc</span></div>
-      <div><strong>247</strong><span>Điểm sạc</span></div>
-      <div><strong>3</strong><span>Hãng: SolarEV · EverCharge · EV-One</span></div>
+      <div><strong id="stat-stations">132</strong><span>Trạm sạc</span></div>
+      <div><strong id="stat-chargers">193</strong><span>Điểm sạc</span></div>
+      <div><strong id="stat-brands">3</strong><span id="stat-brands-label">Hãng: SolarEV · EverCharge · EV-One</span></div>
     </section>
 
     <footer>
@@ -351,5 +365,21 @@
         Dữ liệu trạm tổng hợp từ nguồn công khai của SolarEV, EverCharge, EV-One.
       </p>
     </footer>
+
+    <script>
+      fetch('/data/stations.json')
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data) => {
+          if (!data || !Array.isArray(data.stations)) return
+          const stations = data.stations
+          const chargers = stations.reduce((sum, s) => sum + (s.chargers || 0), 0)
+          const brands = [...new Set(stations.map((s) => s.brand).filter(Boolean))]
+          document.getElementById('stat-stations').textContent = String(stations.length)
+          document.getElementById('stat-chargers').textContent = String(chargers)
+          document.getElementById('stat-brands').textContent = String(brands.length)
+          document.getElementById('stat-brands-label').textContent = 'Hãng: ' + brands.join(' · ')
+        })
+        .catch(() => {})
+    </script>
   </body>
 </html>
