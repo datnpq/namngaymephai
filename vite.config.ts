@@ -3,11 +3,16 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 
-export default defineConfig({
+// `vite build --mode native`: bản cho app iOS/Android (Capacitor) ở dist-native/,
+// chỉ có bản đồ (không có trang giới thiệu), không có service worker PWA.
+export default defineConfig(({ mode }) => {
+  const native = mode === 'native'
+  return {
   build: {
+    outDir: native ? 'dist-native' : 'dist',
     chunkSizeWarningLimit: 1100,
     rollupOptions: {
-      input: {
+      input: native ? { app: 'app/index.html' } as Record<string, string> : {
         landing: 'index.html',
         app: 'app/index.html'
       },
@@ -35,7 +40,7 @@ export default defineConfig({
           .replace('__FOOD_COUNT__', format(data('food').places.length))
       }
     },
-    VitePWA({
+    !native && VitePWA({
       registerType: 'autoUpdate',
       includeManifestIcons: false,
       manifest: {
@@ -117,4 +122,5 @@ export default defineConfig({
       }
     })
   ]
+  }
 })

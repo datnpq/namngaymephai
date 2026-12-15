@@ -8,9 +8,12 @@
     "build": "tsc -b && tsc -p tsconfig.functions.json && vite build",
     "preview": "vite preview",
     "test": "node --test --experimental-strip-types tests/*.test.ts",
-    "check:functions": "tsc -p tsconfig.functions.json"
+    "check:functions": "tsc -p tsconfig.functions.json",
+    "build:native": "tsc -b && vite build --mode native && node scripts/finish-native-build.mjs && npx cap sync"
   },
   "dependencies": {
+    "@capacitor-firebase/authentication": "^9.0.0",
+    "@capacitor/core": "^9.2.0",
     "firebase": "^13.5.1",
     "lucide-react": "^1.23.0",
     "maplibre-gl": "^5.19.0",
@@ -18,6 +21,9 @@
     "react-dom": "^19.1.0"
   },
   "devDependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/cli": "^9.2.0",
+    "@capacitor/ios": "^9.2.0",
     "@cloudflare/workers-types": "^5.20261214.1",
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",

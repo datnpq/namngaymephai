@@ -4,3 +4,11 @@ dev-dist
 *.local
 .DS_Store
 .wrangler
+
+# App iOS/Android
+dist-native
+android/app/google-services.json
+ios/App/App/GoogleService-Info.plist
+*.keystore
+*.jks
+keystore.properties

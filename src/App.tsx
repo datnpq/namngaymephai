@@ -30,6 +30,7 @@ import { AccountButton } from './components/AccountButton'
 import { CommunityProfile } from './components/CommunityProfile'
 import { CommunityReport } from './components/CommunityReport'
 import { useCommunity } from './hooks/useCommunity'
+import { isNative } from './platform'
 import { readStoredVehicle, useVehicle } from './hooks/useVehicle'
 import { NetworkScope } from './components/NetworkScope'
 import { VehiclePicker } from './components/VehiclePicker'
@@ -1082,9 +1083,9 @@ export default function App() {
               <span>Nằm Ngay <span className="wordmark-end">Mé Phải</span></span>
             </h1>
             {headerActions}
-            <a className="panel__home-link" href="/" title="Trang giới thiệu Nằm Ngay Mé Phải">
+            {!isNative && <a className="panel__home-link" href="/" title="Trang giới thiệu Nằm Ngay Mé Phải">
               Trang chủ
-            </a>
+            </a>}
           </div>
 
           <div className="mode-tabs" role="tablist" aria-label="Chọn loại địa điểm">

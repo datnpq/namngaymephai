@@ -1,6 +1,7 @@
 import type { FirebaseApp, FirebaseOptions } from 'firebase/app'
 import type { Analytics } from 'firebase/analytics'
 import type { Auth } from 'firebase/auth'
+import { isNative } from './platform.ts'
 
 // Cấu hình web của Firebase lấy từ .env.local. Thiếu thì app vẫn chạy, chỉ tắt Firebase.
 // `?? {}` để file vẫn import được khi chạy test trong Node.
@@ -83,9 +84,24 @@ function setSessionFlag(on: boolean) {
   }
 }
 
+let authPromise: Promise<Auth> | null = null
+
 async function getAuthInstance(): Promise<Auth> {
-  const { getAuth } = await import('firebase/auth')
-  return getAuth(await getFirebaseApp())
+  authPromise ??= (async () => {
+    const { getAuth, initializeAuth, indexedDBLocalPersistence } = await import('firebase/auth')
+    const app = await getFirebaseApp()
+    // Trong app (WebView), getAuth() dựng sẵn bộ xử lý popup/redirect vốn không chạy được:
+    // khởi tạo thẳng với lưu phiên IndexedDB.
+    if (isNative) {
+      try {
+        return initializeAuth(app, { persistence: indexedDBLocalPersistence })
+      } catch {
+        return getAuth(app)
+      }
+    }
+    return getAuth(app)
+  })()
+  return authPromise
 }
 
 export async function watchAuth(callback: (user: AuthUser | null) => void): Promise<() => void> {
@@ -97,8 +113,18 @@ export async function watchAuth(callback: (user: AuthUser | null) => void): Prom
 }
 
 export async function signInWithGoogle(): Promise<void> {
-  const { GoogleAuthProvider, signInWithPopup } = await import('firebase/auth')
-  await signInWithPopup(await getAuthInstance(), new GoogleAuthProvider())
+  const { GoogleAuthProvider, signInWithCredential, signInWithPopup } = await import('firebase/auth')
+  if (isNative) {
+    // App: đăng nhập bằng màn hình Google gốc của máy, rồi đưa token cho Firebase JS SDK
+    // để getIdToken() và API Community dùng y như trên web.
+    const { FirebaseAuthentication } = await import('@capacitor-firebase/authentication')
+    const result = await FirebaseAuthentication.signInWithGoogle({ skipNativeAuth: true })
+    const idToken = result.credential?.idToken
+    if (!idToken) throw Object.assign(new Error('missing id token'), { code: 'auth/native-no-token' })
+    await signInWithCredential(await getAuthInstance(), GoogleAuthProvider.credential(idToken))
+  } else {
+    await signInWithPopup(await getAuthInstance(), new GoogleAuthProvider())
+  }
   setSessionFlag(true)
 }
 
@@ -111,12 +137,18 @@ export async function getIdToken(): Promise<string | null> {
 export async function signOutUser(): Promise<void> {
   const { signOut } = await import('firebase/auth')
   await signOut(await getAuthInstance())
+  if (isNative) {
+    const { FirebaseAuthentication } = await import('@capacitor-firebase/authentication')
+    await FirebaseAuthentication.signOut().catch(() => {})
+  }
   setSessionFlag(false)
 }
 
 export function authErrorMessage(error: unknown): string | null {
   const code = (error as { code?: string } | null)?.code ?? ''
   if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') return null
+  const message = String((error as { message?: string } | null)?.message ?? '')
+  if (/cancel/i.test(message)) return null // người dùng tự đóng màn hình đăng nhập trong app
   if (code === 'auth/popup-blocked') return 'Trình duyệt đã chặn cửa sổ đăng nhập. Hãy cho phép popup rồi thử lại.'
   if (code === 'auth/network-request-failed') return 'Không có mạng, chưa đăng nhập được.'
   return 'Đăng nhập chưa thành công, thử lại sau nhé.'

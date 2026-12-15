@@ -1,6 +1,7 @@
 import type { CommunityFact } from '../types'
 import type { Badge, Current } from './rules'
 import { getIdToken } from '../firebase'
+import { API_BASE } from '../platform'
 
 export interface Profile {
   nickname: string
@@ -55,7 +56,7 @@ async function request<T>(path: string, init: RequestInit = {}, auth = false): P
     if (!token) throw new Error('Cần đăng nhập để dùng tính năng này')
     headers.set('authorization', `Bearer ${token}`)
   }
-  const res = await fetch(path, { ...init, headers })
+  const res = await fetch(API_BASE + path, { ...init, headers })
   const body = (await res.json().catch(() => null)) as (T & { error?: string }) | null
   if (!res.ok || !body) throw new Error(body?.error ?? 'Không kết nối được cộng đồng, thử lại sau.')
   return body

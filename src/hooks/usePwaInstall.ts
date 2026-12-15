@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { detectInstallPlatform, type InstallPlatform } from '../utils/pwa'
+import { isNative } from '../platform'
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>
@@ -11,6 +12,7 @@ const DISMISS_TTL_MS = 7 * 24 * 60 * 60 * 1000
 
 function isStandaloneMode(): boolean {
   if (typeof window === 'undefined') return false
+  if (isNative) return true // đã là app rồi, khỏi mời cài
   if (window.matchMedia('(display-mode: standalone)').matches) return true
   return (navigator as Navigator & { standalone?: boolean }).standalone === true
 }

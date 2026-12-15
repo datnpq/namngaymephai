@@ -1,13 +1,14 @@
+import { publicAppUrl } from '../platform.ts'
 import type { Place, Station } from '../types'
 import { track } from '../analytics.ts'
 
 export function stationShareUrl(stationId: string): string {
-  return `${window.location.origin}${window.location.pathname}?station=${encodeURIComponent(stationId)}`
+  return `${publicAppUrl()}?station=${encodeURIComponent(stationId)}`
 }
 
 export function placeShareUrl(place: Pick<Place, 'id' | 'kind'>): string {
   const mode = place.kind === 'cafe' ? 'cafes' : 'food'
-  return `${window.location.origin}${window.location.pathname}?mode=${mode}&place=${encodeURIComponent(place.id)}`
+  return `${publicAppUrl()}?mode=${mode}&place=${encodeURIComponent(place.id)}`
 }
 
 async function shareUrl(title: string, text: string, url: string): Promise<'shared' | 'copied' | 'cancelled'> {

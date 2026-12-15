@@ -75,3 +75,17 @@ Firebase lives in `src/firebase.ts`: the SDK is loaded via dynamic `import()` so
 - **TypeScript**: `strict`, `verbatimModuleSyntax`, `noUnusedLocals/Parameters`. Use `import type` for type-only imports.
 - **PWA caching** (`vite.config.ts`): precache excludes `data/*.json` (served StaleWhileRevalidate as `app-data`), `navigateFallback` is off, and `/` + `/app/*` navigations are NetworkFirst. Map tiles are CacheFirst.
 - **Deploy**: Cloudflare Pages via Wrangler (see CLAUDE.md). Rebuild `dist/` right before deploying; a stale `dist/` is easy to ship.
+
+## Native apps (Capacitor)
+
+- `capacitor.config.ts` (app ID `com.namngaymephai.app`) wraps a separate build: `npm run build:native` runs `vite build --mode native` into `dist-native/`, which holds only the map app without PWA or landing page. `scripts/finish-native-build.mjs` then moves `app/index.html` to the root, and `cap sync` copies it into `android/`. Never point Capacitor at `dist/`; that folder is what gets deployed to the web.
+- The Capacitor 9 CLI needs Node ≥ 24. On this machine, put `C:\ProgramData\nvm\v24.23.0` first in PATH for `npx cap …` commands; the global Node stays at 22.
+- Gradle needs `JAVA_HOME` set to Android Studio's `jbr` and `ANDROID_HOME` set to `%LOCALAPPDATA%\Android\Sdk`. Build with `cd android && ./gradlew assembleDebug`.
+- `src/platform.ts` (`isNative`, `API_BASE`, `publicAppUrl()`):
+  - The app calls `/api/*` on `https://namngaymephai.com`. `functions/api/_middleware.ts` allows CORS only from Capacitor's own origins.
+  - Share links always point to the real site.
+  - The install banner and the "Trang chủ" link are hidden inside the app.
+- Google sign-in in the app goes through `@capacitor-firebase/authentication` with `skipNativeAuth`, then `signInWithCredential` in the JS SDK, so `getIdToken()` and the backend stay unchanged.
+  - Android needs `android/app/google-services.json` from the Firebase console, plus the SHA-1 of the signing key.
+  - That file and keystores are gitignored and must never be committed (the repo is public).
+- iOS (`npx cap add ios`) needs a Mac with Xcode.
