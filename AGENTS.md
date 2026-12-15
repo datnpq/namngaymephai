@@ -58,6 +58,16 @@ Firebase lives in `src/firebase.ts`: the SDK is loaded via dynamic `import()` so
 - Google sign-in (`useAuth`, `AccountButton`) syncs saved stations to Firestore `users/{uid}.savedStations`, merging with localStorage and never overwriting. The button only shows when `VITE_ENABLE_LOGIN=1`.
 - `firebase/auth` is loaded at startup only if the `nnmp.signedIn` flag is set.
 
+### Community backend (Cloudflare Pages Functions + D1)
+
+- `functions/api/*` holds the routes: `me`, `reports`, `facts`, `leaderboard`, `stations/[id]`. Shared server code lives in `server/` (`lib.ts`: Firebase ID-token RS256 verification via WebCrypto, `route()` error and D1-quota wrapper; `community.ts`: queries and scoring). It lives outside `functions/` so it doesn't become a route.
+- Rules shared by client and server (points, levels Lính mới → Trùm sò, badges, validation, report matching) are in `src/community/rules.ts`, covered by `tests/community.test.ts`. Points are only ever awarded server-side.
+- `wrangler.jsonc` (with `pages_build_output_dir`) is the **source of truth** for the Pages project's bindings and vars and overrides the dashboard. Binding `DB` → D1 `namngaymephai-community`. Never put secrets there.
+- Schema lives in `migrations/`. Apply with `npx wrangler d1 migrations apply namngaymephai-community --local`, or `--remote` for production.
+- Local dev: `npm run build && npx wrangler pages dev dist`. `node --experimental-strip-types scripts/community-smoke.mts` runs the scoring flow against local D1 without a Google login.
+- `npm run build` also type-checks Functions (`tsconfig.functions.json`). Node strip-types mode forbids TS parameter properties and enums in files that tests or scripts import.
+- The client merges `/api/facts` into stations that have no official pillar data (`Station.community`).
+
 ## Conventions & Gotchas
 
 - **Vietnamese domain strings**: UI text, comments and union literals (`'Đang hoạt động' | 'Tạm dừng' | 'Chưa rõ'`, `'Công cộng' | 'Cá nhân'`) are Vietnamese and shared between `scripts/`, `src/types.ts` and components. Keep them exact.
