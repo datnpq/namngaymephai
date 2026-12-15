@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { TripPlanner } from './components/TripPlanner'
 import './styles/trip.css'
 import './styles/mobile.css'
+import './styles/desktop.css'
 import { ChevronUp, ChevronDown, Route, Coffee, Download, Palette, RotateCcw, Utensils, WifiOff, Zap } from 'lucide-react'
 import type {
   AppMode,
@@ -209,11 +210,12 @@ export default function App() {
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (planning) return
+      if (planning || document.querySelector('dialog[open]')) return
       if ((e.key === 'k' && (e.ctrlKey || e.metaKey)) || (e.key === '/' && !isMobile)) {
         const tag = (e.target as HTMLElement | null)?.tagName
         if (e.key === '/' && (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT')) return
         e.preventDefault()
+        if (!isMobile) setSelection(null)
         setCollapsed(false)
         requestAnimationFrame(() => {
           searchInputRef.current?.focus()
@@ -937,6 +939,8 @@ export default function App() {
   }
 
   // ---------- Desktop: sidebar + map ----------
+  const showingDetail = Boolean(selectedStation || selectedPlace)
+  const filtersHidden = collapsed || showingDetail
   return (
     <div className="app" data-theme={tumlum ? 'tumlum' : 'classic'}>
       <aside className="panel">
@@ -1001,15 +1005,18 @@ export default function App() {
           )}
 
           <div className="browse-actions">
-            <button onClick={() => setCollapsed(!collapsed)} aria-expanded={!collapsed} aria-controls="browse-filters">
-              {collapsed ? <ChevronDown size={17} /> : <ChevronUp size={17} />}
-              {collapsed ? 'Hiện bộ lọc' : 'Thu bộ lọc'}
+            <button onClick={() => {
+              if (showingDetail) handleClearSelection()
+              setCollapsed(!filtersHidden)
+            }} aria-expanded={!filtersHidden} aria-controls="browse-filters">
+              {filtersHidden ? <ChevronDown size={17} /> : <ChevronUp size={17} />}
+              {filtersHidden ? 'Hiện bộ lọc' : 'Thu bộ lọc'}
             </button>
             <button className="trip-launch" onClick={() => setPlanning(true)}>
               <Route size={16} /> Lên lịch trình
             </button>
           </div>
-          <div id="browse-filters" hidden={collapsed}>
+          <div key={mode} id="browse-filters" hidden={filtersHidden}>
           <StatsBar mode={mode} stations={filteredStations} places={filteredPlaces} />
 
           {mode === 'stations' ? (
@@ -1058,7 +1065,7 @@ export default function App() {
 
           {geo.error && nearMe && <p className="panel__geo-error">{geo.error}</p>}
           </div>
-          <p className="panel__count" aria-live="polite">
+          <p hidden={showingDetail} className="panel__count" aria-live="polite">
             {countLabel}
             {data && mode === 'stations' && (
               <span className="panel__updated">
@@ -1070,6 +1077,7 @@ export default function App() {
         </header>
 
         <div className="panel__body">
+          <div className="panel__results" inert={showingDetail}>
           {mode === 'stations' ? (
             <StationList
               saved={saved}
@@ -1092,8 +1100,9 @@ export default function App() {
             />
           )}
 
+          </div>
           {selectedStation && (
-            <div
+            <div key={selectedStation.id}
               className="panel__detail-drawer"
               role="region"
               aria-label={`Chi tiết ${selectedStation.name}`}
@@ -1145,7 +1154,7 @@ export default function App() {
           )}
 
           {selectedPlace && (
-            <div
+            <div key={selectedPlace.id}
               className="panel__detail-drawer"
               role="region"
               aria-label={`Chi tiết ${selectedPlace.name}`}

@@ -1000,6 +1000,8 @@ export function useMapLibre({
       ? { bottom: safeBottom, top: mapHeight < 500 ? 60 : 116, left: 0, right: 48 }
       : { bottom: 0, top: 0, left: 0, right: 0 }
 
+    // Chừa chỗ cho thẻ thông tin phía trên điểm đã chọn.
+    const offset: [number, number] = [0, isMobileRef.current ? 0 : Math.round(mapHeight * 0.22)]
     if (selection.origin === 'list') {
       map.flyTo({
         center: [target.lng, target.lat],
@@ -1009,6 +1011,7 @@ export function useMapLibre({
         duration: 2000,
         curve: 1.5,
         essential: true,
+        offset,
         padding
       })
     } else {
@@ -1018,6 +1021,7 @@ export function useMapLibre({
         pitch: Math.max(map.getPitch(), 40),
         duration: 850,
         easing: (t) => 1 - Math.pow(1 - t, 3),
+        offset,
         padding
       })
     }
@@ -1025,7 +1029,7 @@ export function useMapLibre({
     if (!isMobileRef.current) {
       closePopup()
       const html = station ? stationPopupHtml(station) : place ? placePopupHtml(place) : ''
-      const popup = new maplibregl.Popup({ offset: 18, maxWidth: '340px' })
+      const popup = new maplibregl.Popup({ anchor: 'bottom', offset: 18, maxWidth: '340px', className: 'selection-popup' })
         .setLngLat([target.lng, target.lat])
         .setHTML(html)
         .addTo(map)

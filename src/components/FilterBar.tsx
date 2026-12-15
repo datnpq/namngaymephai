@@ -307,7 +307,11 @@ export function FilterBar({
           type="button"
           className={`toggle-pill toggle-pill--inline ${advancedOpen || advancedCount > 0 ? 'toggle-pill--active' : ''}`}
           aria-expanded={advancedOpen}
-          onClick={() => setAdvancedOpen((v) => !v)}
+          onClick={(event) => {
+            const button = event.currentTarget
+            setAdvancedOpen((v) => !v)
+            if (!advancedOpen) requestAnimationFrame(() => button.scrollIntoView({ block: 'nearest' }))
+          }}
           title="Lọc nâng cao theo trạng thái, sắp xếp"
         >
           <SlidersHorizontal size={13} strokeWidth={2.3} aria-hidden="true" />

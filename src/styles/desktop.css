@@ -1,0 +1,63 @@
+.panel .panel__brand-row { gap: 6px }
+.panel .panel__brand-row .account-btn + .theme-switch { margin-left: 0 }
+.panel .panel__brand-row .panel__title { font-size: 1.23rem; gap: 8px; margin-right: auto }
+.panel .panel__brand-row .panel__home-link { white-space: nowrap; padding-inline: 8px }
+/* Bảng kết quả vẫn giữ vị trí cuộn khi chuyển sang chi tiết. */
+.panel__results { display: flex; flex-direction: column; flex: 1; min-height: 0 }
+.panel__results[inert] { visibility: hidden }
+.panel .panel__detail-drawer { padding-top: 0; background: var(--surface) }
+.panel .m-detail__topbar {
+  position: sticky; top: 0; z-index: 2; padding: 10px 0;
+  margin-bottom: 10px; background: white; border-bottom: 1px solid var(--hairline)
+}
+.panel .m-detail__back, .panel .m-detail__nav-btn { min-height: 36px; min-width: 36px }
+.panel .m-detail__nav-btn { padding: 0 }
+.panel .m-detail, .panel .station-list { scrollbar-width: thin; scrollbar-color: var(--ink-tertiary) transparent }
+.panel .filter-bar__row:has(.btn--near-me) { flex-wrap: wrap }
+.panel .filter-bar__row .btn--near-me { flex: 1 0 auto }
+.panel .filter-bar__row .toggle-pill { white-space: nowrap }
+.panel .panel__header:has(.browse-actions) {
+  display: flex; flex-direction: column; scrollbar-width: thin;
+  max-height: max(62dvh, calc(100dvh - 202px)); overscroll-behavior: contain
+}
+.panel__header > :not(#browse-filters) { flex-shrink: 0 }
+.panel #browse-filters {
+  overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
+  min-height: min(88px, 18dvh); margin: 0 -10px -4px -4px; padding: 10px 10px 4px 4px
+}
+.panel #browse-filters { scroll-padding-block: 8px; scrollbar-color: var(--ink-secondary) transparent }
+.panel .panel__count { line-height: 1.4 }
+.panel .station-card, .panel .m-detail, .selection-popup { overflow-wrap: anywhere }
+.map-container .map-legend { max-width: calc(100% - 72px); max-height: calc(100% - 150px); overflow: auto }
+.map-container .map-legend__brands, .map-container .map-legend__states { flex-wrap: wrap }
+.selection-popup .maplibregl-popup-content {
+  max-height: max(130px, calc(72dvh - 142px)); overflow-y: auto; scrollbar-width: thin;
+  overscroll-behavior: contain
+}
+.selection-popup .maplibregl-popup-close-button { width: 32px; height: 32px; background: white }
+@media (max-width: 1000px) {
+  .map-container .segmented__btn { padding-inline: 6px }
+}
+@media (max-height: 800px) {
+  .panel .panel__header { padding: 10px 16px 8px }
+  .panel .panel__brand-row { margin-bottom: 6px }
+  .panel .browse-actions, .panel .panel__count { margin-top: 7px }
+  .panel #browse-filters { padding-top: 8px }
+  .panel .filter-bar { gap: 7px }
+  .panel .station-list { padding: 12px 16px 20px }
+  .panel .stats-bar { margin-bottom: 6px }
+  .panel .stats-bar .stats-bar__item { padding-block: 2px }
+  .panel .stats-bar .stats-bar__item strong { font-size: 1.05rem }
+}
+@media (max-height: 690px) {
+  .panel .stats-bar { display: none }
+  .panel .panel__header:has(.browse-actions) { max-height: max(65dvh, calc(100dvh - 160px)) }
+}
+@media (min-width: 901px) and (max-height: 760px) {
+  .trip .trip-panel header { padding: 9px 16px }
+  .trip .trip-panel fieldset { padding: 0 16px 18px }
+  .trip .trip-panel .endpoint label { margin-top: 10px }
+  .trip .trip-panel .endpoint input { padding: 11px }
+  .trip.planned .trip-stops { flex: 1 0 200px }
+  .trip.planned .trip-panel footer { position: sticky; bottom: 0; background: var(--canvas) }
+}
