@@ -80,7 +80,7 @@ const THEME_KEY = 'nnmp.theme'
 
 export default function App() {
   const [collapsed, setCollapsed] = useState(false)
-  const [planning, setPlanning] = useState(false)
+  const [planning, setPlanning] = useState(() => new URLSearchParams(window.location.search).get('trip') === '1')
   const [tumlum, setTumlum] = useState(() => {
     try {
       return localStorage.getItem(THEME_KEY) !== 'classic'
@@ -266,6 +266,7 @@ export default function App() {
   useEffect(() => {
     if (!initialUrlHandledRef.current) return
     const url = new URL(window.location.href)
+    if (!planning) url.searchParams.delete('trip')
     if (mode === 'stations') {
       url.searchParams.delete('mode')
       url.searchParams.delete('place')
@@ -280,7 +281,7 @@ export default function App() {
     const next = `${url.pathname}${url.search}${url.hash}`
     const current = `${window.location.pathname}${window.location.search}${window.location.hash}`
     if (next !== current) window.history.replaceState(null, '', next)
-  }, [mode, selection])
+  }, [mode, selection, planning])
 
   const countries = useMemo(() => {
     const list =

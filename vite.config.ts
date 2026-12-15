@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
@@ -20,6 +21,20 @@ export default defineConfig({
   },
   plugins: [
     react(),
+    {
+      name: 'landing-stats',
+      transformIndexHtml(html) {
+        if (!html.includes('__STATION_COUNT__')) return html
+        const data = (name: string) => JSON.parse(readFileSync('public/data/' + name + '.json', 'utf8'))
+        const stations: { brand: string }[] = data('stations').stations
+        const networks = new Set(stations.map(s => s.brand).filter(b => b && b !== 'Khác'))
+        const format = (n: number) => n.toLocaleString('vi-VN')
+        return html.replace('__STATION_COUNT__', format(stations.length))
+          .replace('__NETWORK_COUNT__', format(networks.size))
+          .replace('__CAFE_COUNT__', format(data('cafes').places.length))
+          .replace('__FOOD_COUNT__', format(data('food').places.length))
+      }
+    },
     VitePWA({
       registerType: 'autoUpdate',
       includeManifestIcons: false,
