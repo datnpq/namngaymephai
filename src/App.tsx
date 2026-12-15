@@ -2,6 +2,7 @@ import { isVetcPartner } from './utils/networks'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { TripPlanner } from './components/TripPlanner'
 import './styles/trip.css'
+import './styles/community.css'
 import './styles/mobile.css'
 import './styles/desktop.css'
 import { ChevronUp, ChevronDown, Route, Coffee, Download, Palette, RotateCcw, Utensils, WifiOff, Zap } from 'lucide-react'
@@ -24,6 +25,9 @@ import { useIsMobile } from './hooks/useIsMobile'
 import { useSavedStations } from './hooks/useSavedStations'
 import { useAuth } from './hooks/useAuth'
 import { AccountButton } from './components/AccountButton'
+import { CommunityProfile } from './components/CommunityProfile'
+import { CommunityReport } from './components/CommunityReport'
+import { useCommunity } from './hooks/useCommunity'
 import { track } from './analytics'
 import { usePwaInstall } from './hooks/usePwaInstall'
 import type { Selection } from './hooks/useMapLibre'
@@ -149,11 +153,13 @@ export default function App() {
   const headerActions = (
     <>
       {auth.enabled && (
-        <AccountButton user={auth.user} busy={auth.busy} onSignIn={auth.signIn} onSignOut={auth.signOut} />
+        <AccountButton user={auth.user} busy={auth.busy} onSignIn={auth.signIn} onOpenProfile={() => setProfileOpen(true)} />
       )}
       {themeButton}
     </>
   )
+  const [profileOpen, setProfileOpen] = useState(false)
+  const community = useCommunity(auth.user, mode === 'stations')
   const accountNotice = auth.error ?? (syncError ? 'Chưa đồng bộ được trạm đã lưu, vẫn giữ trên máy này' : null)
 
   // GA4: màn hình theo chế độ, và nội dung được mở.
@@ -233,7 +239,13 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [isMobile, planning])
 
-  const stations = data?.stations ?? null
+  // Ghép số trụ & kW do cộng đồng báo vào trạm chưa có dữ liệu trụ chính thức.
+  const stations = useMemo(() => {
+    if (!data) return null
+    const facts = community.facts
+    if (!Object.keys(facts).length) return data.stations
+    return data.stations.map((s) => (facts[s.id] && !s.pillars.length ? { ...s, community: facts[s.id] } : s))
+  }, [data, community.facts])
   const activePlaces = mode === 'cafes' ? cafes : mode === 'food' ? food : null
 
   // Đọc ?station=<id>, ?place=<id>, ?nearme=1 khi tải trang lần đầu
@@ -828,6 +840,15 @@ export default function App() {
         >
           {selectedStation ? (
             <StationDetail key={selectedStation.id}
+              communitySlot={
+                <CommunityReport
+                  station={selectedStation}
+                  signedIn={Boolean(auth.user)}
+                  loginEnabled={auth.enabled}
+                  onSignIn={auth.signIn}
+                  onReport={(pillars, maxKw, current) => community.report(selectedStation.id, pillars, maxKw, current)}
+                />
+              }
               saved={saved.has(selectedStation.id)}
               onToggleSaved={() => toggleSaved(selectedStation.id)}
               station={selectedStation}
@@ -935,6 +956,29 @@ export default function App() {
           </div>
         </MobileSheet>
         {pwa.guideOpen && <InstallGuideModal platform={pwa.platform} onClose={pwa.closeGuide} />}
+        {profileOpen && auth.user && (
+          <CommunityProfile
+            user={auth.user}
+            profile={community.profile}
+            reports={community.reports}
+            stationName={(id) => stations?.find((s) => s.id === id)?.name ?? null}
+            onNicknameChange={(nickname) => community.setProfile((p) => (p ? { ...p, nickname } : p))}
+            onOpenStation={(id) => {
+              setProfileOpen(false)
+              handleOpenStation(id)
+            }}
+            onSignOut={() => {
+              setProfileOpen(false)
+              void auth.signOut()
+            }}
+            onClose={() => setProfileOpen(false)}
+          />
+        )}
+        {community.toast && (
+          <div className="cm-toast" role="status" key={community.toast.id}>
+            {community.toast.text}
+          </div>
+        )}
       </div>
     )
   }
@@ -1109,6 +1153,15 @@ export default function App() {
               aria-label={`Chi tiết ${selectedStation.name}`}
             >
               <StationDetail
+                communitySlot={
+                  <CommunityReport
+                    station={selectedStation}
+                    signedIn={Boolean(auth.user)}
+                    loginEnabled={auth.enabled}
+                    onSignIn={auth.signIn}
+                    onReport={(pillars, maxKw, current) => community.report(selectedStation.id, pillars, maxKw, current)}
+                  />
+                }
                 saved={saved.has(selectedStation.id)}
                 onToggleSaved={() => toggleSaved(selectedStation.id)}
                 station={selectedStation}
@@ -1221,6 +1274,29 @@ export default function App() {
           onUserLocation={handleUserLocation}
         />
       </main>
+      {profileOpen && auth.user && (
+        <CommunityProfile
+          user={auth.user}
+          profile={community.profile}
+          reports={community.reports}
+          stationName={(id) => stations?.find((s) => s.id === id)?.name ?? null}
+          onNicknameChange={(nickname) => community.setProfile((p) => (p ? { ...p, nickname } : p))}
+          onOpenStation={(id) => {
+            setProfileOpen(false)
+            handleOpenStation(id)
+          }}
+          onSignOut={() => {
+            setProfileOpen(false)
+            void auth.signOut()
+          }}
+          onClose={() => setProfileOpen(false)}
+        />
+      )}
+      {community.toast && (
+        <div className="cm-toast" role="status" key={community.toast.id}>
+          {community.toast.text}
+        </div>
+      )}
     </div>
   )
 }

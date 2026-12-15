@@ -1,21 +1,21 @@
-import { LogIn, LogOut } from 'lucide-react'
+import { LogIn, UserRound } from 'lucide-react'
 import type { AuthUser } from '../firebase'
 
 interface AccountButtonProps {
   user: AuthUser | null
   busy: boolean
   onSignIn: () => void
-  onSignOut: () => void
+  onOpenProfile: () => void
 }
 
-export function AccountButton({ user, busy, onSignIn, onSignOut }: AccountButtonProps) {
+export function AccountButton({ user, busy, onSignIn, onOpenProfile }: AccountButtonProps) {
   if (!user) {
     return (
       <button
         type="button"
         className="theme-switch account-btn"
-        aria-label="Đăng nhập Google để đồng bộ trạm đã lưu"
-        title="Đăng nhập Google để đồng bộ trạm đã lưu"
+        aria-label="Đăng nhập Google: lưu trạm & vào Community"
+        title="Đăng nhập Google: lưu trạm & vào Community"
         disabled={busy}
         onClick={onSignIn}
       >
@@ -23,7 +23,7 @@ export function AccountButton({ user, busy, onSignIn, onSignOut }: AccountButton
       </button>
     )
   }
-  const label = `Đăng xuất (${user.name})`
+  const label = `Hồ sơ Community của ${user.name}`
   return (
     <button
       type="button"
@@ -31,14 +31,12 @@ export function AccountButton({ user, busy, onSignIn, onSignOut }: AccountButton
       aria-label={label}
       title={label}
       disabled={busy}
-      onClick={() => {
-        if (window.confirm('Đăng xuất khỏi ' + user.name + '? Trạm đã lưu vẫn còn trên máy này.')) onSignOut()
-      }}
+      onClick={onOpenProfile}
     >
       {user.photoUrl ? (
         <img src={user.photoUrl} alt="" referrerPolicy="no-referrer" />
       ) : (
-        <LogOut size={17} />
+        <UserRound size={17} />
       )}
     </button>
   )

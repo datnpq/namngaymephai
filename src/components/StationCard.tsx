@@ -6,6 +6,7 @@ import type { Station } from '../types'
 import { directionsUrl } from '../utils/directions'
 import { formatKm } from '../utils/distance'
 import { knownChargeFacts, pillarSummary, stationStats } from '../utils/pillars'
+import { formatCommunityFact } from '../community/rules'
 import { BrandBadge } from './BrandBadge'
 
 interface StationCardProps {
@@ -113,9 +114,11 @@ export function StationCard({
         <p className="station-card__pillars station-card__pillars--muted">
           <PlugZap size={14} strokeWidth={2.2} aria-hidden="true" />
           <span>
-            {station.powerLabel ||
-              (station.maxPowerKw ? station.maxPowerKw + ' kW' : station.current) ||
-              (station.chargers ? `${station.chargers} điểm sạc` : knownChargeFacts(station))}
+            {station.community
+              ? `${formatCommunityFact(station.community)} · ${station.community.confirmed ? 'cộng đồng xác nhận' : 'cộng đồng báo'}`
+              : station.powerLabel ||
+                (station.maxPowerKw ? station.maxPowerKw + ' kW' : station.current) ||
+                (station.chargers ? `${station.chargers} điểm sạc` : knownChargeFacts(station))}
             {availabilityText && (
               <span
                 className={`station-card__availability station-card__availability--${availabilityTone}`}

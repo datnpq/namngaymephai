@@ -1,0 +1,129 @@
+// Tiện ích dùng chung cho các API Community trên Cloudflare Pages Functions.
+
+export interface Env {
+  DB: D1Database
+  FIREBASE_PROJECT_ID: string
+}
+
+export type Handler = PagesFunction<Env>
+
+export function json(data: unknown, status = 200, headers: Record<string, string> = {}): Response {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...headers }
+  })
+}
+
+export function fail(status: number, message: string): Response {
+  return json({ error: message }, status)
+}
+
+export class HttpError extends Error {
+  status: number
+  constructor(status: number, message: string) {
+    super(message)
+    this.status = status
+  }
+}
+
+// Bọc handler: lỗi có chủ đích trả về đúng mã, lỗi hết hạn mức D1 thì báo nhẹ nhàng.
+export function route(handler: Handler): Handler {
+  return async (context) => {
+    try {
+      return await handler(context)
+    } catch (err) {
+      if (err instanceof HttpError) return fail(err.status, err.message)
+      const message = err instanceof Error ? err.message : String(err)
+      if (/exceeded D1's free tier|daily row (read|write) limit/i.test(message)) {
+        return fail(503, 'Cộng đồng đang quá tải hôm nay, quay lại sau 7 giờ sáng nhé.')
+      }
+      console.error(message)
+      return fail(500, 'Có lỗi phía máy chủ, thử lại sau.')
+    }
+  }
+}
+
+// ---------- Xác thực Firebase ID token (RS256) bằng WebCrypto ----------
+
+const JWKS_URL = 'https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com'
+
+interface Jwk extends JsonWebKey {
+  kid: string
+}
+
+let jwksCache: { keys: Map<string, CryptoKey>; expires: number } | null = null
+
+async function getKeys(): Promise<Map<string, CryptoKey>> {
+  if (jwksCache && jwksCache.expires > Date.now()) return jwksCache.keys
+  const res = await fetch(JWKS_URL)
+  if (!res.ok) throw new Error('Không tải được khóa xác thực Google')
+  const body = (await res.json()) as { keys: Jwk[] }
+  const keys = new Map<string, CryptoKey>()
+  for (const jwk of body.keys) {
+    keys.set(
+      jwk.kid,
+      await crypto.subtle.importKey('jwk', jwk, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify'])
+    )
+  }
+  const maxAge = Number(/max-age=(\d+)/.exec(res.headers.get('cache-control') ?? '')?.[1] ?? 3600)
+  jwksCache = { keys, expires: Date.now() + Math.min(maxAge, 21600) * 1000 }
+  return keys
+}
+
+function base64UrlDecode(input: string): Uint8Array {
+  const base64 = input.replace(/-/g, '+').replace(/_/g, '/').padEnd(Math.ceil(input.length / 4) * 4, '=')
+  const binary = atob(base64)
+  const bytes = new Uint8Array(binary.length)
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i)
+  return bytes
+}
+
+function decodePart<T>(part: string): T {
+  return JSON.parse(new TextDecoder().decode(base64UrlDecode(part))) as T
+}
+
+export interface VerifiedUser {
+  uid: string
+  name: string | null
+}
+
+export async function verifyFirebaseToken(token: string, projectId: string): Promise<VerifiedUser> {
+  const parts = token.split('.')
+  if (parts.length !== 3) throw new HttpError(401, 'Phiên đăng nhập không hợp lệ')
+  let header: { alg?: string; kid?: string }
+  let payload: { aud?: string; iss?: string; exp?: number; iat?: number; auth_time?: number; sub?: string; name?: string }
+  try {
+    header = decodePart(parts[0])
+    payload = decodePart(parts[1])
+  } catch {
+    throw new HttpError(401, 'Phiên đăng nhập không hợp lệ')
+  }
+  if (header.alg !== 'RS256' || !header.kid) throw new HttpError(401, 'Phiên đăng nhập không hợp lệ')
+
+  const key = (await getKeys()).get(header.kid)
+  if (!key) throw new HttpError(401, 'Phiên đăng nhập không hợp lệ')
+  const valid = await crypto.subtle.verify(
+    'RSASSA-PKCS1-v1_5',
+    key,
+    base64UrlDecode(parts[2]),
+    new TextEncoder().encode(`${parts[0]}.${parts[1]}`)
+  )
+  if (!valid) throw new HttpError(401, 'Phiên đăng nhập không hợp lệ')
+
+  const now = Math.floor(Date.now() / 1000)
+  const skew = 300
+  if (payload.aud !== projectId) throw new HttpError(401, 'Phiên đăng nhập không hợp lệ')
+  if (payload.iss !== `https://securetoken.google.com/${projectId}`) throw new HttpError(401, 'Phiên đăng nhập không hợp lệ')
+  if (!payload.exp || payload.exp < now - skew) throw new HttpError(401, 'Phiên đăng nhập đã hết hạn')
+  if (!payload.iat || payload.iat > now + skew) throw new HttpError(401, 'Phiên đăng nhập không hợp lệ')
+  if (payload.auth_time && payload.auth_time > now + skew) throw new HttpError(401, 'Phiên đăng nhập không hợp lệ')
+  if (!payload.sub || payload.sub.length > 128) throw new HttpError(401, 'Phiên đăng nhập không hợp lệ')
+  return { uid: payload.sub, name: payload.name ?? null }
+}
+
+export async function requireUser(request: Request, env: Env): Promise<VerifiedUser> {
+  const auth = request.headers.get('authorization') ?? ''
+  const token = auth.startsWith('Bearer ') ? auth.slice(7).trim() : ''
+  if (!token) throw new HttpError(401, 'Cần đăng nhập để dùng tính năng này')
+  return verifyFirebaseToken(token, env.FIREBASE_PROJECT_ID)
+}

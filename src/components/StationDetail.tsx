@@ -1,6 +1,6 @@
 import { isVetcPartner } from '../utils/networks'
 import { SaveStation } from './SaveStation'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import {
   AlertTriangle,
   ArrowLeft,
@@ -53,6 +53,8 @@ interface StationDetailProps {
   onPrev?: () => void
   onNext?: () => void
   positionLabel?: string
+  /** Khối Cộng đồng (báo số trụ & kW), App truyền vào */
+  communitySlot?: ReactNode
 }
 
 function formatDateTime(iso?: string | null): string | null {
@@ -86,7 +88,8 @@ export function StationDetail({
   onOpenPlace,
   onPrev,
   onNext,
-  positionLabel
+  positionLabel,
+  communitySlot
 }: StationDetailProps) {
   const active = station.status === 'Đang hoạt động'
   const pillars = station.pillars
@@ -129,11 +132,16 @@ export function StationDetail({
       : null
 
   const noPowerData = !stats.maxPowerKw && !stats.currents.length && !station.powerLabel && !station.chargers
-  const powerValue = stats.maxPowerKw ? `${stats.maxPowerKw} kW` : noPowerData ? 'Chưa có số liệu' : 'Chưa rõ'
+  const fact = pillars.length === 0 ? station.community : undefined
+  const powerValue = stats.maxPowerKw
+    ? `${stats.maxPowerKw} kW`
+    : fact ? `${fact.maxKw} kW` : noPowerData ? 'Chưa có số liệu' : 'Chưa rõ'
   const powerSub =
     stats.currents.length > 0
       ? stats.currents.join(' & ')
-      : station.powerLabel || (station.chargers ? `${station.chargers} điểm sạc` : 'Nguồn chưa công bố trụ')
+      : fact
+        ? `${fact.pillars} trụ ${fact.current} · cộng đồng báo`
+        : station.powerLabel || (station.chargers ? `${station.chargers} điểm sạc` : 'Nguồn chưa công bố trụ')
 
   const hasPillarStatus = pillars.some((p) => p.status !== 'unknown')
   const availabilityValue =
@@ -377,6 +385,8 @@ export function StationDetail({
       )}
 
       {routeError && <p className="detail-route-error">{routeError}</p>}
+
+      {pillars.length === 0 && communitySlot}
 
       {pillars.length > 0 ? (
         <>

@@ -1,0 +1,144 @@
+import { useEffect, useState, type FormEvent } from 'react'
+import { BadgeCheck, Sparkles, Users } from 'lucide-react'
+import type { Station } from '../types'
+import type { Current } from '../community/rules'
+import { formatCommunityFact, POINTS } from '../community/rules'
+
+const KW_PRESETS = [7, 11, 22, 30, 60, 120, 150]
+
+interface CommunityReportProps {
+  station: Station
+  signedIn: boolean
+  loginEnabled: boolean
+  onSignIn: () => void
+  onReport: (pillars: number, maxKw: number, current: Current) => Promise<unknown>
+}
+
+// Khối "Cộng đồng" trong chi tiết trạm: xem số trụ & kW do mọi người báo, và góp thêm.
+export function CommunityReport({ station, signedIn, loginEnabled, onSignIn, onReport }: CommunityReportProps) {
+  const fact = station.community
+  const [open, setOpen] = useState(false)
+  const [pillars, setPillars] = useState(fact?.pillars ?? 1)
+  const [maxKw, setMaxKw] = useState<string>(String(fact?.maxKw ?? ''))
+  const [current, setCurrent] = useState<Current>(fact?.current ?? 'AC')
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+
+  useEffect(() => {
+    setOpen(false)
+    setError(null)
+    setPillars(station.community?.pillars ?? 1)
+    setMaxKw(String(station.community?.maxKw ?? ''))
+    setCurrent(station.community?.current ?? 'AC')
+  }, [station.id, station.community])
+
+  if (!loginEnabled && !fact) return null
+
+  async function submit(event: FormEvent) {
+    event.preventDefault()
+    setBusy(true)
+    setError(null)
+    try {
+      await onReport(pillars, Number(maxKw), current)
+      setOpen(false)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Chưa gửi được, thử lại sau.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <section className="community-box" aria-label="Thông tin từ cộng đồng">
+      <header className="community-box__head">
+        <Users size={15} strokeWidth={2.3} aria-hidden="true" />
+        <h3>Cộng đồng Nằm Ngay Mé Phải</h3>
+      </header>
+
+      {fact ? (
+        <p className="community-box__fact">
+          <strong>{formatCommunityFact(fact)}</strong>
+          <span className={`community-chip ${fact.confirmed ? 'community-chip--ok' : ''}`}>
+            {fact.confirmed ? <><BadgeCheck size={12} aria-hidden="true" /> Đã xác nhận</> : 'Chưa xác nhận'}
+          </span>
+        </p>
+      ) : (
+        <p className="community-box__empty">Trạm này chưa có ai báo số trụ & kW. Làm người mở đường đi!</p>
+      )}
+
+      {!loginEnabled ? null : !signedIn ? (
+        <button type="button" className="community-cta" onClick={onSignIn}>
+          <Sparkles size={15} aria-hidden="true" /> Đăng nhập để góp & tích điểm
+        </button>
+      ) : !open ? (
+        <button type="button" className="community-cta" onClick={() => setOpen(true)}>
+          <Sparkles size={15} aria-hidden="true" />
+          {fact ? 'Xác nhận hoặc sửa' : 'Báo số trụ & kW'} · +{POINTS.report} điểm
+        </button>
+      ) : (
+        <form className="community-form" onSubmit={submit}>
+          <label className="community-form__row">
+            <span>Số trụ</span>
+            <span className="community-stepper">
+              <button type="button" aria-label="Bớt một trụ" onClick={() => setPillars((p) => Math.max(1, p - 1))}>−</button>
+              <output aria-live="polite">{pillars}</output>
+              <button type="button" aria-label="Thêm một trụ" onClick={() => setPillars((p) => Math.min(50, p + 1))}>+</button>
+            </span>
+          </label>
+
+          <fieldset className="community-form__row">
+            <legend>Công suất lớn nhất</legend>
+            <div className="community-presets">
+              {KW_PRESETS.map((kw) => (
+                <button
+                  type="button"
+                  key={kw}
+                  aria-pressed={Number(maxKw) === kw}
+                  onClick={() => {
+                    setMaxKw(String(kw))
+                    setCurrent(kw >= 30 ? 'DC' : 'AC')
+                  }}
+                >
+                  {kw}
+                </button>
+              ))}
+              <input
+                type="number"
+                inputMode="decimal"
+                min={3}
+                max={400}
+                step="any"
+                placeholder="kW khác"
+                aria-label="Công suất kW"
+                value={maxKw}
+                onChange={(e) => setMaxKw(e.target.value)}
+              />
+            </div>
+          </fieldset>
+
+          <fieldset className="community-form__row">
+            <legend>Loại dòng</legend>
+            <div className="community-presets">
+              {(['AC', 'DC', 'AC+DC'] as Current[]).map((c) => (
+                <button type="button" key={c} aria-pressed={current === c} onClick={() => setCurrent(c)}>
+                  {c === 'AC+DC' ? 'Cả hai' : c}
+                </button>
+              ))}
+            </div>
+          </fieldset>
+
+          {error && <p className="community-form__error" role="alert">{error}</p>}
+          <div className="community-form__actions">
+            <button type="button" onClick={() => setOpen(false)}>Hủy</button>
+            <button type="submit" className="community-cta" disabled={busy || !maxKw}>
+              {busy ? 'Đang gửi…' : 'Gửi báo cáo'}
+            </button>
+          </div>
+          <p className="community-form__hint">
+            +{POINTS.report} điểm khi gửi, thêm +{POINTS.confirmed} khi có người báo trùng khớp.
+          </p>
+        </form>
+      )}
+    </section>
+  )
+}

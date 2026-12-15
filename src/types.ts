@@ -30,6 +30,13 @@ export interface Pillar {
   connectors: PillarConnector[]
 }
 
+export interface CommunityFact {
+  pillars: number
+  maxKw: number
+  current: 'AC' | 'DC' | 'AC+DC'
+  confirmed: boolean
+}
+
 export interface Station {
   id: string
   country: string
@@ -58,6 +65,8 @@ export interface Station {
   specsUrl?: string
   venueBrand?: string
   accessNote?: string
+  /** Số trụ & kW do cộng đồng báo (ghép ở trình duyệt từ /api/facts) */
+  community?: CommunityFact
   phone?: string | null
   image?: string | null
   updatedAt?: string | null

@@ -102,6 +102,12 @@ export async function signInWithGoogle(): Promise<void> {
   setSessionFlag(true)
 }
 
+// Token để gọi API Community trên Cloudflare (máy chủ tự kiểm tra chữ ký).
+export async function getIdToken(): Promise<string | null> {
+  const user = (await getAuthInstance()).currentUser
+  return user ? user.getIdToken() : null
+}
+
 export async function signOutUser(): Promise<void> {
   const { signOut } = await import('firebase/auth')
   await signOut(await getAuthInstance())

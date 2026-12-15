@@ -1,0 +1,213 @@
+// Truy vấn D1 cho Community. Điểm chỉ được cộng ở đây, phía máy chủ.
+import type { Env, VerifiedUser } from './lib.ts'
+import { HttpError } from './lib.ts'
+import {
+  badgesFor,
+  DAILY_REPORT_LIMIT,
+  defaultNickname,
+  levelFor,
+  POINTS,
+  reportsMatch,
+  type Current,
+  type PillarReport
+} from '../src/community/rules.ts'
+
+interface UserRow {
+  uid: string
+  nickname: string
+  points: number
+  report_count: number
+  confirmed_count: number
+  first_count: number
+  day_key: string
+  day_count: number
+}
+
+interface ReportRow {
+  id: number
+  uid: string
+  station_id: string
+  pillars: number
+  max_kw: number
+  current: Current
+  confirmed: number
+  updated_at: number
+}
+
+function vnDayKey(now = Date.now()): string {
+  return new Date(now + 7 * 3600 * 1000).toISOString().slice(0, 10)
+}
+
+export async function ensureUser(env: Env, user: VerifiedUser): Promise<UserRow> {
+  await env.DB.prepare('INSERT OR IGNORE INTO users (uid, nickname, created_at) VALUES (?, ?, ?)')
+    .bind(user.uid, defaultNickname(user.name), Date.now())
+    .run()
+  const row = await env.DB.prepare('SELECT * FROM users WHERE uid = ?').bind(user.uid).first<UserRow>()
+  if (!row) throw new Error('Không tạo được hồ sơ')
+  return row
+}
+
+export function publicProfile(row: UserRow) {
+  const { level, next, progress } = levelFor(row.points)
+  return {
+    nickname: row.nickname,
+    points: row.points,
+    level: level.name,
+    nextLevel: next ? { name: next.name, min: next.min } : null,
+    progress,
+    reportCount: row.report_count,
+    confirmedCount: row.confirmed_count,
+    badges: badgesFor({
+      reportCount: row.report_count,
+      confirmedCount: row.confirmed_count,
+      firstCount: row.first_count
+    })
+  }
+}
+
+export async function recentReports(env: Env, uid: string) {
+  const { results } = await env.DB.prepare(
+    'SELECT station_id, pillars, max_kw, current, confirmed, updated_at FROM reports WHERE uid = ? ORDER BY updated_at DESC LIMIT 20'
+  )
+    .bind(uid)
+    .all<Omit<ReportRow, 'id' | 'uid'>>()
+  return results.map((r) => ({
+    stationId: r.station_id,
+    pillars: r.pillars,
+    maxKw: r.max_kw,
+    current: r.current,
+    confirmed: Boolean(r.confirmed),
+    updatedAt: r.updated_at
+  }))
+}
+
+export interface ReportOutcome {
+  pointsEarned: number
+  confirmed: boolean
+  updated: boolean
+}
+
+export async function submitReport(env: Env, user: VerifiedUser, report: PillarReport): Promise<ReportOutcome> {
+  const me = await ensureUser(env, user)
+  const today = vnDayKey()
+  const usedToday = me.day_key === today ? me.day_count : 0
+  if (usedToday >= DAILY_REPORT_LIMIT) {
+    throw new HttpError(429, `Hôm nay bạn đã góp ${DAILY_REPORT_LIMIT} lần rồi, mai góp tiếp nhé!`)
+  }
+
+  const now = Date.now()
+  const { results: existing } = await env.DB.prepare('SELECT * FROM reports WHERE station_id = ?')
+    .bind(report.stationId)
+    .all<ReportRow>()
+  const mine = existing.find((r) => r.uid === user.uid)
+  const others = existing.filter((r) => r.uid !== user.uid)
+  const match = others.find((r) => reportsMatch(report, { pillars: r.pillars, maxKw: r.max_kw, current: r.current }))
+
+  const statements: D1PreparedStatement[] = []
+  let pointsEarned = 0
+  let confirmedCount = 0
+  let firstCount = 0
+
+  if (mine) {
+    // Sửa báo cáo cũ: không cộng điểm báo cáo lần nữa.
+    statements.push(
+      env.DB.prepare('UPDATE reports SET pillars = ?, max_kw = ?, current = ?, confirmed = ?, updated_at = ? WHERE id = ?')
+        .bind(report.pillars, report.maxKw, report.current, match ? 1 : 0, now, mine.id)
+    )
+  } else {
+    pointsEarned += POINTS.report
+    if (existing.length === 0) firstCount = 1
+    statements.push(
+      env.DB.prepare(
+        'INSERT INTO reports (uid, station_id, pillars, max_kw, current, confirmed, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
+      ).bind(user.uid, report.stationId, report.pillars, report.maxKw, report.current, match ? 1 : 0, now, now)
+    )
+  }
+
+  // Lần đầu khớp với báo cáo của người khác: cả hai được thưởng.
+  const newlyConfirmed = Boolean(match) && !mine?.confirmed
+  if (match && newlyConfirmed) {
+    pointsEarned += POINTS.confirmed
+    confirmedCount = 1
+    if (!match.confirmed) {
+      statements.push(
+        env.DB.prepare('UPDATE reports SET confirmed = 1 WHERE id = ?').bind(match.id),
+        env.DB.prepare('UPDATE users SET points = points + ?, confirmed_count = confirmed_count + 1 WHERE uid = ?')
+          .bind(POINTS.confirmed, match.uid)
+      )
+    }
+  }
+
+  statements.push(
+    env.DB.prepare(
+      `UPDATE users SET points = points + ?, report_count = report_count + ?, confirmed_count = confirmed_count + ?,
+        first_count = first_count + ?, day_key = ?, day_count = ? WHERE uid = ?`
+    ).bind(pointsEarned, mine ? 0 : 1, confirmedCount, firstCount, today, usedToday + 1, user.uid)
+  )
+
+  // Thông tin hiển thị: ưu tiên dữ liệu đã xác nhận, nếu chưa có thì dùng báo cáo mới nhất.
+  const shown = match ?? null
+  const isConfirmed = Boolean(match) || others.some((r) => r.confirmed)
+  const factSource = shown
+    ? { pillars: report.pillars, maxKw: Math.max(report.maxKw, shown.max_kw), current: report.current }
+    : isConfirmed
+      ? null
+      : report
+  if (factSource) {
+    statements.push(
+      env.DB.prepare(
+        `INSERT INTO station_facts (station_id, pillars, max_kw, current, confirmed, reports, updated_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?)
+         ON CONFLICT(station_id) DO UPDATE SET pillars = excluded.pillars, max_kw = excluded.max_kw,
+           current = excluded.current, confirmed = excluded.confirmed, reports = excluded.reports, updated_at = excluded.updated_at`
+      ).bind(report.stationId, factSource.pillars, factSource.maxKw, factSource.current, shown ? 1 : 0,
+        others.length + 1, now)
+    )
+  } else {
+    statements.push(
+      env.DB.prepare('UPDATE station_facts SET reports = ?, updated_at = ? WHERE station_id = ?')
+        .bind(others.length + 1, now, report.stationId)
+    )
+  }
+
+  await env.DB.batch(statements)
+  return { pointsEarned, confirmed: Boolean(match), updated: Boolean(mine) }
+}
+
+export async function stationCommunity(env: Env, stationId: string) {
+  const fact = await env.DB.prepare('SELECT * FROM station_facts WHERE station_id = ?').bind(stationId).first<{
+    pillars: number; max_kw: number; current: Current; confirmed: number; reports: number; updated_at: number
+  }>()
+  return fact
+    ? {
+        pillars: fact.pillars,
+        maxKw: fact.max_kw,
+        current: fact.current,
+        confirmed: Boolean(fact.confirmed),
+        reports: fact.reports,
+        updatedAt: fact.updated_at
+      }
+    : null
+}
+
+export async function allFacts(env: Env) {
+  const { results } = await env.DB.prepare(
+    'SELECT station_id, pillars, max_kw, current, confirmed FROM station_facts'
+  ).all<{ station_id: string; pillars: number; max_kw: number; current: Current; confirmed: number }>()
+  return Object.fromEntries(
+    results.map((r) => [r.station_id, { pillars: r.pillars, maxKw: r.max_kw, current: r.current, confirmed: Boolean(r.confirmed) }])
+  )
+}
+
+export async function leaderboard(env: Env) {
+  const { results } = await env.DB.prepare(
+    'SELECT nickname, points, report_count FROM users WHERE points > 0 ORDER BY points DESC, report_count DESC LIMIT 20'
+  ).all<{ nickname: string; points: number; report_count: number }>()
+  return results.map((r, i) => ({
+    rank: i + 1,
+    nickname: r.nickname,
+    points: r.points,
+    reportCount: r.report_count,
+    level: levelFor(r.points).level.name
+  }))
+}

@@ -1,0 +1,18 @@
+// Cấu hình Cloudflare Pages cho namngaymephai.com.
+// Khi có file này, nó thay thế cấu hình binding/biến trên dashboard. Không đặt bí mật ở đây.
+{
+  "name": "namngaymephai",
+  "pages_build_output_dir": "./dist",
+  "compatibility_date": "2026-09-03",
+  "vars": {
+    "FIREBASE_PROJECT_ID": "namngaymephai"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "namngaymephai-community",
+      "database_id": "43ad24fd-28c9-464a-b7b0-9894c751baba",
+      "migrations_dir": "migrations"
+    }
+  ]
+}
