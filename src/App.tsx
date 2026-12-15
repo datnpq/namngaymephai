@@ -5,6 +5,7 @@ import './styles/trip.css'
 import './styles/community.css'
 import './styles/mobile.css'
 import './styles/desktop.css'
+import { release, showRelease } from './release'
 import { ChevronUp, ChevronDown, Route, Coffee, Download, Palette, RotateCcw, Utensils, WifiOff, Zap } from 'lucide-react'
 import type {
   AppMode,
@@ -680,6 +681,11 @@ export default function App() {
     if (isMobile) setSheetSnap('peek')
   }, [isMobile])
 
+  const versionButton = (
+    <button type="button" className="release-link" aria-haspopup="dialog" title="Có gì mới?" onClick={showRelease}>
+      {release}
+    </button>
+  )
   const recordedAvailable = useMemo(
     () => filteredStations.filter(isStationAvailable).length,
     [filteredStations]
@@ -825,11 +831,10 @@ export default function App() {
                 <strong>{mode === 'stations' ? 'Chi tiết trạm' : 'Chi tiết quán'}</strong>
               ) : (
                 <>
-                  <strong>{countLabel}</strong>
+                  <strong>{countLabel}</strong>{versionButton}
                   {mode === 'stations' && stations !== null && (
                     <span className="m-sheet__sub">
-                      {' '}
-                      · {recordedAvailable.toLocaleString('vi-VN')} từng báo trống
+                      {recordedAvailable.toLocaleString('vi-VN')} trống lúc ghi nhận
                     </span>
                   )}
                   {geo.error && nearMe && <span className="m-sheet__error"> · {geo.error}</span>}
@@ -1111,11 +1116,12 @@ export default function App() {
           {geo.error && nearMe && <p className="panel__geo-error">{geo.error}</p>}
           </div>
           <p hidden={showingDetail} className="panel__count" aria-live="polite">
+            {versionButton}
             {countLabel}
             {data && mode === 'stations' && (
               <span className="panel__updated">
                 {' '}
-                · Bản tổng hợp {new Date(data.updatedAt).toLocaleDateString('vi-VN')} · Theo đợt
+                · Tổng hợp {new Date(data.updatedAt).toLocaleDateString('vi-VN')} · Theo đợt
               </span>
             )}
           </p>

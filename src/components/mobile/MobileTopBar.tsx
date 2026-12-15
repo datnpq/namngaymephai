@@ -1,3 +1,4 @@
+import { availabilityNote } from '../../release'
 import { PlaceTags } from '../PlaceTags'
 import { Route } from 'lucide-react'
 import { NetworkFilters } from '../NetworkFilters'
@@ -297,6 +298,7 @@ export function MobileTopBar({
                 <button
                   type="button"
                   className={`m-chip m-chip--btn ${stationFilter.onlyAvailable ? 'm-chip--active' : ''}`}
+                  title={availabilityNote}
                   aria-pressed={stationFilter.onlyAvailable}
                   onClick={() =>
                     onStationFilterChange({
@@ -306,8 +308,9 @@ export function MobileTopBar({
                   }
                 >
                   <CheckCircle2 size={13} strokeWidth={2.4} aria-hidden="true" />
-                  <span>Từng báo trống</span>
+                  <span>Trống lúc ghi nhận</span>
                 </button>
+                {stationFilter.onlyAvailable && <p className="availability-note">{availabilityNote}</p>}
                 <ChipSelect
                   label={activeChargeOption ? activeChargeOption.shortLabel : 'Loại sạc'}
                   active={stationFilter.charge !== 'all'}
@@ -397,7 +400,7 @@ export function MobileTopBar({
                       ? 'Sắp xếp'
                       : stationFilter.sort === 'power'
                         ? 'Công suất cao'
-                        : 'Nhiều trụ từng báo trống'
+                        : 'Nhiều trụ trống lúc ghi nhận'
                   }
                   active={stationFilter.sort !== 'auto'}
                   value={stationFilter.sort}

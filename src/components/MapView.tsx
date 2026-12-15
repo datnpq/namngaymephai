@@ -141,11 +141,11 @@ export function MapView({ variant = 'desktop', ...props }: MapViewProps) {
                   <div className="map-legend__states">
                     <span className="map-legend__state">
                       <i className="map-legend__ring map-legend__ring--available" aria-hidden="true" />
-                      Từng báo trống
+                      Trống lúc ghi nhận
                     </span>
                     <span className="map-legend__state">
                       <i className="map-legend__ring map-legend__ring--busy" aria-hidden="true" />
-                      Từng báo bận
+                      Bận lúc ghi nhận
                     </span>
                     <span className="map-legend__state">
                       <i className="map-legend__ring map-legend__ring--paused" aria-hidden="true" />

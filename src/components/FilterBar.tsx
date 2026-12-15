@@ -1,3 +1,4 @@
+import { availabilityNote } from '../release'
 import { Networks, Vehicles } from './Picker'
 import { NetworkFilters } from './NetworkFilters'
 import {
@@ -32,7 +33,7 @@ export const CHARGE_FILTER_OPTIONS: { value: ChargeFilter; label: string; shortL
 export const SORT_OPTIONS: { value: SortMode; label: string }[] = [
   { value: 'auto', label: 'Mặc định / Gần nhất' },
   { value: 'power', label: 'Công suất cao nhất' },
-  { value: 'available', label: 'Nhiều trụ từng báo trống' }
+  { value: 'available', label: 'Nhiều trụ trống lúc ghi nhận' }
 ]
 
 interface FilterBarProps {
@@ -297,11 +298,12 @@ export function FilterBar({
         <button
           type="button"
           className={`toggle-pill toggle-pill--inline ${filter.onlyAvailable ? 'toggle-pill--active' : ''}`}
+          title={availabilityNote}
           aria-pressed={filter.onlyAvailable}
           onClick={() => onChange({ ...filter, onlyAvailable: !filter.onlyAvailable })}
         >
           <CheckCircle2 size={13} strokeWidth={2.3} aria-hidden="true" />
-          Từng báo trống
+          Trống lúc ghi nhận
         </button>
         <button
           type="button"
@@ -328,6 +330,7 @@ export function FilterBar({
             <RotateCcw size={14} strokeWidth={2.2} aria-hidden="true" />
           </button>
         )}
+        {filter.onlyAvailable && <p className="availability-note">{availabilityNote}</p>}
       </div>
     </div>
   )

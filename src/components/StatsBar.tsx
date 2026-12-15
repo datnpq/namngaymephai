@@ -18,7 +18,7 @@ export function StatsBar({ mode, stations, places }: StatsBarProps) {
     items = [
       { value: stations.length, label: 'Trạm sạc' },
       { value: unknown ? '—' : active, label: 'Hoạt động' },
-      { value: readyStations, label: 'Từng báo trống' },
+      { value: readyStations, label: 'Trống lúc ghi nhận' },
       { value: withPower, label: 'Có số kW' }
     ]
   } else {
