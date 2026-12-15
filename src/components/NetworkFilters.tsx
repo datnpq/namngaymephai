@@ -1,5 +1,5 @@
 import type { StationFilter } from '../types'
-import { ChevronDown } from 'lucide-react'
+import { Picker } from './Picker'
 
 interface Props {
   filter: StationFilter
@@ -11,17 +11,10 @@ export function NetworkFilters({ filter, venueBrands, onChange }: Props) {
   return (
     <>
       <div className="filter-bar__row network-filters">
-        <label className="select">
-          <select
-            aria-label="Hãng xe tại điểm sạc"
-            value={filter.venueBrand}
-            onChange={e => onChange({ ...filter, venueBrand: e.target.value })}
-          >
-            <option value="all">Hãng xe tại điểm sạc</option>
-            {venueBrands.map(b => <option key={b} value={b}>{b}</option>)}
-          </select>
-          <ChevronDown className="select__chevron" size={15} aria-hidden="true" />
-        </label>
+        <Picker title="Hãng xe tại điểm sạc" value={filter.venueBrand}
+          onChange={venueBrand => onChange({ ...filter, venueBrand })}
+          choices={[{ value: 'all', label: 'Hãng xe tại điểm sạc' },
+            ...venueBrands.map(b => ({ value: b, label: b, mark: b }))]} />
         <button
           className={`toggle-pill toggle-pill--inline ${filter.vetcPartner ? 'toggle-pill--active' : ''}`}
           aria-pressed={filter.vetcPartner}

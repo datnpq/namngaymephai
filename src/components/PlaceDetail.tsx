@@ -1,3 +1,4 @@
+import { SpotArt } from './SpotArt'
 import { useEffect, useState } from 'react'
 import {
   ArrowLeft,
@@ -133,6 +134,7 @@ export function PlaceDetail({
         )}
       </div>
 
+      <SpotArt spot={place} />
       <h2 className="m-detail__name">{place.name}</h2>
 
       <div className="detail-specs">

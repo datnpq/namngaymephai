@@ -1,3 +1,4 @@
+import { planBattery, validBattery } from '../src/utils/battery.ts'
 import { alongRoute, suggestStops, tripUrl } from '../src/utils/trip.ts'
 import { isVetcPartner } from '../src/utils/networks.ts'
 import { describe, it } from 'node:test'
@@ -165,7 +166,7 @@ describe('directions, brands & stations helpers', () => {
     assert.equal(getBrandMeta('EverCharge').logo, '/icons/brands/evercharge.png')
     assert.equal(getBrandMeta('SolarEV').logo, '/icons/brands/solarev.png')
     assert.equal(getBrandMeta('VinFast').logo, '/icons/brands/vinfast.png')
-    assert.equal(getBrandMeta('Charge+').logo, '/icons/brands/chargeplus.png')
+    assert.equal(getBrandMeta('Charge+').logo, '/icons/marks/chargeplus.jpg')
   })
 
   it('offsets coincident coordinates and sets pinState in toGeoJSON', () => {
@@ -198,6 +199,12 @@ describe('directions, brands & stations helpers', () => {
     assert.ok(data.stations.length > 0)
     const ids = new Set(data.stations.map((s) => s.id))
     assert.equal(ids.size, data.stations.length)
+    for (const brand of new Set(data.stations.map(s => s.brand))) {
+      const meta = getBrandMeta(brand)
+      assert.ok(REGISTERED_BRAND_KEYS.includes(meta.key), brand)
+      assert.ok(readFileSync(new URL('../public' + meta.logo, import.meta.url)).length > 0)
+      if (brand !== 'Khác') assert.notEqual(meta.logo, getBrandMeta('Khác').logo)
+    }
     assert.equal(data.stations.find(s => s.id === 'dl-29132')?.sourceLabel, 'EVIA')
     assert.ok(!ids.has('evia-cu-chi-2'))
     assert.ok(data.stations.some(s => s.venueBrand === 'Geely' && isVetcPartner(s.brand)))
@@ -478,5 +485,44 @@ describe('Lịch trình ô tô', () => {
     const url = new URL(tripUrl(a, b, picks))
     assert.equal(url.searchParams.get('waypoints'), '11.001,106.25|11,106.26')
     assert.ok(!new URL(tripUrl(a,b,[])).searchParams.has('waypoints'))
+  })
+})
+
+describe('Ước tính pin dọc tuyến', () => {
+  const car = { model: 'VinFast VF 5', start: 60, range: 200, reserve: 15, target: 80 }
+  const at = (km: number, overrides: Partial<Station> = {}, offset = 0) => ({
+    point: makeStation({ id: String(km), lat: 11, lng: 106 + km / 100, vehicle: 'car',
+      type: 'Công cộng', status: 'Đang hoạt động', brand: 'VinFast', ...overrides }),
+    km, offset
+  })
+  const meal: Place = { id: 'com', name: 'Quán cơm', kind: 'restaurant', country: 'VN',
+    address: '', lat: 11, lng: 106.7 }
+  it('đi thẳng ở ngưỡng dự phòng và không lập tuyến khi pin đã cạn', () => {
+    assert.equal(planBattery([], [], 90, car, 'all', 1).arrival, 15)
+    assert.equal(planBattery([], [], 91, car, 'all', 1).arrival, null)
+    assert.equal(planBattery([at(0)], [], 50, { ...car, start: 5 }, 'all', 1).arrival, null)
+    assert.equal(validBattery({ ...car, range: 0 }), false)
+    assert.equal(validBattery({ ...car, start: 101 }), false)
+  })
+  it('chọn được chuỗi đủ pin dù trạm có quán ăn dẫn tới đoạn đứt', () => {
+    const result = planBattery([at(70), at(85), at(210)], [meal], 330, car, 'all', 1)
+    assert.deepEqual(result.charges.map(c => c.stop.km), [85,210])
+    assert.deepEqual(result.charges.map(c => c.arrival), [17,17])
+    assert.equal(result.arrival, 20)
+  })
+  it('ưu tiên trạm có đồ ăn và tính cả đường vào lẫn đường ra', () => {
+    const result = planBattery([at(70), at(72)], [meal], 185, car, 'all', 1)
+    assert.equal(result.charges[0].meal?.place.id, meal.id)
+    assert.equal(planBattery([at(89, {}, 1)], [], 180, car, 'all', 1).arrival, null)
+    const detour = planBattery([at(70, {}, 1)], [], 190, car, 'all', 1)
+    assert.equal(detour.charges[0].arrival, 24)
+    assert.equal(detour.arrival, 19)
+  })
+  it('không đề xuất trạm ngoài mạng, riêng tư, xe máy hoặc trạm VinFast cho BYD', () => {
+    const stops = [at(70), at(71, { brand: 'EBOOST', type: 'Cá nhân' }),
+      at(72, { brand: 'EBOOST', vehicle: 'bike' }), at(73, { brand: 'EBOOST', status: 'Tạm dừng' })]
+    assert.equal(planBattery(stops, [], 180, { ...car, model: 'BYD' }, 'all', 1).arrival, null)
+    assert.equal(planBattery(stops, [], 180, car, 'vetc', 1).arrival, null)
+    assert.equal(planBattery([...stops, at(80, { brand: 'EBOOST' })], [], 180, car, 'vetc', 1).arrival, 30)
   })
 })

@@ -1,3 +1,4 @@
+import { PlaceTags } from '../PlaceTags'
 import { Route } from 'lucide-react'
 import { NetworkFilters } from '../NetworkFilters'
 import {
@@ -9,7 +10,6 @@ import {
   Coffee,
   LocateFixed,
   MapPin,
-  RotateCcw,
   Search,
   Utensils,
   X,
@@ -17,7 +17,7 @@ import {
 } from 'lucide-react'
 import { useRef, type ReactNode } from 'react'
 import type { AppMode, ChargeFilter, PlaceFilter, SortMode, StationFilter } from '../../types'
-import { getBrandMeta } from '../../utils/brands'
+import { Networks, Vehicles } from '../Picker'
 import type { AnchorPoint } from '../../utils/navigation'
 import { AddressSuggest } from '../AddressSuggest'
 import { CHARGE_FILTER_OPTIONS, COUNTRY_LABELS, RADIUS_OPTIONS, SORT_OPTIONS } from '../FilterBar'
@@ -106,9 +106,14 @@ export function MobileTopBar({
   onRadiusChange
 }: MobileTopBarProps) {
   const dialog = useRef<HTMLDialogElement>(null)
-  const count =
+  const count = mode !== 'stations'
+    ? Number(placeFilter.nearStationOnly) + Number(placeFilter.hasHoursOnly) +
+      Number(placeFilter.province !== 'all') + Number(placeFilter.tag !== 'all')
+    :
     Number(stationFilter.venueBrand !== 'all') + Number(stationFilter.vetcPartner) +
     [
+      stationFilter.vehicle,
+      stationFilter.brand,
       stationFilter.charge,
       stationFilter.status,
       stationFilter.type,
@@ -148,7 +153,6 @@ export function MobileTopBar({
         !nearMeActive &&
         !anchorPoint
 
-  const selectedBrandMeta = stationFilter.brand !== 'all' ? getBrandMeta(stationFilter.brand) : null
   const activeChargeOption = CHARGE_FILTER_OPTIONS.find((o) => o.value === stationFilter.charge)
 
   return (
@@ -214,7 +218,18 @@ export function MobileTopBar({
             <X size={15} strokeWidth={2.4} aria-hidden="true" />
           </button>
         )}
-        {themeButton}
+        <>
+          <button type="button" aria-label="Gần tôi" className="quick-location" aria-pressed={nearMeActive}
+            onClick={onNearMe} disabled={locating}><LocateFixed size={16} />
+            <span>{locating ? '…' : nearMeActive ? nearMeRadiusKm + ' km' : 'Gần tôi'}</span></button>
+            <button
+              className={`quick-filter ${count ? 'm-chip--active' : ''}`}
+              onClick={() => dialog.current?.showModal()}
+              aria-haspopup="dialog"
+            >
+              <SlidersHorizontal size={15} /> Lọc{count > 0 ? ' · ' + count : ''}
+            </button>
+        </>
       </div>
 
       <AddressSuggest
@@ -225,7 +240,7 @@ export function MobileTopBar({
         onPickAnchor={onPickAnchor}
       />
 
-      <div className={mode === 'stations' ? 'm-chips m-chips--stations' : 'm-chips'}>
+      <div className="m-chips m-chips--stations">
         {anchorPoint && (
           <button
             type="button"
@@ -238,107 +253,22 @@ export function MobileTopBar({
             <X size={12} strokeWidth={2.5} aria-hidden="true" />
           </button>
         )}
-        <button
-          type="button"
-          className={`m-chip m-chip--btn ${nearMeActive ? 'm-chip--primary' : ''}`}
-          onClick={onNearMe}
-          disabled={locating}
-        >
-          <LocateFixed size={13} strokeWidth={2.4} aria-hidden="true" />
-          <span>{locating ? 'Định vị…' : nearMeActive ? nearMeRadiusKm + ' km' : 'Gần tôi'}</span>
-        </button>
-        {mode !== 'stations' && (
-          <>
-            {nearMeActive && (
-              <ChipSelect
-                label={`${nearMeRadiusKm} km`}
-                active
-                value={String(nearMeRadiusKm)}
-                onChange={(v) => onRadiusChange(Number(v))}
-                ariaLabel="Bán kính gần tôi"
-              >
-                {RADIUS_OPTIONS.map((km) => (
-                  <option key={km} value={km}>
-                    Bán kính {km} km
-                  </option>
-                ))}
-              </ChipSelect>
-            )}
-            {!isDefault && (
-              <button
-                type="button"
-                className="m-chip m-chip--btn"
-                onClick={onReset}
-                aria-label="Đặt lại bộ lọc"
-              >
-                <RotateCcw size={13} strokeWidth={2.4} aria-hidden="true" />
-                <span>Đặt lại</span>
-              </button>
-            )}
-          </>
-        )}
         {mode === 'stations' ? (
           <>
-            <ChipSelect
-              label={
-                stationFilter.vehicle === 'all'
-                  ? 'Loại xe'
-                  : stationFilter.vehicle === 'car'
-                    ? 'Ô tô'
-                    : stationFilter.vehicle === 'bike'
-                      ? 'Xe máy'
-                      : 'Chưa rõ'
-              }
-              active={stationFilter.vehicle !== 'all'}
-              value={stationFilter.vehicle}
-              onChange={(v) =>
-                onStationFilterChange({
-                  ...stationFilter,
-                  vehicle: v as StationFilter['vehicle']
-                })
-              }
-              ariaLabel="Lọc theo loại xe"
-            >
-              <option value="all">Mọi loại xe</option>
-              <option value="car">Ô tô điện</option>
-              <option value="bike">Xe máy điện</option>
-              <option value="unknown">Chưa rõ loại xe</option>
-            </ChipSelect>
-            <ChipSelect
-              label={selectedBrandMeta ? selectedBrandMeta.name : 'Mạng sạc'}
-              active={stationFilter.brand !== 'all'}
-              value={stationFilter.brand}
-              onChange={(v) => onStationFilterChange({ ...stationFilter, brand: v })}
-              ariaLabel="Lọc theo hãng"
-              prefix={
-                selectedBrandMeta ? (
-                  <img className="m-chip__logo" src={selectedBrandMeta.logo} alt="" aria-hidden="true" />
-                ) : undefined
-              }
-            >
-              <option value="all">Mọi mạng sạc</option>
-              {brands.map((b) => (
-                <option key={b} value={b}>
-                  {b}
-                </option>
-              ))}
-            </ChipSelect>
-            <button
-              className={`m-chip m-chip--btn ${count ? 'm-chip--active' : ''}`}
-              onClick={() => dialog.current?.showModal()}
-              aria-haspopup="dialog"
-            >
-              <SlidersHorizontal size={15} /> Lọc{count > 0 ? ' · ' + count : ''}
-            </button>
             <dialog ref={dialog} className="station-filters" aria-labelledby="filters-heading">
               <header>
                 <h2 id="filters-heading">Bộ lọc trạm sạc</h2>
+                {themeButton}
                 <button onClick={() => dialog.current?.close()} aria-label="Đóng bộ lọc">
                   <X />
                 </button>
               </header>
               <div className="station-filters__body">
                 <p>Chỉ hiện trạm có dữ liệu khớp với lựa chọn. Trạng thái được ghi nhận theo đợt.</p>
+                <Vehicles value={stationFilter.vehicle}
+                  onChange={vehicle => onStationFilterChange({ ...stationFilter, vehicle })} />
+                <Networks brands={brands} value={stationFilter.brand}
+                  onChange={brand => onStationFilterChange({ ...stationFilter, brand })} />
                 <NetworkFilters filter={stationFilter} venueBrands={venueBrands} onChange={onStationFilterChange} />
                 {nearMeActive && (
                   <ChipSelect
@@ -492,21 +422,24 @@ export function MobileTopBar({
             </dialog>
           </>
         ) : (
-          <>
-            <button
-              type="button"
-              className={`m-chip m-chip--btn ${placeFilter.nearStationOnly ? 'm-chip--active' : ''}`}
-              aria-pressed={placeFilter.nearStationOnly}
-              onClick={() =>
-                onPlaceFilterChange({
-                  ...placeFilter,
-                  nearStationOnly: !placeFilter.nearStationOnly
-                })
-              }
-            >
-              <Zap size={13} strokeWidth={2.4} aria-hidden="true" />
-              <span>Gần trạm sạc</span>
-            </button>
+          <dialog ref={dialog} className="station-filters" aria-labelledby="place-filters-heading">
+            <header>
+              <h2 id="place-filters-heading">{mode === 'cafes' ? 'Lọc quán cà phê' : 'Lọc quán ăn'}</h2>
+              {themeButton}
+              <button onClick={() => dialog.current?.close()} aria-label="Đóng bộ lọc"><X /></button>
+            </header>
+            <div className="station-filters__body">
+              <PlaceTags tags={placeTags} value={placeFilter.tag}
+                onChange={tag => onPlaceFilterChange({ ...placeFilter, tag })} />
+              {nearMeActive && <ChipSelect label={nearMeRadiusKm + ' km'} active
+                value={String(nearMeRadiusKm)} onChange={v => onRadiusChange(Number(v))} ariaLabel="Bán kính gần tôi">
+                {RADIUS_OPTIONS.map(km => <option key={km} value={km}>{km} km</option>)}
+              </ChipSelect>}
+              <button className={`m-chip m-chip--btn ${placeFilter.nearStationOnly ? 'm-chip--active' : ''}`}
+                aria-pressed={placeFilter.nearStationOnly}
+                onClick={() => onPlaceFilterChange({ ...placeFilter, nearStationOnly: !placeFilter.nearStationOnly })}>
+                <Zap size={15} /> Gần trạm sạc
+              </button>
             <ChipSelect
               label={placeFilter.province === 'all' ? 'Tỉnh / TP' : placeFilter.province}
               active={placeFilter.province !== 'all'}
@@ -521,22 +454,6 @@ export function MobileTopBar({
                 </option>
               ))}
             </ChipSelect>
-            {placeTags.length > 0 && (
-              <ChipSelect
-                label={placeFilter.tag === 'all' ? 'Phong cách' : placeFilter.tag}
-                active={placeFilter.tag !== 'all'}
-                value={placeFilter.tag}
-                onChange={(v) => onPlaceFilterChange({ ...placeFilter, tag: v })}
-                ariaLabel="Lọc theo phong cách"
-              >
-                <option value="all">Tất cả phong cách</option>
-                {placeTags.map((t) => (
-                  <option key={t} value={t}>
-                    {t}
-                  </option>
-                ))}
-              </ChipSelect>
-            )}
             <button
               type="button"
               className={`m-chip m-chip--btn ${placeFilter.hasHoursOnly ? 'm-chip--active' : ''}`}
@@ -548,7 +465,12 @@ export function MobileTopBar({
               <Clock size={13} strokeWidth={2.4} aria-hidden="true" />
               <span>Có giờ mở</span>
             </button>
-          </>
+            </div>
+            <footer>
+              <button disabled={isDefault} onClick={onReset}>Đặt lại</button>
+              <button onClick={() => dialog.current?.close()}>Xem {localMatchCount.toLocaleString('vi-VN')} quán</button>
+            </footer>
+          </dialog>
         )}
       </div>
     </div>

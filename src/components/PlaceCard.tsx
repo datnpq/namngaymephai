@@ -1,3 +1,4 @@
+import { SpotArt } from './SpotArt'
 import { Clock, Coffee, Navigation, Utensils, Zap } from 'lucide-react'
 import type { Place } from '../types'
 import { directionsUrl } from '../utils/directions'
@@ -38,6 +39,7 @@ export function PlaceCard({ place, distanceKm, selected, onClick }: PlaceCardPro
         )}
       </div>
 
+      <SpotArt spot={place} />
       <h3 className="station-card__name">{place.name}</h3>
 
       {place.address && <p className="station-card__address">{place.address}</p>}

@@ -1,4 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { Networks } from './Picker'
+import { MountainSnow, Sailboat, Waves, Palmtree } from 'lucide-react'
+import { BatteryFields } from './BatteryFields'
+import { planBattery, validBattery, type Battery } from '../utils/battery'
+import { directionsUrl, nearbyPlaceSearchUrl } from '../utils/directions'
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowLeft, ArrowUpDown, Check, LocateFixed, Navigation, Plus, Route, Utensils, Zap } from 'lucide-react'
 import type { Place, Station, UserLocation } from '../types'
 import { useMapLibre, type Selection } from '../hooks/useMapLibre'
@@ -15,8 +20,16 @@ const cities: AnchorPoint[] = [
   { label: 'Đà Lạt', lat: 11.9404, lng: 108.438 },
   { label: 'Vũng Tàu', lat: 10.346, lng: 107.084 },
   { label: 'Nha Trang', lat: 12.239, lng: 109.196 },
+  { label: 'Phan Thiết', lat: 10.9289, lng: 108.1021 },
   { label: 'Đà Nẵng', lat: 16.064, lng: 108.223 },
   { label: 'Hà Nội', lat: 21.0286, lng: 105.8522 }
+]
+
+const samples = [
+  { end: cities[1], Icon: MountainSnow },
+  { end: cities[4], Icon: Sailboat },
+  { end: cities[3], Icon: Palmtree },
+  { end: cities[2], Icon: Waves }
 ]
 
 function Endpoint({ label, point, pick }: {
@@ -58,6 +71,11 @@ interface Props {
 }
 
 export function TripPlanner({ stations, food, location, tumlum, onClose }: Props) {
+  const [battery, setBattery] = useState<Battery>({ model: '', range: 0, start: 80, reserve: 15, target: 80 })
+  const [draft, setDraft] = useState(battery)
+  const settings = useRef<HTMLDialogElement>(null)
+  const [manual, setManual] = useState(false)
+  const invalid = !!battery.model && !validBattery(battery)
   const gps = useGeolocation()
   const [start, setStart] = useState<AnchorPoint | null>(location ? { ...location, label: 'Vị trí của tôi' } : null)
   const [end, setEnd] = useState<AnchorPoint | null>(null)
@@ -81,13 +99,25 @@ export function TripPlanner({ stations, food, location, tumlum, onClose }: Props
     : [], [route, stations, food])
   const brands = useMemo(() => [...new Set(nearby.flatMap(({ point }) =>
     'owner' in point ? [point.brand] : []))].sort(), [nearby])
+  const planEV = useMemo(() => route && battery.model && stations && food
+    ? planBattery(nearby, food, route.distanceMeters / 1000, battery, network, radius)
+    : null, [route, stations, food, nearby, battery, network, radius])
+  const automatic = manual ? null : planEV
+  const itinerary = automatic ? automatic.charges.map(c => c.stop) : selected
   const stops = useMemo(() => {
     const leg = Math.max(2, Math.min(30, (route?.distanceMeters ?? 0) / 5000))
     const total = (route?.distanceMeters ?? 0) / 1000
     const margin = total >= 50 ? 5 : 0
     return suggestStops(nearby.filter(s => s.km >= margin && s.km <= total - margin), network, radius, leg)
   }, [nearby, network, radius, route])
-  const visible = useMemo(() => [...new Set([...selected, ...stops])].sort((a,b) => a.km - b.km), [selected, stops])
+  const visible = useMemo(() => {
+    if (!automatic) return [...new Set([...selected, ...stops])].sort((a,b) => a.km - b.km)
+    const recommended = automatic.charges.map(c => c.stop)
+    // Các quán ven đường là lựa chọn thêm, không tự thay đổi tuyến tính pin.
+    const foodStops = stops.filter(s => !('owner' in s.point) && s.km <= automatic.limit &&
+      !automatic.charges.some(c => c.meal?.place.id === s.point.id))
+    return [...recommended, ...foodStops]
+  }, [automatic, selected, stops])
   const chargers = useMemo(() => visible.flatMap(s => 'owner' in s.point ? [s.point] : []), [visible])
   const meals = useMemo(() => visible.flatMap(s => 'owner' in s.point ? [] : [s.point]), [visible])
   const coords = useMemo(() => route?.coordinates.slice(), [route, overview])
@@ -119,6 +149,7 @@ export function TripPlanner({ stations, food, location, tumlum, onClose }: Props
     try {
       const result = await fetchBestRoute('trip', a, b, { vehicle: 'car', signal: ctrl.signal })
       if (!result || !result.distanceMeters) throw new Error()
+      setManual(false)
       setRoute(result)
       setNetwork('all')
       setSelected([])
@@ -150,58 +181,107 @@ export function TripPlanner({ stations, food, location, tumlum, onClose }: Props
         </div>
         <Endpoint label="Đến" point={end} pick={setEnd} />
         {(error || gps.error) && <p role="alert">{error || gps.error}</p>}
-        <button className="trip-primary" disabled={!start || !end} onClick={() => start && end && plan(start, end)}>
+        <BatteryFields value={battery} change={setBattery} />
+        <button className="trip-primary" disabled={!start || !end || invalid} onClick={() => start && end && plan(start, end)}>
           {busy ? 'Đang tìm đường…' : 'Tìm điểm dừng'}
         </button>
-        <button className="example" onClick={() => plan(cities[0], cities[1])}>Thử tuyến TP.HCM → Đà Lạt</button>
+        <div className="trip-samples">
+          <h2>Thử tuyến từ TP.HCM</h2>
+          <div>{samples.map(({ end: destination, Icon }) =>
+            <button key={destination.label} disabled={invalid} onClick={() => plan(cities[0], destination)}
+              aria-label={'TP.HCM → ' + destination.label}>
+              <Icon size={21} /> {destination.label}
+            </button>
+          )}</div>
+        </div>
       </fieldset> : <>
         <div className="trip-summary">
           <h1>{start.label} → {end.label}</h1>
           <strong>{formatRouteSummary(route.distanceMeters, route.durationSeconds)}</strong>
-          <p aria-live="polite">{!stations || !food ? 'Đang tìm điểm dừng…' :
+          <p aria-live="polite">{!stations || !food ? 'Đang tìm điểm dừng…' : automatic ?
+            automatic.charges.length + ' lần sạc' + (automatic.arrival === null ? ' · Thiếu trạm' : ' · Còn ' + automatic.arrival + '% khi đến') :
             chargers.length + ' trạm sạc · ' + meals.length + ' quán ăn gợi ý'}</p>
+          <div className="trip-tools ev-tools">
+            <button onClick={() => { setDraft(battery); settings.current?.showModal() }}>
+              <Zap size={15} />{battery.model ? (battery.model === 'custom' ? 'Xe khác' : battery.model) + ' · ' + battery.start + '%' : 'Chọn xe và pin'}
+            </button>
+            {planEV && <button onClick={() => { setManual(!manual); resetView() }}>{manual ? 'Theo pin' : 'Tự chọn'}</button>}
+          </div>
+          <dialog ref={settings} className="ev-dialog">
+            <BatteryFields value={draft} change={setDraft} />
+            <div className="trip-tools">
+              <button onClick={() => settings.current?.close()}>Hủy</button>
+              <button disabled={!!draft.model && !validBattery(draft)} onClick={() => {
+                setBattery(draft); setManual(false); resetView(); settings.current?.close()
+              }}>Tính lại</button>
+            </div>
+          </dialog>
           <div className="trip-tools">
-            <select aria-label="Mạng sạc dọc đường" value={network} onChange={e => { setNetwork(e.target.value); resetView() }}>
-              <option value="all">Mọi mạng sạc</option><option value="vetc">Đối tác VETC</option>
-              {brands.map(b => <option key={b}>{b}</option>)}
-            </select>
+            <Networks brands={brands} value={network} vetc
+              onChange={v => { setNetwork(v); resetView() }} />
             <select aria-label="Khoảng cách tới tuyến" value={radius} onChange={e => { setRadius(+e.target.value); resetView() }}>
               {[0.5,1,3].map(r => <option value={r} key={r}>Cách tuyến ≤ {r < 1 ? '500 m' : r + ' km'}</option>)}
             </select>
           </div>
         </div>
         <div className="trip-stops" ref={list}>
-          <p>Khoảng cách tính theo đường thẳng tới tuyến gốc. Kiểm tra lối vào, giờ mở và khả năng sạc trước khi ghé.</p>
+          {automatic && <div className="energy-summary" role="status">
+            {automatic.arrival === null ? <strong>{battery.start <= battery.reserve ?
+              'Cần sạc trước khi xuất phát.' :
+              'Chưa đủ trạm để tới đích. Dự kiến chạm mức dự phòng ở km ' + Math.floor(automatic.limit) + '. Thử mở rộng phạm vi hoặc đổi mạng.'}</strong> :
+              <strong>{automatic.charges.length ? 'Sạc đến ' + battery.target + '% mỗi lần · Giữ lại ' + battery.reserve + '%' : 'Dự kiến đủ pin đi thẳng, không cần sạc.'}</strong>}
+            {automatic.arrival === null && radius < 3 && battery.start > battery.reserve &&
+              <button className="radius-retry" onClick={() => { setRadius(3); resetView() }}>
+                Tìm lại trong 3 km
+              </button>}
+            <small>Tầm chạy {battery.range} km. Chưa tính độ dốc và đường vòng thực tế. Kiểm tra giắc, quyền vào và tình trạng trụ.</small>
+            {!!meals.length && <small>{meals.length} quán ven đường để tham khảo, chưa tính vào lộ trình sạc.</small>}
+            {!battery.model.startsWith('VinFast') && <small>Đã loại trạm VinFast cho xe này.</small>}
+          </div>}
+          {!automatic && <p>{manual && 'Tự chọn không tính lại pin. '}Khoảng cách theo đường thẳng tới tuyến. Kiểm tra lối vào và khả năng sạc.</p>}
           {network === 'vetc' && <p>Đối tác cấp mạng. Kiểm tra từng trụ trên VETC.</p>}
-          {stations && !chargers.length && <p>Chưa có trạm phù hợp. Thử đổi mạng hoặc mở rộng phạm vi.</p>}
-          {food && !meals.length && <p>Chưa có dữ liệu quán ăn trong phạm vi này.</p>}
-          {selected.some(s => !stops.includes(s)) && <p>Vẫn hiển thị điểm đã chọn ngoài bộ lọc.</p>}
-          {visible.map(stop => {
+          {!automatic && stations && !chargers.length && <p>Chưa có trạm phù hợp. Thử đổi mạng hoặc mở rộng phạm vi.</p>}
+          {!automatic && food && !meals.length && <p>Chưa có dữ liệu quán ăn trong phạm vi này.</p>}
+          {!automatic && selected.some(s => !stops.includes(s)) && <p>Vẫn hiển thị điểm đã chọn ngoài bộ lọc.</p>}
+          {visible.map((stop, index) => {
+            const charge = automatic?.charges.find(c => c.stop === stop)
             const { point, km, offset } = stop
             const station = 'owner' in point
             const power = station ? stationMaxPower(point) : null
             const added = selected.includes(stop)
-            return <article key={point.id} id={'trip-' + point.id} className={selection?.id === point.id ? 'focused' : ''}>
+            return <Fragment key={point.id}>
+              {automatic && index === chargers.length && <h2 className="food-title">Quán ăn dọc tuyến</h2>}
+              <article id={'trip-' + point.id} className={(selection?.id === point.id ? 'focused ' : '') + (charge ? 'charge-stop' : '')}>
               <button className="trip-stop" onClick={() => setSelection({ id: point.id, origin: 'list' })}>
                 <span className={station ? 'energy' : 'meal'}>{station ? <Zap size={17} /> : <Utensils size={16} />}</span>
                 <span><small>Km {Math.round(km)} · Cách tuyến {formatKm(offset)}</small>
                   <strong>{point.name}</strong>
+                  {charge && <b className="soc">Đến {charge.arrival}% → Sạc đến {battery.target}%</b>}
                   {station && <small>{point.brand}{power ? ' · ' + power + ' kW' : ''}{point.type === 'Chưa rõ' && ' · Hỏi trước khi vào'}</small>}
                   <small>{point.address || point.province}</small>
                 </span>
               </button>
-              <button className="trip-add" aria-label={(added ? 'Bỏ ' : 'Thêm ') + point.name}
+              {charge ? <>
+                <a className="charge-go" href={directionsUrl(point)} aria-label={'Chỉ đường tới ' + point.name} target="_blank" rel="noreferrer"><Navigation size={18} /></a>
+                {charge.meal ? <a className="meal-link" target="_blank" rel="noreferrer" href={directionsUrl(charge.meal.place)}>
+                  <Utensils size={15} /> {charge.meal.place.name} · cách trạm {formatKm(charge.meal.distance)} ↗
+                </a> : <a className="meal-link" target="_blank" rel="noreferrer" href={nearbyPlaceSearchUrl(point, 'Quán ăn')}>
+                  <Utensils size={15} /> Tìm quán quanh trạm trên Google Maps ↗
+                </a>}
+              </> : automatic ? <a className="charge-go" href={directionsUrl(point)} aria-label={'Chỉ đường tới ' + point.name} target="_blank" rel="noreferrer"><Navigation size={18} /></a> : <button className="trip-add" aria-label={(added ? 'Bỏ ' : 'Thêm ') + point.name}
                 aria-pressed={added} disabled={!added && selected.length >= 3}
                 onClick={() => setSelected(added ? selected.filter(s => s !== stop) : [...selected, stop].sort((a,b) => a.km - b.km))}>
                 {added ? <Check size={18} /> : <Plus size={18} />}
-              </button>
-            </article>
+              </button>}
+            </article></Fragment>
           })}
         </div>
         <footer>
-          <a className="trip-primary" target="_blank" rel="noreferrer" href={tripUrl(start,end,selected)}>
-            <Navigation size={17} /> Google Maps · {selected.length}/3 điểm dừng
-          </a>
+          {automatic && (automatic.arrival === null || itinerary.length > 3) ?
+            <strong>{automatic.arrival === null ? 'Chưa có lộ trình đủ pin' : 'Mở từng chặng bằng mũi tên ở mỗi trạm'}</strong> :
+            <a className="trip-primary" target="_blank" rel="noreferrer" href={tripUrl(start,end,itinerary)}>
+              <Navigation size={17} /> Google Maps · {itinerary.length}{automatic ? ' trạm sạc' : '/3 điểm dừng'}
+            </a>}
         </footer>
       </>}
     </section>

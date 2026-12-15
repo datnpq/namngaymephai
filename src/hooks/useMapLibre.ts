@@ -4,7 +4,7 @@ import type { GeoJSONSource, MapLayerMouseEvent, StyleSpecification } from 'mapl
 import type { AppMode, Place, Station, UserLocation } from '../types'
 import { toGeoJSON } from '../data/stations'
 import { placesToGeoJSON } from '../data/places'
-import { getBrandMeta, REGISTERED_BRAND_KEYS } from '../utils/brands'
+import { getBrandMeta, REGISTERED_BRANDS } from '../utils/brands'
 import { directionsUrl } from '../utils/directions'
 import { sharePlace, shareStation } from '../utils/share'
 import { stationStats } from '../utils/pillars'
@@ -320,13 +320,15 @@ async function setupLayers(
   anchorPoint?: AnchorPoint | null
 ) {
   await Promise.allSettled(
-    REGISTERED_BRAND_KEYS.map(async (key) => {
-      const image = await map.loadImage(`/icons/brands/${key}.png`)
-      if (disposed()) return
-      if (!map.hasImage(`brand-${key}`)) {
-        const width = 'width' in image.data ? image.data.width : 64
-        map.addImage(`brand-${key}`, image.data, { pixelRatio: Math.max(1, width / 32) })
-      }
+    REGISTERED_BRANDS.map(async ({ key, logo }) => {
+      const image = new Image()
+      image.src = logo
+      await image.decode()
+      if (disposed() || map.hasImage(`brand-${key}`)) return
+      const scale = 64 / Math.max(image.naturalWidth, image.naturalHeight)
+      image.width = Math.max(1, Math.round(image.naturalWidth * scale))
+      image.height = Math.max(1, Math.round(image.naturalHeight * scale))
+      map.addImage(`brand-${key}`, image, { pixelRatio: 2 })
     })
   )
   if (disposed() || map.getSource(SOURCE_ID)) return

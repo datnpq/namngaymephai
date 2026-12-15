@@ -1,3 +1,4 @@
+import { SpotArt } from './SpotArt'
 import { isVetcPartner } from '../utils/networks'
 import { SaveStation } from './SaveStation'
 import { Navigation, PlugZap } from 'lucide-react'
@@ -80,6 +81,7 @@ export function StationCard({
         <SaveStation name={station.name} saved={saved} onToggle={onToggleSaved} />
       </div>
 
+      <SpotArt spot={station} />
       <h3 className="station-card__name">{station.name}</h3>
 
       {(station.address || station.province) && (

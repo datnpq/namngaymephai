@@ -1,0 +1,120 @@
+/* Lựa chọn dùng chung trên bộ lọc và lịch trình */
+button.pick-open, .trip-panel button.pick-open, .station-filters button.pick-open {
+  display: flex; align-items: center; justify-content: flex-start; gap: 8px;
+  min-width: 0; flex: 1; min-height: 42px; padding: 8px 10px;
+  border: var(--outline, 1px solid var(--hairline)); border-radius: 12px;
+  background: white; color: var(--ink); font: inherit; font-size: .84rem;
+  font-weight: 650; text-align: left; line-height: 1.3; cursor: pointer;
+  box-shadow: 0 1px 0 var(--ink-secondary);
+}
+button.pick-open > svg { flex-shrink: 0 }
+button.pick-open > svg:last-child { margin-left: auto }
+.pick-open img { width: 24px; height: 24px; object-fit: contain }
+.pick-open span { overflow-wrap: anywhere }
+.station-filters__body button.pick-open { min-height: 46px; font-size: .94rem }
+.pick-dialog {
+  width: min(510px, 96vw); max-width: 100vw; max-height: 88dvh; margin: auto;
+  border: var(--outline, 1px solid var(--hairline)); border-radius: 24px; padding: 0;
+  background: var(--canvas); color: var(--ink); text-align: left; box-shadow: var(--shadow-pop);
+}
+.pick-dialog::backdrop { background: #16173480 }
+.pick-shell { display: flex; flex-direction: column; max-height: calc(88dvh - 6px); gap: 12px; padding: 14px 16px 0 }
+.pick-head, .pick-search { display: flex; align-items: center; gap: 10px }
+.pick-head h2 { font-size: 1.16rem; margin: 0 auto 0 0; letter-spacing: -.025em }
+.pick-dialog .pick-head button {
+  display: grid; place-items: center; width: 40px; height: 40px; min-width: 40px;
+  border: 0; background: white; border-radius: 50%; padding: 0; cursor:pointer; color: var(--ink);
+}
+.pick-dialog .pick-search {
+  padding: 0 12px; border-radius: 12px; background: white;
+  border: var(--outline, 1px solid var(--hairline)); color: var(--ink-secondary); margin: 0;
+}
+.pick-dialog .pick-search:focus-within { outline: 2px solid var(--accent) }
+.pick-dialog .pick-search input {
+  flex: 1; border: none; outline: none; min-width: 0; height: 44px; color: var(--ink);
+  font: inherit; font-size: 16px; background: transparent; padding: 0; margin: 0;
+}
+.pick-list {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; min-height: 0;
+  overflow-y: auto; overscroll-behavior: contain; padding: 2px 4px max(20px,env(safe-area-inset-bottom)) 1px;
+}
+.pick-dialog .pick-list button.pick-item {
+  position: relative; display: flex; align-items: center; justify-content: flex-start;
+  gap: 9px; padding: 11px 9px; min-height: 68px; text-align: left; color: var(--ink);
+  background: white; border: var(--outline, 1px solid var(--hairline)); border-radius: 15px;
+  font: inherit; font-size: .88rem; font-weight: 700; line-height: 1.3; cursor: pointer;
+  white-space: normal; overflow-wrap: anywhere;
+}
+.pick-dialog .pick-list button.pick-item:hover { border-color: var(--accent) }
+.pick-dialog .pick-list .pick-item[aria-pressed=true] { background: var(--mango,#cbf6ed); box-shadow: var(--offset,var(--shadow-sm)) }
+.pick-list .pick-item > svg { position:absolute; right: 2px; top: 2px; width: 14px }
+.pick-item small { display: block; margin: 4px 0 0; font-size: .74rem; font-weight: 500; color: var(--ink-secondary) }
+.pick-item .pick-icon {
+  display:grid; place-items:center; flex: 0 0 42px; height: 42px; border-radius: 10px;
+  background: white; color: var(--accent-strong);
+}
+.pick-item .pick-icon img { width: 40px; height: 40px; object-fit: contain; border-radius: 5px }
+.pick-item .pick-icon .double-mark img, .pick-open .double-mark img { height: 20px; display: block }
+.pick-open .double-mark img { height: 12px }
+.pick-icon .vetc-mark, .pick-open .vetc-mark { background: #047558 }
+.place-tags { display: flex; align-items: center; flex-wrap: wrap; gap: 6px }
+.place-tags button, .station-filters .place-tags button {
+  display: inline-flex; align-items: center; gap: 4px; min-width: 0;
+  padding: 6px 10px; color: var(--ink); background: white; font: inherit;
+  font-size: .77rem; font-weight: 600; line-height: 1.3; border-radius: 18px;
+  border: 1px solid var(--hairline); cursor: pointer;
+}
+.place-tags button:hover { border-color: var(--accent) }
+.place-tags button[aria-pressed=true], .station-filters .place-tags button[aria-pressed=true] {
+  color: white; background: var(--accent-strong); border-color: var(--accent-strong);
+}
+.station-filters .place-tags button { font-size: .86rem; min-height: 40px; border-radius: 14px }
+.spot-art {
+  width: 86px; height: 76px; float: left; margin: 2px 12px 8px 0; object-fit: cover;
+  border: var(--outline,1px solid var(--hairline)); border-radius: 14px; pointer-events: none;
+}
+.station-card__meta { clear: both; flex-wrap: wrap }
+.station-card__pillars, .station-card__name, .station-card__address, .station-card__owner { overflow-wrap: anywhere }
+.station-card__pillars > svg { flex-shrink: 0 }
+.station-card__code { overflow-wrap: anywhere; max-width: 100% }
+.trip .car-choice > span { display: flex; align-items:center; gap: 6px; margin-bottom: 6px; font-size: .84rem; font-weight: 700 }
+.trip-panel .car-choice .pick-open { width:100% }
+.trip-samples h2 { font-size: .95rem; margin: 20px 0 10px }
+.trip-samples > div { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px }
+.trip-panel .trip-samples button { background: #b6f1d3; min-height: 52px; box-shadow: var(--offset,var(--shadow-sm)); color: #1b1a3a }
+.trip-panel .trip-samples button:nth-child(2) { background: #ffe39b }
+.trip-panel .trip-samples button:nth-child(3) { background: #c3e7ff }
+.trip-panel .trip-samples button:nth-child(4) { background: #ffc6d8 }
+@media(max-width:900px) {
+  .pick-dialog { width: 100%; margin: auto auto 0; border-radius: 24px 24px 0 0 }
+  .pick-shell { padding-inline: 12px }
+  .pick-list { gap: 8px }
+  .pick-dialog .pick-list button.pick-item { font-size: .80rem; padding: 11px 7px; gap: 6px }
+  .pick-item .pick-icon { flex-basis: 32px; height: 32px }
+  .pick-item .pick-icon img { width: 32px; height: 32px }
+  .spot-art { width: 75px; height: 66px; margin-right: 9px }
+  .trip-panel .trip-tools button.pick-open { font-size: .78rem; padding: 6px; gap: 4px }
+  .m-app .m-sheet .station-card__address { white-space: normal; line-height: 1.35 }
+}
+@media(max-width:360px) {
+  .pick-list { grid-template-columns: minmax(0,1fr) }
+  .spot-art { width: 62px; height: 56px }
+}
+
+.map-legend__body { max-height: 50dvh; overflow-y: auto; max-width: min(440px, 40vw) }
+.brand-badge__logo, .map-legend__brand img { object-fit: contain }
+.m-app .m-sheet .station-card:has(.spot-art) .station-card__address {
+  white-space: normal; overflow-wrap: anywhere; text-overflow: clip;
+}
+.m-app .m-search .quick-filter.m-chip--active svg { color: white }
+.trip .battery-fields .pick-dialog .pick-search input { margin: 0; background: transparent; border: 0; font-weight: 500 }
+.trip .battery-fields .pick-dialog .pick-item small { margin-top: 3px }
+.trip-panel .trip-tools .pick-open { flex: 1; min-width: 0 }
+.trip-panel .trip-tools > select { min-height: 42px }
+.trip-panel .trip-samples button:disabled { opacity: .6 }
+
+.trip-panel .radius-retry { display: flex; margin: 8px 0; background: var(--mango, var(--accent-soft)) }
+@media(max-width: 370px) {
+  .trip-panel .trip-summary .trip-tools:has(.pick-open) { flex-wrap: wrap }
+  .trip-panel .trip-summary .trip-tools > select { padding-inline: 2px; font-size: .74rem }
+}

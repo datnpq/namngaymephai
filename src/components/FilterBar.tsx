@@ -1,3 +1,4 @@
+import { Networks, Vehicles } from './Picker'
 import { NetworkFilters } from './NetworkFilters'
 import {
   Heart,
@@ -172,28 +173,9 @@ export function FilterBar({
       )}
 
       <div className="filter-bar__row">
-        <Select
-          value={filter.brand}
-          onChange={(v) => onChange({ ...filter, brand: v })}
-          ariaLabel="Lọc theo hãng"
-        >
-          <option value="all">Tất cả mạng sạc</option>
-          {brands.map((brand) => (
-            <option key={brand} value={brand}>
-              {brand} ({(brandCounts[brand] ?? 0).toLocaleString('vi-VN')})
-            </option>
-          ))}
-        </Select>
-        <Select
-          value={filter.vehicle}
-          onChange={(v) => onChange({ ...filter, vehicle: v as StationFilter['vehicle'] })}
-          ariaLabel="Lọc theo loại xe"
-        >
-          <option value="all">Mọi loại xe</option>
-          <option value="car">Ô tô điện</option>
-          <option value="bike">Xe máy điện</option>
-          <option value="unknown">Chưa rõ loại xe</option>
-        </Select>
+        <Networks value={filter.brand} brands={brands} counts={brandCounts}
+          onChange={brand => onChange({ ...filter, brand })} />
+        <Vehicles value={filter.vehicle} onChange={vehicle => onChange({ ...filter, vehicle })} />
       </div>
 
       <div className="filter-bar__row">

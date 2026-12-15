@@ -1,3 +1,4 @@
+import { PlaceTags } from './PlaceTags'
 import { ChevronDown, Clock, LocateFixed, MapPin, RotateCcw, Search, X, Zap } from 'lucide-react'
 import type { ReactNode, RefObject } from 'react'
 import type { PlaceFilter } from '../types'
@@ -130,32 +131,7 @@ export function PlaceFilterBar({
         </div>
       )}
 
-      {tags.length > 0 && (
-        <div className="brand-pills" role="group" aria-label="Phong cách và loại quán">
-          <button
-            type="button"
-            className={`brand-pill ${filter.tag === 'all' ? 'brand-pill--active' : ''}`}
-            aria-pressed={filter.tag === 'all'}
-            onClick={() => onChange({ ...filter, tag: 'all' })}
-          >
-            Tất cả
-          </button>
-          {tags.map((tag) => {
-            const active = filter.tag === tag
-            return (
-              <button
-                key={tag}
-                type="button"
-                className={`brand-pill ${active ? 'brand-pill--active' : ''}`}
-                aria-pressed={active}
-                onClick={() => onChange({ ...filter, tag: active ? 'all' : tag })}
-              >
-                {tag}
-              </button>
-            )
-          })}
-        </div>
-      )}
+      <PlaceTags tags={tags} value={filter.tag} onChange={tag => onChange({ ...filter, tag })} />
 
       <div className="filter-bar__row">
         {countries.length > 1 && (

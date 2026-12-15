@@ -52,7 +52,7 @@ export default defineConfig({
         ]
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,svg,png,json}'],
+        globPatterns: ['**/*.{js,css,svg,png,jpg,ico,json}'],
         globIgnores: ['og-mephai.png', 'data/stations.json', 'data/cafes.json', 'data/food.json'],
         navigateFallback: null,
         cleanupOutdatedCaches: true,

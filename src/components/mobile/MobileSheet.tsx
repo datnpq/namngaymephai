@@ -5,12 +5,12 @@ import type { ReactNode } from 'react'
 export type SheetSnap = 'peek' | 'half' | 'full'
 
 const SNAP_ORDER: SheetSnap[] = ['peek', 'half', 'full']
-const PEEK_PX = 128
+const PEEK_PX = 78
 
 function snapHeights(fullHeight?: number): Record<SheetSnap, number> {
   const h = window.innerHeight
   const full = fullHeight && fullHeight > 0 ? fullHeight : Math.round(h * 0.92)
-  return { peek: PEEK_PX, half: Math.round(h * 0.5), full }
+  return { peek: PEEK_PX, half: Math.min(316, Math.round(h * 0.40)), full }
 }
 
 interface MobileSheetProps {

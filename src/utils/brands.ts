@@ -43,7 +43,7 @@ const BRAND_TABLE: Record<string, BrandMeta> = {
   chargeplus: {
     key: 'chargeplus',
     name: 'Charge+',
-    logo: '/icons/brands/chargeplus.png',
+    logo: '/icons/marks/chargeplus.jpg',
     color: '#059669',
     softBg: 'rgba(5, 150, 105, 0.1)',
     border: 'rgba(5, 150, 105, 0.24)'
@@ -51,7 +51,7 @@ const BRAND_TABLE: Record<string, BrandMeta> = {
   pvpower: {
     key: 'pvpower',
     name: 'PV Power',
-    logo: '/icons/brands/pvpower.png',
+    logo: '/icons/marks/pvpower.jpg',
     color: '#ea580c',
     softBg: 'rgba(234, 88, 12, 0.1)',
     border: 'rgba(234, 88, 12, 0.24)'
@@ -59,7 +59,7 @@ const BRAND_TABLE: Record<string, BrandMeta> = {
   fastplus: {
     key: 'fastplus',
     name: 'Fast+',
-    logo: '/icons/brands/fastplus.png',
+    logo: '/icons/marks/fastplus.png',
     color: '#7c3aed',
     softBg: 'rgba(124, 58, 237, 0.1)',
     border: 'rgba(124, 58, 237, 0.24)'
@@ -72,6 +72,41 @@ const BRAND_TABLE: Record<string, BrandMeta> = {
     softBg: 'rgba(71, 85, 105, 0.1)',
     border: 'rgba(71, 85, 105, 0.24)'
   }
+}
+
+const marks: Record<string, string> = {
+  "bestune": "bestune.png",
+  "bitcharge": "bitcharge.png",
+  "byd": "byd.png",
+  "dongfeng": "dongfeng.png",
+  "eboost": "eboost.svg",
+  "eskycharge": "eskycharge.png",
+  "evia": "evia.png",
+  "evpay": "evpay.png",
+  "evpower": "evpower.ico",
+  "fascha": "fascha.png",
+  "futaev": "futaev.png",
+  "geely": "geely.png",
+  "gwm": "gwm.png",
+  "hmcharging": "hmcharging.png",
+  "hyundai": "hyundai.png",
+  "jaecoo": "jaecoo.png",
+  "mitsubishi": "mitsubishi.png",
+  "omoda": "omoda.png",
+  "porsche": "porsche.png",
+  "rabbitevc": "rabbitevc.jpg",
+  "tmtegreen": "tmtegreen.png",
+  "vetc": "vetc.png",
+  "volvo": "volvo.png",
+  "wuling": "wuling.png"
+}
+
+for (const name of [
+  'Bit Charge', 'EBOOST', 'ESKY Charge', 'EVIA', 'EV Pay', 'EV Power',
+  'Fascha', 'FUTA EV', 'HM Charging', 'Rabbit EVC', 'TMT-EGREEN'
+]) {
+  const key = brandKey(name)
+  BRAND_TABLE[key] = { ...BRAND_TABLE.khac, key, name, logo: '/icons/marks/' + marks[key] }
 }
 
 export const REGISTERED_BRANDS: BrandMeta[] = Object.values(BRAND_TABLE)
@@ -93,7 +128,7 @@ export function getBrandMeta(brand: string): BrandMeta {
     BRAND_TABLE[key] ?? {
       key,
       name: brand,
-      logo: '/icons/brands/khac.png',
+      logo: marks[key] ? '/icons/marks/' + marks[key] : '/icons/brands/khac.png',
       color: '#475569',
       softBg: 'rgba(71, 85, 105, 0.1)',
       border: 'rgba(71, 85, 105, 0.22)'

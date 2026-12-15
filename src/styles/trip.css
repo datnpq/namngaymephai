@@ -130,3 +130,79 @@
   box-shadow: 0 1px 5px #19184366;
   font-weight: 800;
 }
+
+.m-app .m-search:has(.quick-filter) { padding: 0 5px 0 12px; gap: 4px; height: 50px }
+.m-search .quick-filter, .m-search .quick-location {
+  display: flex; justify-content: center; align-items: center; gap: 4px; flex-shrink: 0;
+  height: 38px; min-width: 38px; border: none; border-radius: 12px; font: inherit;
+  font-weight: 700; font-size: .82rem; color: var(--ink); background: transparent;
+}
+.m-search .quick-filter { background: var(--fill); padding: 0 10px }
+.m-search .quick-filter.m-chip--active, .m-search .quick-location[aria-pressed=true] { background: var(--accent-strong); color: white }
+.m-app:has(.quick-filter) .m-fab-stack { top: calc(124px + env(safe-area-inset-top)) }
+.m-app:has(.m-chip--anchor) .m-fab-stack { top: calc(174px + env(safe-area-inset-top)) }
+.m-app .m-sheet .station-card { box-shadow: 1px 2px 0 var(--hairline); padding: 10px 12px }
+.m-app .m-sheet .station-card__name { font-size: .96rem; line-height: 1.3 }
+.m-app .m-sheet .station-card__address { white-space: nowrap; text-overflow: ellipsis; display: block; overflow: hidden }
+.m-app .m-sheet .station-card__meta { flex-wrap: wrap }
+.m-app .m-sheet .station-card__brand-row { min-height: 28px }
+.m-app .m-sheet .station-card__owner { font-size: .76rem }
+.m-app .m-sheet__grip { padding-bottom: 6px }
+.battery-fields {
+  margin: 16px 0 0; background: white; border: var(--outline, 1px solid var(--hairline));
+  border-radius: 16px; padding: 14px; display: grid; gap: 10px;
+}
+.battery-fields label, .battery-fields strong, .battery-fields summary { font-weight: 700; font-size: .82rem }
+.battery-fields summary { cursor: pointer; color: var(--accent-strong); padding-block: 4px }
+.battery-fields label span { display: flex; gap: 6px; align-items: center }
+.trip .battery-fields :is(input,select) {
+  display: block; width: 100%; min-width: 0; background: var(--canvas); color: var(--ink);
+  border: 1px solid var(--hairline); font: inherit; font-size: 1rem; border-radius: 10px;
+  padding: 10px 8px; margin-top: 6px;
+}
+.battery-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
+.battery-fields small { margin: 0; font-size: .76rem }
+.battery-fields a { color: var(--accent-strong) }
+.battery-fields strong, .soc { color: #086044; background: #d7fae9; border-radius: 8px; padding: 6px 8px }
+.ev-dialog { margin: auto; padding: 12px; width: min(92vw,400px); background: var(--canvas); border: var(--outline,0); border-radius: 18px; color: var(--ink) }
+.ev-dialog::backdrop { background: #10112c73 }
+.ev-dialog .battery-fields { margin: 0 0 10px }
+.ev-tools { margin: 4px 0 8px }
+.trip-panel .ev-tools button { font-size: .78rem; padding: 8px; min-height: 38px }
+.trip-panel .ev-tools button:first-child { background: var(--mango,var(--accent-soft)); flex: 1 }
+.energy-summary { margin: 10px 0; padding: 10px; border-radius: 12px; background: white; font-size: .86rem }
+.energy-summary small { display: block; margin: 4px 0 0; font-size: .76rem }
+.trip-stops article.charge-stop { display: grid; grid-template-columns: 1fr auto; padding: 0 10px 10px 0 }
+.soc { display: inline-block; margin: 2px 0 5px; font-size: .8rem }
+.meal-link { display: block; grid-column: 1/-1; background: #fff3c9; padding: 10px;
+  font-size: .81rem; margin: 0 0 0 10px; border-radius: 10px; font-weight: 650; color: var(--ink); text-decoration: none }
+.meal-link svg { vertical-align: middle }
+.charge-go { display: grid; place-items: center; width: 40px; height: 40px; color: white; border-radius: 50%; background: var(--accent-strong) }
+.trip footer > strong { display: block; padding-top: 10px; font-size: .83rem; text-align: center }
+@media (max-width:900px) {
+  .trip.planned { grid-template-rows: clamp(154px,25dvh,280px) 1fr }
+  .trip-panel .trip-summary { padding-bottom: 6px }
+  .trip .trip-stops { min-height: 195px }
+  .trip .trip-summary select { font-size: .8rem }
+  .trip .trip-panel fieldset { padding: 0 14px 26px }
+  .trip .trip-panel h1 { margin-top: 0 }
+  .trip .trip-panel .endpoint label { margin-top: 10px }
+  .trip .trip-panel .endpoint input { padding: 11px }
+}
+
+@media (max-width: 425px) { .quick-location span { display:none } }
+.m-app .quick-location span { white-space: nowrap }
+.m-app:has(.quick-filter) .maplibregl-ctrl-top-right { margin-top: calc(164px + env(safe-area-inset-top)) }
+.m-app:has(.m-chip--anchor) .maplibregl-ctrl-top-right { margin-top: calc(216px + env(safe-area-inset-top)) }
+.trip-stops .charge-stop .trip-stop { min-width: 0; overflow-wrap: anywhere }
+.trip-panel .ev-tools button:last-child { white-space: nowrap }
+
+.trip-stops .charge-go { flex-shrink: 0 }
+.trip-stops article:not(.charge-stop) .charge-go { background: #fff3c9; color: var(--ink) }
+.m-app .m-sheet .station-card__meta { row-gap: 6px }
+@media (max-width: 360px) {
+  .m-app .m-sheet .station-card__code { display: none }
+  .m-app .m-sheet .station-card__directions { padding-inline: 6px; font-size: .72rem }
+  .m-app .m-sheet .station-card__meta .badge { padding-inline: 4px }
+}
+.trip-stops .food-title { font-size: 1rem; margin: 18px 0 10px }
