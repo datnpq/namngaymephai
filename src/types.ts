@@ -133,6 +133,8 @@ export interface StationFilter {
   onlySaved: boolean
   onlyWithPower: boolean
   sort: SortMode
+  /** Tất cả / chỉ VinFast / chỉ các mạng khác */
+  network: 'all' | 'vinfast' | 'others'
 }
 
 export interface UserLocation {

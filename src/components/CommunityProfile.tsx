@@ -1,16 +1,19 @@
 import { useEffect, useState, type CSSProperties, type FormEvent } from 'react'
-import { Award, Crown, LogOut, Pencil, Trophy, X } from 'lucide-react'
+import { Award, Car, Crown, LogOut, Pencil, Trophy, X } from 'lucide-react'
 import type { AuthUser } from '../firebase'
 import { LEVELS, POINTS, formatCommunityFact } from '../community/rules'
 import { useCountUp } from '../hooks/useCountUp'
-import { fetchLeaderboard, updateNickname, type Leader, type MyReport, type Profile } from '../community/api'
+import { fetchLeaderboard, type Leader, type MyReport, type Profile, type ProfilePatch, type VehicleStats } from '../community/api'
+import type { VehicleOption } from '../community/vehicles'
 
 interface CommunityProfileProps {
   user: AuthUser
   profile: Profile | null
   reports: MyReport[]
   stationName: (id: string) => string | null
-  onNicknameChange: (nickname: string) => void
+  vehicle: VehicleOption | null
+  onSaveProfile: (patch: ProfilePatch) => Promise<Profile>
+  onPickVehicle: () => void
   onOpenStation: (id: string) => void
   onSignOut: () => void
   onClose: () => void
@@ -18,9 +21,10 @@ interface CommunityProfileProps {
 
 // Hồ sơ thành viên Nằm Ngay Mé Phải Community: cấp bậc, huy hiệu, đóng góp và bảng xếp hạng.
 export function CommunityProfile(props: CommunityProfileProps) {
-  const { user, profile, reports, stationName, onNicknameChange, onOpenStation, onSignOut, onClose } = props
+  const { user, profile, reports, stationName, vehicle, onSaveProfile, onPickVehicle, onOpenStation, onSignOut, onClose } = props
   const [tab, setTab] = useState<'me' | 'top'>('me')
   const [leaders, setLeaders] = useState<Leader[] | null>(null)
+  const [vehicleStats, setVehicleStats] = useState<VehicleStats | null>(null)
   const [leaderError, setLeaderError] = useState<string | null>(null)
   const [editing, setEditing] = useState(false)
   const [nickname, setNickname] = useState(profile?.nickname ?? '')
@@ -28,7 +32,10 @@ export function CommunityProfile(props: CommunityProfileProps) {
 
   useEffect(() => {
     if (tab !== 'top' || leaders) return
-    fetchLeaderboard().then(setLeaders, (err: Error) => setLeaderError(err.message))
+    fetchLeaderboard().then((res) => {
+      setLeaders(res.leaders)
+      setVehicleStats(res.vehicles)
+    }, (err: Error) => setLeaderError(err.message))
   }, [tab, leaders])
 
   useEffect(() => {
@@ -41,8 +48,7 @@ export function CommunityProfile(props: CommunityProfileProps) {
     event.preventDefault()
     setNickError(null)
     try {
-      const res = await updateNickname(nickname)
-      onNicknameChange(res.nickname)
+      await onSaveProfile({ nickname })
       setEditing(false)
       setLeaders(null)
     } catch (err) {
@@ -123,6 +129,20 @@ export function CommunityProfile(props: CommunityProfileProps) {
 
         {tab === 'me' ? (
           <div className="cm-body">
+            <h3>Xe của tôi</h3>
+            <button type="button" className="cm-vehicle" onClick={onPickVehicle}>
+              <Car size={18} aria-hidden="true" />
+              <span>
+                <strong>{vehicle?.label ?? 'Chưa khai báo xe'}</strong>
+                <small>
+                  {vehicle
+                    ? profile?.vehiclePublic ? 'Đang hiện trên bảng xếp hạng' : 'Chỉ mình bạn thấy'
+                    : 'Khai báo để app ưu tiên trạm hợp xe, nhận huy hiệu Chính chủ'}
+                </small>
+              </span>
+              <em>{vehicle ? 'Đổi' : 'Chọn xe'}</em>
+            </button>
+
             <h3>Huy hiệu</h3>
             <ul className="cm-badges">
               {(profile?.badges ?? []).map((b, i) => (
@@ -169,21 +189,38 @@ export function CommunityProfile(props: CommunityProfileProps) {
               <p className="cm-empty">{leaderError}</p>
             ) : !leaders ? (
               <p className="cm-empty">Đang tải…</p>
-            ) : leaders.length === 0 ? (
+            ) : leaders.length === 0 && !vehicleStats ? (
               <p className="cm-empty">Bảng xếp hạng còn trống. Người góp đầu tiên sẽ đứng số 1!</p>
             ) : (
+              <>
+              {vehicleStats && (
+                <div className="cm-fleet">
+                  <h3>Cộng đồng đang chạy</h3>
+                  <p>{vehicleStats.nonVinFast}% thành viên đi xe ngoài VinFast</p>
+                  <ul>
+                    {vehicleStats.brands.map((b) => (
+                      <li key={b.brand}>
+                        <span>{b.brand}</span>
+                        <i style={{ width: `${b.share}%` }} />
+                        <b>{b.share}%</b>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
               <ol className="cm-leaders">
                 {leaders.map((l) => (
                   <li key={l.rank} style={{ '--i': l.rank - 1 } as CSSProperties} className={l.rank <= 3 ? `is-top is-top-${l.rank}` : ''}>
                     <span className="cm-rank">{l.rank <= 3 ? ['🥇', '🥈', '🥉'][l.rank - 1] : l.rank}</span>
                     <span className="cm-leader-name">
                       {l.nickname}
-                      <small>{l.level} · {l.reportCount} trạm</small>
+                      <small>{l.level} · {l.reportCount} trạm{l.vehicle ? ` · ${l.vehicle}` : ''}</small>
                     </span>
                     <strong>{l.points}</strong>
                   </li>
                 ))}
               </ol>
+              </>
             )}
           </div>
         )}

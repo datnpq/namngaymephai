@@ -1,7 +1,9 @@
 import { json, route } from '../../server/lib.ts'
-import { leaderboard } from '../../server/community.ts'
+import { leaderboard, vehicleStats } from '../../server/community.ts'
 
-// Bảng xếp hạng công khai: chỉ tên hiển thị, điểm và cấp bậc.
+// Bảng xếp hạng công khai: tên hiển thị, điểm, cấp bậc, xe (nếu người đó cho hiện)
+// và thống kê ẩn danh hãng xe của cả cộng đồng.
 export const onRequestGet = route(async ({ env }) => {
-  return json({ leaders: await leaderboard(env) }, 200, { 'cache-control': 'public, max-age=60' })
+  const [leaders, vehicles] = await Promise.all([leaderboard(env), vehicleStats(env)])
+  return json({ leaders, vehicles }, 200, { 'cache-control': 'public, max-age=60' })
 })

@@ -10,6 +10,9 @@ export interface Profile {
   progress: number
   reportCount: number
   confirmedCount: number
+  vehicle: string | null
+  vehiclePublic: boolean
+  vehicleBonus: boolean
   badges: Badge[]
 }
 
@@ -28,6 +31,13 @@ export interface Leader {
   points: number
   reportCount: number
   level: string
+  vehicle: string | null
+}
+
+export interface VehicleStats {
+  total: number
+  nonVinFast: number
+  brands: { brand: string; share: number }[]
 }
 
 export interface ReportResult {
@@ -63,14 +73,20 @@ export function fetchMe() {
   return request<{ profile: Profile; reports: MyReport[] }>('/api/me', {}, true)
 }
 
-export function updateNickname(nickname: string) {
-  return request<{ nickname: string }>('/api/me', { method: 'PATCH', body: JSON.stringify({ nickname }) }, true)
+export interface ProfilePatch {
+  nickname?: string
+  vehicle?: string | null
+  vehiclePublic?: boolean
+}
+
+export function updateProfile(patch: ProfilePatch) {
+  return request<{ profile: Profile; pointsEarned: number }>('/api/me', { method: 'PATCH', body: JSON.stringify(patch) }, true)
 }
 
 export function sendReport(report: { stationId: string; pillars: number; maxKw: number; current: Current }) {
   return request<ReportResult>('/api/reports', { method: 'POST', body: JSON.stringify(report) }, true)
 }
 
-export async function fetchLeaderboard(): Promise<Leader[]> {
-  return (await request<{ leaders: Leader[] }>('/api/leaderboard')).leaders
+export function fetchLeaderboard() {
+  return request<{ leaders: Leader[]; vehicles: VehicleStats | null }>('/api/leaderboard')
 }

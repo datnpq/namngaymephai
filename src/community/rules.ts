@@ -12,7 +12,8 @@ export interface PillarReport {
 
 export const POINTS = {
   report: 5, // gửi báo cáo số trụ & kW
-  confirmed: 10 // thêm khi một người khác báo trùng khớp (cả hai cùng được)
+  confirmed: 10, // thêm khi một người khác báo trùng khớp (cả hai cùng được)
+  vehicle: 10 // một lần, khi khai báo xe của mình
 } as const
 
 export const DAILY_REPORT_LIMIT = 20
@@ -42,6 +43,7 @@ export interface ContributorStats {
   reportCount: number
   confirmedCount: number
   firstCount: number
+  hasVehicle?: boolean
 }
 
 export interface Badge {
@@ -53,6 +55,12 @@ export interface Badge {
 
 export function badgesFor(stats: ContributorStats): Badge[] {
   return [
+    {
+      id: 'chinh-chu',
+      name: 'Chính chủ',
+      description: 'Khai báo xe điện của mình',
+      earned: Boolean(stats.hasVehicle)
+    },
     {
       id: 'tho-san-tru',
       name: 'Thợ săn trụ',

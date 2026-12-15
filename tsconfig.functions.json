@@ -13,5 +13,5 @@
     "noUnusedParameters": true,
     "skipLibCheck": true
   },
-  "include": ["functions", "server", "src/community/rules.ts"]
+  "include": ["functions", "server", "src/community/rules.ts", "src/community/vehicles.ts"]
 }

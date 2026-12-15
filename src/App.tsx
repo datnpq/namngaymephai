@@ -30,6 +30,11 @@ import { AccountButton } from './components/AccountButton'
 import { CommunityProfile } from './components/CommunityProfile'
 import { CommunityReport } from './components/CommunityReport'
 import { useCommunity } from './hooks/useCommunity'
+import { readStoredVehicle, useVehicle } from './hooks/useVehicle'
+import { NetworkScope } from './components/NetworkScope'
+import { VehiclePicker } from './components/VehiclePicker'
+import { VehicleNudge } from './components/VehicleNudge'
+import { defaultScope, inScope, isVinFastNetwork, vehicleById } from './community/vehicles'
 import { track } from './analytics'
 import { usePwaInstall } from './hooks/usePwaInstall'
 import type { Selection } from './hooks/useMapLibre'
@@ -63,7 +68,8 @@ const DEFAULT_STATION_FILTER: StationFilter = {
   charge: 'all',
   onlySaved: false,
   onlyWithPower: false,
-  sort: 'auto'
+  sort: 'auto',
+  network: 'all'
 }
 
 const DEFAULT_PLACE_FILTER: PlaceFilter = {
@@ -123,7 +129,10 @@ export default function App() {
   const [food, setFood] = useState<Place[] | null>(null)
   const [showCafesOverlay, setShowCafesOverlay] = useState(false)
   const [loadError, setLoadError] = useState<string | null>(null)
-  const [stationFilter, setStationFilter] = useState<StationFilter>(DEFAULT_STATION_FILTER)
+  const [stationFilter, setStationFilter] = useState<StationFilter>(() => ({
+    ...DEFAULT_STATION_FILTER,
+    network: defaultScope(readStoredVehicle())
+  }))
   const [placeFilter, setPlaceFilter] = useState<PlaceFilter>(DEFAULT_PLACE_FILTER)
   const [selection, setSelection] = useState<Selection | null>(null)
   const [nearMe, setNearMe] = useState(false)
@@ -161,6 +170,30 @@ export default function App() {
   )
   const [profileOpen, setProfileOpen] = useState(false)
   const community = useCommunity(auth.user, mode === 'stations')
+  const { vehicle, setVehicle } = useVehicle()
+  const [vehiclePickerOpen, setVehiclePickerOpen] = useState(false)
+  const userDefaultFilter = useMemo<StationFilter>(
+    () => ({ ...DEFAULT_STATION_FILTER, network: defaultScope(vehicle) }),
+    [vehicle]
+  )
+
+  // Đồng bộ xe giữa máy và hồ sơ Community: hồ sơ có xe thì lấy theo hồ sơ,
+  // hồ sơ chưa có mà máy đã chọn thì gửi lên (và nhận thưởng khai báo).
+  const vehicleSyncedFor = useRef<string | null>(null)
+  useEffect(() => {
+    const profile = community.profile
+    if (!auth.user || !profile || vehicleSyncedFor.current === auth.user.uid) return
+    vehicleSyncedFor.current = auth.user.uid
+    if (profile.vehicle && profile.vehicle !== vehicle?.id) setVehicle(profile.vehicle, 'sync')
+    else if (!profile.vehicle && vehicle) void community.saveProfile({ vehicle: vehicle.id }).catch(() => {})
+  }, [auth.user, community, vehicle, setVehicle])
+
+  function saveVehicle(id: string | null, vehiclePublic: boolean) {
+    setVehicle(id)
+    setVehiclePickerOpen(false)
+    setStationFilter((f) => ({ ...f, network: defaultScope(vehicleById(id)) }))
+    if (auth.user) void community.saveProfile({ vehicle: id, vehiclePublic: id ? vehiclePublic : false }).catch(() => {})
+  }
   const accountNotice = auth.error ?? (syncError ? 'Chưa đồng bộ được trạm đã lưu, vẫn giữ trên máy này' : null)
 
   // GA4: màn hình theo chế độ, và nội dung được mở.
@@ -256,8 +289,11 @@ export default function App() {
     const params = new URLSearchParams(window.location.search)
     const requested = params.get('station')
     const stationId = requested && (data?.aliases?.[requested] ?? requested)
-    if (mode === 'stations' && stationId && stations.some((s) => s.id === stationId)) {
-      setSelection({ id: stationId, origin: 'list' })
+    const linked = mode === 'stations' && stationId ? stations.find((s) => s.id === stationId) : undefined
+    if (linked) {
+      // Link chia sẻ trỏ tới trạm đang bị ẩn theo xe của tôi: mở rộng ra "Tất cả" để vẫn thấy.
+      setStationFilter((f) => (inScope(linked.brand, f.network) ? f : { ...f, network: 'all' }))
+      setSelection({ id: linked.id, origin: 'list' })
     }
     if (params.get('nearme') === '1') {
       setNearMe(true)
@@ -398,6 +434,7 @@ export default function App() {
       if (stationFilter.venueBrand !== 'all' && stationFilter.venueBrand !== s.venueBrand) return false
       if (stationFilter.vetcPartner && !isVetcPartner(s.brand)) return false
       if (stationFilter.brand !== 'all' && s.brand !== stationFilter.brand) return false
+      if (!inScope(s.brand, stationFilter.network)) return false
       if (stationFilter.province !== 'all' && s.province !== stationFilter.province) return false
       if (stationFilter.type !== 'all' && s.type !== stationFilter.type) return false
       if (
@@ -412,6 +449,12 @@ export default function App() {
       return true
     })
   }, [stations, stationFilter, stationSearchIndex, saved])
+
+  const scopeCounts = useMemo(() => {
+    let vinfast = 0
+    for (const s of stations ?? []) if (isVinFastNetwork(s.brand)) vinfast++
+    return { vinfast, others: (stations?.length ?? 0) - vinfast }
+  }, [stations])
 
   const referenceOrigin = anchorPoint ?? geo.location
   const nearMeEffective = nearMe || !!anchorPoint
@@ -626,7 +669,10 @@ export default function App() {
 
   const handleOpenStation = (stationId: string) => {
     setMode('stations')
-    setStationFilter(DEFAULT_STATION_FILTER)
+    const target = stations?.find((s) => s.id === stationId)
+    setStationFilter(target && !inScope(target.brand, userDefaultFilter.network)
+      ? { ...userDefaultFilter, network: 'all' }
+      : userDefaultFilter)
     setSelection({ id: stationId, origin: 'list' })
     if (isMobile) setSheetSnap('half')
   }
@@ -643,7 +689,7 @@ export default function App() {
   }
 
   const handleReset = () => {
-    if (mode === 'stations') setStationFilter(DEFAULT_STATION_FILTER)
+    if (mode === 'stations') setStationFilter(userDefaultFilter)
     else setPlaceFilter(DEFAULT_PLACE_FILTER)
     setAnchorPoint(null)
     setRoutePreview(null)
@@ -733,6 +779,7 @@ export default function App() {
 
   if (planning) return (
     <TripPlanner tumlum={tumlum} stations={stations} food={food} location={geo.location}
+      preferredModel={vehicle?.tripModel}
       onClose={() => setPlanning(false)} />
   )
 
@@ -930,6 +977,19 @@ export default function App() {
             />
           ) : null}
           <div className="m-sheet__results" hidden={!!(selectedStation || selectedPlace)}>
+              {mode === 'stations' && (
+                <>
+                  <NetworkScope
+                    value={stationFilter.network}
+                    vinfastCount={scopeCounts.vinfast}
+                    othersCount={scopeCounts.others}
+                    vehicle={vehicle}
+                    onChange={(network) => setStationFilter((f) => ({ ...f, network }))}
+                    onPickVehicle={() => setVehiclePickerOpen(true)}
+                  />
+                  {!vehicle && <VehicleNudge othersCount={scopeCounts.others} onPick={() => setVehiclePickerOpen(true)} />}
+                </>
+              )}
               {mode === 'stations' ? (
                 <StationList
                   saved={saved}
@@ -960,7 +1020,9 @@ export default function App() {
             profile={community.profile}
             reports={community.reports}
             stationName={(id) => stations?.find((s) => s.id === id)?.name ?? null}
-            onNicknameChange={(nickname) => community.setProfile((p) => (p ? { ...p, nickname } : p))}
+            vehicle={vehicle}
+            onSaveProfile={community.saveProfile}
+            onPickVehicle={() => setVehiclePickerOpen(true)}
             onOpenStation={(id) => {
               setProfileOpen(false)
               handleOpenStation(id)
@@ -970,6 +1032,19 @@ export default function App() {
               void auth.signOut()
             }}
             onClose={() => setProfileOpen(false)}
+          />
+        )}
+        {vehiclePickerOpen && (
+          <VehiclePicker
+            value={vehicle}
+            signedIn={Boolean(auth.user)}
+            loginEnabled={auth.enabled}
+            vehiclePublic={community.profile?.vehiclePublic ?? false}
+            bonusClaimed={community.profile?.vehicleBonus ?? false}
+            othersCount={scopeCounts.others}
+            onSave={saveVehicle}
+            onSignIn={auth.signIn}
+            onClose={() => setVehiclePickerOpen(false)}
           />
         )}
         {community.toast && (
@@ -1122,6 +1197,19 @@ export default function App() {
 
         <div className="panel__body">
           <div className="panel__results" inert={showingDetail}>
+          {mode === 'stations' && (
+            <>
+              <NetworkScope
+                value={stationFilter.network}
+                vinfastCount={scopeCounts.vinfast}
+                othersCount={scopeCounts.others}
+                vehicle={vehicle}
+                onChange={(network) => setStationFilter((f) => ({ ...f, network }))}
+                onPickVehicle={() => setVehiclePickerOpen(true)}
+              />
+              {!vehicle && <VehicleNudge othersCount={scopeCounts.others} onPick={() => setVehiclePickerOpen(true)} />}
+            </>
+          )}
           {mode === 'stations' ? (
             <StationList
               saved={saved}
@@ -1279,7 +1367,9 @@ export default function App() {
           profile={community.profile}
           reports={community.reports}
           stationName={(id) => stations?.find((s) => s.id === id)?.name ?? null}
-          onNicknameChange={(nickname) => community.setProfile((p) => (p ? { ...p, nickname } : p))}
+          vehicle={vehicle}
+          onSaveProfile={community.saveProfile}
+          onPickVehicle={() => setVehiclePickerOpen(true)}
           onOpenStation={(id) => {
             setProfileOpen(false)
             handleOpenStation(id)
@@ -1289,6 +1379,19 @@ export default function App() {
             void auth.signOut()
           }}
           onClose={() => setProfileOpen(false)}
+        />
+      )}
+      {vehiclePickerOpen && (
+        <VehiclePicker
+          value={vehicle}
+          signedIn={Boolean(auth.user)}
+          loginEnabled={auth.enabled}
+          vehiclePublic={community.profile?.vehiclePublic ?? false}
+          bonusClaimed={community.profile?.vehicleBonus ?? false}
+          othersCount={scopeCounts.others}
+          onSave={saveVehicle}
+          onSignIn={auth.signIn}
+          onClose={() => setVehiclePickerOpen(false)}
         />
       )}
       {community.toast && (

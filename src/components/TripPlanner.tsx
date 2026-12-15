@@ -2,7 +2,7 @@ import { Networks } from './Picker'
 import { track } from '../analytics'
 import { MountainSnow, Sailboat, Waves, Palmtree } from 'lucide-react'
 import { BatteryFields } from './BatteryFields'
-import { planBattery, validBattery, type Battery } from '../utils/battery'
+import { cars, planBattery, validBattery, type Battery } from '../utils/battery'
 import { directionsUrl, nearbyPlaceSearchUrl } from '../utils/directions'
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowLeft, ArrowUpDown, Check, LocateFixed, Navigation, Plus, Route, Utensils, Zap } from 'lucide-react'
@@ -68,11 +68,16 @@ interface Props {
   food: Place[] | null
   location: UserLocation | null
   tumlum: boolean
+  /** Dòng xe của tôi (nếu có trong bảng xe) để điền sẵn */
+  preferredModel?: string
   onClose: () => void
 }
 
-export function TripPlanner({ stations, food, location, tumlum, onClose }: Props) {
-  const [battery, setBattery] = useState<Battery>({ model: '', range: 0, start: 80, reserve: 15, target: 80 })
+export function TripPlanner({ stations, food, location, tumlum, preferredModel, onClose }: Props) {
+  const [battery, setBattery] = useState<Battery>(() => {
+    const preset = cars.find(([name]) => name === preferredModel)
+    return { model: preset ? preset[0] : '', range: preset ? Math.floor(preset[1] * 0.7) : 0, start: 80, reserve: 15, target: 80 }
+  })
   const [draft, setDraft] = useState(battery)
   const settings = useRef<HTMLDialogElement>(null)
   const [manual, setManual] = useState(false)

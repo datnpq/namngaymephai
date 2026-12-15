@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import type { CommunityFact } from '../types'
 import type { AuthUser } from '../firebase'
 import type { Current } from '../community/rules'
-import { fetchFacts, fetchMe, sendReport, type MyReport, type Profile } from '../community/api'
+import { fetchFacts, fetchMe, sendReport, updateProfile, type MyReport, type Profile, type ProfilePatch } from '../community/api'
 import { track } from '../analytics'
 
 export interface CommunityToast {
@@ -69,5 +69,14 @@ export function useCommunity(user: AuthUser | null, active: boolean) {
     return result
   }
 
-  return { facts, profile, reports, toast, report, refreshProfile, setProfile }
+  async function saveProfile(patch: ProfilePatch) {
+    const res = await updateProfile(patch)
+    setProfile(res.profile)
+    if (res.pointsEarned > 0) {
+      setToast({ id: Date.now(), text: `+${res.pointsEarned} điểm · Huy hiệu Chính chủ` })
+    }
+    return res.profile
+  }
+
+  return { facts, profile, reports, toast, report, refreshProfile, setProfile, saveProfile }
 }

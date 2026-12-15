@@ -11,6 +11,7 @@ import {
   type Current,
   type PillarReport
 } from '../src/community/rules.ts'
+import { vehicleById, vehicleShares } from '../src/community/vehicles.ts'
 
 interface UserRow {
   uid: string
@@ -21,6 +22,9 @@ interface UserRow {
   first_count: number
   day_key: string
   day_count: number
+  vehicle: string | null
+  vehicle_public: number
+  vehicle_bonus: number
 }
 
 interface ReportRow {
@@ -57,10 +61,14 @@ export function publicProfile(row: UserRow) {
     progress,
     reportCount: row.report_count,
     confirmedCount: row.confirmed_count,
+    vehicle: vehicleById(row.vehicle)?.id ?? null,
+    vehiclePublic: Boolean(row.vehicle_public),
+    vehicleBonus: Boolean(row.vehicle_bonus),
     badges: badgesFor({
       reportCount: row.report_count,
       confirmedCount: row.confirmed_count,
-      firstCount: row.first_count
+      firstCount: row.first_count,
+      hasVehicle: Boolean(vehicleById(row.vehicle))
     })
   }
 }
@@ -201,13 +209,57 @@ export async function allFacts(env: Env) {
 
 export async function leaderboard(env: Env) {
   const { results } = await env.DB.prepare(
-    'SELECT nickname, points, report_count FROM users WHERE points > 0 ORDER BY points DESC, report_count DESC LIMIT 20'
-  ).all<{ nickname: string; points: number; report_count: number }>()
+    'SELECT nickname, points, report_count, vehicle, vehicle_public FROM users WHERE points > 0 ORDER BY points DESC, report_count DESC LIMIT 20'
+  ).all<{ nickname: string; points: number; report_count: number; vehicle: string | null; vehicle_public: number }>()
   return results.map((r, i) => ({
     rank: i + 1,
     nickname: r.nickname,
     points: r.points,
     reportCount: r.report_count,
-    level: levelFor(r.points).level.name
+    level: levelFor(r.points).level.name,
+    // Chỉ hiện xe khi chính người đó bật "hiện xe trên bảng xếp hạng".
+    vehicle: r.vehicle_public ? vehicleById(r.vehicle)?.label ?? null : null
   }))
+}
+
+/** Thống kê ẩn danh: hãng xe thành viên đang chạy. */
+export async function vehicleStats(env: Env) {
+  const { results } = await env.DB.prepare(
+    'SELECT vehicle, COUNT(*) AS n FROM users WHERE vehicle IS NOT NULL GROUP BY vehicle'
+  ).all<{ vehicle: string; n: number }>()
+  return vehicleShares(Object.fromEntries(results.map((r) => [r.vehicle, r.n])))
+}
+
+export interface ProfilePatch {
+  nickname?: string
+  vehicle?: string | null
+  vehiclePublic?: boolean
+}
+
+/** Cập nhật hồ sơ; khai báo xe lần đầu được thưởng một lần. Trả về số điểm vừa nhận. */
+export async function updateProfile(env: Env, user: VerifiedUser, patch: ProfilePatch): Promise<number> {
+  const me = await ensureUser(env, user)
+  const sets: string[] = []
+  const values: (string | number | null)[] = []
+  let bonus = 0
+  if (patch.nickname !== undefined) {
+    sets.push('nickname = ?')
+    values.push(patch.nickname)
+  }
+  if (patch.vehicle !== undefined) {
+    sets.push('vehicle = ?')
+    values.push(patch.vehicle)
+    if (patch.vehicle && !me.vehicle_bonus) {
+      bonus = POINTS.vehicle
+      sets.push('vehicle_bonus = 1', 'points = points + ?')
+      values.push(bonus)
+    }
+  }
+  if (patch.vehiclePublic !== undefined) {
+    sets.push('vehicle_public = ?')
+    values.push(patch.vehiclePublic ? 1 : 0)
+  }
+  if (!sets.length) return 0
+  await env.DB.prepare(`UPDATE users SET ${sets.join(', ')} WHERE uid = ?`).bind(...values, user.uid).run()
+  return bonus
 }
