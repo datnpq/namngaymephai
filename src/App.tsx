@@ -2,6 +2,7 @@ import { isVetcPartner } from './utils/networks'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { TripPlanner } from './components/TripPlanner'
 import './styles/trip.css'
+import './styles/mobile.css'
 import { ChevronUp, ChevronDown, Route, Coffee, Download, Palette, RotateCcw, Utensils, WifiOff, Zap } from 'lucide-react'
 import type {
   AppMode,
@@ -122,6 +123,7 @@ export default function App() {
   const [routePreview, setRoutePreview] = useState<RoutePreview | null>(null)
   const [routeLoading, setRouteLoading] = useState(false)
   const [routeError, setRouteError] = useState<string | null>(null)
+  const returnSnap = useRef<SheetSnap>('half')
   const [sheetSnap, setSheetSnap] = useState<SheetSnap>('half')
   const [isOnline, setIsOnline] = useState(() => navigator.onLine)
   const initialUrlHandledRef = useRef(false)
@@ -511,6 +513,10 @@ export default function App() {
     pendingRouteTargetRef.current = null
   }, [selection?.id, mode])
 
+  useEffect(() => {
+    if (isMobile && routePreview) setSheetSnap('peek')
+  }, [routePreview, isMobile])
+
   // Hoàn tất vẽ tuyến nếu vừa xin GPS xong
   useEffect(() => {
     const pending = pendingRouteTargetRef.current
@@ -566,6 +572,7 @@ export default function App() {
     if (nextMode === mode) return
     setMode(nextMode)
     setSelection(null)
+    if (isMobile) setSheetSnap('half')
   }
 
   const handleOpenPlace = (targetMode: Exclude<AppMode, 'stations'>, placeId: string) => {
@@ -609,7 +616,15 @@ export default function App() {
 
   const handleSelect = (sel: Selection) => {
     setSelection(sel)
-    if (isMobile) setSheetSnap('half')
+    if (isMobile) {
+      returnSnap.current = sheetSnap === 'peek' ? 'half' : sheetSnap
+      setSheetSnap(sel.origin === 'list' ? 'full' : 'half')
+    }
+  }
+
+  const backToList = () => {
+    setSelection(null)
+    setSheetSnap(returnSnap.current)
   }
 
   const handleClearSelection = useCallback(() => {
@@ -754,7 +769,7 @@ export default function App() {
           header={
             <div className="m-sheet__title">
               {activeTitle ? (
-                <strong>{activeTitle}</strong>
+                <strong>{mode === 'stations' ? 'Chi tiết trạm' : 'Chi tiết quán'}</strong>
               ) : (
                 <>
                   <strong>{countLabel}</strong>
@@ -771,7 +786,7 @@ export default function App() {
           }
         >
           {selectedStation ? (
-            <StationDetail
+            <StationDetail key={selectedStation.id}
               saved={saved.has(selectedStation.id)}
               onToggleSaved={() => toggleSaved(selectedStation.id)}
               station={selectedStation}
@@ -792,7 +807,7 @@ export default function App() {
                 })
               }
               onClearRoute={handleClearRoute}
-              onBack={() => setSelection(null)}
+              onBack={backToList}
               onOpenPlace={handleOpenPlace}
               onPrev={
                 selectedStationIndex > 0
@@ -815,7 +830,7 @@ export default function App() {
               positionLabel={`${selectedStationIndex + 1}/${filteredStations.length}`}
             />
           ) : selectedPlace ? (
-            <PlaceDetail
+            <PlaceDetail key={selectedPlace.id}
               place={selectedPlace}
               stations={stations ?? []}
               distanceKm={referenceOrigin ? haversineKm(referenceOrigin, selectedPlace) : undefined}
@@ -831,7 +846,7 @@ export default function App() {
                 })
               }
               onClearRoute={handleClearRoute}
-              onBack={() => setSelection(null)}
+              onBack={backToList}
               onOpenStation={handleOpenStation}
               onPrev={
                 selectedPlaceIndex > 0
@@ -853,8 +868,8 @@ export default function App() {
               }
               positionLabel={`${selectedPlaceIndex + 1}/${filteredPlaces.length}`}
             />
-          ) : (
-            <>
+          ) : null}
+          <div className="m-sheet__results" hidden={!!(selectedStation || selectedPlace)}>
               {mode === 'stations' ? (
                 <StationList
                   saved={saved}
@@ -876,8 +891,7 @@ export default function App() {
                   {...emptyStateProps}
                 />
               )}
-            </>
-          )}
+          </div>
         </MobileSheet>
         {pwa.guideOpen && <InstallGuideModal platform={pwa.platform} onClose={pwa.closeGuide} />}
       </div>

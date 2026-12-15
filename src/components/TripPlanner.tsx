@@ -134,6 +134,7 @@ export function TripPlanner({ stations, food, location, tumlum, onClose }: Props
   function resetView() {
     setSelection(null)
     list.current?.scrollTo(0, 0)
+    list.current?.closest('.trip-panel')?.scrollTo(0, 0)
     setOverview(v => v + 1)
   }
 
@@ -161,6 +162,10 @@ export function TripPlanner({ stations, food, location, tumlum, onClose }: Props
       setBusy(false)
     }
   }
+
+  useEffect(() => {
+    if (route) list.current?.closest('.trip-panel')?.scrollTo(0, 0)
+  }, [route])
 
   const trip = route && start && end
   return <main className={trip ? 'trip planned' : 'trip'} data-theme={tumlum ? 'tumlum' : 'classic'}>

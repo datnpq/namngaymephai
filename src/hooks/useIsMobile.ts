@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-const QUERY = '(max-width: 900px)'
+const QUERY = '(max-width: 900px), (pointer: coarse) and (max-width: 1024px) and (max-height: 500px)'
 
 export function useIsMobile(): boolean {
   const [isMobile, setIsMobile] = useState(() => window.matchMedia(QUERY).matches)

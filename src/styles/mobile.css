@@ -1,0 +1,180 @@
+/* Màn hình cảm ứng, dùng chung cho hai giao diện. */
+.m-app {
+  --edge-left: max(12px, env(safe-area-inset-left));
+  --edge-right: max(12px, env(safe-area-inset-right));
+  --map-control-top: calc(128px + env(safe-area-inset-top));
+}
+.m-app .m-topbar { padding-inline: env(safe-area-inset-left) env(safe-area-inset-right) }
+.m-app .m-topbar .m-mode-bar { gap: 5px }
+.m-app .m-topbar .m-mode-pill { height: 40px; min-width: 0; font-size: clamp(.68rem, 3.1vw, .83rem) }
+.m-app .m-search input { text-overflow: ellipsis }
+.m-app .m-search :is(.quick-filter, .quick-location, .m-search__clear) { min-height: 40px; min-width: 40px }
+.m-app .m-search .m-search__clear { background: none }
+.m-app .m-mode-pill svg, .m-app button svg, .m-app a svg { flex-shrink: 0 }
+.m-app .m-sheet { height: var(--sheet-height, min(316px, 40dvh)); max-height: calc(100% - 62px - env(safe-area-inset-top)); overflow: hidden }
+.m-app .m-sheet__grip { padding: 6px var(--edge-right) 6px var(--edge-left) }
+.m-app .m-sheet__handle { margin-bottom: 4px }
+.m-app .m-sheet__header-actions { gap: 4px }
+.m-app .m-sheet__header-actions button {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+}
+.m-app .m-sheet__header-actions button svg { width: 19px; height: 19px }
+.m-app .m-sheet__title { white-space: normal; overflow-wrap: anywhere; line-height: 1.38 }
+.m-app .m-sheet__sub { font-size: .73rem }
+.m-app .m-sheet__results:not([hidden]) { flex: 1; min-height: 0; display: flex; flex-direction: column }
+.m-app .m-sheet__body { padding-inline: env(safe-area-inset-left) env(safe-area-inset-right) }
+.m-app .m-sheet[data-snap=peek] .m-sheet__body { visibility: hidden }
+.m-app .m-sheet[data-snap=peek] { padding-bottom: env(safe-area-inset-bottom) }
+.m-app:has(.m-sheet[data-snap=full]) .m-topbar > :not(.m-mode-bar) { visibility: hidden }
+.m-app:has(.m-sheet[data-snap=full]) .m-map { visibility: hidden; opacity: 0; pointer-events: none }
+.m-app .m-sheet__body .station-list { padding-inline: 12px; overscroll-behavior: contain }
+.m-app .m-sheet .station-card__brand-row .save-station { margin-right: 0 }
+.m-app .m-sheet .station-card__directions { min-height: 42px; white-space: nowrap }
+.m-app .m-sheet .station-card__meta .badge { font-size: .72rem; max-width: 100%; white-space: normal }
+.m-app .m-sheet .station-card__brand-row { row-gap: 10px }
+.m-app .station-card__pillars, .m-app .station-card__address { font-size: .83rem }
+.m-app .station-card__address { overflow: visible }
+.m-app .station-card__meta { padding-top: 4px }
+.m-app .m-detail { padding-inline: 14px; min-width: 0; overflow-wrap: anywhere }
+.m-app .m-detail__topbar { gap: 4px; margin-bottom: 8px }
+.m-app .m-detail__back { padding: 6px 10px; min-height: 40px; white-space: nowrap }
+.m-app .m-detail__nav-btn, .m-app .save-station { height: 40px; width: 40px; flex-shrink: 0 }
+.m-app .m-detail__actions > * { min-height: 44px }
+.m-app .m-detail__meta .badge { max-width: 100%; white-space: normal }
+.m-app .m-detail__name { font-size: 1.13rem; line-height: 1.36; margin-bottom: 12px }
+.m-app .detail-specs { clear: both; grid-template-columns: repeat(2, minmax(0, 1fr)) }
+.m-app .m-detail > .spot-art { width: 52px; height: 46px; margin-top: 0 }
+.m-app .detail-location__coords { margin-left: 0; flex-wrap: wrap; font-size: .8rem }
+.m-app .detail-location__copy { white-space: nowrap; min-height: 38px; font-size: .8rem }
+.m-app .detail-nearby__item-foot, .m-app .detail-nearby__head, .m-app .detail-nearby__item-head { flex-wrap: wrap }
+.m-app :is(.detail-nearby__go,.detail-nearby__switch,.detail-nearby__tab,.detail-nearby__pill) {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 38px; font-size: .8rem;
+}
+.m-app .install-modal { max-height: 85dvh; overflow-y: auto; overscroll-behavior: contain }
+.m-app .station-filters__body { grid-template-columns: minmax(0,1fr) }
+.m-app .station-filters :is(header,footer) { flex-shrink: 0; padding-inline: 14px; gap: 8px }
+.m-app .station-filters .theme-switch { margin: 0 0 0 auto }
+.m-app .station-filters header h2 { font-size: 1.03rem }
+.m-app .station-filters footer button { font-size: .86rem }
+.m-app .station-filters .m-chip select { font-size: 16px }
+.m-app .m-layers-menu__item { min-height: 40px; white-space: nowrap }
+.m-app .address-suggest--mobile { max-height: 33dvh; overflow-y: auto; overscroll-behavior: contain }
+.m-app .m-topbar:has(.address-suggest--mobile) { z-index: 25 }
+.m-app:has(.address-suggest--mobile[role=listbox]) :is(.m-fab-stack,.maplibregl-ctrl-top-right) { visibility: hidden }
+.m-app .offline-pill { top: calc(126px + env(safe-area-inset-top)); max-width: 68%; white-space: normal; pointer-events: none }
+
+@media (max-width: 900px) {
+  .trip .trip-panel { padding-inline: env(safe-area-inset-left) env(safe-area-inset-right) }
+  .trip .trip-panel header { padding-top: max(8px, env(safe-area-inset-top)) }
+  .trip .trip-panel :is(header,.trip-summary,footer) { flex-shrink: 0 }
+  .trip.planned .trip-stops { min-height: 118px; overflow-anchor: none }
+  .trip.planned .trip-summary h1 { white-space: normal; overflow-wrap: anywhere; font-size: .95rem; line-height: 1.35 }
+  .trip .trip-panel header button, .trip .trip-tools button, .trip .cities button { min-height: 40px }
+  .trip .trip-panel .trip-add { width: 42px; height: 42px; flex-shrink: 0 }
+  .trip .trip-panel .trip-stop { min-width: 0; overflow-wrap: anywhere }
+  .trip .trip-panel .trip-stop > span:last-child { min-width: 0 }
+  .trip .trip-panel .meal-link { overflow-wrap: anywhere }
+  .trip .trip-panel .ev-tools button { white-space: normal; overflow-wrap: anywhere }
+  .trip .trip-panel .trip-tools select { min-width: 0 }
+  .trip .trip-panel .trip-primary { margin-top: 6px }
+  .trip .trip-panel footer { padding-bottom: max(8px, env(safe-area-inset-bottom)) }
+  .trip .trip-map > button { left: max(10px, env(safe-area-inset-left)); top: max(8px, env(safe-area-inset-top)) }
+  .trip .trip-panel fieldset { padding-bottom: calc(26px + env(safe-area-inset-bottom)) }
+  .trip .ev-dialog { max-height: 90dvh; overflow: auto; overscroll-behavior: contain }
+  .trip .battery-fields { grid-template-columns: minmax(0,1fr) }
+  .trip .battery-row { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .trip .battery-row label { min-width: 0 }
+  .pick-dialog .pick-item, .station-filters .place-tags button { touch-action: manipulation }
+}
+
+@media (max-width: 430px) {
+  .m-app .m-sheet__sub { display: block }
+  .m-app .m-topbar .m-mode-bar { gap: 4px; margin-inline: 9px }
+  .m-app .m-topbar .m-mode-pill svg { display: none }
+  .m-app .m-sheet .station-card__meta { gap: 5px }
+  .m-app .m-detail__topbar .m-detail__pos { margin-right: 0; font-size: .7rem; white-space: nowrap }
+}
+@media (max-width: 365px) {
+  .m-app .m-search:has(.quick-filter) { padding-left: 8px; gap: 1px }
+  .m-app .m-search > svg { display: none }
+  .m-app .m-sheet__header-row { gap: 3px }
+  .m-app .m-sheet__header-actions { gap: 1px }
+  .m-app .m-sheet__header-main { font-size: .8rem }
+  .m-app .m-sheet .m-sheet__sub { font-size: .68rem }
+  .m-app .m-detail__pager { gap: 1px }
+  .m-app .m-detail__back { padding-inline: 7px; font-size: .76rem }
+  .m-app .m-detail__actions:has(.m-detail__call) { gap: 4px }
+  .m-app .m-detail__actions:has(.m-detail__call) .m-detail__directions { font-size: .8rem; gap: 4px }
+  .m-app .station-filters__body { padding-inline: 12px }
+  .m-app .station-filters footer button:first-child { padding-inline: 10px }
+  .trip-panel .trip-samples button { padding-inline: 6px }
+}
+
+/* Điện thoại xoay ngang */
+@media (min-width: 540px) and (max-width: 900px) and (max-height: 500px), (pointer: coarse) and (min-width: 901px) and (max-width: 1024px) and (max-height: 500px) {
+  .m-app .m-topbar {
+    display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: center; gap: 8px;
+  }
+  .m-app .m-topbar .m-mode-bar { margin: 0 0 0 8px; gap: 4px }
+  .m-app .m-topbar .m-mode-pill { font-size: clamp(.62rem,1.7vw,.77rem) }
+  .m-app .m-topbar .m-mode-pill svg, .m-app .quick-location span { display: none }
+  .m-app .m-topbar .m-search:has(.quick-filter) { margin: 0 8px 0 0; height: 44px; padding-inline: 6px; gap: 2px }
+  .m-app .m-topbar .m-search > svg { display: none }
+  .m-app .m-topbar .address-suggest--mobile { grid-column: 2; grid-row: 2; margin: 0 8px 0 0 }
+  .m-app .m-topbar .m-chips { grid-column: 1; grid-row: 2 }
+  .m-app, .m-app:has(.m-chip--anchor) { --map-control-top: calc(66px + env(safe-area-inset-top)); --map-control-gap: 8px }
+  .m-app .m-layers-menu { max-height: max(86px, calc(60dvh - var(--map-control-top) - 10px)) }
+  .m-app .station-filters { max-height: 96dvh }
+  .m-app .station-filters :is(header,footer) { padding-block: 5px }
+  .trip.planned { grid-template-columns: 55% 45%; grid-template-rows: 100%; }
+  .trip.planned .trip-map { grid-column: 2; grid-row: 1 }
+  .trip.planned .trip-panel { grid-column: 1; grid-row: 1; padding-right: 0 }
+  .trip.planned .trip-panel header { padding-block: 4px }
+  .trip.planned .trip-summary { padding-bottom: 4px }
+}
+
+.m-app .maplibregl-ctrl-bottom-right {
+  bottom: var(--sheet-height, min(316px,40dvh)); right: env(safe-area-inset-right);
+}
+.m-app .maplibregl-ctrl-attrib, .trip-map .maplibregl-ctrl-attrib { font-size: 10px; line-height: 15px }
+.m-app .maplibregl-ctrl-attrib.maplibregl-compact { margin-bottom: 7px }
+.m-app:has(.m-sheet[data-snap=peek]) .m-sheet { height: calc(var(--sheet-height) + env(safe-area-inset-bottom)) }
+.m-app:has(.m-sheet[data-snap=peek]) .maplibregl-ctrl-bottom-right { bottom: calc(var(--sheet-height) + env(safe-area-inset-bottom)) }
+.m-app .m-sheet__title .m-sheet__error { display: block }
+.m-app .m-sheet .station-list--empty { justify-content: safe center }
+.m-app .m-sheet .station-list--empty > * { flex-shrink: 0 }
+.m-app .m-detail__topbar { position: sticky; top: 0; z-index: 2; padding-block: 4px; background: var(--surface) }
+.m-app[data-theme="tumlum"] .m-detail__topbar { background: var(--canvas) }
+.m-app .station-card__pillars span { min-width: 0; overflow-wrap: anywhere }
+.m-app .address-suggest__trigger { overflow-wrap: anywhere; min-height: 40px }
+.m-app .m-chips .m-chip--anchor { max-width: 100%; height: auto; min-height: 40px; white-space: normal }
+.m-app .m-chips .m-chip--anchor span { white-space: normal; overflow-wrap: anywhere; line-height: 1.3 }
+@media (max-width: 900px) and (max-height: 660px), (pointer: coarse) and (max-width: 1024px) and (max-height: 500px) {
+  .trip.planned .trip-panel { overflow-y: auto }
+  .trip.planned .trip-stops { min-height: 0; flex: none; overflow: visible }
+  .trip.planned .trip-panel footer { position: sticky; bottom: 0; z-index: 2; margin-top: auto; background: var(--canvas) }
+  .trip.planned .trip-summary h1 { margin-top: 0 }
+  .trip.planned .trip-panel header { position: sticky; top: 0; z-index: 2; background: var(--canvas) }
+}
+@media (max-height: 500px) and (max-width: 900px) {
+  .m-app .m-sheet .m-detail__topbar { position: static }
+  .m-app .maplibregl-ctrl-bottom-right { right: auto; left: env(safe-area-inset-left); max-width: 65% }
+}
+
+.m-app:has(.address-suggest__trigger) { --map-control-top: calc(186px + env(safe-area-inset-top)) }
+.m-app .install-modal__close { min-height: 40px; min-width: 40px }
+.m-app .m-sheet[data-snap=full] .m-detail { scroll-padding-top: 54px }
+.m-app .m-sheet[data-snap=full] .m-detail__back { background: var(--accent-soft) }
+@media (max-height:500px) and (min-width:540px) {
+  .m-app:has(.address-suggest__trigger) { --map-control-top: calc(66px + env(safe-area-inset-top)) }
+  .m-app .m-topbar .address-suggest--mobile { grid-column: 1; max-height: 32dvh }
+  .trip.planned .trip-stops { padding-block: 4px 10px }
+}
+@media (prefers-reduced-motion: reduce) {
+  .m-app .m-sheet { transition: none }
+}

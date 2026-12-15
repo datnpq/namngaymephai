@@ -199,10 +199,10 @@ export function MobileTopBar({
           type="text"
           placeholder={
             mode === 'stations'
-              ? 'Tìm trạm, mã, địa chỉ…'
+              ? 'Tìm trạm, mã…'
               : mode === 'cafes'
                 ? 'Tìm cà phê, địa chỉ…'
-                : 'Tìm quán, món ăn…'
+                : 'Tìm quán, món…'
           }
           value={query}
           onChange={(e) => setQuery(e.target.value)}

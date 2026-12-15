@@ -1757,22 +1757,21 @@ body {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 92dvh;
+  height: min(316px, 40dvh);
   z-index: 30;
   display: flex;
   flex-direction: column;
   background: var(--surface);
   border-radius: 20px 20px 0 0;
   box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.14);
-  transform: translateY(calc(92dvh - 50dvh));
-  transition: transform 0.35s var(--ease);
-  will-change: transform;
+  transition: height 0.22s var(--ease);
 }
 
 .m-sheet__grip {
   flex: 0 0 auto;
   padding: 8px 14px 10px;
   cursor: grab;
+  user-select: none;
   touch-action: none; /* bắt buộc để pointermove chạy khi kéo bằng ngón tay */
 }
 

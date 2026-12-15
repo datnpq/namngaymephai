@@ -923,7 +923,7 @@ export function useMapLibre({
         if (lat > maxLat) maxLat = lat
       }
       const mapHeight = containerRef.current?.clientHeight ?? window.innerHeight
-      const safeBottom = Math.min(Math.round(window.innerHeight * 0.48), Math.max(mapHeight - 100, 0))
+      const safeBottom = Math.min(114, Math.floor(mapHeight * .36))
       map.fitBounds(
         [
           [minLng, minLat],
@@ -931,9 +931,14 @@ export function useMapLibre({
         ],
         {
           padding: isMobileRef.current
-            ? { top: 130, right: 36, bottom: safeBottom + 24, left: 36 }
+            ? { top: Math.min(132, Math.round(mapHeight * .26)), right: 65, bottom: safeBottom, left: 24 }
             : { top: 80, right: 72, bottom: 72, left: 72 },
-          ...(trip ? { pitch: 0, bearing: 0, padding: Math.min(72, Math.round(mapHeight * 0.16)) } : {}),
+          ...(trip ? {
+            pitch: 0, bearing: 0,
+            padding: mapHeight < 400
+              ? { top: 22, bottom: 50, left: 36, right: 26 }
+              : 72
+          } : {}),
           maxZoom: 15.8,
           duration: 950
         }
@@ -990,9 +995,9 @@ export function useMapLibre({
     }
 
     const mapHeight = containerRef.current?.clientHeight ?? window.innerHeight
-    const safeBottom = Math.min(Math.round(window.innerHeight * 0.45), Math.max(mapHeight - 100, 0))
+    const safeBottom = Math.min(316, Math.round(mapHeight * .4))
     const padding = isMobileRef.current
-      ? { bottom: safeBottom, top: 0, left: 0, right: 0 }
+      ? { bottom: safeBottom, top: mapHeight < 500 ? 60 : 116, left: 0, right: 48 }
       : { bottom: 0, top: 0, left: 0, right: 0 }
 
     if (selection.origin === 'list') {
@@ -1080,7 +1085,7 @@ export function useMapLibre({
       ],
       {
         padding: isMobileRef.current
-          ? { top: 120, right: 32, bottom: 260, left: 32 }
+          ? { top: window.innerHeight < 500 ? 62 : 120, right: 64, bottom: Math.min(340, Math.round(window.innerHeight * .44)), left: 25 }
           : { top: 64, right: 64, bottom: 64, left: 64 },
         maxZoom: 13.2,
         duration: 900
