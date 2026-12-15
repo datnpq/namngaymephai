@@ -27,19 +27,50 @@ export class HttpError extends Error {
 }
 
 // Bọc handler: lỗi có chủ đích trả về đúng mã, lỗi hết hạn mức D1 thì báo nhẹ nhàng.
-export function route(handler: Handler): Handler {
-  return async (context) => {
-    try {
-      return await handler(context)
-    } catch (err) {
-      if (err instanceof HttpError) return fail(err.status, err.message)
-      const message = err instanceof Error ? err.message : String(err)
-      if (/exceeded D1's free tier|daily row (read|write) limit/i.test(message)) {
-        return fail(503, 'Cộng đồng đang quá tải hôm nay, quay lại sau 7 giờ sáng nhé.')
-      }
-      console.error(message)
-      return fail(500, 'Có lỗi phía máy chủ, thử lại sau.')
+// CORS cho app iOS/Android (Capacitor): app chạy ở nguồn riêng nên gọi API từ xa.
+// Chỉ mở cho đúng hai nguồn của Capacitor; web vẫn gọi cùng nguồn như cũ.
+const APP_ORIGINS = new Set(['https://localhost', 'capacitor://localhost'])
+
+function withCors(request: Request, response: Response): Response {
+  const origin = request.headers.get('origin') ?? ''
+  if (!APP_ORIGINS.has(origin)) return response
+  const out = new Response(response.body, response)
+  out.headers.set('access-control-allow-origin', origin)
+  out.headers.set('vary', 'Origin')
+  return out
+}
+
+/** Trả lời preflight của app (header Authorization buộc trình duyệt hỏi trước). */
+export const preflight: Handler = async ({ request }) => {
+  const origin = request.headers.get('origin') ?? ''
+  if (!APP_ORIGINS.has(origin)) return new Response(null, { status: 403 })
+  return new Response(null, {
+    status: 204,
+    headers: {
+      'access-control-allow-origin': origin,
+      'access-control-allow-methods': 'GET, POST, PATCH, OPTIONS',
+      'access-control-allow-headers': 'authorization, content-type',
+      'access-control-max-age': '86400',
+      vary: 'Origin'
     }
+  })
+}
+
+export function route(handler: Handler): Handler {
+  return async (context) => withCors(context.request, await run(handler, context))
+}
+
+async function run(handler: Handler, context: Parameters<Handler>[0]): Promise<Response> {
+  try {
+    return await handler(context)
+  } catch (err) {
+    if (err instanceof HttpError) return fail(err.status, err.message)
+    const message = err instanceof Error ? err.message : String(err)
+    if (/exceeded D1's free tier|daily row (read|write) limit/i.test(message)) {
+      return fail(503, 'Cộng đồng đang quá tải hôm nay, quay lại sau 7 giờ sáng nhé.')
+    }
+    console.error(message)
+    return fail(500, 'Có lỗi phía máy chủ, thử lại sau.')
   }
 }
 

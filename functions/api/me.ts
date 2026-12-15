@@ -1,4 +1,4 @@
-import { HttpError, json, requireUser, route } from '../../server/lib.ts'
+import { HttpError, json, requireUser, route, preflight } from '../../server/lib.ts'
 import { ensureUser, publicProfile, recentReports, updateProfile, type ProfilePatch } from '../../server/community.ts'
 import { cleanNickname } from '../../src/community/rules.ts'
 import { vehicleById } from '../../src/community/vehicles.ts'
@@ -34,3 +34,5 @@ export const onRequestPatch = route(async ({ request, env }) => {
   const row = await ensureUser(env, user)
   return json({ profile: publicProfile(row), pointsEarned })
 })
+
+export const onRequestOptions = preflight

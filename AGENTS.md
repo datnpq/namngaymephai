@@ -82,7 +82,7 @@ Firebase lives in `src/firebase.ts`: the SDK is loaded via dynamic `import()` so
 - The Capacitor 9 CLI needs Node ≥ 24. On this machine, put `C:\ProgramData\nvm\v24.23.0` first in PATH for `npx cap …` commands; the global Node stays at 22.
 - Gradle needs `JAVA_HOME` set to Android Studio's `jbr` and `ANDROID_HOME` set to `%LOCALAPPDATA%\Android\Sdk`. Build with `cd android && ./gradlew assembleDebug`.
 - `src/platform.ts` (`isNative`, `API_BASE`, `publicAppUrl()`):
-  - The app calls `/api/*` on `https://namngaymephai.com`. `functions/api/_middleware.ts` allows CORS only from Capacitor's own origins.
+  - The app calls `/api/*` on `https://namngaymephai.com`. `route()` in `server/lib.ts` adds CORS only for Capacitor's own origins, and every route exports `onRequestOptions = preflight`. A `functions/api/_middleware.ts` broke all Functions in production (requests fell through to the SPA), so do not use one.
   - Share links always point to the real site.
   - The install banner and the "Trang chủ" link are hidden inside the app.
 - Google sign-in in the app goes through `@capacitor-firebase/authentication` with `skipNativeAuth`, then `signInWithCredential` in the JS SDK, so `getIdToken()` and the backend stay unchanged.

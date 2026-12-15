@@ -1,4 +1,4 @@
-import { HttpError, json, requireUser, route } from '../../server/lib.ts'
+import { HttpError, json, requireUser, route, preflight } from '../../server/lib.ts'
 import { ensureUser, publicProfile, submitReport } from '../../server/community.ts'
 import { validateReport } from '../../src/community/rules.ts'
 
@@ -11,3 +11,5 @@ export const onRequestPost = route(async ({ request, env }) => {
   const profile = publicProfile(await ensureUser(env, user))
   return json({ ...outcome, profile })
 })
+
+export const onRequestOptions = preflight
