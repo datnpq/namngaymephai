@@ -176,3 +176,22 @@
   [data-theme="tumlum"] .m-sheet .station-card__directions { padding-inline: 7px; font-size: .77rem }
   [data-theme="tumlum"] .m-sheet .station-card__meta .badge { font-size: .61rem }
 }
+
+/* Nút tài khoản Google, đứng cạnh nút đổi giao diện */
+.account-btn { overflow: hidden; padding: 0 }
+.account-btn img { width: 100%; height: 100%; object-fit: cover; border-radius: 50% }
+.account-btn:disabled { opacity: .6; cursor: progress }
+.account-btn + .theme-switch,
+.m-app .station-filters .account-btn + .theme-switch { margin-left: 8px }
+.account-notice {
+  margin: 8px 12px 0;
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  color: var(--ink);
+  background: var(--fill);
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  cursor: pointer;
+}

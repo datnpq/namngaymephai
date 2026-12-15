@@ -4,46 +4,63 @@ Guidance for AI coding agents working in this repository (`solarev-station-map` 
 
 ## Project Overview
 
-A Vietnam EV charging station map web app and installable PWA (`namngaymephai.com`) covering SolarEV, EverCharge, and EV-One stations. Built with React 19, TypeScript, Vite 7, `vite-plugin-pwa`, `lucide-react`, and `maplibre-gl`.
+Installable PWA (`namngaymephai.com`) mapping ~23,000+ EV charging stations (cars & motorbikes) across Vietnam (plus a few SE Asian countries), with café / food stops near stations and an EV road-trip planner. React 19, TypeScript, Vite 7, `vite-plugin-pwa`, `maplibre-gl`, `lucide-react`. No backend: everything is static JSON in `public/data/` plus client-side calls to map/routing APIs.
 
 ## Commands
 
-- `npm install` — install dependencies
-- `npm run dev` — start local Vite dev server
-- `npm run build` — type-check and build production bundle (`tsc -b && vite build`, outputs to `dist/`)
-- `npm run preview` — preview production build locally
-- `npm test` — run Node unit tests (`tests/*.test.ts` via `--experimental-strip-types`)
-- `node scripts/build-stations.mjs` — regenerate `public/data/stations.json` from `scripts/raw/` snapshots
+- `npm run dev` / `npm run build` (`tsc -b && vite build` → `dist/`) / `npm run preview`
+- `npm test` — Node's built-in test runner on `tests/*.test.ts` (`--experimental-strip-types`, no Jest/Vitest)
+- Single test: `node --test --experimental-strip-types --test-name-pattern="<name>" tests/utils.test.ts`
+- Run `npm test` and `npm run build` after code changes. There is no linter; `tsc -b` is the type gate.
 
-Run `npm test` and `npm run build` after code changes to verify utilities, TypeScript compilation (`tsconfig.app.json` and `tsconfig.node.json`), and the Vite build.
+Because tests run TS directly in Node, `src/utils/*` and `src/data/*` import siblings **with the `.ts` extension** (`./distance.ts`) and must stay free of browser/Vite-only APIs at import time (env access is guarded with `typeof import.meta !== 'undefined'`).
+
+### Data scripts (`scripts/`)
+
+- `node scripts/build-stations.mjs` → `public/data/stations.json`
+- `node scripts/fetch-cafes.mjs` (Overpass around stations → `scripts/raw/cafes-osm.json`) then `node scripts/build-cafes.mjs` → `public/data/cafes.json`
+- `node scripts/build-places.mjs [poi.geojson]` → `cafes.json` + `food.json` from HOTOSM Vietnam POIs (default path is hard-coded to a file outside the repo; pass a path explicitly)
+- `node scripts/fetch-dilab.mjs` (needs `DILAB_API_KEY`) → `scripts/raw/dilab-charging.json`
+
+Never hand-edit `public/data/*.json`; change raw snapshots / provider adapters and rebuild.
 
 ## Architecture
 
-### Entry Points (`vite.config.ts`)
+### Entry points
 
-- `index.html` — static landing page (`/`)
-- `app/index.html` — React + MapLibre SPA (`/app/`), mounts `src/main.tsx`
+- `index.html` — static landing page (`/`); `app/index.html` — the SPA (`/app/`), mounts `src/main.tsx`.
 
-### Data Pipeline
+### Station data pipeline
 
-- `scripts/raw/{solarev,evercharge,evone}.json` — raw provider snapshots
-- `scripts/build-stations.mjs` — normalizes station/pillar/connector records, strips test records, validates Vietnam bounding box (`lat` 8–24, `lng` 102–110) and unique IDs (`sev-*`, `evc-*`, `evo-*`), and writes `public/data/stations.json`
-- Do not hand-edit `public/data/stations.json`; edit the raw snapshots or `scripts/build-stations.mjs` and re-run `node scripts/build-stations.mjs`.
+`build-stations.mjs` composes adapters from `scripts/providers/`:
+1. Primary providers (`solarev`, `evercharge`, `evone`, `evpower`) read `scripts/raw/<name>.json`.
+2. Extra nationwide coverage: `dilab.mjs` if `raw/dilab-charging.json` exists, otherwise `osm_vn.mjs` (`raw/osm-stations-vn.json`); both dedupe against primary stations.
+3. `survey.mjs` (`addSurvey`) merges hand-verified network lists (`hm`, `futa`, `tmt`, `oj`, `df`, `evia`, `esky`), throwing on inconsistent rows. IDs are prefixed per source and appear in shared `?station=` links, so **don't renumber IDs**; merged duplicates are kept as aliases so old links still resolve.
+4. Shared helpers in `scripts/lib/normalize.mjs` (country bounds, test-record filtering, accent folding, province extraction).
 
-### Frontend (`src/`)
+Source notes for the survey networks live in `docs/khao-sat-mang-sac.md`.
 
-- `src/types.ts` — domain types (`Station`, `StationsData`, `Pillar`, `PillarConnector`, `StationFilter`, `UserLocation`)
-- `src/data/stations.ts` — `fetchStations()` (fetches `/data/stations.json`), `toGeoJSON()` (offsets coincident coordinates slightly so overlapping stations remain clickable), `brandKey()`
-- `src/App.tsx` — root state (stations, filters including `onlyDc`/`onlyAvailable`, accent-insensitive Vietnamese search, configurable `nearMe` radius `5`/`15`/`50 km` via `RADIUS_OPTIONS`, distance sorting when location is available, `?station=<id>` URL deep-link sync, offline detection, geolocation, selection) and responsive layout switching via `useIsMobile()` (`<= 900px`):
-  - Desktop: sidebar (`StatsBar`, `FilterBar`, `StationList`) + `MapView`
-  - Mobile: fullscreen `MapView` + `MobileTopBar` + draggable `MobileSheet` (`StationList` or `StationDetail`)
-- `src/hooks/useMapLibre.ts` & `src/components/MapView.tsx` — MapLibre GL initialization, GeoJSON clustering (`clusterMaxZoom: 14`, `clusterRadius: 50`), brand icon sprites (`/icons/brands/{solarev,evercharge,evone}.png`), map styles (`light` and `dark` via OpenFreeMap, `satellite` via Esri World Imagery), `mercator`/`globe` projection toggle, and desktop HTML popups (`popupHtml`). Note that `setStyle` clears sources/layers, so `style.load` re-runs `setupStationLayers` and increments `styleGeneration`.
-- `src/utils/` — `distance.ts` (Haversine distance & formatting), `directions.ts` (Google Maps link), `pillars.ts` (Vietnamese status labels & summaries), `share.ts` (station deep-link URL & Web Share / clipboard helper)
-- `src/styles/app.css` — stylesheet for the SPA, mobile sheet, and MapLibre popups
+### Frontend
+
+- `src/App.tsx` holds all root state. `mode` is `stations` | `cafes` | `food` (URL `?mode=`; stations use `?station=<id>`, places `?place=<id>`). Café/food JSON is lazy-loaded only when a places tab, the café overlay, a station detail, or trip planning needs it. Layout switches at `useIsMobile()` (≤900px): desktop sidebar + map vs. fullscreen map + `MobileTopBar` + draggable `MobileSheet`.
+- Map: `src/hooks/useMapLibre.ts` + `MapView.tsx`. Styles: OpenFreeMap `light`/`dark`, Esri `satellite`, and `vietmap` / `goong` (each falls back to OpenFreeMap when its key is missing). `setStyle` wipes sources/layers, so `style.load` re-runs layer setup and bumps `styleGeneration`. `toGeoJSON()` in `src/data/stations.ts` fans out coincident points so they stay clickable and computes `pinState`.
+- Brands: `src/utils/brands.ts` is the single registry (`BRAND_TABLE`, `brandKey()` slugifier, `getBrandMeta()`). Unregistered brands render with the `khac` icon on the map. To add a brand with its own pin, add it to `BRAND_TABLE` (or the mark list) and provide the icon under `public/icons/brands/` or `public/icons/marks/`.
+- Trip planner (`TripPlanner.tsx`): `src/utils/navigation.ts` abstracts address search + routing over Goong and Vietmap (`goong.ts`, `vietmap.ts`, `polyline.ts`); `trip.ts` (`alongRoute`) projects stations/places onto the route via a grid index, skipping private/paused/offline/bike-only stations; `battery.ts` (car range presets with sources) plans charging stops; `networks.ts` flags VETC partner networks.
+- Styles: `src/styles/app.css` (core), `trip.css`, `discover.css`, `tumlum.css`.
+
+### Environment
+
+`.env.example` lists `VITE_VIETMAP_TILES_KEY`, `VITE_VIETMAP_SERVICES_KEY`, `VITE_GOONG_TILES_KEY`, `VITE_GOONG_API_KEY` (client, in `.env.local`) `VITE_FIREBASE_*` (web config), and `DILAB_API_KEY` (scripts only). The app must keep working when any of these are absent.
+
+Firebase lives in `src/firebase.ts`: the SDK is loaded via dynamic `import()` so it stays out of the main bundle. Analytics (GA4, `G-…` measurement ID) starts from `main.tsx` in production builds only.
+- Events: send them through `track()` in `src/analytics.ts`. It is safe to call from Node tests and queues events until Analytics is ready. Current events: `screen_view`, `select_content`, `search`, `near_me`, `route_preview`, `trip_open`, `trip_planned`, `share`, `save_station`, `get_directions` (via a delegated click listener), `click_outbound`, `login`, `logout`.
+- Never send email, uid or user coordinates as event params.
+- Google sign-in (`useAuth`, `AccountButton`) syncs saved stations to Firestore `users/{uid}.savedStations`, merging with localStorage and never overwriting. The button only shows when `VITE_ENABLE_LOGIN=1`.
+- `firebase/auth` is loaded at startup only if the `nnmp.signedIn` flag is set.
 
 ## Conventions & Gotchas
 
-- **Language & Domain Strings**: UI text, comments, and union literals (`'Đang hoạt động' | 'Tạm dừng'`, `'Công cộng' | 'Cá nhân'`) are in Vietnamese. Preserve these exact strings unless intentionally migrating schemas across `scripts/build-stations.mjs`, `src/types.ts`, and UI components.
-- **TypeScript Strictness**: `tsconfig.app.json` enables `strict`, `verbatimModuleSyntax`, `noUnusedLocals`, and `noUnusedParameters`. Always use `import type` for type-only imports.
-- **Adding a Brand**: Updating data sources requires adding the provider transform in `scripts/build-stations.mjs`, adding its `brandKey` to `BRAND_KEYS` in `src/hooks/useMapLibre.ts`, and providing `/public/icons/brands/<brandKey>.png`.
-- **PWA Precaching**: `vite.config.ts` uses `VitePWA` (`registerType: 'autoUpdate'`) precaching `**/*.{js,css,html,svg,png,json}` (excluding `og-mephai.png`), routing `/app/*` navigation fallback to `app/index.html`, and runtime-caching OpenFreeMap and Esri tiles.
+- **Vietnamese domain strings**: UI text, comments and union literals (`'Đang hoạt động' | 'Tạm dừng' | 'Chưa rõ'`, `'Công cộng' | 'Cá nhân'`) are Vietnamese and shared between `scripts/`, `src/types.ts` and components. Keep them exact.
+- **TypeScript**: `strict`, `verbatimModuleSyntax`, `noUnusedLocals/Parameters`. Use `import type` for type-only imports.
+- **PWA caching** (`vite.config.ts`): precache excludes `data/*.json` (served StaleWhileRevalidate as `app-data`), `navigateFallback` is off, and `/` + `/app/*` navigations are NetworkFirst. Map tiles are CacheFirst.
+- **Deploy**: Cloudflare Pages via Wrangler (see CLAUDE.md). Rebuild `dist/` right before deploying; a stale `dist/` is easy to ship.

@@ -1,4 +1,5 @@
 import { Networks } from './Picker'
+import { track } from '../analytics'
 import { MountainSnow, Sailboat, Waves, Palmtree } from 'lucide-react'
 import { BatteryFields } from './BatteryFields'
 import { planBattery, validBattery, type Battery } from '../utils/battery'
@@ -152,6 +153,7 @@ export function TripPlanner({ stations, food, location, tumlum, onClose }: Props
       if (!result || !result.distanceMeters) throw new Error()
       setManual(false)
       setRoute(result)
+      track('trip_planned', { distance_km: Math.round(result.distanceMeters / 1000) })
       setNetwork('all')
       setSelected([])
       resetView()

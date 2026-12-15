@@ -6,6 +6,8 @@ import './styles/tumlum.css'
 import './styles/discover.css'
 import App from './App'
 import { ErrorBoundary } from './components/ErrorBoundary'
+import { initAnalytics } from './firebase'
+import { flushAnalyticsQueue, trackOutboundClicks } from './analytics'
 
 window.addEventListener('vite:preloadError', () => {
   window.location.reload()
@@ -18,3 +20,8 @@ createRoot(document.getElementById('root')!).render(
     </ErrorBoundary>
   </StrictMode>
 )
+
+trackOutboundClicks()
+void initAnalytics().then((on) => {
+  if (on) flushAnalyticsQueue()
+})

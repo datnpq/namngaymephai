@@ -1,4 +1,5 @@
 import type { Place, Station } from '../types'
+import { track } from '../analytics.ts'
 
 export function stationShareUrl(stationId: string): string {
   return `${window.location.origin}${window.location.pathname}?station=${encodeURIComponent(stationId)}`
@@ -29,17 +30,21 @@ async function shareUrl(title: string, text: string, url: string): Promise<'shar
 
 /** Trả về 'shared' nếu dùng Web Share API, 'copied' nếu đã sao chép clipboard, 'cancelled' nếu hủy */
 export async function shareStation(station: Station): Promise<'shared' | 'copied' | 'cancelled'> {
-  return shareUrl(
+  const result = await shareUrl(
     station.name,
     `${station.name} — ${station.address || station.brand}`,
     stationShareUrl(station.id)
   )
+  if (result !== 'cancelled') track('share', { content_type: 'station', item_id: station.id, method: result })
+  return result
 }
 
 export async function sharePlace(place: Place): Promise<'shared' | 'copied' | 'cancelled'> {
-  return shareUrl(
+  const result = await shareUrl(
     place.name,
     `${place.name} — ${place.address || place.province || ''}`,
     placeShareUrl(place)
   )
+  if (result !== 'cancelled') track('share', { content_type: place.kind, item_id: place.id, method: result })
+  return result
 }

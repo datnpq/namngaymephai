@@ -21,6 +21,9 @@ import { normalizeText } from './utils/text'
 import { useGeolocation } from './hooks/useGeolocation'
 import { useIsMobile } from './hooks/useIsMobile'
 import { useSavedStations } from './hooks/useSavedStations'
+import { useAuth } from './hooks/useAuth'
+import { AccountButton } from './components/AccountButton'
+import { track } from './analytics'
 import { usePwaInstall } from './hooks/usePwaInstall'
 import type { Selection } from './hooks/useMapLibre'
 import {
@@ -140,7 +143,35 @@ export default function App() {
   const geo = useGeolocation()
   const isMobile = useIsMobile()
   const pwa = usePwaInstall()
-  const { saved, toggleSaved, temporary } = useSavedStations()
+  const auth = useAuth()
+  const { saved, toggleSaved, temporary, syncError } = useSavedStations(auth.user)
+  const headerActions = (
+    <>
+      {auth.enabled && (
+        <AccountButton user={auth.user} busy={auth.busy} onSignIn={auth.signIn} onSignOut={auth.signOut} />
+      )}
+      {themeButton}
+    </>
+  )
+  const accountNotice = auth.error ?? (syncError ? 'Chưa đồng bộ được trạm đã lưu, vẫn giữ trên máy này' : null)
+
+  // GA4: màn hình theo chế độ, và nội dung được mở.
+  useEffect(() => {
+    track('screen_view', { screen_name: mode })
+  }, [mode])
+  const selectedId = selection?.id ?? null
+  useEffect(() => {
+    if (selectedId) track('select_content', { content_type: mode === 'stations' ? 'station' : mode, item_id: selectedId })
+  }, [selectedId])
+  useEffect(() => {
+    if (planning) track('trip_open')
+  }, [planning])
+  const activeQuery = (mode === 'stations' ? stationFilter.query : placeFilter.query).trim()
+  useEffect(() => {
+    if (activeQuery.length < 2) return
+    const timer = setTimeout(() => track('search', { search_term: activeQuery.slice(0, 50), screen_name: mode }), 1500)
+    return () => clearTimeout(timer)
+  }, [activeQuery, mode])
 
   const loadStations = useCallback(() => {
     setLoadError(null)
@@ -537,6 +568,7 @@ export default function App() {
     lng: number
     vehicle?: 'car' | 'bike'
   }) => {
+    track('route_preview', { item_id: target.id })
     if (referenceOrigin) {
       loadRoute(referenceOrigin, target)
     } else {
@@ -591,6 +623,7 @@ export default function App() {
   }
 
   const handleNearMe = () => {
+    track('near_me', { radius_km: nearMeRadiusKm })
     setAnchorPoint(null)
     if (nearMe && geo.location) {
       setNearMe(false)
@@ -719,9 +752,14 @@ export default function App() {
             Chỉ lưu được trong phiên này
           </div>
         )}
+        {accountNotice && (
+          <button type="button" className="offline-pill" role="status" onClick={auth.clearError}>
+            {accountNotice}
+          </button>
+        )}
         <MobileTopBar
           onTrip={() => setPlanning(true)}
-          themeButton={themeButton}
+          themeButton={headerActions}
           mode={mode}
           onModeChange={handleModeChange}
           stationFilter={stationFilter}
@@ -903,6 +941,11 @@ export default function App() {
     <div className="app" data-theme={tumlum ? 'tumlum' : 'classic'}>
       <aside className="panel">
         {temporary && <div role="status">Chỉ lưu được trong phiên này</div>}
+        {accountNotice && (
+          <button type="button" className="account-notice" role="status" onClick={auth.clearError}>
+            {accountNotice}
+          </button>
+        )}
         <header className="panel__header">
           <div className="panel__brand-row">
             <h1 className="panel__title">
@@ -911,7 +954,7 @@ export default function App() {
               </span>
               <span>Nằm Ngay <span className="wordmark-end">Mé Phải</span></span>
             </h1>
-            {themeButton}
+            {headerActions}
             <a className="panel__home-link" href="/" title="Trang giới thiệu Nằm Ngay Mé Phải">
               Trang chủ
             </a>
