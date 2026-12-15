@@ -20,7 +20,7 @@ import type {
 import { fetchStations } from './data/stations'
 import { fetchPlaces } from './data/places'
 import { formatKm, haversineKm } from './utils/distance'
-import { isStationAvailable, matchesCharge, stationMaxPower, stationStats } from './utils/pillars'
+import { matchesCharge, stationMaxPower } from './utils/pillars'
 import { normalizeText } from './utils/text'
 import { useGeolocation } from './hooks/useGeolocation'
 import { useIsMobile } from './hooks/useIsMobile'
@@ -54,7 +54,6 @@ import { InstallGuideModal } from './components/mobile/InstallBanner'
 const DEFAULT_STATION_FILTER: StationFilter = {
   query: '',
   country: 'all',
-  status: 'all',
   type: 'all',
   vehicle: 'all',
   brand: 'all',
@@ -63,7 +62,7 @@ const DEFAULT_STATION_FILTER: StationFilter = {
   province: 'all',
   charge: 'all',
   onlySaved: false,
-  onlyAvailable: false,
+  onlyWithPower: false,
   sort: 'auto'
 }
 
@@ -319,11 +318,13 @@ export default function App() {
   const stationSearchIndex = useMemo(() => {
     const map = new Map<string, string>()
     for (const s of stations ?? []) {
+      const power = stationMaxPower(s)
+      const rating = power ? [s.current, power + ' kW', power + 'kW', s.acPowerKw && 'AC ' + s.acPowerKw + ' kW'].filter(Boolean).join(' ') : ''
       const hardware = s.pillars.map((p) => `${p.vendor ?? ''} ${p.model ?? ''}`).join(' ')
       map.set(
         s.id,
         normalizeText(
-          `${s.name} ${s.address} ${s.mapAddress} ${s.province ?? ''} ${s.brand} ${s.owner} ${s.venueBrand ?? ''} ${s.venueBrand === 'Omoda & Jaecoo' ? 'omada' : ''} ${isVetcPartner(s.brand) ? 'vetc' : ''} ${s.code ?? ''} ${hardware}`
+          `${s.name} ${s.address} ${s.mapAddress} ${s.province ?? ''} ${s.brand} ${s.owner} ${s.venueBrand ?? ''} ${s.venueBrand === 'Omoda & Jaecoo' ? 'omada' : ''} ${isVetcPartner(s.brand) ? 'vetc' : ''} ${s.code ?? ''} ${hardware} ${rating}`
         )
       )
     }
@@ -398,7 +399,6 @@ export default function App() {
       if (stationFilter.vetcPartner && !isVetcPartner(s.brand)) return false
       if (stationFilter.brand !== 'all' && s.brand !== stationFilter.brand) return false
       if (stationFilter.province !== 'all' && s.province !== stationFilter.province) return false
-      if (stationFilter.status !== 'all' && s.status !== stationFilter.status) return false
       if (stationFilter.type !== 'all' && s.type !== stationFilter.type) return false
       if (
         stationFilter.vehicle === 'unknown'
@@ -407,7 +407,7 @@ export default function App() {
       )
         return false
       if (!matchesCharge(s, stationFilter.charge)) return false
-      if (stationFilter.onlyAvailable && !isStationAvailable(s)) return false
+      if (stationFilter.onlyWithPower && !stationMaxPower(s)) return false
       if (query && !(stationSearchIndex.get(s.id) ?? '').includes(query)) return false
       return true
     })
@@ -426,14 +426,6 @@ export default function App() {
     if (stationFilter.sort === 'power') {
       return list.sort((a, b) => {
         const diff = (stationMaxPower(b) ?? 0) - (stationMaxPower(a) ?? 0)
-        if (diff !== 0) return diff
-        return from ? haversineKm(from, a) - haversineKm(from, b) : 0
-      })
-    }
-
-    if (stationFilter.sort === 'available') {
-      return list.sort((a, b) => {
-        const diff = stationStats(b).availablePillars - stationStats(a).availablePillars
         if (diff !== 0) return diff
         return from ? haversineKm(from, a) - haversineKm(from, b) : 0
       })
@@ -687,8 +679,8 @@ export default function App() {
       {release}
     </button>
   )
-  const recordedAvailable = useMemo(
-    () => filteredStations.filter(isStationAvailable).length,
+  const withPowerCount = useMemo(
+    () => filteredStations.filter(stationMaxPower).length,
     [filteredStations]
   )
 
@@ -835,7 +827,7 @@ export default function App() {
                   <strong>{countLabel}</strong>{versionButton}
                   {mode === 'stations' && stations !== null && (
                     <span className="m-sheet__sub">
-                      {recordedAvailable.toLocaleString('vi-VN')} trống lúc ghi nhận
+                      {withPowerCount.toLocaleString('vi-VN')} có công suất
                     </span>
                   )}
                   {geo.error && nearMe && <span className="m-sheet__error"> · {geo.error}</span>}

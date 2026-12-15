@@ -15,7 +15,7 @@ export function alongRoute(coords: [number, number][], points: (Station | Place)
   const cell = (v: number) => Math.floor(v * 20)
   const key = (x: number, y: number) => x * 10000 + y
   for (const p of points) {
-    if ('owner' in p && (p.type === 'Cá nhân' || p.status === 'Tạm dừng' ||
+    if ('owner' in p && (p.access === 'internal' || p.type === 'Cá nhân' || p.status === 'Tạm dừng' ||
       p.availability === 'offline' || p.vehicle === 'bike')) continue
     const k = key(cell(p.lng), cell(p.lat))
     if (!cells.has(k)) cells.set(k, [])

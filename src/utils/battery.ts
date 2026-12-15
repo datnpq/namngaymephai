@@ -57,7 +57,7 @@ export function planBattery(stops: Stop[], food: Place[], total: number, b: Batt
   if (!validBattery(b) || !(total > 0)) return { charges: [], arrival: null, limit: 0 }
   const candidates = stops.filter(({point, km, offset}) => {
     if (!('owner' in point) || km < 0 || km >= total || offset > radius ||
-        point.type === 'Cá nhân' || point.status === 'Tạm dừng' || point.availability === 'offline' ||
+        point.access !== undefined || point.type === 'Cá nhân' || point.status === 'Tạm dừng' || point.availability === 'offline' ||
         (point.vehicle !== 'car' && point.vehicle !== 'all')) return false
     if (!b.model.startsWith('VinFast') && point.brand === 'VinFast') return false
     return network === 'vetc' ? isVetcPartner(point.brand) : network === 'all' || point.brand === network

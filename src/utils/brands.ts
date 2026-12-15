@@ -98,12 +98,18 @@ const marks: Record<string, string> = {
   "tmtegreen": "tmtegreen.png",
   "vetc": "vetc.png",
   "volvo": "volvo.png",
+  "chargelink": "chargelink.svg",
+  "etekcharge": "etekcharge.svg",
+  "evg": "evg.svg",
+  "scpay": "scpay.svg",
+  "nvcharge": "nvcharge.svg",
   "wuling": "wuling.png"
 }
 
 for (const name of [
   'Bit Charge', 'EBOOST', 'ESKY Charge', 'EVIA', 'EV Pay', 'EV Power',
-  'Fascha', 'FUTA EV', 'HM Charging', 'Rabbit EVC', 'TMT-EGREEN'
+  'Fascha', 'FUTA EV', 'HM Charging', 'Rabbit EVC', 'TMT-EGREEN',
+  'ChargeLink', 'ETEK Charge', 'EVG', 'SCPAY', 'NVCharge'
 ]) {
   const key = brandKey(name)
   BRAND_TABLE[key] = { ...BRAND_TABLE.khac, key, name, logo: '/icons/marks/' + marks[key] }

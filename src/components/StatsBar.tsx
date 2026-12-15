@@ -1,5 +1,5 @@
 import type { AppMode, Place, Station } from '../types'
-import { isStationAvailable, stationMaxPower } from '../utils/pillars'
+import { stationMaxPower } from '../utils/pillars'
 import { useCountUp } from '../hooks/useCountUp'
 
 function StatValue({ value }: { value: number | string }) {
@@ -18,14 +18,13 @@ export function StatsBar({ mode, stations, places }: StatsBarProps) {
 
   if (mode === 'stations') {
     const withPower = stations.filter(stationMaxPower).length
-    const unknown = stations.length > 0 && stations.every(s => s.status === 'Chưa rõ')
-    const active = stations.filter((s) => s.status === 'Đang hoạt động').length
-    const readyStations = stations.filter(isStationAvailable).length
+    const networks = new Set(stations.map(s => s.brand).filter(b => b && b !== 'Khác')).size
+    const provinces = new Set(stations.map(s => s.province).filter(Boolean)).size
     items = [
       { value: stations.length, label: 'Trạm sạc' },
-      { value: unknown ? '—' : active, label: 'Hoạt động' },
-      { value: readyStations, label: 'Trống lúc ghi nhận' },
-      { value: withPower, label: 'Có số kW' }
+      { value: networks, label: 'Mạng sạc' },
+      { value: provinces, label: 'Tỉnh / TP' },
+      { value: withPower, label: 'Có công suất' }
     ]
   } else {
     const nearStation = places.filter((p) => p.nearStationId).length

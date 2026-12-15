@@ -1,4 +1,3 @@
-import { availabilityNote } from '../../release'
 import { PlaceTags } from '../PlaceTags'
 import { Route } from 'lucide-react'
 import { NetworkFilters } from '../NetworkFilters'
@@ -116,13 +115,12 @@ export function MobileTopBar({
       stationFilter.vehicle,
       stationFilter.brand,
       stationFilter.charge,
-      stationFilter.status,
       stationFilter.type,
       stationFilter.country,
       stationFilter.province
     ].filter((v) => v !== 'all').length +
     Number(stationFilter.onlySaved) +
-    Number(stationFilter.onlyAvailable) +
+    Number(stationFilter.onlyWithPower) +
     Number(stationFilter.sort !== 'auto')
   const query = mode === 'stations' ? stationFilter.query : placeFilter.query
   const setQuery = (q: string) => {
@@ -134,14 +132,13 @@ export function MobileTopBar({
     mode === 'stations'
       ? stationFilter.query === '' &&
         stationFilter.country === 'all' &&
-        stationFilter.status === 'all' &&
         stationFilter.type === 'all' &&
         stationFilter.vehicle === 'all' &&
         stationFilter.brand === 'all' && stationFilter.venueBrand === 'all' && !stationFilter.vetcPartner &&
         stationFilter.province === 'all' &&
         stationFilter.charge === 'all' &&
         !stationFilter.onlySaved &&
-        !stationFilter.onlyAvailable &&
+        !stationFilter.onlyWithPower &&
         stationFilter.sort === 'auto' &&
         !nearMeActive &&
         !anchorPoint
@@ -265,7 +262,7 @@ export function MobileTopBar({
                 </button>
               </header>
               <div className="station-filters__body">
-                <p>Chỉ hiện trạm có dữ liệu khớp với lựa chọn. Trạng thái được ghi nhận theo đợt.</p>
+                <p>Chỉ hiện trạm có dữ liệu khớp với lựa chọn.</p>
                 <Vehicles value={stationFilter.vehicle}
                   onChange={vehicle => onStationFilterChange({ ...stationFilter, vehicle })} />
                 <Networks brands={brands} value={stationFilter.brand}
@@ -297,20 +294,18 @@ export function MobileTopBar({
                 </button>
                 <button
                   type="button"
-                  className={`m-chip m-chip--btn ${stationFilter.onlyAvailable ? 'm-chip--active' : ''}`}
-                  title={availabilityNote}
-                  aria-pressed={stationFilter.onlyAvailable}
+                  className={`m-chip m-chip--btn ${stationFilter.onlyWithPower ? 'm-chip--active' : ''}`}
+                  aria-pressed={stationFilter.onlyWithPower}
                   onClick={() =>
                     onStationFilterChange({
                       ...stationFilter,
-                      onlyAvailable: !stationFilter.onlyAvailable
+                      onlyWithPower: !stationFilter.onlyWithPower
                     })
                   }
                 >
                   <CheckCircle2 size={13} strokeWidth={2.4} aria-hidden="true" />
-                  <span>Trống lúc ghi nhận</span>
+                  <span>Có công suất</span>
                 </button>
-                {stationFilter.onlyAvailable && <p className="availability-note">{availabilityNote}</p>}
                 <ChipSelect
                   label={activeChargeOption ? activeChargeOption.shortLabel : 'Loại sạc'}
                   active={stationFilter.charge !== 'all'}
@@ -364,23 +359,6 @@ export function MobileTopBar({
                   ))}
                 </ChipSelect>
                 <ChipSelect
-                  label={stationFilter.status === 'all' ? 'Trạng thái' : stationFilter.status}
-                  active={stationFilter.status !== 'all'}
-                  value={stationFilter.status}
-                  onChange={(v) =>
-                    onStationFilterChange({
-                      ...stationFilter,
-                      status: v as StationFilter['status']
-                    })
-                  }
-                  ariaLabel="Lọc theo trạng thái"
-                >
-                  <option value="all">Mọi trạng thái</option>
-                  <option value="Đang hoạt động">Đang hoạt động</option>
-                  <option value="Tạm dừng">Tạm dừng</option>
-                  <option value="Chưa rõ">Chưa rõ</option>
-                </ChipSelect>
-                <ChipSelect
                   label={stationFilter.type === 'all' ? 'Quyền sử dụng' : stationFilter.type}
                   active={stationFilter.type !== 'all'}
                   value={stationFilter.type}
@@ -398,9 +376,7 @@ export function MobileTopBar({
                   label={
                     stationFilter.sort === 'auto'
                       ? 'Sắp xếp'
-                      : stationFilter.sort === 'power'
-                        ? 'Công suất cao'
-                        : 'Nhiều trụ trống lúc ghi nhận'
+                      : 'Công suất cao'
                   }
                   active={stationFilter.sort !== 'auto'}
                   value={stationFilter.sort}

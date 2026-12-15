@@ -1,4 +1,3 @@
-import { availabilityNote } from '../release'
 import { Networks, Vehicles } from './Picker'
 import { NetworkFilters } from './NetworkFilters'
 import {
@@ -33,7 +32,6 @@ export const CHARGE_FILTER_OPTIONS: { value: ChargeFilter; label: string; shortL
 export const SORT_OPTIONS: { value: SortMode; label: string }[] = [
   { value: 'auto', label: 'Mặc định / Gần nhất' },
   { value: 'power', label: 'Công suất cao nhất' },
-  { value: 'available', label: 'Nhiều trụ trống lúc ghi nhận' }
 ]
 
 interface FilterBarProps {
@@ -107,21 +105,19 @@ export function FilterBar({
   const advancedCount =
     Number(filter.venueBrand !== 'all') + Number(filter.vetcPartner) +
     (filter.country !== 'all' ? 1 : 0) +
-    (filter.status !== 'all' ? 1 : 0) +
     (filter.type !== 'all' ? 1 : 0) +
     (filter.sort !== 'auto' ? 1 : 0)
 
   const isDefault =
     filter.query === '' &&
     filter.country === 'all' &&
-    filter.status === 'all' &&
     filter.type === 'all' &&
     filter.vehicle === 'all' &&
     filter.brand === 'all' && filter.venueBrand === 'all' && !filter.vetcPartner &&
     filter.province === 'all' &&
     filter.charge === 'all' &&
     !filter.onlySaved &&
-    !filter.onlyAvailable &&
+    !filter.onlyWithPower &&
     filter.sort === 'auto' &&
     !nearMeActive &&
     !anchorPoint
@@ -238,16 +234,6 @@ export function FilterBar({
 
           <div className="filter-bar__row">
             <Select
-              value={filter.status}
-              onChange={(v) => onChange({ ...filter, status: v as StationFilter['status'] })}
-              ariaLabel="Lọc theo trạng thái"
-            >
-              <option value="all">Mọi trạng thái</option>
-              <option value="Đang hoạt động">Đang hoạt động</option>
-              <option value="Tạm dừng">Tạm dừng</option>
-              <option value="Chưa rõ">Chưa rõ</option>
-            </Select>
-            <Select
               value={filter.type}
               onChange={(v) => onChange({ ...filter, type: v as StationFilter['type'] })}
               ariaLabel="Lọc theo loại trạm"
@@ -297,13 +283,12 @@ export function FilterBar({
         </button>
         <button
           type="button"
-          className={`toggle-pill toggle-pill--inline ${filter.onlyAvailable ? 'toggle-pill--active' : ''}`}
-          title={availabilityNote}
-          aria-pressed={filter.onlyAvailable}
-          onClick={() => onChange({ ...filter, onlyAvailable: !filter.onlyAvailable })}
+          className={`toggle-pill toggle-pill--inline ${filter.onlyWithPower ? 'toggle-pill--active' : ''}`}
+          aria-pressed={filter.onlyWithPower}
+          onClick={() => onChange({ ...filter, onlyWithPower: !filter.onlyWithPower })}
         >
           <CheckCircle2 size={13} strokeWidth={2.3} aria-hidden="true" />
-          Trống lúc ghi nhận
+          Có công suất
         </button>
         <button
           type="button"
@@ -314,7 +299,7 @@ export function FilterBar({
             setAdvancedOpen((v) => !v)
             if (!advancedOpen) requestAnimationFrame(() => button.scrollIntoView({ block: 'nearest' }))
           }}
-          title="Lọc nâng cao theo trạng thái, sắp xếp"
+          title="Lọc loại trạm, hãng xe và sắp xếp"
         >
           <SlidersHorizontal size={13} strokeWidth={2.3} aria-hidden="true" />
           <span>Lọc{advancedCount > 0 ? ` (${advancedCount})` : ''}</span>
@@ -330,7 +315,6 @@ export function FilterBar({
             <RotateCcw size={14} strokeWidth={2.2} aria-hidden="true" />
           </button>
         )}
-        {filter.onlyAvailable && <p className="availability-note">{availabilityNote}</p>}
       </div>
     </div>
   )

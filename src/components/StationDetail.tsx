@@ -26,9 +26,7 @@ import { formatKm } from '../utils/distance'
 import { formatRouteSummary, type RoutePreview } from '../utils/navigation'
 import { shareStation } from '../utils/share'
 import {
-  CONNECTOR_STATUS_LABEL,
   formatConnectorType,
-  PILLAR_STATUS_LABEL,
   pillarLabel,
   stationStats
 } from '../utils/pillars'
@@ -91,7 +89,6 @@ export function StationDetail({
   positionLabel,
   communitySlot
 }: StationDetailProps) {
-  const active = station.status === 'Đang hoạt động'
   const pillars = station.pillars
   const stats = stationStats(station)
   const [copiedShare, setCopiedShare] = useState(false)
@@ -138,34 +135,10 @@ export function StationDetail({
     : fact ? `${fact.maxKw} kW` : noPowerData ? 'Chưa có số liệu' : 'Chưa rõ'
   const powerSub =
     stats.currents.length > 0
-      ? stats.currents.join(' & ')
+      ? station.acPowerKw ? `DC ${stats.maxPowerKw} kW · AC ${station.acPowerKw} kW` : stats.currents.join(' & ')
       : fact
         ? `${fact.pillars} trụ ${fact.current} · cộng đồng báo`
         : station.powerLabel || (station.chargers ? `${station.chargers} điểm sạc` : 'Nguồn chưa công bố trụ')
-
-  const hasPillarStatus = pillars.some((p) => p.status !== 'unknown')
-  const availabilityValue =
-    station.status === 'Tạm dừng'
-      ? 'Tạm dừng'
-      : hasPillarStatus
-        ? `${stats.availablePillars}/${stats.totalPillars} trụ`
-        : station.availability === 'available'
-          ? 'Sẵn sàng'
-          : station.availability === 'busy'
-            ? 'Kín chỗ'
-            : 'Chưa rõ'
-  const availabilitySub =
-    station.status === 'Tạm dừng'
-      ? 'Trạm không nhận sạc'
-      : stats.totalConnectors > 0
-        ? `${stats.availableConnectors}/${stats.totalConnectors} cổng sẵn sàng`
-        : hasPillarStatus
-          ? `${stats.availablePillars} trụ sẵn sàng`
-          : station.vehicle === 'bike'
-            ? 'Trạm sạc xe máy điện'
-            : station.vehicle === 'car'
-              ? 'Trạm sạc ô tô điện'
-              : 'Chưa có trạng thái trực tiếp'
 
   const stationUpdatedLabel = formatDateTime(station.updatedAt) ?? formatDateTime(datasetUpdatedAt)
 
@@ -207,13 +180,9 @@ export function StationDetail({
       <div className="m-detail__meta">
         <BrandBadge brand={station.brand === 'Khác' && station.venueBrand ? 'Chưa rõ mạng' : station.brand} size="md" />
         {station.code && <span className="badge badge--code">{station.code}</span>}
-        <span
-          className={`badge ${active ? 'badge--active' : station.status === 'Tạm dừng' ? 'badge--paused' : 'badge--neutral'}`}
-        >
-          {station.status}
-        </span>
+        {station.status === 'Tạm dừng' && <span className="badge badge--paused">Tạm dừng</span>}
         <span className="badge badge--neutral">
-          {station.type === 'Chưa rõ' ? 'Chưa rõ quyền vào' : station.type}
+          {station.access === 'internal' ? 'Nội khu' : station.type === 'Chưa rõ' ? 'Chưa rõ quyền vào' : station.type}
         </span>
         {station.vehicle === 'car' && <span className="badge badge--neutral">Ô tô điện</span>}
         {station.vehicle === 'bike' && <span className="badge badge--neutral">Xe máy điện</span>}
@@ -281,10 +250,12 @@ export function StationDetail({
             {station.sourceLabel ?? station.brand}
           </a>
         )}
+        {station.addressUrl && <a href={station.addressUrl} target="_blank" rel="noreferrer"> · Địa chỉ đại lý</a>}
         {station.specsUrl && <a href={station.specsUrl} target="_blank" rel="noreferrer"> · Thông số</a>}
         {!station.source && station.id.startsWith('dl-') && 'DiLab · VinFast / © OpenStreetMap'}
         {station.observedOn && ` · ${new Date(station.observedOn).toLocaleDateString('vi-VN')}. `}
-        Trạng thái có thể đã thay đổi. Kiểm tra với đơn vị vận hành trước khi đi.
+        {station.rvSpecs && <a href="https://renewablevietnam.com/evcharging/ev/" target="_blank" rel="noreferrer">Công suất tham khảo · Renewable Vietnam. </a>}
+        {!station.access && !station.venueBrand && 'Kiểm tra quyền vào và thông số trước khi đi.'}
       </p>
 
       {station.image && !imgFailed && (
@@ -305,14 +276,14 @@ export function StationDetail({
           <span className="detail-spec__sub">{powerSub}</span>
         </div>
         <div className="detail-spec">
-          <span className="detail-spec__label">Lần ghi nhận</span>
-          <strong className="detail-spec__value">{availabilityValue}</strong>
-          <span className="detail-spec__sub">{availabilitySub}</span>
+          <span className="detail-spec__label">Thiết bị</span>
+          <strong className="detail-spec__value">{stats.totalPillars || fact?.pillars ? (stats.totalPillars || fact?.pillars) + ' trụ' : station.chargers ? station.chargers + ' điểm sạc' : 'Chưa rõ'}</strong>
+          <span className="detail-spec__sub">{stats.totalConnectors ? stats.totalConnectors + ' cổng' : fact ? 'Cộng đồng báo' : 'Số trụ / điểm sạc'}</span>
         </div>
         <div className="detail-spec">
-          <span className="detail-spec__label">Đơn vị vận hành</span>
-          <strong className="detail-spec__value detail-spec__value--sm">{station.owner}</strong>
-          <span className="detail-spec__sub">{station.brand}</span>
+          <span className="detail-spec__label">{station.owner === 'Chưa rõ' ? 'Mạng sạc' : 'Đơn vị vận hành'}</span>
+          <strong className="detail-spec__value detail-spec__value--sm">{station.owner === 'Chưa rõ' ? station.brand : station.owner}</strong>
+          <span className="detail-spec__sub">{station.owner === 'Chưa rõ' ? station.venueBrand : station.brand}</span>
         </div>
         <div className="detail-spec">
           <span className="detail-spec__label">{station.phone ? 'Hotline trạm' : 'Khu vực'}</span>
@@ -400,25 +371,8 @@ export function StationDetail({
           {station.status === 'Tạm dừng' && (
             <p className="m-detail__warning">
               <AlertTriangle size={14} strokeWidth={2.2} aria-hidden="true" />
-              <span>Trạm đang tạm dừng — trạng thái trụ bên dưới chỉ mang tính tham khảo.</span>
+              <span>Nguồn dữ liệu ghi nhận trạm tạm dừng.</span>
             </p>
-          )}
-
-          {pillars.length > 1 && active && (
-            <div className="m-detail__breakdown">
-              {stats.availablePillars > 0 && (
-                <span className="chip chip--available">{stats.availablePillars} Sẵn sàng</span>
-              )}
-              {stats.busyPillars > 0 && (
-                <span className="chip chip--charging">{stats.busyPillars} Đang sạc</span>
-              )}
-              {stats.faultedPillars > 0 && (
-                <span className="chip chip--faulted">{stats.faultedPillars} Lỗi</span>
-              )}
-              {stats.unavailablePillars > 0 && (
-                <span className="chip chip--unavailable">{stats.unavailablePillars} Không khả dụng</span>
-              )}
-            </div>
           )}
 
           <ul className="m-detail__pillars">
@@ -436,19 +390,9 @@ export function StationDetail({
                     >
                       {pillarLabel(p)}
                     </span>
-                    <span className={`chip chip--${p.status}`}>{PILLAR_STATUS_LABEL[p.status]}</span>
                   </div>
                   {detail && <p className="m-detail__pillar-detail">{detail}</p>}
-                  {p.errorCode && <p className="m-detail__pillar-error">Mã lỗi: {p.errorCode}</p>}
-                  {p.connectors.length > 0 && (
-                    <div className="popup__connectors">
-                      {p.connectors.map((c) => (
-                        <span className={`chip chip--${c.status}`} key={c.id}>
-                          Cổng {c.id}: {CONNECTOR_STATUS_LABEL[c.status]}
-                        </span>
-                      ))}
-                    </div>
-                  )}
+                  {p.connectors.length > 0 && <span>{p.connectors.length} cổng</span>}
                 </li>
               )
             })}

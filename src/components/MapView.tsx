@@ -138,20 +138,6 @@ export function MapView({ variant = 'desktop', ...props }: MapViewProps) {
                       </span>
                     ))}
                   </div>
-                  <div className="map-legend__states">
-                    <span className="map-legend__state">
-                      <i className="map-legend__ring map-legend__ring--available" aria-hidden="true" />
-                      Trống lúc ghi nhận
-                    </span>
-                    <span className="map-legend__state">
-                      <i className="map-legend__ring map-legend__ring--busy" aria-hidden="true" />
-                      Bận lúc ghi nhận
-                    </span>
-                    <span className="map-legend__state">
-                      <i className="map-legend__ring map-legend__ring--paused" aria-hidden="true" />
-                      Tạm dừng / chưa rõ
-                    </span>
-                  </div>
                 </div>
               )}
             </div>

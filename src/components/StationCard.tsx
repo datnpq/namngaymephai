@@ -26,40 +26,8 @@ export function StationCard({
   selected,
   onClick
 }: StationCardProps) {
-  const active = station.status === 'Đang hoạt động'
   const stats = stationStats(station)
-  const recorded = station.observedOn || station.updatedAt
-  const date = recorded ? new Date(recorded).toLocaleDateString('vi-VN') : 'Ghi nhận'
   const showOwner = station.owner && station.owner !== 'Chưa rõ' && station.owner !== station.brand
-
-  let availabilityText = ''
-  let availabilityTone = 'muted'
-  if (station.status === 'Tạm dừng') {
-    availabilityText = ''
-    availabilityTone = 'paused'
-  } else if (stats.totalPillars > 0) {
-    if (stats.availablePillars > 0) {
-      const conn =
-        stats.totalConnectors > 0 ? ` (${stats.availableConnectors}/${stats.totalConnectors} cổng)` : ''
-      availabilityText = `${stats.availablePillars}/${stats.totalPillars} trụ trống${conn}`
-      availabilityTone = 'ok'
-    } else if (stats.busyPillars > 0) {
-      availabilityText = `Đang sạc (${stats.busyPillars} trụ bận)`
-      availabilityTone = 'busy'
-    } else if (stats.faultedPillars > 0) {
-      availabilityText = 'Trụ đang lỗi'
-      availabilityTone = 'faulted'
-    } else {
-      availabilityText = stats.unavailablePillars === stats.totalPillars ? 'Không khả dụng' : ''
-      availabilityTone = 'muted'
-    }
-  } else if (station.availability === 'available') {
-    availabilityText = 'Sẵn sàng'
-    availabilityTone = 'ok'
-  } else if (station.availability === 'busy') {
-    availabilityText = 'Đang kín chỗ'
-    availabilityTone = 'busy'
-  }
 
   return (
     <article className={`station-card ${selected ? 'station-card--selected' : ''}`}>
@@ -100,45 +68,26 @@ export function StationCard({
           <PlugZap size={14} strokeWidth={2.2} aria-hidden="true" />
           <span>
             {pillarSummary(station.pillars)}
-            {availabilityText && (
-              <span
-                className={`station-card__availability station-card__availability--${availabilityTone}`}
-              >
-                {' '}
-                · {date}: {availabilityText}
-              </span>
-            )}
+            {' · '}{stats.totalPillars} trụ
           </span>
         </p>
       ) : (
         <p className="station-card__pillars station-card__pillars--muted">
           <PlugZap size={14} strokeWidth={2.2} aria-hidden="true" />
           <span>
-            {station.community
+            {station.community && !stats.maxPowerKw
               ? `${formatCommunityFact(station.community)} · ${station.community.confirmed ? 'cộng đồng xác nhận' : 'cộng đồng báo'}`
               : station.powerLabel ||
-                (station.maxPowerKw ? station.maxPowerKw + ' kW' : station.current) ||
+                (station.maxPowerKw ? [station.current, station.maxPowerKw + ' kW'].filter(Boolean).join(' ') : station.current) ||
                 (station.chargers ? `${station.chargers} điểm sạc` : knownChargeFacts(station))}
-            {availabilityText && (
-              <span
-                className={`station-card__availability station-card__availability--${availabilityTone}`}
-              >
-                {' '}
-                · {date}: {availabilityText}
-              </span>
-            )}
           </span>
         </p>
       )}
 
       <div className="station-card__meta">
-        <span
-          className={`badge ${active ? 'badge--active' : station.status === 'Tạm dừng' ? 'badge--paused' : 'badge--neutral'}`}
-        >
-          {station.status === 'Chưa rõ' ? 'Chưa rõ trạng thái' : station.status}
-        </span>
+        {station.status === 'Tạm dừng' && <span className="badge badge--paused">Tạm dừng</span>}
         <span className="badge badge--neutral">
-          {station.type === 'Chưa rõ' ? 'Chưa rõ quyền vào' : station.type}
+          {station.access === 'internal' ? 'Nội khu' : station.type === 'Chưa rõ' ? 'Chưa rõ quyền vào' : station.type}
         </span>
         {station.is24h && <span className="badge badge--neutral">24/7</span>}
         <a

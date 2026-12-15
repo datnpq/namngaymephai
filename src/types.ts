@@ -59,11 +59,15 @@ export interface Station {
   lng: number
   chargers: number | null
   current?: 'AC' | 'DC'
+  acPowerKw?: number
+  rvSpecs?: boolean
   observedOn?: string
   source?: string
   sourceLabel?: string
   specsUrl?: string
+  addressUrl?: string
   venueBrand?: string
+  access?: 'internal' | 'unverified'
   accessNote?: string
   /** Số trụ & kW do cộng đồng báo (ghép ở trình duyệt từ /api/facts) */
   community?: CommunityFact
@@ -114,12 +118,11 @@ export interface PlaceFilter {
 }
 
 export type ChargeFilter = 'all' | 'dc' | 'dc60' | 'dc120' | 'ac' | 'unknown'
-export type SortMode = 'auto' | 'power' | 'available'
+export type SortMode = 'auto' | 'power'
 
 export interface StationFilter {
   query: string
   country: string
-  status: 'all' | StationStatus
   type: 'all' | StationType
   vehicle: 'all' | 'car' | 'bike' | 'unknown'
   brand: string
@@ -128,7 +131,7 @@ export interface StationFilter {
   province: string
   charge: ChargeFilter
   onlySaved: boolean
-  onlyAvailable: boolean
+  onlyWithPower: boolean
   sort: SortMode
 }
 

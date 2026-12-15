@@ -523,6 +523,7 @@ describe('Ước tính pin dọc tuyến', () => {
       at(72, { brand: 'EBOOST', vehicle: 'bike' }), at(73, { brand: 'EBOOST', status: 'Tạm dừng' })]
     assert.equal(planBattery(stops, [], 180, { ...car, model: 'BYD' }, 'all', 1).arrival, null)
     assert.equal(planBattery(stops, [], 180, car, 'vetc', 1).arrival, null)
+    assert.equal(planBattery([at(80, { access: 'unverified' })], [], 180, car, 'all', 1).arrival, null)
     assert.equal(planBattery([...stops, at(80, { brand: 'EBOOST' })], [], 180, car, 'vetc', 1).arrival, 30)
   })
 })

@@ -1,0 +1,368 @@
+{
+  "url": "https://eskycorp.vn/tien-ich/",
+  "observedOn": "2026-12-15",
+  "rows": {
+    "ESKY · Co.opMart Hoà Bình": {
+      "address": "175 Hòa Bình, Phường Phú Thạnh, Thành phố Hồ Chí Minh",
+      "kw": [
+        120
+      ]
+    },
+    "ESKY · Co.opMart Cai Lậy": {
+      "address": "Số 79 Đường 30/4, Khu Phố 2, Phường Mỹ Phước Tây, Tỉnh Đồng Tháp",
+      "kw": [
+        120
+      ]
+    },
+    "ESKY · Co.opMart Đồng Phú": {
+      "address": "Đường CMT8 - ĐT.741, Thôn Tân An, Xã Đồng Phú, Tỉnh Đồng Nai",
+      "kw": [
+        120,
+        120
+      ]
+    },
+    "ESKY · Nam A Bank Cần Thơ": {
+      "address": "Số 10 Quang Trung, Khu vực 09, Phường Hưng Phú, Thành phố Cần Thơ",
+      "kw": [
+        120
+      ]
+    },
+    "Bãi xe KS Hoàng Long": {
+      "address": "222 Tôn Đức Thắng, Phường Phú Thuỷ, Lâm Đồng",
+      "kw": [
+        60,
+        60
+      ]
+    },
+    "Cảng quốc tế Long An, Đồng Tâm": {
+      "address": "Đường tỉnh 830, Ấp Vĩnh Hòa, Xã Tân Lập, Tỉnh Tây Ninh",
+      "kw": [
+        180,
+        180
+      ]
+    },
+    "Chung cư Cantavil": {
+      "address": "Đường số 25, Phường Bình Trưng, Tp.Hồ Chí Minh",
+      "kw": [
+        120,
+        120
+      ]
+    },
+    "Co.opMart Cần Giờ": {
+      "address": "Số 128 Đào Cử, Khu Phố Phong Thạnh, Xã Cần Giờ, Thành phố Hồ Chí Minh",
+      "kw": [
+        120,
+        120
+      ]
+    },
+    "Co.opMart Châu Đốc": {
+      "address": "Tổ 21, Khóm Châu Quới 3, Phường Châu Đốc, Tỉnh An Giang",
+      "kw": [
+        120,
+        120
+      ]
+    },
+    "Co.opMart Duyên Hải, Vĩnh Long": {
+      "address": "Đường Lý Thường Kiệt, Phường Duyên Hải, Tỉnh Vĩnh Long",
+      "kw": [
+        120
+      ]
+    },
+    "Co.opMart Hóc Môn": {
+      "address": "Số 380 Đường Đặng Thúc Vịnh, Xã Đông Thạnh, Tp.HCM",
+      "kw": [
+        120,
+        120
+      ]
+    },
+    "Co.opMart Huỳnh Tấn Phát, Q7": {
+      "address": "1362 Huỳnh Tấn Phát, Khu phố 30, Tân Mỹ, Hồ Chí Minh",
+      "kw": [
+        120,
+        120
+      ]
+    },
+    "Co.opMart Rạch Giá": {
+      "address": "Khu Trung Tâm Thương Mại Tổng Hợp 16 Ha, Phường Rạch Giá, Tỉnh An Giang",
+      "kw": [
+        120,
+        120
+      ]
+    },
+    "Co.opMart Sense Cần Thơ": {
+      "address": "01 Đại lộ Hòa Bình, Phường Ninh Kiều, TP. Cần Thơ",
+      "kw": [
+        120
+      ]
+    },
+    "Co.opMart Tân Thành, Phú Mỹ": {
+      "address": "Số 1469 Đường Độc Lập, Phường Phú Mỹ, Thành phố Hồ Chí Minh",
+      "kw": [
+        120,
+        120
+      ]
+    },
+    "Co.opMart Thắng Lợi": {
+      "address": "2. Đường Trường Chinh, Tây Thạnh, TP. Hồ Chí Minh, Việt Nam",
+      "kw": [
+        120
+      ]
+    },
+    "Co.opMart Thanh Hà, Phan Rang": {
+      "address": "TTTM Chợ Thanh Hà, Đường Trần Phú, Phường Phan Rang, Tỉnh Khánh Hoà",
+      "kw": [
+        120,
+        120
+      ]
+    },
+    "Co.opMart Trà Vinh": {
+      "address": "Đường Nguyễn Đáng, Khóm 11, Phường Trà Vinh, Tỉnh Vĩnh Long",
+      "kw": [
+        120
+      ]
+    },
+    "Co.opMart Trảng Bàng, Tây Ninh": {
+      "address": "Khu Phố Lộc An, Phường Trảng Bàng, Tỉnh Tây Ninh",
+      "kw": [
+        120,
+        120
+      ]
+    },
+    "Co.opMart Vĩnh Long": {
+      "address": "26 Đường 3/2, Phường Long Châu, Tỉnh Vĩnh Long",
+      "kw": [
+        120,
+        120
+      ]
+    },
+    "Geely - Lynk & Co Biên Hòa": {
+      "address": "521 Xa Lộ Hà Nội, Phường Long Bình, Đồng Nai",
+      "kw": [
+        55
+      ]
+    },
+    "Geely - Lynk & Co Bình Thuận": {
+      "address": "Tổ 2, Thôn Thắng Lợi, phường Hàm Thắng, tỉnh Lâm Đồng",
+      "kw": [
+        120
+      ]
+    },
+    "Geely - Lynk & Co Buôn Ma Thuột": {
+      "address": "569 Lê Duẩn, Phường Ea Kao, Tỉnh Đắk Lắk",
+      "kw": [
+        120
+      ]
+    },
+    "Geely - Lynk & Co Hà Nam": {
+      "address": "Tổ 4, đường Lý Thái Tổ, Phường Phù Vân, Tỉnh Ninh Bình",
+      "kw": [
+        120
+      ]
+    },
+    "Geely - Lynk & Co Long An": {
+      "address": "247A, QL1A, Phường Long An, Tỉnh Tây Ninh",
+      "kw": [
+        120
+      ]
+    },
+    "Geely - Lynk & Co Nam Định": {
+      "address": "Km6, Đại lộ Thiên Trường, phường Mỹ Lộc, tỉnh Ninh Bình",
+      "kw": [
+        120
+      ]
+    },
+    "Geely - Lynk & Co Quảng Ngãi": {
+      "address": "01 Võ Nguyên Giáp, Phường Trương Quang Trọng, Tỉnh Quảng Ngãi",
+      "kw": [
+        120
+      ]
+    },
+    "Geely - Lynk & Co Tây Ninh": {
+      "address": "QL22B, Khu Phố Hiệp Tân, Phường Thanh Điền, Tỉnh Tây Ninh.",
+      "kw": [
+        120
+      ]
+    },
+    "Geely - Lynk & Co Thái Bình": {
+      "address": "Khu đô thị Dragon City, đường Kỳ Đồng, Phường Trần Hưng Đạo, Tỉnh Hưng Yên",
+      "kw": [
+        120
+      ]
+    },
+    "Geely Bình Dương": {
+      "address": "79/4 Đại Lộ Bình Dương, Phường Bình Hòa, Tp. HCM",
+      "kw": [
+        120
+      ]
+    },
+    "Geely Bình Phước": {
+      "address": "522 Phú Riềng Đỏ, Phường Bình Phước, Tỉnh Đồng Nai",
+      "kw": [
+        120
+      ]
+    },
+    "Geely Cà Mau": {
+      "address": "79 Nguyễn Tất Thành, Phường Lý Văn Lâm, Tỉnh Cà Mau",
+      "kw": [
+        60
+      ]
+    },
+    "Geely Cần Thơ": {
+      "address": "KDC Lô 8A, Đường Võ Nguyên Giáp, Phường Cái Răng, Tp. Cần Thơ",
+      "kw": [
+        60,
+        60
+      ]
+    },
+    "Geely Đà Lạt": {
+      "address": "Số 7, Đường 3 Tháng 4, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+      "kw": [
+        120
+      ]
+    },
+    "Geely Giải Phóng": {
+      "address": "807 Đường Giải Phóng, Phường Hoàng Mai, Thành phố Hà Nội",
+      "kw": [
+        120
+      ]
+    },
+    "Geely Hà Đông": {
+      "address": "946 Quang Trung, Phường Yên Nghĩa, Hà Nội",
+      "kw": [
+        60
+      ]
+    },
+    "Geely Hưng Yên": {
+      "address": "288 Phạm Bạch Hổ, phường Sơn Nam, tỉnh Hưng Yên",
+      "kw": [
+        120
+      ]
+    },
+    "Geely Nha Trang": {
+      "address": "442 Lê Hồng Phong, Phường Nam Nha Trang, Tỉnh Khánh Hòa",
+      "kw": [
+        120
+      ]
+    },
+    "Geely Phạm Văn Đồng, Bắc Từ Liêm": {
+      "address": "138 Phạm Văn Đồng, Phường Đông Ngạc, Hà Nội",
+      "kw": [
+        120
+      ]
+    },
+    "Geely Vũng Tàu": {
+      "address": "21 Cách Mạng Tháng Tám, Phường Long Hương, Thành Phố Hồ Chí Minh",
+      "kw": [
+        120
+      ]
+    },
+    "Hoàng Long Tropical - Farmstay": {
+      "address": "Thôn Dân Cường, Xã Hàm Thạnh, Huyện Hàm Thuận Nam",
+      "kw": [
+        60,
+        44
+      ]
+    },
+    "Lynk & Co Bình Dương": {
+      "address": "55/5 Đại lộ Bình Dương, Khu phố Bình Giao, Phường Thuận Giao, Thành phố Hồ Chí Minh.",
+      "kw": [
+        120
+      ]
+    },
+    "Lynk & Co Đà Lạt": {
+      "address": "Lô A5, Đường 3 Tháng 4, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+      "kw": [
+        120
+      ]
+    },
+    "Lynk & Co Sài Gòn (Tân Cảng)": {
+      "address": "220 Bis Nguyễn Hữu Cảnh, Phường Thạnh Mỹ Tây, Tp. HCM",
+      "kw": [
+        120
+      ]
+    },
+    "Lynk & Co Tân Phú": {
+      "address": "37 Chế Lan Viên, Phường Tây Thạnh, Tp. HCM",
+      "kw": [
+        120
+      ]
+    },
+    "Lynk & Co Vũng Tàu": {
+      "address": "203 Nam Kỳ Khởi Nghĩa, Phường Vũng Tàu, TP. Hồ Chí Minh",
+      "kw": [
+        90
+      ]
+    },
+    "Nam Á Bank Hội Sở, Bàn Cờ, Hồ Chí Minh": {
+      "address": "201 - 203 Cách Mạng Tháng Tám, Phường Bàn Cờ, Tp.HCM",
+      "kw": [
+        120
+      ]
+    },
+    "Nam Á Bank, Bạc Liêu": {
+      "address": "31A Đường Trần Phú, Phường Bạc Liêu, Tỉnh Cà Mau",
+      "kw": [
+        120
+      ]
+    },
+    "Nhà hàng Tea Connect, Đạ Huoai": {
+      "address": "Quốc lộ 20, chân đèo Bảo Lộc, Đạ Huoai",
+      "kw": [
+        120,
+        60
+      ]
+    },
+    "Nhà máy Dotalia, Đồng Tâm": {
+      "address": "Số 02, Quốc lộ 1, Xã Mỹ Yên, Tỉnh Tây Ninh",
+      "kw": [
+        360
+      ]
+    },
+    "Phú Gia Bảo Lộc": {
+      "address": "Mặt tiền Quốc lộ 20, Xã Lộc Châu, Thành Phố Bảo Lộc",
+      "kw": [
+        120,
+        60
+      ]
+    },
+    "Sense City Bến Tre": {
+      "address": "Số 26A Trần Quốc Tuấn, Phường An Hội, tỉnh Vĩnh Long",
+      "kw": [
+        120,
+        120
+      ]
+    },
+    "Tasco Mall, Hà Nội": {
+      "address": "7-9, Đường Nguyễn Văn Linh, phường Việt Hưng, Hà Nội",
+      "kw": [
+        120,
+        120
+      ]
+    },
+    "Tea Bobla Waterfall - Thác Liên Đầm": {
+      "address": "208 Quốc lộ 20, Liên Đầm, Di Linh",
+      "kw": [
+        120,
+        60
+      ]
+    },
+    "Xăng dầu Nhuận Đức": {
+      "address": "519 Nguyễn Thị Rành, ấp Bàu Tròn, xã Nhuận Đức, TP. Hồ Chí Minh",
+      "kw": [
+        110
+      ]
+    },
+    "Xăng dầu Phú Hòa Đông": {
+      "address": "150 Cây Bài, ấp Phú Hiệp, xã Phú Hòa Đông, Thành phố Hồ Chí Minh",
+      "kw": [
+        110
+      ]
+    },
+    "Xăng dầu Sĩ Tiến": {
+      "address": "262 Tỉnh Lộ 7, ấp Bình Thượng 1, xã Thái Mỹ, TP. Hồ Chí Minh",
+      "kw": [
+        110
+      ]
+    }
+  }
+}

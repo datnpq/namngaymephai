@@ -93,47 +93,25 @@ function escapeHtml(value: string): string {
   )
 }
 
-function availabilitySummaryHtml(station: Station): string {
+function hardwareSummaryHtml(station: Station): string {
   const stats = stationStats(station)
   const parts: string[] = []
   if (stats.maxPowerKw) {
-    const currents = stats.currents.join('/')
+    const currents = station.current || stats.currents.join('/')
     parts.push(
       `<span class="chip chip--power">⚡ ${currents ? `${currents} ` : ''}tối đa ${stats.maxPowerKw} kW</span>`
     )
   }
   if (station.status === 'Tạm dừng') {
     parts.push(`<span class="chip chip--unavailable">Tạm dừng</span>`)
-  } else if (stats.totalPillars > 0) {
-    if (stats.availablePillars > 0) {
-      const connNote =
-        stats.totalConnectors > 0
-          ? ` (${stats.availableConnectors}/${stats.totalConnectors} cổng)`
-          : ''
-      parts.push(
-        `<span class="chip chip--available">${stats.availablePillars}/${stats.totalPillars} trụ trống${connNote}</span>`
-      )
-    } else if (stats.busyPillars > 0) {
-      parts.push(`<span class="chip chip--charging">Đang sạc (${stats.busyPillars} trụ bận)</span>`)
-    } else if (stats.faultedPillars > 0) {
-      parts.push(`<span class="chip chip--faulted">Trụ đang lỗi</span>`)
-    } else {
-      parts.push(`<span class="chip chip--unknown">${stats.unavailablePillars === stats.totalPillars ? 'Không khả dụng' : 'Chưa rõ tình trạng trụ'}</span>`)
-    }
-  } else if (station.availability === 'available') {
-    parts.push(`<span class="chip chip--available">Sẵn sàng</span>`)
-  } else if (station.availability === 'busy') {
-    parts.push(`<span class="chip chip--charging">Kín chỗ</span>`)
-  } else {
-    parts.push(`<span class="chip chip--unknown">${station.current || 'Chưa rõ tình trạng trụ'}</span>`)
   }
+  if (stats.totalPillars) parts.push(`<span class="chip">${stats.totalPillars} trụ</span>`)
   return `<div class="popup__summary">${parts.join('')}</div>`
 }
 
 function stationPopupHtml(station: Station): string {
-  const active = station.status === 'Đang hoạt động'
   const brand = getBrandMeta(station.brand)
-  const showOwner = station.owner && station.owner !== station.brand
+  const showOwner = station.owner && station.owner !== 'Chưa rõ' && station.owner !== station.brand
   return `
     <div class="popup">
       <div class="popup__brand-row">
@@ -142,13 +120,11 @@ function stationPopupHtml(station: Station): string {
           <span class="brand-badge__name">${escapeHtml(brand.name)}</span>
         </span>
         ${station.code ? `<span class="popup__code">${escapeHtml(station.code)}</span>` : ''}
-        <span class="badge ${active ? 'badge--active' : station.status === 'Tạm dừng' ? 'badge--paused' : 'badge--neutral'}">${station.status}</span>
       </div>
       <h3 class="popup__name">${escapeHtml(station.name)}</h3>
       ${station.address ? `<p class="popup__address">${escapeHtml(station.address)}</p>` : ''}
       ${showOwner ? `<p class="popup__owner">Vận hành: ${escapeHtml(station.owner)}</p>` : ''}
-      <small>Trạng thái ghi nhận theo đợt</small>
-      ${availabilitySummaryHtml(station)}
+      ${hardwareSummaryHtml(station)}
       <div class="popup__actions">
         <a class="popup__directions" href="${directionsUrl(station)}" target="_blank" rel="noopener noreferrer">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
@@ -535,17 +511,7 @@ async function setupLayers(
       'circle-color': '#ffffff',
       'circle-radius': 16,
       'circle-stroke-width': 2.8,
-      'circle-stroke-color': [
-        'match',
-        ['get', 'pinState'],
-        'available',
-        '#0d9488',
-        'busy',
-        '#d97706',
-        'unknown',
-        '#64748b',
-        '#94a3b8'
-      ]
+      'circle-stroke-color': '#64748b'
     }
   })
 
@@ -567,18 +533,6 @@ async function setupLayers(
   applyModeVisibility(map, mode, showCafesOverlay)
   applySelectedStyle(map, selectedId)
 }
-
-const PIN_STROKE: maplibregl.ExpressionSpecification = [
-  'match',
-  ['get', 'pinState'],
-  'available',
-  '#0d9488',
-  'busy',
-  '#d97706',
-  'unknown',
-  '#64748b',
-  '#94a3b8'
-]
 
 function addVinFastLayers(map: maplibregl.Map, data: StationCollection, styleKey: MapStyleKey) {
   map.addSource(VF_SOURCE_ID, {
@@ -626,7 +580,7 @@ function addVinFastLayers(map: maplibregl.Map, data: StationCollection, styleKey
       'circle-color': '#ffffff',
       'circle-radius': 16,
       'circle-stroke-width': 2.8,
-      'circle-stroke-color': PIN_STROKE
+      'circle-stroke-color': '#1456d9'
     }
   })
   map.addLayer({
@@ -869,17 +823,7 @@ export function useMapLibre({
             const coords = (feature.geometry as GeoJSON.Point).coordinates as [number, number]
             const stats = stationStats(st)
             const power = stats.maxPowerKw ? ` · ${stats.maxPowerKw} kW` : ''
-            const avail =
-              st.status === 'Tạm dừng'
-                ? 'Tạm dừng'
-                : st.pillars.some((p) => p.status !== 'unknown')
-                  ? `${stats.availablePillars}/${stats.totalPillars} trụ trống`
-                  : st.availability === 'available'
-                    ? 'Sẵn sàng'
-                    : st.availability === 'busy'
-                      ? 'Kín chỗ'
-                      : st.current || 'Chưa rõ tình trạng trụ'
-            const html = `<div class="hover-tip"><strong>${escapeHtml(st.name)}</strong><span>${escapeHtml(st.brand)}${power} · Ghi nhận: ${avail}</span></div>`
+            const html = `<div class="hover-tip"><strong>${escapeHtml(st.name)}</strong><span>${escapeHtml(st.brand)}${power}</span></div>`
             if (!hoverPopupRef.current) {
               hoverPopupRef.current = new maplibregl.Popup({
                 closeButton: false,

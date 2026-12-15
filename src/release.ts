@@ -2,7 +2,6 @@ import { version } from '../package.json'
 import './styles/release.css'
 
 export const release = 'v' + version
-export const availabilityNote = 'Trạm có chỗ sạc khi được ghi nhận. Hiện tại có thể đã hết chỗ.'
 
 export function showRelease() {
   const dialog = document.createElement('dialog')
@@ -19,7 +18,7 @@ export function showRelease() {
         <li><b>Nghỉ chân dọc đường</b>Tìm quán ăn trên tuyến hoặc ghé quán cà phê gần trạm.</li>
         <li><b>Giữ lại trạm yêu thích</b>Bấm trái tim để lưu trạm. Đăng nhập Google để đồng bộ giữa các thiết bị.</li>
       </ul>
-      <p class="release-note">“Trống lúc ghi nhận” nghĩa là trạm có chỗ sạc lúc lấy dữ liệu. Hãy kiểm tra lại trên ứng dụng của nhà vận hành trước khi đi.</p>
+      <p class="release-note">Công suất trên bản đồ là thông tin tham khảo. Kiểm tra quyền vào và loại cổng sạc trước khi đi.</p>
       <button class="release-done">Đã hiểu</button>
     </form>`
   dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close() })
