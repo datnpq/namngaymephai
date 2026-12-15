@@ -6,6 +6,7 @@ import './styles/community.css'
 import './styles/mobile.css'
 import './styles/desktop.css'
 import { release, showRelease } from './release'
+import './styles/motion.css'
 import { ChevronUp, ChevronDown, Route, Coffee, Download, Palette, RotateCcw, Utensils, WifiOff, Zap } from 'lucide-react'
 import type {
   AppMode,

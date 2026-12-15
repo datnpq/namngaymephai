@@ -81,7 +81,7 @@ export function CommunityReport({ station, signedIn, loginEnabled, onSignIn, onR
             <span>Số trụ</span>
             <span className="community-stepper">
               <button type="button" aria-label="Bớt một trụ" onClick={() => setPillars((p) => Math.max(1, p - 1))}>−</button>
-              <output aria-live="polite">{pillars}</output>
+              <output aria-live="polite" key={pillars}>{pillars}</output>
               <button type="button" aria-label="Thêm một trụ" onClick={() => setPillars((p) => Math.min(50, p + 1))}>+</button>
             </span>
           </label>

@@ -1,7 +1,8 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useState, type CSSProperties, type FormEvent } from 'react'
 import { Award, Crown, LogOut, Pencil, Trophy, X } from 'lucide-react'
 import type { AuthUser } from '../firebase'
 import { LEVELS, POINTS, formatCommunityFact } from '../community/rules'
+import { useCountUp } from '../hooks/useCountUp'
 import { fetchLeaderboard, updateNickname, type Leader, type MyReport, type Profile } from '../community/api'
 
 interface CommunityProfileProps {
@@ -50,6 +51,7 @@ export function CommunityProfile(props: CommunityProfileProps) {
   }
 
   const levelIndex = profile ? LEVELS.findIndex((l) => l.name === profile.level) : 0
+  const shownPoints = useCountUp(profile?.points ?? 0, 900)
   const toNext = profile?.nextLevel ? profile.nextLevel.min - profile.points : 0
 
   return (
@@ -99,7 +101,7 @@ export function CommunityProfile(props: CommunityProfileProps) {
             {profile?.level ?? 'Lính mới'}
           </p>
           <div className="cm-points">
-            <strong>{profile?.points ?? 0}</strong> điểm
+            <strong>{shownPoints}</strong> điểm
           </div>
           <div className="cm-progress" role="progressbar" aria-valuemin={0} aria-valuemax={100}
             aria-valuenow={Math.round((profile?.progress ?? 0) * 100)}>
@@ -123,8 +125,8 @@ export function CommunityProfile(props: CommunityProfileProps) {
           <div className="cm-body">
             <h3>Huy hiệu</h3>
             <ul className="cm-badges">
-              {(profile?.badges ?? []).map((b) => (
-                <li key={b.id} className={b.earned ? 'is-earned' : ''} title={b.description}>
+              {(profile?.badges ?? []).map((b, i) => (
+                <li key={b.id} className={b.earned ? 'is-earned' : ''} title={b.description} style={{ '--i': i } as CSSProperties}>
                   <span className="cm-badge-icon" aria-hidden="true">{b.earned ? '🏅' : '🔒'}</span>
                   <strong>{b.name}</strong>
                   <small>{b.description}</small>
@@ -172,7 +174,7 @@ export function CommunityProfile(props: CommunityProfileProps) {
             ) : (
               <ol className="cm-leaders">
                 {leaders.map((l) => (
-                  <li key={l.rank} className={l.rank <= 3 ? `is-top is-top-${l.rank}` : ''}>
+                  <li key={l.rank} style={{ '--i': l.rank - 1 } as CSSProperties} className={l.rank <= 3 ? `is-top is-top-${l.rank}` : ''}>
                     <span className="cm-rank">{l.rank <= 3 ? ['🥇', '🥈', '🥉'][l.rank - 1] : l.rank}</span>
                     <span className="cm-leader-name">
                       {l.nickname}

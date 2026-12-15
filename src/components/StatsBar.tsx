@@ -1,5 +1,11 @@
 import type { AppMode, Place, Station } from '../types'
 import { isStationAvailable, stationMaxPower } from '../utils/pillars'
+import { useCountUp } from '../hooks/useCountUp'
+
+function StatValue({ value }: { value: number | string }) {
+  const shown = useCountUp(typeof value === 'number' ? value : 0)
+  return <strong>{typeof value === 'number' ? shown.toLocaleString('vi-VN') : value}</strong>
+}
 
 interface StatsBarProps {
   mode: AppMode
@@ -37,7 +43,7 @@ export function StatsBar({ mode, stations, places }: StatsBarProps) {
     <div className="stats-bar">
       {items.map((item, i) => (
         <div className="stats-bar__item" key={i}>
-          <strong>{item.value.toLocaleString('vi-VN')}</strong>
+          <StatValue value={item.value} />
           <span>{item.label}</span>
         </div>
       ))}
