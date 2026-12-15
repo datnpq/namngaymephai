@@ -217,7 +217,7 @@ export function MapView({ variant = 'desktop', ...props }: MapViewProps) {
             aria-expanded={layersOpen}
             aria-label="Chế độ hiển thị bản đồ"
           >
-            <Layers size={19} strokeWidth={2} aria-hidden="true" />
+            <Layers size={21} strokeWidth={2} aria-hidden="true" />
           </button>
         </div>
       )}

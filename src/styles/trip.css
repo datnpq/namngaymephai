@@ -139,8 +139,6 @@
 }
 .m-search .quick-filter { background: var(--fill); padding: 0 10px }
 .m-search .quick-filter.m-chip--active, .m-search .quick-location[aria-pressed=true] { background: var(--accent-strong); color: white }
-.m-app:has(.quick-filter) .m-fab-stack { top: calc(124px + env(safe-area-inset-top)) }
-.m-app:has(.m-chip--anchor) .m-fab-stack { top: calc(174px + env(safe-area-inset-top)) }
 .m-app .m-sheet .station-card { box-shadow: 1px 2px 0 var(--hairline); padding: 10px 12px }
 .m-app .m-sheet .station-card__name { font-size: .96rem; line-height: 1.3 }
 .m-app .m-sheet .station-card__address { white-space: nowrap; text-overflow: ellipsis; display: block; overflow: hidden }
@@ -192,8 +190,6 @@
 
 @media (max-width: 425px) { .quick-location span { display:none } }
 .m-app .quick-location span { white-space: nowrap }
-.m-app:has(.quick-filter) .maplibregl-ctrl-top-right { margin-top: calc(164px + env(safe-area-inset-top)) }
-.m-app:has(.m-chip--anchor) .maplibregl-ctrl-top-right { margin-top: calc(216px + env(safe-area-inset-top)) }
 .trip-stops .charge-stop .trip-stop { min-width: 0; overflow-wrap: anywhere }
 .trip-panel .ev-tools button:last-child { white-space: nowrap }
 

@@ -1657,29 +1657,43 @@ body {
 
 /* ---------- FAB layers ---------- */
 
+.m-app {
+  --map-control-size: 46px;
+  --map-control-gap: 12px;
+  --map-control-right: calc(14px + env(safe-area-inset-right));
+  --map-control-top: calc(124px + env(safe-area-inset-top));
+}
+
+.m-app:has(.m-chip--anchor) {
+  --map-control-top: calc(174px + env(safe-area-inset-top));
+}
+
 .m-fab-stack {
   position: absolute;
-  right: 12px;
-  top: calc(202px + env(safe-area-inset-top));
+  right: var(--map-control-right);
+  top: var(--map-control-top);
   z-index: 20;
-  display: flex;
-  flex-direction: column-reverse;
-  align-items: flex-end;
-  gap: 8px;
+}
+
+.m-app .m-fab,
+.m-app .maplibregl-ctrl-top-right .maplibregl-ctrl-group {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  width: var(--map-control-size);
+  height: var(--map-control-size);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  overflow: hidden;
+  border: var(--outline, 1px solid var(--hairline));
+  background: white;
+  box-shadow: var(--offset, var(--shadow-md));
+  color: var(--ink);
 }
 
 .m-fab {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border: 1px solid var(--hairline);
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(20px) saturate(1.6);
-  -webkit-backdrop-filter: blur(20px) saturate(1.6);
-  box-shadow: var(--shadow-md);
-  color: var(--ink);
+  appearance: none;
   cursor: pointer;
 }
 
@@ -1688,6 +1702,12 @@ body {
 }
 
 .m-layers-menu {
+  position: absolute;
+  top: 0;
+  right: calc(100% + var(--map-control-gap));
+  max-height: max(96px, calc(60dvh - var(--map-control-top) - 12px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
   min-width: 150px;
@@ -1701,6 +1721,7 @@ body {
 }
 
 .m-layers-menu__item {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   gap: 9px;
@@ -2634,18 +2655,16 @@ body {
 /* ---------- control MapLibre trên mobile: né topbar + sheet ---------- */
 
 .m-app .maplibregl-ctrl-top-right {
-  margin: calc(154px + env(safe-area-inset-top)) 12px 0 0;
-}
-
-.m-app .maplibregl-ctrl-top-right .maplibregl-ctrl-group {
-  border-radius: 50%;
-  overflow: hidden;
-  box-shadow: var(--shadow-md);
+  top: calc(var(--map-control-top) + var(--map-control-size) + var(--map-control-gap));
+  right: var(--map-control-right);
+  margin: 0;
 }
 
 .m-app .maplibregl-ctrl-top-right .maplibregl-ctrl-geolocate {
-  width: 40px;
-  height: 40px;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  padding: 0;
 }
 
 .m-app .maplibregl-ctrl-bottom-left {

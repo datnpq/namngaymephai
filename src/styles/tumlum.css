@@ -171,8 +171,6 @@
 [data-theme="tumlum"] .m-sheet .station-card__directions { padding-inline: 10px; min-height: 38px }
 [data-theme="tumlum"] .m-sheet .station-card { padding: 13px }
 [data-theme="tumlum"] .m-sheet .station-card__meta .badge { padding-inline: 6px; font-size: .68rem }
-[data-theme="tumlum"] .m-fab-stack { top: calc(216px + env(safe-area-inset-top)) }
-.m-app[data-theme="tumlum"] .maplibregl-ctrl-top-right { margin-top: calc(156px + env(safe-area-inset-top)) }
 @media (max-width: 360px) {
   [data-theme="tumlum"] .m-sheet__sub { display: block; font-size: .7rem }
   [data-theme="tumlum"] .m-sheet .station-card__directions { padding-inline: 7px; font-size: .77rem }
