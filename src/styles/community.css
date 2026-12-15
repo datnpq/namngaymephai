@@ -240,3 +240,10 @@
 .cm-fleet li i { display: block; height: 8px; background: linear-gradient(90deg, #2f3bd6, #0d9488); border-radius: 999px }
 .cm-fleet li b { text-align: right }
 
+.net-scope__vetc {
+  display: inline-flex; align-items: center; gap: 6px; margin: -2px 0 10px; padding: 7px 12px;
+  font: inherit; font-size: 12.5px; font-weight: 800; color: #1b1a3a;
+  background: #fff; border: 1.5px solid #1b1a3a; border-radius: 999px; cursor: pointer;
+}
+.net-scope__vetc small { font-weight: 700; opacity: .65 }
+.net-scope__vetc[aria-pressed="true"] { color: #fff; background: #0d9488; border-color: #0d9488 }

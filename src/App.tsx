@@ -453,7 +453,9 @@ export default function App() {
   const scopeCounts = useMemo(() => {
     let vinfast = 0
     for (const s of stations ?? []) if (isVinFastNetwork(s.brand)) vinfast++
-    return { vinfast, others: (stations?.length ?? 0) - vinfast }
+    let vetc = 0
+    for (const s of stations ?? []) if (isVetcPartner(s.brand)) vetc++
+    return { vinfast, others: (stations?.length ?? 0) - vinfast, vetc }
   }, [stations])
 
   const referenceOrigin = anchorPoint ?? geo.location
@@ -984,6 +986,9 @@ export default function App() {
                     vinfastCount={scopeCounts.vinfast}
                     othersCount={scopeCounts.others}
                     vehicle={vehicle}
+                    vetcOnly={stationFilter.vetcPartner}
+                    vetcCount={scopeCounts.vetc}
+                    onVetcChange={(vetcPartner) => setStationFilter((f) => ({ ...f, vetcPartner }))}
                     onChange={(network) => setStationFilter((f) => ({ ...f, network }))}
                     onPickVehicle={() => setVehiclePickerOpen(true)}
                   />
@@ -1204,6 +1209,9 @@ export default function App() {
                 vinfastCount={scopeCounts.vinfast}
                 othersCount={scopeCounts.others}
                 vehicle={vehicle}
+                vetcOnly={stationFilter.vetcPartner}
+                vetcCount={scopeCounts.vetc}
+                onVetcChange={(vetcPartner) => setStationFilter((f) => ({ ...f, vetcPartner }))}
                 onChange={(network) => setStationFilter((f) => ({ ...f, network }))}
                 onPickVehicle={() => setVehiclePickerOpen(true)}
               />

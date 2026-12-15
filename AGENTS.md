@@ -67,6 +67,7 @@ Firebase lives in `src/firebase.ts`: the SDK is loaded via dynamic `import()` so
 - Local dev: `npm run build && npx wrangler pages dev dist`. `node --experimental-strip-types scripts/community-smoke.mts` runs the scoring flow against local D1 without a Google login.
 - `npm run build` also type-checks Functions (`tsconfig.functions.json`). Node strip-types mode forbids TS parameter properties and enums in files that tests or scripts import.
 - The client merges `/api/facts` into stations that have no official pillar data (`Station.community`).
+- "Xe của tôi": `src/community/vehicles.ts` is the fixed vehicle allowlist (no free text) plus scope rules, covered by `tests/vehicles.test.ts`. The choice lives in localStorage (`useVehicle`) and syncs to `users.vehicle` (migration `0002`) with a one-time bonus. `StationFilter.network` (`all` | `vinfast` | `others`) defaults from the vehicle: non-VinFast owners start on `others`. Shared `?station=` links and "open station" widen the scope so hidden stations still open. A vehicle shows on the leaderboard only when `vehicle_public` is set, and fleet stats need 5 or more members.
 
 ## Conventions & Gotchas
 
