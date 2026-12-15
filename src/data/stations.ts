@@ -1,13 +1,26 @@
 import type { Station, StationsData } from '../types'
+import { brandKey, REGISTERED_BRAND_KEYS } from '../utils/brands.ts'
+import { isStationAvailable, stationMaxPower } from '../utils/pillars.ts'
 
-export function brandKey(brand: string): string {
-  return brand.toLowerCase().replace(/[^a-z0-9]/g, '')
-}
+export { brandKey }
+
+const REGISTERED_SET = new Set(REGISTERED_BRAND_KEYS)
 
 export async function fetchStations(): Promise<StationsData> {
   const res = await fetch('/data/stations.json')
   if (!res.ok) throw new Error(`Không tải được dữ liệu trạm (HTTP ${res.status})`)
-  return res.json()
+  const data = (await res.json()) as StationsData
+  return {
+    updatedAt: data.updatedAt,
+    aliases: data.aliases,
+    stations: data.stations.map((s) => ({
+      ...s,
+      country: s.country || 'VN',
+      observedOn: s.observedOn ?? (s.id.startsWith('dl-') ? data.dilabFetchedAt : undefined),
+      mapAddress: s.mapAddress || '',
+      pillars: s.pillars || []
+    }))
+  }
 }
 
 export function toGeoJSON(stations: Station[]): GeoJSON.FeatureCollection<GeoJSON.Point> {
@@ -31,21 +44,31 @@ export function toGeoJSON(stations: Station[]): GeoJSON.FeatureCollection<GeoJSO
 
   return {
     type: 'FeatureCollection',
-    features: stations.map((s) => ({
-      type: 'Feature',
-      id: s.id,
-      geometry: { type: 'Point', coordinates: offsets.get(s.id) ?? [s.lng, s.lat] },
-      properties: {
+    features: stations.map((s) => {
+      const active = s.status === 'Đang hoạt động'
+      const busy = s.availability === 'busy' || s.pillars.some((p) => p.status === 'busy')
+      const avail = isStationAvailable(s)
+      const pinState = s.status === 'Tạm dừng' ? 'paused' : avail ? 'available' : busy ? 'busy' : 'unknown'
+      const key = brandKey(s.brand)
+      const iconKey = REGISTERED_SET.has(key) ? key : 'khac'
+      return {
+        type: 'Feature',
         id: s.id,
-        brand: s.brand,
-        brandKey: brandKey(s.brand),
-        name: s.name,
-        address: s.address,
-        status: s.status,
-        type: s.type,
-        chargers: s.chargers,
-        active: s.status === 'Đang hoạt động'
+        geometry: { type: 'Point', coordinates: offsets.get(s.id) ?? [s.lng, s.lat] },
+        properties: {
+          id: s.id,
+          brand: s.brand,
+          brandKey: iconKey,
+          name: s.name,
+          address: s.address,
+          status: s.status,
+          type: s.type,
+          chargers: s.chargers,
+          maxPower: stationMaxPower(s),
+          active,
+          pinState
+        }
       }
-    }))
+    })
   }
 }

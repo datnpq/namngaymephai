@@ -1,0 +1,47 @@
+{
+  "label": "Esky Corp",
+  "url": "https://eskycorp.vn/2026/05/13/tram-sac-esky-mo-rong-ban-do-sac-xanh-chao-mung-4-diem-sac-moi/",
+  "observedOn": "2026-12-14",
+  "items": [
+    {
+      "id": "hoa-binh",
+      "brand": "ESKY Charge",
+      "name": "ESKY · Co.opMart Hoà Bình",
+      "address": "Co.opMart Hoà Bình, TP. Hồ Chí Minh",
+      "province": "TP. Hồ Chí Minh",
+      "lat": 10.770913,
+      "lng": 106.629262,
+      "maxPowerKw": 120
+    },
+    {
+      "id": "cai-lay",
+      "brand": "ESKY Charge",
+      "name": "ESKY · Co.opMart Cai Lậy",
+      "address": "Co.opMart Cai Lậy, Đồng Tháp",
+      "province": "Đồng Tháp",
+      "lat": 10.408379,
+      "lng": 106.120158,
+      "maxPowerKw": 120
+    },
+    {
+      "id": "dong-phu",
+      "brand": "ESKY Charge",
+      "name": "ESKY · Co.opMart Đồng Phú",
+      "address": "Co.opMart Đồng Phú, Đồng Nai",
+      "province": "Đồng Nai",
+      "lat": 11.44536,
+      "lng": 106.869209,
+      "maxPowerKw": 120
+    },
+    {
+      "id": "can-tho",
+      "brand": "ESKY Charge",
+      "name": "ESKY · Nam A Bank Cần Thơ",
+      "address": "Nam A Bank Cần Thơ, Cần Thơ",
+      "province": "Cần Thơ",
+      "lat": 10.018235,
+      "lng": 105.782044,
+      "maxPowerKw": 120
+    }
+  ]
+}

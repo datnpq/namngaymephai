@@ -1,0 +1,288 @@
+import { useEffect, useState } from 'react'
+import {
+  ArrowLeft,
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  Coffee,
+  Copy,
+  MapPin,
+  Navigation,
+  Route,
+  Share2,
+  Utensils,
+  X,
+  Zap
+} from 'lucide-react'
+import type { Place, Station } from '../types'
+import { nearestStationForPlace } from '../data/places'
+import { directionsUrl } from '../utils/directions'
+import { formatKm } from '../utils/distance'
+import { formatRouteSummary, type RoutePreview } from '../utils/navigation'
+import { sharePlace } from '../utils/share'
+import { BrandBadge } from './BrandBadge'
+
+interface PlaceDetailProps {
+  place: Place
+  stations: Station[]
+  distanceKm?: number
+  canPreviewRoute?: boolean
+  routePreview?: RoutePreview | null
+  routeLoading?: boolean
+  routeError?: string | null
+  onPreviewRoute?: () => void
+  onClearRoute?: () => void
+  onBack: () => void
+  onOpenStation: (stationId: string) => void
+  onPrev?: () => void
+  onNext?: () => void
+  positionLabel?: string
+}
+
+export function PlaceDetail({
+  place,
+  stations,
+  distanceKm,
+  canPreviewRoute = false,
+  routePreview = null,
+  routeLoading = false,
+  routeError = null,
+  onPreviewRoute,
+  onClearRoute,
+  onBack,
+  onOpenStation,
+  onPrev,
+  onNext,
+  positionLabel
+}: PlaceDetailProps) {
+  const [copiedShare, setCopiedShare] = useState(false)
+  const [copiedCoords, setCopiedCoords] = useState(false)
+
+  useEffect(() => {
+    setCopiedCoords(false)
+    setCopiedShare(false)
+  }, [place.id])
+
+  const isCafe = place.kind === 'cafe'
+  const kindLabel = isCafe ? 'Cà phê' : place.kind === 'fast_food' ? 'Ăn nhanh' : 'Quán ăn'
+  const nearestStation = nearestStationForPlace(place, stations)
+  const coordsText = `${place.lat.toFixed(6)}, ${place.lng.toFixed(6)}`
+
+  const handleShare = async () => {
+    const result = await sharePlace(place)
+    if (result === 'copied') {
+      setCopiedShare(true)
+      setTimeout(() => setCopiedShare(false), 2000)
+    }
+  }
+
+  const handleCopyCoords = async () => {
+    try {
+      await navigator.clipboard.writeText(coordsText)
+      setCopiedCoords(true)
+      setTimeout(() => setCopiedCoords(false), 2000)
+    } catch {
+      /* ignore clipboard errors */
+    }
+  }
+
+  return (
+    <div className="m-detail">
+      <div className="m-detail__topbar">
+        <button type="button" className="m-detail__back" onClick={onBack}>
+          <ArrowLeft size={16} strokeWidth={2.2} aria-hidden="true" />
+          Danh sách
+        </button>
+        {(onPrev || onNext) && (
+          <div className="m-detail__pager">
+            {positionLabel && <span className="m-detail__pos">{positionLabel}</span>}
+            <button
+              type="button"
+              className="m-detail__nav-btn"
+              onClick={onPrev}
+              disabled={!onPrev}
+              aria-label="Quán trước"
+            >
+              <ChevronLeft size={16} strokeWidth={2.2} aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              className="m-detail__nav-btn"
+              onClick={onNext}
+              disabled={!onNext}
+              aria-label="Quán tiếp theo"
+            >
+              <ChevronRight size={16} strokeWidth={2.2} aria-hidden="true" />
+            </button>
+          </div>
+        )}
+      </div>
+
+      <div className="m-detail__meta">
+        <span className={`badge ${isCafe ? 'badge--cafe' : 'badge--food'}`}>
+          {isCafe ? (
+            <Coffee size={12} strokeWidth={2.4} aria-hidden="true" />
+          ) : (
+            <Utensils size={12} strokeWidth={2.4} aria-hidden="true" />
+          )}
+          <span>{kindLabel}</span>
+        </span>
+        {place.brand && <span className="badge badge--code">{place.brand}</span>}
+        {distanceKm !== undefined && (
+          <span className="badge badge--distance">{formatKm(distanceKm)}</span>
+        )}
+      </div>
+
+      <h2 className="m-detail__name">{place.name}</h2>
+
+      <div className="detail-specs">
+        <div className="detail-spec">
+          <span className="detail-spec__label">Giờ mở cửa</span>
+          <strong className="detail-spec__value detail-spec__value--sm">
+            {place.openHours || 'Chưa cập nhật'}
+          </strong>
+          <span className="detail-spec__sub">
+            {place.tags?.includes('24/7') ? 'Mở xuyên đêm' : 'Theo OpenStreetMap'}
+          </span>
+        </div>
+        <div className="detail-spec">
+          <span className="detail-spec__label">Khu vực</span>
+          <strong className="detail-spec__value detail-spec__value--sm">
+            {place.district || place.province || 'Việt Nam'}
+          </strong>
+          <span className="detail-spec__sub">{place.province || 'OpenStreetMap'}</span>
+        </div>
+      </div>
+
+      {(place.tags ?? []).length > 0 && (
+        <div className="m-detail__breakdown">
+          {place.tags?.map((tag) => (
+            <span className="chip chip--power" key={tag}>
+              {tag}
+            </span>
+          ))}
+        </div>
+      )}
+
+      <div className="detail-location">
+        <p className="m-detail__address">
+          <MapPin size={15} strokeWidth={2.2} aria-hidden="true" />
+          <span>{place.address || `${place.district ?? ''} ${place.province ?? ''}`.trim()}</span>
+        </p>
+        <div className="detail-location__coords">
+          <span>GPS: {coordsText}</span>
+          <button type="button" className="detail-location__copy" onClick={handleCopyCoords}>
+            {copiedCoords ? (
+              <>
+                <Check size={12} strokeWidth={2.5} aria-hidden="true" />
+                Đã chép
+              </>
+            ) : (
+              <>
+                <Copy size={12} strokeWidth={2.2} aria-hidden="true" />
+                Chép tọa độ
+              </>
+            )}
+          </button>
+        </div>
+      </div>
+
+      <div className="m-detail__actions">
+        <a
+          className="m-detail__directions"
+          href={directionsUrl(place)}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Navigation size={16} strokeWidth={2.2} aria-hidden="true" />
+          Chỉ đường tới quán
+        </a>
+        {canPreviewRoute && onPreviewRoute && (
+          <button
+            type="button"
+            className={`m-detail__route ${routePreview ? 'm-detail__route--active' : ''}`}
+            onClick={routePreview && onClearRoute ? onClearRoute : onPreviewRoute}
+            disabled={routeLoading}
+            aria-label="Xem lộ trình trên bản đồ"
+            title="Xem trước lộ trình trên bản đồ"
+          >
+            <Route size={16} strokeWidth={2.2} aria-hidden="true" />
+            <span>{routeLoading ? 'Đang tìm…' : routePreview ? 'Ẩn tuyến' : 'Lộ trình'}</span>
+          </button>
+        )}
+        <button
+          type="button"
+          className="m-detail__share"
+          onClick={handleShare}
+          aria-label="Chia sẻ địa điểm"
+        >
+          {copiedShare ? (
+            <Check size={16} strokeWidth={2.4} aria-hidden="true" />
+          ) : (
+            <Share2 size={16} strokeWidth={2.2} aria-hidden="true" />
+          )}
+          <span>{copiedShare ? 'Đã chép' : 'Chia sẻ'}</span>
+        </button>
+      </div>
+
+      {routePreview && (
+        <div className="detail-route-card" role="status">
+          <div className="detail-route-card__info">
+            <Route size={15} strokeWidth={2.3} aria-hidden="true" />
+            <strong>{formatRouteSummary(routePreview.distanceMeters, routePreview.durationSeconds)}</strong>
+            <span className="detail-route-card__via">
+              qua {routePreview.provider === 'goong' ? 'Goong' : 'VietMap'}
+            </span>
+          </div>
+          {onClearRoute && (
+            <button
+              type="button"
+              className="detail-route-card__close"
+              onClick={onClearRoute}
+              aria-label="Xóa tuyến đường"
+            >
+              <X size={13} strokeWidth={2.4} aria-hidden="true" />
+            </button>
+          )}
+        </div>
+      )}
+
+      {routeError && <p className="detail-route-error">{routeError}</p>}
+
+      {nearestStation && (
+        <div className="detail-nearby">
+          <h3 className="m-detail__section detail-nearby__title">
+            <Zap size={15} strokeWidth={2.2} aria-hidden="true" />
+            Trạm sạc EV gần quán nhất
+          </h3>
+          <div className="detail-nearby__item">
+            <div className="detail-nearby__item-head">
+              <BrandBadge brand={nearestStation.station.brand} size="sm" />
+              <span>{formatKm(nearestStation.distanceKm)}</span>
+            </div>
+            <p className="detail-nearby__station-name">{nearestStation.station.name}</p>
+            <p className="detail-nearby__item-meta">{nearestStation.station.address}</p>
+            <div className="detail-nearby__item-foot">
+              <span
+                className={`badge ${
+                  nearestStation.station.status === 'Đang hoạt động'
+                    ? 'badge--active'
+                    : nearestStation.station.status === 'Tạm dừng' ? 'badge--paused' : 'badge--neutral'
+                }`}
+              >
+                {nearestStation.station.status}
+              </span>
+              <button
+                type="button"
+                className="detail-nearby__switch"
+                onClick={() => onOpenStation(nearestStation.station.id)}
+              >
+                Xem trạm sạc →
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}

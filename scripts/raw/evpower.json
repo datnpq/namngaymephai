@@ -1,0 +1,142 @@
+{
+  "source": "https://evpower.vn/vi/",
+  "observedOn": "2026-12-14",
+  "items": [
+    {
+      "name": "SHD",
+      "lng": 106.981,
+      "lat": 10.9361,
+      "current": "DC",
+      "address": "Số 163A Ấp Quảng Hoà, Xã Quảng Tiến, Huyện Trảng Bom, Tỉnh Đồng Nai",
+      "active": true
+    },
+    {
+      "name": "PHÚC MỸ GIA",
+      "lng": 106.72,
+      "lat": 10.8638,
+      "current": "DC",
+      "address": "39 QL1A, Phường Hiệp Bình Phước, Quận Thủ Đức, TP. Hồ Chí Minh",
+      "active": true
+    },
+    {
+      "name": "MIS",
+      "lng": 106.721,
+      "lat": 10.7398,
+      "current": "DC",
+      "address": "332 Nguyễn Văn Linh, Phường Bình Thuận, Quận 7, TP. Hồ Chí Minh",
+      "active": true
+    },
+    {
+      "name": "OPPO TÂN PHÚ",
+      "lng": 106.626,
+      "lat": 10.8008,
+      "current": "AC",
+      "address": "295 Tân Kỳ Tân Quý, Lô E7 đường số 3, Phường Tân Sơn Nhì, Quận Tân Phú, TP. Hồ Chí Minh",
+      "active": true
+    },
+    {
+      "name": "OPPO BÌNH PHƯỚC",
+      "lng": 106.884,
+      "lat": 11.5354,
+      "current": "AC",
+      "address": "Số 1 Ngô Gia Tự, Phường Tân Phú, Thị Xã Đồng Xoài, Tỉnh Bình Phước",
+      "active": true
+    },
+    {
+      "name": "SHD BÌNH THUẬN",
+      "lng": 107.733,
+      "lat": 10.8266,
+      "current": "DC",
+      "address": "32 QL1, Thị Trấn Tân Nghĩa, Huyện Hàm Tân, Tỉnh Bình Thuận",
+      "active": true
+    },
+    {
+      "name": "PHÚC MỸ GIA - D2",
+      "lng": 106.73,
+      "lat": 10.7883,
+      "current": "DC",
+      "address": "264 Trần Não, Phường Bình An, Quận 2, TP. Hồ Chí Minh",
+      "active": true
+    },
+    {
+      "name": "EVP BẢO LỘC",
+      "lng": 107.813,
+      "lat": 11.5384,
+      "current": "DC",
+      "address": "483-485 Trần Phú, Phường Lộc Sơn, Thị Xã Bảo Lộc, Tỉnh Lâm Đồng",
+      "active": true
+    },
+    {
+      "name": "EVP MỸ THO",
+      "lng": 106.328,
+      "lat": 10.3643,
+      "current": "AC",
+      "address": "405 Đoàn Thị Nghiệp, Xã Trung An, Thành Phố Mỹ Tho, Tỉnh Tiền Giang",
+      "active": true
+    },
+    {
+      "name": "PHÚ MỸ HƯNG",
+      "lng": 106.719,
+      "lat": 10.7284,
+      "current": "AC",
+      "address": "PPH9+9P8 Parking Outdoors, Crescent Mall, Khu đô thị Phú Mỹ Hưng, Phường Tân Phú, Quận 7, TP. Hồ Chí Minh",
+      "active": true
+    },
+    {
+      "name": "EVP NINH THUẬN",
+      "lng": 108.941,
+      "lat": 11.6013,
+      "current": "DC",
+      "address": "948 Đường 21 tháng 8, Phường Đô Vinh, Thành Phố Phan Rang-Tháp Chàm, Tỉnh Ninh Thuận",
+      "active": true
+    },
+    {
+      "name": "MOBICAR",
+      "lng": 108.221,
+      "lat": 16.018,
+      "current": "DC",
+      "address": "109-111 Nguyễn Văn Thông, Phường Hoà Xuân, Quận Cẩm Lệ, TP. Đà Nẵng",
+      "active": true
+    },
+    {
+      "name": "EVP HƯNG THÁI",
+      "lng": 106.707,
+      "lat": 10.7345,
+      "current": "AC",
+      "address": "43 Hưng Thái 2, Phường Tân Phong, Quận 7, TP. Hồ Chí Minh",
+      "active": true
+    },
+    {
+      "name": "EVP TÂY HỒ",
+      "lng": 105.815,
+      "lat": 21.077,
+      "current": "DC",
+      "address": "685A Lạc Long Quân, Phường Phú Thượng, Quận Tây Hồ, TP. Hà Nội",
+      "active": true
+    },
+    {
+      "name": "EVP - TOGO",
+      "lng": 106.762,
+      "lat": 10.8603,
+      "current": "DC",
+      "address": "25 Đường Hoàng Diệu 2, Khu phố 2, Phường Linh Trung, Quận Thủ Đức, TP. Hồ Chí Minh",
+      "active": true
+    },
+    {
+      "name": "EVP NHA TRANG",
+      "lng": 109.175,
+      "lat": 12.2527,
+      "current": "DC",
+      "address": "Số 200 đường 23 Tháng 10, Phường Phương Sài, Thành Phố Nha Trang, Tỉnh Khánh Hòa",
+      "active": true
+    },
+    {
+      "name": "EVP BÌNH CHÁNH",
+      "lng": 106.563,
+      "lat": 10.662,
+      "current": "DC",
+      "address": "B16/24 QL1A ấp 2, Xã Bình Chánh, Huyện Bình Chánh, TP. Hồ Chí Minh",
+      "active": false
+    }
+  ]
+}

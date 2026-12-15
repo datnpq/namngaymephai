@@ -1,0 +1,167 @@
+{
+  "label": "FUTA EV Power",
+  "url": "https://futaev.vn/",
+  "observedOn": "2026-12-14",
+  "items": [
+    {
+      "id": "2",
+      "brand": "FUTA EV",
+      "name": "FUTA EV · An Phú Đông",
+      "address": "1037/3D Đường Đỗ Mười, Phường An Phú Đông, TP HCM",
+      "province": "TP. Hồ Chí Minh",
+      "lat": 10.8589888,
+      "lng": 106.7110367,
+      "status": "Đang hoạt động"
+    },
+    {
+      "id": "14",
+      "brand": "FUTA EV",
+      "name": "FUTA EV · Cần Thơ",
+      "address": "38C Đường Nguyễn Văn Linh, phường Tân An, TP. Cần Thơ",
+      "province": "Cần Thơ",
+      "lat": 10.024651,
+      "lng": 105.7587194,
+      "status": "Đang hoạt động"
+    },
+    {
+      "id": "9",
+      "brand": "FUTA EV",
+      "name": "FUTA EV · Đà Lạt",
+      "address": "Số 1 Đường Tô Hiến Thành, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+      "province": "Lâm Đồng",
+      "lat": 11.9269965,
+      "lng": 108.445505,
+      "status": "Đang hoạt động"
+    },
+    {
+      "id": "18",
+      "brand": "FUTA EV",
+      "name": "FUTA EV · Đỗ Mười",
+      "address": "538 Đường Đỗ Mười, P. An Phú Đông, TP.HCM",
+      "province": "TP. Hồ Chí Minh",
+      "lat": 10.8610886,
+      "lng": 106.689177,
+      "status": "Đang hoạt động"
+    },
+    {
+      "id": "3",
+      "brand": "FUTA EV",
+      "name": "FUTA EV · Hóc Môn",
+      "address": "686 Nguyễn Thị Ngâu, Xã Đông Thạnh, TP HCM",
+      "province": "TP. Hồ Chí Minh",
+      "lat": 10.9023797,
+      "lng": 106.6025481,
+      "status": "Đang hoạt động"
+    },
+    {
+      "id": "4",
+      "brand": "FUTA EV",
+      "name": "FUTA EV · Khang Việt",
+      "address": "491 Đường Song Hành, Phường Linh Xuân, TP HCM",
+      "province": "TP. Hồ Chí Minh",
+      "lat": 10.858685,
+      "lng": 106.7866361,
+      "status": "Đang hoạt động"
+    },
+    {
+      "id": "15",
+      "brand": "FUTA EV",
+      "name": "FUTA EV · MADAGUI",
+      "address": "QL20, Xã Đạ Huoai, Tỉnh Lâm Đồng",
+      "province": "Lâm Đồng",
+      "lat": 11.4197471,
+      "lng": 107.5768684,
+      "status": "Đang hoạt động"
+    },
+    {
+      "id": "20",
+      "brand": "FUTA EV",
+      "name": "FUTA EV · Phan Rang",
+      "address": "Số 52 QL1A, Phường Đài Sơn, Tỉnh Khánh Hòa",
+      "province": "Khánh Hòa",
+      "lat": 11.5859505,
+      "lng": 108.9864254,
+      "status": "Đang hoạt động"
+    },
+    {
+      "id": "16",
+      "brand": "FUTA EV",
+      "name": "FUTA EV · Phan Thiết - Dầu Dây",
+      "address": "Km47+500, cao tốc Phan Thiết - Dầu Giây, TP. Đồng Nai",
+      "province": "Đồng Nai",
+      "lat": 10.8967746,
+      "lng": 107.3700885,
+      "status": "Đang hoạt động"
+    },
+    {
+      "id": "17",
+      "brand": "FUTA EV",
+      "name": "FUTA EV · Quảng Ngãi",
+      "address": "Số 02 Đường Trần Khánh Dư, P. Cẩm Thành, Tỉnh Quảng Ngãi",
+      "province": "Quảng Ngãi",
+      "lat": 15.1079141,
+      "lng": 108.8201229,
+      "status": "Đang hoạt động"
+    },
+    {
+      "id": "1",
+      "brand": "FUTA EV",
+      "name": "FUTA EV · Quang Thuận",
+      "address": "486 Quốc lộ 13, Phường Hiệp Bình, TP HCM",
+      "province": "TP. Hồ Chí Minh",
+      "lat": 10.8385556,
+      "lng": 106.7156667,
+      "status": "Đang hoạt động"
+    },
+    {
+      "id": "19",
+      "brand": "FUTA EV",
+      "name": "FUTA EV · Trà Ôn",
+      "address": "Tổ 06, Ấp 3, Xã Trà Ôn, Tỉnh Vĩnh Long",
+      "province": "Vĩnh Long",
+      "lat": 9.9707788,
+      "lng": 105.9247906,
+      "status": "Đang hoạt động"
+    },
+    {
+      "id": "22",
+      "brand": "FUTA EV",
+      "name": "FUTA EV · Trạm Liên Kết PHƯỚC LONG - QUYẾT THẮNG",
+      "address": "Đường số 28B, Phước Long, Thành phố Nha Trang, Khánh Hòa",
+      "province": "Khánh Hòa",
+      "lat": 12.2141643,
+      "lng": 109.1859216,
+      "status": "Đang hoạt động"
+    },
+    {
+      "id": "21",
+      "brand": "FUTA EV",
+      "name": "FUTA EV · Trạm Liên Kết VẠN NINH - QUYẾT THẮNG",
+      "address": "Bến xe Quyết Thắng, Lê Hồng Phong, Xã Vạn Ninh, Tỉnh Khánh Hòa",
+      "province": "Khánh Hòa",
+      "lat": 12.703239,
+      "lng": 109.227798,
+      "status": "Đang hoạt động"
+    },
+    {
+      "id": "5",
+      "brand": "FUTA EV",
+      "name": "FUTA EV · Trần Đại Nghĩa",
+      "address": "198 Trần Đại Nghĩa, Phường Tân Tạo, TP HCM",
+      "province": "TP. Hồ Chí Minh",
+      "lat": 10.7285833,
+      "lng": 106.5874722,
+      "status": "Đang hoạt động"
+    },
+    {
+      "id": "6",
+      "brand": "FUTA EV",
+      "name": "FUTA EV · Tú Mỡ (Đà Nẵng)",
+      "address": "15 Tú Mỡ, Phường An Khê, TP Đà Nẵng",
+      "province": "Đà Nẵng",
+      "lat": 16.0528889,
+      "lng": 108.1738889,
+      "status": "Đang hoạt động"
+    }
+  ]
+}

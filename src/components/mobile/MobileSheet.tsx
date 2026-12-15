@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef } from 'react'
+import { ChevronDown, ChevronUp } from 'lucide-react'
 import type { ReactNode } from 'react'
 
 export type SheetSnap = 'peek' | 'half' | 'full'
@@ -16,6 +17,7 @@ interface MobileSheetProps {
   snap: SheetSnap
   onSnapChange: (snap: SheetSnap) => void
   header?: ReactNode
+  headerAction?: ReactNode
   children: ReactNode
 }
 
@@ -23,7 +25,13 @@ interface MobileSheetProps {
  * Bottom sheet 3 nấc kéo bằng ngón tay. Sheet cao cố định 92dvh, trượt bằng
  * translateY; kéo ở vùng handle/header, nội dung bên dưới scroll tự nhiên.
  */
-export function MobileSheet({ snap, onSnapChange, header, children }: MobileSheetProps) {
+export function MobileSheet({
+  snap,
+  onSnapChange,
+  header,
+  headerAction,
+  children
+}: MobileSheetProps) {
   const sheetRef = useRef<HTMLDivElement>(null)
   const drag = useRef<{ startY: number; startVisible: number; moved: boolean } | null>(null)
   const wasMovedRef = useRef(false)
@@ -51,6 +59,7 @@ export function MobileSheet({ snap, onSnapChange, header, children }: MobileShee
   }, [snap, applyVisible])
 
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if ((e.target as HTMLElement).closest('button, a')) return
     const el = sheetRef.current
     drag.current = {
       startY: e.clientY,
@@ -97,6 +106,10 @@ export function MobileSheet({ snap, onSnapChange, header, children }: MobileShee
     else onSnapChange(target)
   }
 
+  const toggleSnap = () => {
+    onSnapChange(snap === 'peek' ? 'half' : 'peek')
+  }
+
   return (
     <div className="m-sheet" ref={sheetRef}>
       <div
@@ -105,16 +118,34 @@ export function MobileSheet({ snap, onSnapChange, header, children }: MobileShee
         onPointerMove={onPointerMove}
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
-        onClick={() => {
+        onClick={(e) => {
+          if ((e.target as HTMLElement).closest('button, a')) return
           if (wasMovedRef.current) {
             wasMovedRef.current = false
             return
           }
-          if (snap === 'peek') onSnapChange('half')
+          toggleSnap()
         }}
       >
         <span className="m-sheet__handle" />
-        {header}
+        <div className="m-sheet__header-row">
+          <div className="m-sheet__header-main">{header}</div>
+          <div className="m-sheet__header-actions">
+            {headerAction}
+            <button
+              type="button"
+              className="m-sheet__toggle"
+              onClick={toggleSnap}
+              aria-label={snap === 'peek' ? 'Mở danh sách trạm' : 'Thu gọn để xem bản đồ'}
+            >
+              {snap === 'peek' ? (
+                <ChevronUp size={16} strokeWidth={2.3} aria-hidden="true" />
+              ) : (
+                <ChevronDown size={16} strokeWidth={2.3} aria-hidden="true" />
+              )}
+            </button>
+          </div>
+        </div>
       </div>
       <div className="m-sheet__body">{children}</div>
     </div>

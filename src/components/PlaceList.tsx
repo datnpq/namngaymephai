@@ -1,0 +1,95 @@
+import { useEffect, useRef, useState } from 'react'
+import type { Place, UserLocation } from '../types'
+import { haversineKm } from '../utils/distance'
+import { PlaceCard } from './PlaceCard'
+
+const PAGE_SIZE = 60
+
+interface PlaceListProps {
+  places: Place[]
+  userLocation: UserLocation | null
+  selectedId: string | null
+  loading?: boolean
+  onSelect: (id: string) => void
+  emptyMessage?: string
+  emptyActionLabel?: string
+  onEmptyAction?: () => void
+}
+
+export function PlaceList({
+  places,
+  userLocation,
+  selectedId,
+  loading = false,
+  onSelect,
+  emptyMessage,
+  emptyActionLabel,
+  onEmptyAction
+}: PlaceListProps) {
+  const listRef = useRef<HTMLDivElement>(null)
+  const [limit, setLimit] = useState(PAGE_SIZE)
+
+  useEffect(() => {
+    setLimit(PAGE_SIZE)
+  }, [places])
+
+  useEffect(() => {
+    if (selectedId === null) return
+    const idx = places.findIndex((p) => p.id === selectedId)
+    if (idx >= limit) {
+      setLimit(idx + PAGE_SIZE)
+    }
+    listRef.current
+      ?.querySelector(`[data-place-id="${selectedId}"]`)
+      ?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+  }, [selectedId, places, limit])
+
+  if (loading) {
+    return (
+      <div className="station-list station-list--empty" aria-busy="true">
+        <p>Đang tải danh sách quán…</p>
+      </div>
+    )
+  }
+
+  if (places.length === 0) {
+    return (
+      <div className="station-list station-list--empty">
+        <p>{emptyMessage ?? 'Không tìm thấy quán nào phù hợp.'}</p>
+        <p>Thử đổi từ khóa hoặc bộ lọc.</p>
+        {emptyActionLabel && onEmptyAction && (
+          <button type="button" className="station-list__action" onClick={onEmptyAction}>
+            {emptyActionLabel}
+          </button>
+        )}
+      </div>
+    )
+  }
+
+  const visible = places.slice(0, limit)
+  const remaining = places.length - visible.length
+
+  return (
+    <div className="station-list" ref={listRef}>
+      {visible.map((place) => (
+        <div key={place.id} data-place-id={place.id}>
+          <PlaceCard
+            place={place}
+            distanceKm={userLocation ? haversineKm(userLocation, place) : undefined}
+            selected={place.id === selectedId}
+            onClick={() => onSelect(place.id)}
+          />
+        </div>
+      ))}
+      {remaining > 0 && (
+        <button
+          type="button"
+          className="station-list__more"
+          onClick={() => setLimit((n) => n + PAGE_SIZE)}
+        >
+          Xem thêm {Math.min(remaining, PAGE_SIZE)} quán (còn {remaining})
+        </button>
+      )}
+    </div>
+  )
+}

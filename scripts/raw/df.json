@@ -1,0 +1,472 @@
+{
+  "label": "Dongfeng Car",
+  "url": "https://dongfengcar.vn/showroom-va-tram-sac/",
+  "observedOn": "2026-12-14",
+  "items": [
+    {
+      "id": "dongfeng-thang-long",
+      "brand": "Khác",
+      "name": "Dongfeng Thăng Long",
+      "address": "68 Trịnh Văn Bô, Cầu Giấy, Hà Nội",
+      "province": "Hà Nội",
+      "lat": 21.0397233,
+      "lng": 105.7419379,
+      "venueBrand": "Dongfeng"
+    },
+    {
+      "id": "dongfeng-duy-tan",
+      "brand": "Khác",
+      "name": "Dongfeng Duy Tân",
+      "address": "Số 3 Phố Duy Tân, Dịch Vọng Hậu, Cầu Giấy, Hà Nội",
+      "province": "Hà Nội",
+      "lat": 21.0304805,
+      "lng": 105.7851968,
+      "venueBrand": "Dongfeng"
+    },
+    {
+      "id": "byd-pat-ha-tinh2",
+      "brand": "Khác",
+      "name": "BYD PAT HA TINH2",
+      "address": "475 Trần Phú, Phường Thạch Trung, Thành phố Hà Tĩnh, Tỉnh Hà Tĩnh",
+      "province": "Hà Tĩnh",
+      "lat": 18.3522427,
+      "lng": 105.8817805,
+      "venueBrand": "BYD"
+    },
+    {
+      "id": "byd-oway-saigon",
+      "brand": "Khác",
+      "name": "BYD Oway Saigon",
+      "address": "816 Sư Vạn Hạnh, Phường 12, Quận 10, Thành phố Hồ Chí Minh",
+      "province": "TP. Hồ Chí Minh",
+      "lat": 10.7745975,
+      "lng": 106.6684245,
+      "venueBrand": "BYD"
+    },
+    {
+      "id": "byd-gia-dinh",
+      "brand": "Khác",
+      "name": "BYD Gia Dinh",
+      "address": "144/1 Quốc lộ 1A, Phường Thanh Xuân, Quận 12, Thành phố Hồ Chí Minh",
+      "province": "TP. Hồ Chí Minh",
+      "lat": 10.8619629,
+      "lng": 106.6684864,
+      "venueBrand": "BYD"
+    },
+    {
+      "id": "byd-ev-auto-hai-duong",
+      "brand": "Khác",
+      "name": "BYD EV AUTO HAI DUONG",
+      "address": "Siêu thị GO Hải Dương, Đường An Định, phường Nhị Châu, Thành phố Hải Dương, tỉnh Hải Dương",
+      "province": "Hải Phòng",
+      "lat": 20.9469919,
+      "lng": 106.3457038,
+      "venueBrand": "BYD"
+    },
+    {
+      "id": "byd-bitcar-quang-ninh",
+      "brand": "Khác",
+      "name": "BYD Bitcar Quảng Ninh",
+      "address": "Số 393 Trần Phú, P. Cao Xanh, TP. Hạ Long, Tỉnh Quảng Ninh",
+      "province": "Quảng Ninh",
+      "lat": 20.9717449,
+      "lng": 107.0820786,
+      "venueBrand": "BYD"
+    },
+    {
+      "id": "byd-ev-bac-giang",
+      "brand": "Khác",
+      "name": "BYD EV Bắc Giang",
+      "address": "Thôn Riễu, Xã Dĩnh Trì, TP. Bắc Giang, Tỉnh Bắc Giang",
+      "province": "Bắc Ninh",
+      "lat": 21.2917798,
+      "lng": 106.2293655,
+      "venueBrand": "BYD"
+    },
+    {
+      "id": "byd-trung-thanh-bac-ninh",
+      "brand": "Khác",
+      "name": "BYD Trung Thành Bắc Ninh",
+      "address": "39 Lý Thái Tổ, P. Võ Cường, TP. Bắc Ninh, Tỉnh Bắc Ninh",
+      "province": "Bắc Ninh",
+      "lat": 21.1739825,
+      "lng": 106.0627667,
+      "venueBrand": "BYD"
+    },
+    {
+      "id": "byd-ev-vinh-phuc",
+      "brand": "Khác",
+      "name": "BYD EV Vĩnh Phúc",
+      "address": "Đ. Nguyễn Tất Thành, Xóm Bầu, H. Vĩnh Yên, tỉnh Vĩnh Phúc",
+      "province": "Phú Thọ",
+      "lat": 21.3238397,
+      "lng": 105.605793,
+      "venueBrand": "BYD"
+    },
+    {
+      "id": "byd-hbm-phu-tho",
+      "brand": "Khác",
+      "name": "BYD HBM Phú Thọ",
+      "address": "Đường Hùng Vương, Khu 4A, P. Vân Phú, TP. Việt Trì, Tỉnh Phú Thọ",
+      "province": "Phú Thọ",
+      "lat": 21.3681144,
+      "lng": 105.3415607,
+      "venueBrand": "BYD"
+    },
+    {
+      "id": "byd-hbm-nam-dinh",
+      "brand": "Khác",
+      "name": "BYD HBM Nam Định",
+      "address": "Tổ dân phố số 3, P, Lộc Hòa, TP. Nam Định, Tỉnh Nam Định",
+      "province": "Ninh Bình",
+      "lat": 20.4410007,
+      "lng": 106.1529807,
+      "venueBrand": "BYD"
+    },
+    {
+      "id": "byd-ev-auto-thanh-hoa",
+      "brand": "Khác",
+      "name": "BYD EV Auto Thanh Hóa",
+      "address": "Số 3, Đỗ Huy Cư, P. Đông Hải, TP. Thanh Hóa, Tỉnh Thanh Hóa",
+      "province": "Thanh Hóa",
+      "lat": 19.7936248,
+      "lng": 105.8060243,
+      "venueBrand": "BYD"
+    },
+    {
+      "id": "byd-song-lam",
+      "brand": "Khác",
+      "name": "BYD Sông Lam",
+      "address": "Km3+500 đại lộ Lê Nin, Xã Nghi Phú, Tp. Vinh, Tỉnh Nghệ An",
+      "province": "Nghệ An",
+      "lat": 18.7118585,
+      "lng": 105.6764597,
+      "venueBrand": "BYD"
+    },
+    {
+      "id": "byd-pat-ha-tinh",
+      "brand": "Khác",
+      "name": "BYD PAT Hà Tĩnh",
+      "address": "Ngã tư Đường tránh, QL1A, Thạch Long, H. Thạch Hà, tỉnh Hà Tĩnh",
+      "province": "Hà Tĩnh",
+      "lat": 18.481241,
+      "lng": 105.863135,
+      "venueBrand": "BYD"
+    },
+    {
+      "id": "byd-oway-da-nang",
+      "brand": "Khác",
+      "name": "BYD Oway Đà Nẵng",
+      "address": "548-554, Nguyễn Hữu Thọ, P. Khuê Trung, Q. Cẩm Lệ, Đà Nẵng",
+      "province": "Đà Nẵng",
+      "lat": 16.0262745,
+      "lng": 108.2085573,
+      "venueBrand": "BYD"
+    },
+    {
+      "id": "byd-dak-lak",
+      "brand": "Khác",
+      "name": "BYD Đắk Lắk",
+      "address": "140-142 Nguyễn Chí Thanh, P. Tân An, Tp. Buôn Ma Thuột, tỉnh Đắk Lắk",
+      "province": "Đắk Lắk",
+      "lat": 12.7071281,
+      "lng": 108.0813603,
+      "venueBrand": "BYD"
+    },
+    {
+      "id": "byd-neg-kien-giang",
+      "brand": "Khác",
+      "name": "BYD NEG Kiên Giang",
+      "address": "Đường 3/2, P. An Hòa, TP. Rạch Giá, tỉnh Kiên Giang",
+      "province": "An Giang",
+      "lat": 9.9762252,
+      "lng": 105.0945951,
+      "venueBrand": "BYD"
+    },
+    {
+      "id": "byd-vung-tau",
+      "brand": "Khác",
+      "name": "BYD Vũng Tàu",
+      "address": "231 Quốc lộ 51, P. Kim Dinh, TP. Bà Rịa, Tỉnh Bà Rịa – Vũng Tàu",
+      "province": "TP. Hồ Chí Minh",
+      "lat": 10.5003338,
+      "lng": 107.1361533,
+      "venueBrand": "BYD"
+    },
+    {
+      "id": "byd-neg-an-giang",
+      "brand": "Khác",
+      "name": "BYD NEG An Giang",
+      "address": "12 Trần Hưng Đạo, P. Mỹ Thới, TP.Long Xuyên, tỉnh An Giang",
+      "province": "An Giang",
+      "lat": 10.3571338,
+      "lng": 105.457059,
+      "venueBrand": "BYD"
+    },
+    {
+      "id": "byd-hbm-binh-phuoc",
+      "brand": "Khác",
+      "name": "BYD HBM Bình Phước",
+      "address": "Lô H6, đường D1, KCN Bắc Đồng Phú, tt.Tân Phú, h. Đồng Phú, Tỉnh Bình Phước",
+      "province": "Đồng Nai",
+      "lat": 11.4771196,
+      "lng": 106.8814807,
+      "venueBrand": "BYD"
+    },
+    {
+      "id": "byd-oway-bien-hoa",
+      "brand": "Khác",
+      "name": "BYD Oway Biên Hòa",
+      "address": "108 Xa Lộ Hà Nội, P. Bình Đa, Tp. Biên Hòa, tỉnh Đồng Nai",
+      "province": "Đồng Nai",
+      "lat": 10.9517973,
+      "lng": 106.8692264,
+      "venueBrand": "BYD"
+    },
+    {
+      "id": "byd-vig-binh-duong",
+      "brand": "Khác",
+      "name": "BYD VIG Bình Dương",
+      "address": "Số 2 Đại Lộ Bình Dương, Khu phố Trung, P. Vĩnh Phú, TP. Thuận An, Tỉnh Bình Dương",
+      "province": "TP. Hồ Chí Minh",
+      "lat": 10.8710398,
+      "lng": 106.7059178,
+      "venueBrand": "BYD"
+    },
+    {
+      "id": "byd-hamony-sai-gon",
+      "brand": "Khác",
+      "name": "BYD Hamony Sài Gòn",
+      "address": "619 Huỳnh Tấn Phát, P.Tân Thuận Đông, Q. 7, TP. Hồ Chí Minh",
+      "province": "TP. Hồ Chí Minh",
+      "lat": 10.7550402,
+      "lng": 106.7280772,
+      "venueBrand": "BYD"
+    },
+    {
+      "id": "fascha-wuling-hai-phong",
+      "brand": "Fascha",
+      "name": "Fascha · Wuling Hải Phòng",
+      "address": "Showroom wulling Hải Phòng, 26 Đ. Vòng Cầu Niệm, Nghĩa Xã, H.Lê Chân, TP. Hải Phòng",
+      "province": "Hải Phòng",
+      "lat": 20.8391996,
+      "lng": 106.6670542,
+      "venueBrand": "Wuling"
+    },
+    {
+      "id": "fascha-nguyen-huu-tue",
+      "brand": "Fascha",
+      "name": "Fascha · Nguyễn Hữu Tuệ",
+      "address": "111 Nguyễn Hữu Tuệ, Ngô Quyền, Hải Phòng",
+      "province": "Hải Phòng",
+      "lat": 20.8567618,
+      "lng": 106.6951585
+    },
+    {
+      "id": "fascha-wuling-bac-tu-liem",
+      "brand": "Fascha",
+      "name": "Fascha · Wuling Bắc Từ Liêm",
+      "address": "Showroom wulling Băc Từ Liêm, 26 Cầu Diễn , Q. Bắc Từ Liêm , Hà Nội",
+      "province": "Hà Nội",
+      "lat": 21.0425973,
+      "lng": 105.760302,
+      "venueBrand": "Wuling"
+    },
+    {
+      "id": "wuling-thanh-hoa",
+      "brand": "Khác",
+      "name": "Wuling Thanh Hoá",
+      "address": "280 Đ. Bà Triệu, P. Trường Thi, TP. Thanh Hóa, tỉnh Thanh Hoá",
+      "province": "Thanh Hóa",
+      "lat": 19.8290987,
+      "lng": 105.7724163,
+      "venueBrand": "Wuling"
+    },
+    {
+      "id": "showroom-bestune-an-thai-hai-phong",
+      "brand": "Khác",
+      "name": "Showroom BesTune – An Thái – Hải Phòng",
+      "address": "162 An Thái, phường Thành Đông, Thành phố Hải Phòng",
+      "province": "Hải Phòng",
+      "lat": 20.9433126,
+      "lng": 106.322495,
+      "venueBrand": "Bestune"
+    },
+    {
+      "id": "showroom-bestune-an-dinh-hai-phong",
+      "brand": "Khác",
+      "name": "Showroom BesTune – An Định – Hải Phòng",
+      "address": "289 An Định, phường Thành Đông, Thành phố Hải Phòng",
+      "province": "Hải Phòng",
+      "lat": 20.9481869,
+      "lng": 106.3136812,
+      "venueBrand": "Bestune"
+    },
+    {
+      "id": "hyundai-bac-viet-long-bien",
+      "brand": "Khác",
+      "name": "Hyundai Bắc Việt, Long Biên",
+      "address": "386 Nguyễn Văn Linh Phường Phúc Lợi, Q. Long Biên, Hà Nội",
+      "province": "Hà Nội",
+      "lat": 21.0349996,
+      "lng": 105.9230761,
+      "venueBrand": "Hyundai"
+    },
+    {
+      "id": "hyundai-vinh-yen",
+      "brand": "Khác",
+      "name": "Hyundai Vĩnh Yên",
+      "address": "Tổ dân phố Mậu Thông, Khai Quang, TP. Vĩnh Yên, tỉnh Vĩnh Phúc",
+      "province": "Vĩnh Phúc",
+      "lat": 21.296271,
+      "lng": 105.6306514,
+      "venueBrand": "Hyundai"
+    },
+    {
+      "id": "hyundai-phuc-yen",
+      "brand": "Khác",
+      "name": "Hyundai Phúc Yên",
+      "address": "Khu 5, P. Tiền Châu, TP. Phúc Yên, Vĩnh Phúc",
+      "province": "Phú Thọ",
+      "lat": 21.2475756,
+      "lng": 105.6915216,
+      "venueBrand": "Hyundai"
+    },
+    {
+      "id": "volvo-car-da-nang",
+      "brand": "Khác",
+      "name": "Volvo Car Đà Nẵng",
+      "address": "02 Nguyễn Hữu Thọ, Hòa Thuận Nam, Hải Châu, Đà Nẵng",
+      "province": "Đà Nẵng",
+      "lat": 16.0560472,
+      "lng": 108.2073243,
+      "venueBrand": "Volvo"
+    },
+    {
+      "id": "geely-da-nang",
+      "brand": "Rabbit EVC",
+      "name": "Geely Đà Nẵng",
+      "address": "286 Phạm Hùng, Hoà Phước, H. Hòa Vang, Đà Nẵng",
+      "province": "Đà Nẵng",
+      "lat": 15.9940923,
+      "lng": 108.2073038,
+      "venueBrand": "Geely",
+      "code": "DAD43-08",
+      "accessNote": "Rabbit EVC công bố cho khách ngoài vào sạc ngày 27/08/2025. Kiểm tra lại trên ứng dụng trước khi đi."
+    },
+    {
+      "id": "geely-phu-my-hung",
+      "brand": "Rabbit EVC",
+      "name": "Geely Phú Mỹ Hưng",
+      "address": "54 Đ. Nguyễn Thị Thập, Bình Thuận, Q. 7, Hồ Chí Minh",
+      "province": "TP. Hồ Chí Minh",
+      "lat": 10.7380237,
+      "lng": 106.7274648,
+      "venueBrand": "Geely",
+      "code": "SGN59-45",
+      "accessNote": "Rabbit EVC công bố cho khách ngoài vào sạc ngày 27/08/2025. Kiểm tra lại trên ứng dụng trước khi đi."
+    },
+    {
+      "id": "volvo-car-dong-sai-gon",
+      "brand": "Khác",
+      "name": "Volvo Car Đông Sài Gòn",
+      "address": "CII Tower, 152 Điện Biên Phủ, p.25, Q Bình Thạnh, TP. Hồ Chí Minh",
+      "province": "TP. Hồ Chí Minh",
+      "lat": 10.8006746,
+      "lng": 106.7176855,
+      "venueBrand": "Volvo"
+    },
+    {
+      "id": "eboost-zone-home",
+      "brand": "EBOOST",
+      "name": "EBOOST – ZONE HOME",
+      "address": "111 Lê Thanh Nghị, Phường Hoà Cường Bắc, Quận Hải Châu, Thành phố Đà Nẵng",
+      "province": "Đà Nẵng",
+      "lat": 16.0396703,
+      "lng": 108.2181435
+    },
+    {
+      "id": "eboost-quang-nguyen",
+      "brand": "EBOOST",
+      "name": "EBOOST – Quang Nguyễn",
+      "address": "244 Nguyễn Hữu Thọ, Phường Khuê Trung, Quận Hải Châu, Thành phố Đà Nẵng",
+      "province": "Đà Nẵng",
+      "lat": 16.0395651,
+      "lng": 108.2101021
+    },
+    {
+      "id": "rabbit-evc-porsche-ho-tram-vung-tau",
+      "brand": "Rabbit EVC",
+      "name": "RABBIT EVC – Porsche Hồ Tràm Vũng Tàu",
+      "address": "Đường Ven Biển Lộc An - Bình Châu, Xã Phước Thuận, Huyện Xuyên Mộc, Tỉnh Bà Rịa - Vũng Tàu",
+      "province": "TP. Hồ Chí Minh",
+      "lat": 10.4718986,
+      "lng": 107.3922102,
+      "venueBrand": "Porsche"
+    },
+    {
+      "id": "rabbit-evc-mitsubishi-ba-ria",
+      "brand": "Rabbit EVC",
+      "name": "RABBIT EVC – Mitsubishi Bà Rịa",
+      "address": "275 QL51, Phường Kim Dinh, Thành phố Bà Rịa, Tỉnh Bà Rịa - Vũng Tàu",
+      "province": "TP. Hồ Chí Minh",
+      "lat": 10.5001408,
+      "lng": 107.1393711,
+      "venueBrand": "Mitsubishi"
+    },
+    {
+      "id": "rabbit-evc-van-lang-station",
+      "brand": "Rabbit EVC",
+      "name": "RABBIT EVC – Văn Lang Station",
+      "address": "69/68 Đặng Thuỳ Trâm, Phường 13, Quận Bình Thạnh, Thành phố Hồ Chí Minh",
+      "province": "TP. Hồ Chí Minh",
+      "lat": 10.8280777,
+      "lng": 106.7018657
+    },
+    {
+      "id": "rabbit-evc-nhan-vu-station",
+      "brand": "Rabbit EVC",
+      "name": "RABBIT EVC – Nhân Vũ Station",
+      "address": "1012 Tạ Quang Bửu, Phường 6, Quận 8, Thành phố Hồ Chí Minh",
+      "province": "TP. Hồ Chí Minh",
+      "lat": 10.7333167,
+      "lng": 106.6526088
+    },
+    {
+      "id": "rabbit-evc-iuh-station",
+      "brand": "Rabbit EVC",
+      "name": "RABBIT EVC – IUH Station",
+      "address": "12 Nguyễn Văn Bảo, Phường 4, Quận Gò Vấp, Thành phố Hồ Chí Minh",
+      "province": "TP. Hồ Chí Minh",
+      "lat": 10.8217746,
+      "lng": 106.6872782
+    },
+    {
+      "id": "rabbit-evc-hcmute-station",
+      "brand": "Rabbit EVC",
+      "name": "RABBIT EVC – HCMUTE Station",
+      "address": "01 Võ Văn Ngân, Phường Linh Chiểu, Thành phố Thủ Đức, Thành phố Hồ Chí Minh",
+      "province": "TP. Hồ Chí Minh",
+      "lat": 10.8520154,
+      "lng": 106.7722809
+    },
+    {
+      "id": "rabbit-evc-solar-z-center",
+      "brand": "Rabbit EVC",
+      "name": "RABBIT EVC – Solar Z Center",
+      "address": "585/13 Quốc lộ 13, Phường Hiệp Bình Phước, Thành phố Thủ Đức, Thành phố Hồ Chí Minh",
+      "province": "TP. Hồ Chí Minh",
+      "lat": 10.8512729,
+      "lng": 106.7195487
+    },
+    {
+      "id": "rabbit-evc-brolab-thu-duc",
+      "brand": "Rabbit EVC",
+      "name": "RABBIT EVC – Brolab Thủ Đức",
+      "address": "221/10 Lương Định Của, Khu phố 3, Thành phố Thủ Đức, Thành phố Hồ Chí Minh",
+      "province": "TP. Hồ Chí Minh",
+      "lat": 10.7898416,
+      "lng": 106.7374051
+    }
+  ]
+}

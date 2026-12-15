@@ -1,11 +1,23 @@
 import { useEffect, useRef, useState } from 'react'
-import { Check, Globe2, Layers, Moon, Satellite, Sun } from 'lucide-react'
+import { Check, Coffee, Compass, Globe2, Info, Layers, Map as MapIcon, Moon, Satellite, Sun } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { useMapLibre, type MapStyleKey, type Selection } from '../hooks/useMapLibre'
-import type { Station, UserLocation } from '../types'
+import type { AppMode, Place, Station, UserLocation } from '../types'
+import { REGISTERED_BRANDS } from '../utils/brands'
+import { isVietmapTilesConfigured } from '../utils/vietmap'
+import { isGoongTilesConfigured } from '../utils/goong'
+import type { AnchorPoint } from '../utils/navigation'
 
 interface MapViewProps {
+  tumlum: boolean
+  mode: AppMode
   stations: Station[]
+  places: Place[]
+  showCafesOverlay: boolean
+  onToggleCafesOverlay: () => void
+  provinceFilter?: string
+  routeCoords?: [number, number][] | null
+  anchorPoint?: AnchorPoint | null
   selection: Selection | null
   userLocation: UserLocation | null
   nearMe: boolean
@@ -18,16 +30,24 @@ interface MapViewProps {
 const STYLE_OPTIONS: { key: MapStyleKey; label: string; Icon: LucideIcon }[] = [
   { key: 'light', label: 'Sáng', Icon: Sun },
   { key: 'dark', label: 'Tối', Icon: Moon },
-  { key: 'satellite', label: 'Vệ tinh', Icon: Satellite }
+  { key: 'satellite', label: 'Vệ tinh', Icon: Satellite },
+  ...(isVietmapTilesConfigured()
+    ? [{ key: 'vietmap' as const, label: 'VietMap', Icon: MapIcon }]
+    : []),
+  ...(isGoongTilesConfigured()
+    ? [{ key: 'goong' as const, label: 'Goong', Icon: Compass }]
+    : [])
 ]
 
 export function MapView({ variant = 'desktop', ...props }: MapViewProps) {
-  const { containerRef, styleKey, changeStyle, globe, toggleGlobe } = useMapLibre({
+  const { containerRef, styleKey, changeStyle, globe, toggleGlobe, mapError } = useMapLibre({
     ...props,
     isMobile: variant === 'mobile'
   })
   const [layersOpen, setLayersOpen] = useState(false)
+  const [legendOpen, setLegendOpen] = useState(false)
   const fabStackRef = useRef<HTMLDivElement>(null)
+  const hasOverlayCafes = props.mode === 'stations' && props.places.length > 0
 
   useEffect(() => {
     if (!layersOpen) return
@@ -49,35 +69,94 @@ export function MapView({ variant = 'desktop', ...props }: MapViewProps) {
 
   return (
     <>
-      <div ref={containerRef} className="map" role="application" aria-label="Bản đồ trạm sạc" />
+      <div ref={containerRef} className="map" role="application" aria-label="Bản đồ" />
+      {mapError && (
+        <div className="map-fallback" role="status">
+          <p>{mapError}</p>
+        </div>
+      )}
 
       {variant === 'desktop' ? (
-        <div className="map-toolbar" role="group" aria-label="Chế độ hiển thị bản đồ">
-          <div className="segmented">
-            {STYLE_OPTIONS.map(({ key, label, Icon }) => (
+        <>
+          <div className="map-toolbar" role="group" aria-label="Chế độ hiển thị bản đồ">
+            <div className="segmented">
+              {STYLE_OPTIONS.map(({ key, label, Icon }) => (
+                <button
+                  key={key}
+                  type="button"
+                  className={`segmented__btn ${styleKey === key ? 'segmented__btn--active' : ''}`}
+                  onClick={() => changeStyle(key)}
+                  aria-pressed={styleKey === key}
+                >
+                  <Icon size={14} strokeWidth={2.2} aria-hidden="true" />
+                  <span>{label}</span>
+                </button>
+              ))}
+            </div>
+            <button
+              type="button"
+              className={`globe-btn ${globe ? 'globe-btn--active' : ''}`}
+              onClick={toggleGlobe}
+              aria-pressed={globe}
+              title="Chế độ địa cầu"
+            >
+              <Globe2 size={15} strokeWidth={2.2} aria-hidden="true" />
+              <span>Địa cầu</span>
+            </button>
+            {hasOverlayCafes && (
               <button
-                key={key}
                 type="button"
-                className={`segmented__btn ${styleKey === key ? 'segmented__btn--active' : ''}`}
-                onClick={() => changeStyle(key)}
-                aria-pressed={styleKey === key}
+                className={`globe-btn ${props.showCafesOverlay ? 'globe-btn--cafe' : ''}`}
+                onClick={props.onToggleCafesOverlay}
+                aria-pressed={props.showCafesOverlay}
+                title="Hiện thêm quán cà phê quanh trạm"
               >
-                <Icon size={14} strokeWidth={2.2} aria-hidden="true" />
-                <span>{label}</span>
+                <Coffee size={15} strokeWidth={2.2} aria-hidden="true" />
+                <span>Cà phê</span>
               </button>
-            ))}
+            )}
           </div>
-          <button
-            type="button"
-            className={`globe-btn ${globe ? 'globe-btn--active' : ''}`}
-            onClick={toggleGlobe}
-            aria-pressed={globe}
-            title="Chế độ địa cầu"
-          >
-            <Globe2 size={15} strokeWidth={2.2} aria-hidden="true" />
-            <span>Địa cầu</span>
-          </button>
-        </div>
+
+          {props.mode === 'stations' && (
+            <div className={`map-legend ${legendOpen ? '' : 'map-legend--collapsed'}`}>
+              <button
+                type="button"
+                className="map-legend__toggle"
+                onClick={() => setLegendOpen((v) => !v)}
+                aria-expanded={legendOpen}
+              >
+                <Info size={13} strokeWidth={2.3} aria-hidden="true" />
+                <span>Chú giải</span>
+              </button>
+              {legendOpen && (
+                <div className="map-legend__body">
+                  <div className="map-legend__brands">
+                    {REGISTERED_BRANDS.map((b) => (
+                      <span className="map-legend__brand" key={b.key}>
+                        <img src={b.logo} alt="" aria-hidden="true" />
+                        <span>{b.name}</span>
+                      </span>
+                    ))}
+                  </div>
+                  <div className="map-legend__states">
+                    <span className="map-legend__state">
+                      <i className="map-legend__ring map-legend__ring--available" aria-hidden="true" />
+                      Từng báo trống
+                    </span>
+                    <span className="map-legend__state">
+                      <i className="map-legend__ring map-legend__ring--busy" aria-hidden="true" />
+                      Từng báo bận
+                    </span>
+                    <span className="map-legend__state">
+                      <i className="map-legend__ring map-legend__ring--paused" aria-hidden="true" />
+                      Tạm dừng / chưa rõ
+                    </span>
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+        </>
       ) : (
         <div className="m-fab-stack" ref={fabStackRef}>
           {layersOpen && (
@@ -113,6 +192,22 @@ export function MapView({ variant = 'desktop', ...props }: MapViewProps) {
                 <span>Địa cầu</span>
                 {globe && <Check size={14} strokeWidth={2.6} aria-hidden="true" />}
               </button>
+              {hasOverlayCafes && (
+                <button
+                  type="button"
+                  role="menuitemcheckbox"
+                  aria-checked={props.showCafesOverlay}
+                  className="m-layers-menu__item"
+                  onClick={() => {
+                    props.onToggleCafesOverlay()
+                    setLayersOpen(false)
+                  }}
+                >
+                  <Coffee size={15} strokeWidth={2.2} aria-hidden="true" />
+                  <span>Hiện thêm cà phê</span>
+                  {props.showCafesOverlay && <Check size={14} strokeWidth={2.6} aria-hidden="true" />}
+                </button>
+              )}
             </div>
           )}
           <button

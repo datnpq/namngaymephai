@@ -4,10 +4,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Nằm Ngay Mé Phải — Trạm sạc gần bạn, chỉ đường liền</title>
-    <meta name="description" content="Trạm sạc xe điện gần nhất? Nằm ngay mé phải! Bản đồ 132 trạm sạc SolarEV, EverCharge, EV-One toàn quốc — coi trụ gì, bao nhiêu kW, còn trống không, chỉ đường một chạm." />
+    <meta name="description" content="Trạm sạc xe điện gần nhất? Nằm ngay mé phải! Bản đồ trạm sạc VinFast, SolarEV, EverCharge, EV-One cùng hơn 8.400 quán cà phê và 12.300 quán ăn toàn quốc — chỉ đường một chạm." />
     <link rel="icon" type="image/svg+xml" href="/icons/noodle.svg" />
-    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="theme-color" content="#b3282d" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Mé Phải EV" />
 
     <link rel="canonical" href="https://namngaymephai.com/" />
     <meta property="og:type" content="website" />
@@ -319,8 +324,8 @@
         <span class="mephai">Nằm ngay mé phải <span class="arrow">👉</span></span>
       </h1>
       <p class="sub">
-        Bản đồ trạm sạc toàn quốc — coi trạm nào gần, trụ gì, bao nhiêu kW,
-        còn trống hay đang bận, rồi bấm một cái là có đường đi vô tận hẻm.
+        Bản đồ trạm sạc ô tô &amp; xe máy điện toàn quốc — coi trụ gì, bao nhiêu kW,
+        kèm hơn 8.400 quán cà phê và 12.300 quán ăn quanh trạm để nghỉ chân khi sạc pin.
       </p>
       <a class="cta" href="/app/">⚡ Kiếm trạm liền — nhích!</a>
     </section>
@@ -340,7 +345,7 @@
       <div class="step">
         <span class="so">2</span>
         <h3>Coi trụ gì, mạnh cỡ nào</h3>
-        <p>Từng trụ hiện rõ AC hay DC, bao nhiêu kW, còn trống hay đang có người sạc — khỏi chạy tới rồi chưng hửng.</p>
+        <p>Xem AC, DC và công suất khi có thông tin. Trạng thái được ghi nhận theo đợt, nhớ kiểm tra trên ứng dụng hãng trước khi đi.</p>
       </div>
       <div class="step">
         <span class="so">3</span>
@@ -350,9 +355,10 @@
     </section>
 
     <section class="stats">
-      <div><strong id="stat-stations">132</strong><span>Trạm sạc</span></div>
-      <div><strong id="stat-chargers">193</strong><span>Điểm sạc</span></div>
-      <div><strong id="stat-brands">3</strong><span id="stat-brands-label">Hãng: SolarEV · EverCharge · EV-One</span></div>
+      <div><strong id="stat-stations">23.206</strong><span>Trạm sạc EV</span></div>
+      <div><strong id="stat-cafes">8.459</strong><span>Quán cà phê</span></div>
+      <div><strong id="stat-food">12.353</strong><span>Quán ăn uống</span></div>
+      <div><strong id="stat-brands">7</strong><span id="stat-brands-label">Hãng sạc toàn quốc</span></div>
     </section>
 
     <footer>
@@ -362,7 +368,7 @@
       </p>
       <p class="disclaimer">
         Trang này là dự án bản đồ trạm sạc độc lập, không liên kết với quán ăn hay tác giả video gốc.
-        Dữ liệu trạm tổng hợp từ nguồn công khai của SolarEV, EverCharge, EV-One.
+        Dữ liệu trạm tổng hợp từ DiLab, OpenStreetMap, SolarEV, EverCharge, EV-One và <a href="https://evpower.vn/vi/">EV Power</a>.
       </p>
     </footer>
 
@@ -372,12 +378,10 @@
         .then((data) => {
           if (!data || !Array.isArray(data.stations)) return
           const stations = data.stations
-          const chargers = stations.reduce((sum, s) => sum + (s.chargers || 0), 0)
           const brands = [...new Set(stations.map((s) => s.brand).filter(Boolean))]
-          document.getElementById('stat-stations').textContent = String(stations.length)
-          document.getElementById('stat-chargers').textContent = String(chargers)
+          document.getElementById('stat-stations').textContent = stations.length.toLocaleString('vi-VN')
           document.getElementById('stat-brands').textContent = String(brands.length)
-          document.getElementById('stat-brands-label').textContent = 'Hãng: ' + brands.join(' · ')
+          document.getElementById('stat-brands-label').textContent = 'Hãng: ' + brands.slice(0, 5).join(' · ')
         })
         .catch(() => {})
     </script>

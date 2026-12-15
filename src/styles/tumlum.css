@@ -1,0 +1,180 @@
+/* Công tắc luôn có mặt ở cả hai giao diện. */
+.theme-switch {
+  display: grid;
+  place-items: center;
+  flex: 0 0 36px;
+  height: 36px;
+  margin-left: auto;
+  color: var(--ink);
+  background: var(--fill);
+  border: 1px solid var(--hairline);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.m-search .theme-switch { margin-right: -8px }
+.theme-switch:hover { color: var(--accent-strong) }
+
+[data-theme="tumlum"] {
+  --ink: #1b1a3a;
+  --ink-secondary: #57577a;
+  --ink-tertiary: #595979;
+  --canvas: #eef1ff;
+  --hairline: #dcdff0;
+  --fill: #eef1ff;
+  --accent: #2f3bd6;
+  --accent-strong: #2129a8;
+  --accent-soft: #e3e6ff;
+  --accent-softer: #f1f3ff;
+  --sign: var(--accent);
+  --mango: #ffc93c;
+  --pink: #ff5c8a;
+  --mint: #19b98a;
+  --outline: 2px solid var(--ink);
+  --offset: 2px 3px 0 var(--ink);
+  font-family: "Be Vietnam Pro", system-ui, sans-serif;
+  background: var(--canvas);
+  color: var(--ink);
+}
+
+[data-theme="tumlum"] :is(.panel, .m-sheet, .station-list, .station-filters) {
+  background: var(--canvas);
+}
+[data-theme="tumlum"] .panel { border-right: var(--outline) }
+[data-theme="tumlum"] .panel__header { background: var(--canvas); border-bottom: var(--outline) }
+[data-theme="tumlum"] .panel__title { font-weight: 800; letter-spacing: -.045em; font-size: 1.45rem }
+[data-theme="tumlum"] .wordmark-end { color: var(--accent) }
+[data-theme="tumlum"] .panel__title-icon {
+  border: var(--outline);
+  box-shadow: 2px 2px var(--pink);
+  transform: rotate(-7deg);
+  color: var(--mango);
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+}
+[data-theme="tumlum"] :is(.theme-switch,.panel__home-link) {
+  background: white;
+  color: var(--ink);
+  border: var(--outline);
+  font-weight: 700;
+}
+[data-theme="tumlum"] .theme-switch { background: var(--mango) }
+[data-theme="tumlum"] .theme-switch:hover { transform: rotate(-12deg) }
+[data-theme="tumlum"] .panel__brand-row { margin-bottom: 16px }
+
+/* Ba nhãn chính lấy nhịp nghiêng và bóng lệch của TùmLum. */
+[data-theme="tumlum"] :is(.mode-tabs,.m-mode-bar) {
+  border: none;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  padding: 0;
+  gap: 8px;
+  overflow: visible;
+}
+[data-theme="tumlum"] :is(.mode-tab,.m-mode-pill) {
+  flex: 1;
+  padding: 8px 3px;
+  min-height: 36px;
+  color: var(--ink);
+  font-weight: 800;
+  background: white;
+  border: var(--outline);
+  border-radius: 999px;
+  box-shadow: 2px 3px 0 var(--pop);
+  transition: transform .15s ease;
+}
+[data-theme="tumlum"] :is(.mode-tab,.m-mode-pill):first-child { --pop: var(--mango); transform: rotate(-2deg) }
+[data-theme="tumlum"] :is(.mode-tab,.m-mode-pill):nth-child(2) { --pop: var(--pink); transform: rotate(2deg) }
+[data-theme="tumlum"] :is(.mode-tab,.m-mode-pill):nth-child(3) { --pop: var(--mint); transform: rotate(-1.5deg) }
+[data-theme="tumlum"] :is(.mode-tab,.m-mode-pill)[aria-selected="true"] {
+  color: white;
+  background: var(--accent);
+}
+[data-theme="tumlum"] :is(.mode-tab,.m-mode-pill):hover { transform: translateY(-2px) }
+[data-theme="tumlum"] .mode-tabs { margin-bottom: 15px }
+[data-theme="tumlum"] .stats-bar { background: transparent; border: 0; box-shadow: none; border-radius: 0 }
+[data-theme="tumlum"] .stats-bar__item { padding: 5px 0 }
+[data-theme="tumlum"] .stats-bar__item + .stats-bar__item { border-color: #b7bee5 }
+[data-theme="tumlum"] .stats-bar__item strong { font-weight: 800; letter-spacing: -.04em }
+[data-theme="tumlum"] .stats-bar__item span { text-transform: none; letter-spacing: 0; font-size: .7rem }
+[data-theme="tumlum"] :is(.m-search,.search-field__input) {
+  background: white;
+  border: var(--outline);
+  box-shadow: 4px 4px 0 var(--accent);
+  border-radius: 13px;
+}
+[data-theme="tumlum"] :is(.m-search:focus-within,.search-field__input:focus) {
+  outline: 3px solid var(--mango);
+  outline-offset: 1px;
+}
+[data-theme="tumlum"] .search-field { margin-bottom: 5px }
+[data-theme="tumlum"] :is(.m-chip,.select select,.toggle-pill,.station-filters__body .m-chip) {
+  background: white;
+  border: 1.5px solid var(--ink);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 1px 2px var(--ink);
+}
+[data-theme="tumlum"] :is(.m-chip--active,.m-chip--primary,.toggle-pill--active,.station-filters__body .m-chip--active) {
+  background: var(--mango);
+  color: var(--ink);
+}
+[data-theme="tumlum"] .m-chip svg { color: currentColor }
+[data-theme="tumlum"] :is(.btn--near-me,.station-card__directions,.m-detail__directions,.popup__directions,.station-filters footer button:last-child) {
+  color: white;
+  background: var(--accent);
+  font-weight: 700;
+  border: var(--outline);
+  box-shadow: 0 3px var(--ink);
+  border-radius: 12px;
+}
+[data-theme="tumlum"] :is(.btn--near-me,.station-card__directions,.m-detail__directions,.popup__directions):hover { background: var(--accent-strong) }
+[data-theme="tumlum"] .btn--near-me.btn--active { color: var(--ink); background: var(--mango) }
+[data-theme="tumlum"] :is(.panel__count,.panel__updated) { color: var(--ink-secondary) }
+[data-theme="tumlum"] .station-card {
+  border: var(--outline);
+  border-radius: 16px;
+  box-shadow: 3px 4px var(--ink);
+  margin-bottom: 4px;
+  background: white;
+}
+[data-theme="tumlum"] .station-card:hover { box-shadow: 3px 4px var(--accent) }
+[data-theme="tumlum"] .station-card--selected { background: #fff7df; box-shadow: 3px 4px var(--mango) }
+[data-theme="tumlum"] :is(.station-card__name,.m-detail__name) { font-weight: 800; letter-spacing: -.025em }
+[data-theme="tumlum"] .save-station[aria-pressed="true"] { color: #cb2153 }
+[data-theme="tumlum"] .station-card__code { background: var(--canvas); color: var(--ink-secondary) }
+[data-theme="tumlum"] :is(.m-fab,.segmented,.globe-btn,.map-legend,.m-layers-menu,.maplibregl-ctrl-group,.maplibregl-popup-content) {
+  border: var(--outline);
+  box-shadow: var(--offset);
+  background: white;
+  color: var(--ink);
+}
+[data-theme="tumlum"] :is(.segmented__btn--active,.globe-btn--active,.m-sheet__install-btn) {
+  background: var(--mango);
+  color: var(--ink);
+  box-shadow: none;
+}
+[data-theme="tumlum"] .m-topbar { gap: 10px }
+[data-theme="tumlum"] .m-mode-bar { margin: 0 12px 2px }
+[data-theme="tumlum"] .m-sheet { border-top: 3px solid var(--ink); box-shadow: 0 -4px var(--mango) }
+[data-theme="tumlum"] .m-sheet__handle { background: var(--ink) }
+[data-theme="tumlum"] .m-sheet__title strong { font-weight: 800 }
+[data-theme="tumlum"] .station-filters { border: var(--outline) }
+[data-theme="tumlum"] .snapshot-note { background: #fff7df; border-color: var(--mango) }
+[data-theme="tumlum"] :is(button,a,select):focus-visible { outline: 3px solid var(--accent); outline-offset: 3px }
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="tumlum"] :is(.mode-tab,.m-mode-pill) { transition: none }
+}
+
+[data-theme="tumlum"] .m-sheet .station-card__meta { gap: 5px }
+[data-theme="tumlum"] .m-sheet .station-card__directions { padding-inline: 10px; min-height: 38px }
+[data-theme="tumlum"] .m-sheet .station-card { padding: 13px }
+[data-theme="tumlum"] .m-sheet .station-card__meta .badge { padding-inline: 6px; font-size: .68rem }
+[data-theme="tumlum"] .m-fab-stack { top: calc(216px + env(safe-area-inset-top)) }
+.m-app[data-theme="tumlum"] .maplibregl-ctrl-top-right { margin-top: calc(156px + env(safe-area-inset-top)) }
+@media (max-width: 360px) {
+  [data-theme="tumlum"] .m-sheet__sub { display: block; font-size: .7rem }
+  [data-theme="tumlum"] .m-sheet .station-card__directions { padding-inline: 7px; font-size: .77rem }
+  [data-theme="tumlum"] .m-sheet .station-card__meta .badge { font-size: .61rem }
+}

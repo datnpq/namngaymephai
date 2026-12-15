@@ -1,0 +1,88 @@
+import type { Place, PlacesData, Station } from '../types'
+import { haversineKm } from '../utils/distance.ts'
+
+export async function fetchPlaces(kind: 'cafes' | 'food'): Promise<PlacesData> {
+  try {
+    const res = await fetch(`/data/${kind}.json`)
+    if (!res.ok) return { updatedAt: '', places: [] }
+    return res.json()
+  } catch {
+    return { updatedAt: '', places: [] }
+  }
+}
+
+export interface NearbyPlace {
+  place: Place
+  distanceKm: number
+  walkMinutes: number
+}
+
+export function nearbyPlaces(
+  origin: { lat: number; lng: number; country?: string },
+  places: Place[],
+  maxKm = 0.8,
+  limit = 6
+): NearbyPlace[] {
+  if (places.length === 0) return []
+  const matches: NearbyPlace[] = []
+  const degPad = maxKm / 100 + 0.005
+  for (const place of places) {
+    if (origin.country && place.country !== origin.country) continue
+    if (Math.abs(place.lat - origin.lat) > degPad || Math.abs(place.lng - origin.lng) > degPad) {
+      continue
+    }
+    const distanceKm = haversineKm(origin, place)
+    if (distanceKm <= maxKm) {
+      matches.push({
+        place,
+        distanceKm,
+        walkMinutes: Math.max(1, Math.round((distanceKm * 1000) / 75))
+      })
+    }
+  }
+  return matches.sort((a, b) => a.distanceKm - b.distanceKm).slice(0, limit)
+}
+
+export function nearestStationForPlace(
+  place: Place,
+  stations: Station[]
+): { station: Station; distanceKm: number } | null {
+  if (place.nearStationId) {
+    const direct = stations.find((s) => s.id === place.nearStationId)
+    if (direct) {
+      return { station: direct, distanceKm: place.nearStationKm ?? haversineKm(place, direct) }
+    }
+  }
+  let best: Station | null = null
+  let minKm = Infinity
+  for (const s of stations) {
+    if (s.country !== place.country) continue
+    if (Math.abs(s.lat - place.lat) > 0.035 || Math.abs(s.lng - place.lng) > 0.035) continue
+    const km = haversineKm(place, s)
+    if (km < minKm) {
+      minKm = km
+      best = s
+    }
+  }
+  return best && minKm <= 3 ? { station: best, distanceKm: minKm } : null
+}
+
+export function placesToGeoJSON(places: Place[]): GeoJSON.FeatureCollection<GeoJSON.Point> {
+  return {
+    type: 'FeatureCollection',
+    features: places.map((p) => ({
+      type: 'Feature',
+      id: p.id,
+      geometry: { type: 'Point', coordinates: [p.lng, p.lat] },
+      properties: {
+        id: p.id,
+        kind: p.kind,
+        name: p.name,
+        brand: p.brand || '',
+        address: p.address,
+        openHours: p.openHours || '',
+        nearStationId: p.nearStationId || ''
+      }
+    }))
+  }
+}

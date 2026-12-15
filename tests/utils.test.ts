@@ -1,11 +1,43 @@
+import { alongRoute, suggestStops, tripUrl } from '../src/utils/trip.ts'
+import { isVetcPartner } from '../src/utils/networks.ts'
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { formatKm, haversineKm } from '../src/utils/distance.ts'
-import { directionsUrl } from '../src/utils/directions.ts'
-import { availableCount, pillarLabel, pillarSummary } from '../src/utils/pillars.ts'
+import { directionsUrl, nearbyPlaceSearchUrl } from '../src/utils/directions.ts'
+import { getBrandMeta, REGISTERED_BRAND_KEYS } from '../src/utils/brands.ts'
+import {
+  availableCount,
+  formatConnectorType,
+  isStationAvailable,
+  matchesCharge,
+  pillarLabel,
+  pillarSummary,
+  stationMaxPower,
+  stationStats
+} from '../src/utils/pillars.ts'
 import { brandKey, toGeoJSON } from '../src/data/stations.ts'
-import type { Pillar, Station, StationsData } from '../src/types.ts'
+import { nearbyPlaces, nearestStationForPlace, placesToGeoJSON } from '../src/data/places.ts'
+import { detectInstallPlatform } from '../src/utils/pwa.ts'
+import {
+  isVietmapServicesConfigured,
+  isVietmapTilesConfigured,
+  vietmapPlaceUrl,
+  vietmapRouteUrl,
+  vietmapSearchUrl,
+  vietmapStyleUrl
+} from '../src/utils/vietmap.ts'
+import {
+  goongAutocompleteUrl,
+  goongDirectionUrl,
+  goongPlaceDetailUrl,
+  goongStyleUrl,
+  isGoongApiConfigured,
+  isGoongTilesConfigured
+} from '../src/utils/goong.ts'
+import { decodePolyline } from '../src/utils/polyline.ts'
+import { formatRouteSummary } from '../src/utils/navigation.ts'
+import type { Pillar, Place, PlacesData, Station, StationsData } from '../src/types.ts'
 
 const makePillar = (overrides: Partial<Pillar> = {}): Pillar => ({
   name: 'Trụ 1',
@@ -20,10 +52,12 @@ const makePillar = (overrides: Partial<Pillar> = {}): Pillar => ({
 
 const makeStation = (overrides: Partial<Station> = {}): Station => ({
   id: 'test-1',
+  country: 'VN',
   brand: 'EverCharge',
   owner: 'EverCharge',
   name: 'Trạm Test',
   address: '123 Lê Hồng Phong',
+  province: 'TP. Hồ Chí Minh',
   type: 'Công cộng',
   mapAddress: '123 Lê Hồng Phong',
   status: 'Đang hoạt động',
@@ -59,41 +93,390 @@ describe('pillar utils', () => {
     assert.equal(pillarLabel(makePillar({ current: null, power: null })), 'Trụ sạc')
     assert.equal(availableCount(pillars), 2)
     assert.equal(pillarSummary(pillars), 'DC 120 kW ×2 · AC 22 kW')
+    assert.equal(formatConnectorType('TWO_CONNECTOR'), '2 súng sạc')
+  })
+
+  it('computes station stats and respects paused station status', () => {
+    const activeStation = makeStation({
+      status: 'Đang hoạt động',
+      pillars: [
+        makePillar({
+          power: 120,
+          current: 'DC',
+          status: 'available',
+          connectors: [
+            { id: 1, status: 'available' },
+            { id: 2, status: 'charging' }
+          ]
+        }),
+        makePillar({
+          power: 22,
+          current: 'AC',
+          status: 'busy',
+          connectors: [{ id: 1, status: 'charging' }]
+        })
+      ]
+    })
+    assert.equal(isStationAvailable(activeStation), true)
+    assert.equal(stationMaxPower(activeStation), 120)
+    assert.deepEqual(stationStats(activeStation), {
+      totalPillars: 2,
+      availablePillars: 1,
+      busyPillars: 1,
+      faultedPillars: 0,
+      unavailablePillars: 0,
+      totalConnectors: 3,
+      availableConnectors: 1,
+      maxPowerKw: 120,
+      currents: ['DC', 'AC']
+    })
+
+    const pausedStation = makeStation({
+      status: 'Tạm dừng',
+      pillars: activeStation.pillars
+    })
+    assert.equal(isStationAvailable(pausedStation), false)
+    assert.equal(stationStats(pausedStation).availablePillars, 0)
+    assert.equal(stationStats(pausedStation).availableConnectors, 0)
   })
 })
 
-describe('directions & stations helpers', () => {
-  it('builds Google Maps directions URL and brand keys', () => {
+describe('directions, brands & stations helpers', () => {
+  it('builds Google Maps directions URL and brand metadata', () => {
     const station = makeStation({ lat: 10.762622, lng: 106.660172 })
     assert.equal(
       directionsUrl(station),
       'https://www.google.com/maps/dir/?api=1&destination=10.762622%2C106.660172'
     )
+    assert.equal(
+      nearbyPlaceSearchUrl(station, 'cafe'),
+      'https://www.google.com/maps/search/cafe/@10.762622,106.660172,16z'
+    )
+    assert.ok(REGISTERED_BRAND_KEYS.includes('solarev'))
+    assert.ok(REGISTERED_BRAND_KEYS.includes('evercharge'))
+    assert.ok(REGISTERED_BRAND_KEYS.includes('evone'))
     assert.equal(brandKey('EV-One'), 'evone')
     assert.equal(brandKey('SolarEV'), 'solarev')
+    assert.equal(brandKey('VinFast'), 'vinfast')
+    assert.equal(brandKey('Charge+'), 'chargeplus')
+    assert.equal(brandKey('PV Power'), 'pvpower')
+    assert.equal(brandKey('Khác'), 'khac')
+    assert.equal(getBrandMeta('EV-One').logo, '/icons/brands/evone.png')
+    assert.equal(getBrandMeta('EverCharge').logo, '/icons/brands/evercharge.png')
+    assert.equal(getBrandMeta('SolarEV').logo, '/icons/brands/solarev.png')
+    assert.equal(getBrandMeta('VinFast').logo, '/icons/brands/vinfast.png')
+    assert.equal(getBrandMeta('Charge+').logo, '/icons/brands/chargeplus.png')
   })
 
-  it('offsets coincident coordinates in toGeoJSON so overlapping stations stay clickable', () => {
-    const a = makeStation({ id: 'a', lat: 10.887278, lng: 106.699623 })
-    const b = makeStation({ id: 'b', lat: 10.887278, lng: 106.699623 })
-    const c = makeStation({ id: 'c', lat: 10.9, lng: 106.7 })
+  it('offsets coincident coordinates and sets pinState in toGeoJSON', () => {
+    const a = makeStation({
+      id: 'a',
+      lat: 10.887278,
+      lng: 106.699623,
+      pillars: [makePillar({ status: 'available' })]
+    })
+    const b = makeStation({
+      id: 'b',
+      lat: 10.887278,
+      lng: 106.699623,
+      pillars: [makePillar({ status: 'busy' })]
+    })
+    const c = makeStation({ id: 'c', lat: 10.9, lng: 106.7, status: 'Tạm dừng' })
     const geo = toGeoJSON([a, b, c])
     const [fa, fb, fc] = geo.features
     assert.notDeepEqual(fa.geometry.coordinates, fb.geometry.coordinates)
     assert.deepEqual(fc.geometry.coordinates, [106.7, 10.9])
+    assert.equal(fa.properties?.pinState, 'available')
+    assert.equal(fb.properties?.pinState, 'busy')
+    assert.equal(fc.properties?.pinState, 'paused')
   })
 
-  it('validates public/data/stations.json invariants', () => {
+  it('validates public/data/stations.json invariants and reconciled pillar statuses', () => {
     const data = JSON.parse(
       readFileSync(new URL('../public/data/stations.json', import.meta.url), 'utf8')
     ) as StationsData
     assert.ok(data.stations.length > 0)
     const ids = new Set(data.stations.map((s) => s.id))
     assert.equal(ids.size, data.stations.length)
+    assert.equal(data.stations.find(s => s.id === 'dl-29132')?.sourceLabel, 'EVIA')
+    assert.ok(!ids.has('evia-cu-chi-2'))
+    assert.ok(data.stations.some(s => s.venueBrand === 'Geely' && isVetcPartner(s.brand)))
+    assert.ok(data.stations.some(s => s.venueBrand === 'BYD' && s.type === 'Chưa rõ'))
+    assert.ok(!isVetcPartner('Charge+'))
+    for (const s of data.stations.filter(s => s.sourceLabel)) {
+      assert.ok(s.source?.startsWith('https://') && s.observedOn)
+      assert.equal(s.availability, undefined)
+      assert.equal(s.type, 'Chưa rõ')
+    }
+    assert.equal(ids.size, data.stations.length)
     for (const s of data.stations) {
+      assert.equal(s.country, 'VN')
       assert.ok(s.lat >= 8 && s.lat <= 24, `lat out of range for ${s.id}`)
       assert.ok(s.lng >= 102 && s.lng <= 110, `lng out of range for ${s.id}`)
       assert.ok(s.name.length > 0, `empty name for ${s.id}`)
+      assert.ok(s.province && s.province.length > 0, `missing province for ${s.id}`)
+      for (const p of s.pillars ?? []) {
+        if (p.status === 'available' && p.connectors.length > 0) {
+          assert.ok(
+            p.connectors.some((c) => c.status === 'available'),
+            `pillar marked available with no available connector in ${s.id}`
+          )
+        }
+      }
     }
+    const cafesData = JSON.parse(
+      readFileSync(new URL('../public/data/cafes.json', import.meta.url), 'utf8')
+    ) as PlacesData
+    const foodData = JSON.parse(
+      readFileSync(new URL('../public/data/food.json', import.meta.url), 'utf8')
+    ) as PlacesData
+    assert.ok(cafesData.places.length > 1000)
+    assert.ok(foodData.places.length > 1000)
+  })
+})
+
+describe('nearby places helpers', () => {
+  it('filters places by country and radius and finds nearest station', () => {
+    const station = makeStation({ id: 'st-1', lat: 10.7769, lng: 106.7009, country: 'VN' })
+    const places: Place[] = [
+      {
+        id: 'p-far',
+        country: 'VN',
+        kind: 'cafe',
+        name: 'Quán Xa',
+        address: '',
+        lat: 10.8,
+        lng: 106.7
+      },
+      {
+        id: 'p-near',
+        country: 'VN',
+        kind: 'cafe',
+        name: 'Quán Gần',
+        brand: 'Highlands Coffee',
+        address: 'Lê Lợi',
+        lat: 10.778,
+        lng: 106.701,
+        tags: ['Ngồi làm việc'],
+        nearStationId: 'st-1',
+        nearStationKm: 0.12
+      },
+      {
+        id: 'p-th',
+        country: 'TH',
+        kind: 'restaurant',
+        name: 'Bangkok Spot',
+        address: '',
+        lat: 10.777,
+        lng: 106.701
+      }
+    ]
+    const nearby = nearbyPlaces(station, places, 0.65, 5)
+    assert.equal(nearby.length, 1)
+    assert.equal(nearby[0].place.id, 'p-near')
+    assert.ok(nearby[0].walkMinutes >= 1)
+    assert.equal(placesToGeoJSON(places).features.length, 3)
+
+    const linked = nearestStationForPlace(places[1], [station])
+    assert.equal(linked?.station.id, 'st-1')
+    assert.equal(linked?.distanceKm, 0.12)
+  })
+})
+
+describe('pwa platform detection', () => {
+  it('detects iOS Safari, in-app WebViews, and Android/other browsers', () => {
+    const iosSafari =
+      'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1'
+    const iosChrome =
+      'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/130.0.0.0 Mobile/15E148 Safari/604.1'
+    const zaloAndroid =
+      'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Zalo/24.10.01 Mobile Safari/537.36'
+    const fbIos =
+      'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/22A3354 [FBAN/FBIOS;FBAV/480.0.0]'
+    const androidChrome =
+      'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36'
+
+    assert.equal(detectInstallPlatform(iosSafari), 'ios-safari')
+    assert.equal(detectInstallPlatform(iosChrome), 'android-or-other')
+    assert.equal(detectInstallPlatform(zaloAndroid), 'in-app')
+    assert.equal(detectInstallPlatform(fbIos), 'in-app')
+    assert.equal(detectInstallPlatform(androidChrome), 'android-or-other')
+  })
+})
+
+describe('vietmap url helpers', () => {
+  it('returns null without keys and builds valid v4 URLs with explicit test keys', () => {
+    assert.equal(isVietmapTilesConfigured(''), false)
+    assert.equal(isVietmapServicesConfigured(''), false)
+    assert.equal(vietmapStyleUrl('tm', ''), null)
+    assert.equal(vietmapSearchUrl('Highlands', { apiKey: '' }), null)
+    assert.equal(vietmapRouteUrl({ lat: 10.77, lng: 106.7 }, { lat: 10.78, lng: 106.71 }, { apiKey: '' }), null)
+
+    assert.equal(isVietmapTilesConfigured('tile-test-key'), true)
+    assert.equal(isVietmapServicesConfigured('svc-test-key'), true)
+
+    assert.equal(
+      vietmapStyleUrl('tm', 'tile-test-key'),
+      'https://maps.vietmap.vn/maps/styles/tm/style.json?apikey=tile-test-key'
+    )
+
+    const search = vietmapSearchUrl('Highlands Coffee', {
+      focus: { lat: 10.7769, lng: 106.7009 },
+      apiKey: 'svc-test-key'
+    })
+    assert.ok(search?.startsWith('https://maps.vietmap.vn/api/search/v4?'))
+    assert.ok(search?.includes('apikey=svc-test-key'))
+    assert.ok(search?.includes('text=Highlands+Coffee'))
+    assert.ok(search?.includes('focus=10.7769%2C106.7009'))
+
+    assert.equal(
+      vietmapPlaceUrl('ref-123', 'svc-test-key'),
+      'https://maps.vietmap.vn/api/place/v4?apikey=svc-test-key&refid=ref-123'
+    )
+
+    const route = vietmapRouteUrl(
+      { lat: 10.7769, lng: 106.7009 },
+      { lat: 10.8012, lng: 106.7155 },
+      { vehicle: 'car', pointsEncoded: false, annotations: 'toll', apiKey: 'svc-test-key' }
+    )
+    assert.ok(route?.startsWith('https://maps.vietmap.vn/api/route/v4?'))
+    assert.ok(route?.includes('vehicle=car'))
+    assert.ok(route?.includes('point=10.7769%2C106.7009'))
+    assert.ok(route?.includes('point=10.8012%2C106.7155'))
+    assert.ok(route?.includes('points_encoded=false'))
+    assert.ok(route?.includes('annotations=toll'))
+  })
+})
+
+describe('goong url helpers', () => {
+  it('returns null without keys and builds valid v2 URLs with explicit test keys', () => {
+    assert.equal(isGoongTilesConfigured(''), false)
+    assert.equal(isGoongApiConfigured(''), false)
+    assert.equal(goongStyleUrl('goong_map_web', ''), null)
+    assert.equal(goongAutocompleteUrl('Highlands', { apiKey: '' }), null)
+    assert.equal(
+      goongDirectionUrl({ lat: 10.77, lng: 106.7 }, { lat: 10.78, lng: 106.71 }, { apiKey: '' }),
+      null
+    )
+
+    assert.equal(isGoongTilesConfigured('goong-tile-test'), true)
+    assert.equal(isGoongApiConfigured('goong-rs-test'), true)
+
+    assert.equal(
+      goongStyleUrl('goong_map_web', 'goong-tile-test'),
+      'https://tiles.goong.io/assets/goong_map_web.json?api_key=goong-tile-test'
+    )
+
+    const autocomplete = goongAutocompleteUrl('Hồ Hoàn Kiếm', {
+      location: { lat: 21.0278, lng: 105.8342 },
+      limit: 5,
+      apiKey: 'goong-rs-test'
+    })
+    assert.ok(autocomplete?.startsWith('https://rsapi.goong.io/v2/place/autocomplete?'))
+    assert.ok(autocomplete?.includes('api_key=goong-rs-test'))
+    assert.ok(autocomplete?.includes('location=21.0278%2C105.8342'))
+    assert.ok(autocomplete?.includes('limit=5'))
+
+    assert.equal(
+      goongPlaceDetailUrl('place-xyz', 'goong-rs-test'),
+      'https://rsapi.goong.io/v2/place/detail?api_key=goong-rs-test&place_id=place-xyz'
+    )
+
+    const dir = goongDirectionUrl(
+      { lat: 21.046623, lng: 105.790168 },
+      { lat: 21.046666, lng: 105.790169 },
+      { vehicle: 'car', alternatives: true, apiKey: 'goong-rs-test' }
+    )
+    assert.ok(dir?.startsWith('https://rsapi.goong.io/v2/direction?'))
+    assert.ok(dir?.includes('vehicle=car'))
+    assert.ok(dir?.includes('alternatives=true'))
+  })
+})
+
+describe('polyline and navigation helpers', () => {
+  it('decodes standard encoded polyline into [lng, lat] coordinates and formats route summary', () => {
+    const coords = decodePolyline('_p~iF~ps|U_ulLnnqC_mqNvxq`@')
+    assert.equal(coords.length, 3)
+    assert.ok(Math.abs(coords[0][0] - -120.2) < 1e-4)
+    assert.ok(Math.abs(coords[0][1] - 38.5) < 1e-4)
+    assert.ok(Math.abs(coords[2][0] - -126.453) < 1e-4)
+    assert.ok(Math.abs(coords[2][1] - 43.252) < 1e-4)
+
+    assert.equal(formatRouteSummary(4831, 861), '4.8 km · ~14 phút')
+    assert.equal(formatRouteSummary(450, 40), '450 m · ~1 phút')
+    assert.equal(formatRouteSummary(125400, 5400), '125 km · ~1g 30p')
+  })
+})
+
+describe('Bộ lọc và độ tin cậy của trạm', () => {
+  it('không suy ra dòng điện từ công suất', () => {
+    const ac = makeStation({ pillars: [makePillar({ current: 'AC', power: 22 })] })
+    const unknown = makeStation({ pillars: [], maxPowerKw: 120 })
+    assert.equal(matchesCharge(ac, 'dc'), false)
+    assert.equal(matchesCharge(ac, 'ac'), true)
+    assert.equal(matchesCharge(unknown, 'dc'), false)
+    assert.equal(matchesCharge(unknown, 'unknown'), true)
+    assert.equal(matchesCharge(unknown, 'dc120'), true)
+  })
+
+  it('trạm không có thông tin trụ không được tô màu sẵn sàng', () => {
+    const s = makeStation({ pillars: [], chargers: null, current: 'DC' })
+    assert.equal(matchesCharge(s, 'dc'), true)
+    assert.equal(matchesCharge(s, 'dc60'), false)
+    assert.equal(isStationAvailable(s), false)
+    assert.equal(toGeoJSON([s]).features[0].properties?.pinState, 'unknown')
+  })
+
+  it('kiểm tra dữ liệu theo nguồn và liên kết cũ', () => {
+    const data = JSON.parse(readFileSync(new URL('../public/data/stations.json', import.meta.url), 'utf8')) as StationsData
+    const ids = new Set(data.stations.map((s) => s.id))
+    assert.equal(ids.size, data.stations.length)
+    assert.equal(data.stations.find(s => s.id === 'dl-29132')?.sourceLabel, 'EVIA')
+    assert.ok(!ids.has('evia-cu-chi-2'))
+    assert.ok(data.stations.some(s => s.venueBrand === 'Geely' && isVetcPartner(s.brand)))
+    assert.ok(data.stations.some(s => s.venueBrand === 'BYD' && s.type === 'Chưa rõ'))
+    assert.ok(!isVetcPartner('Charge+'))
+    for (const s of data.stations.filter(s => s.sourceLabel)) {
+      assert.ok(s.source?.startsWith('https://') && s.observedOn)
+      assert.equal(s.availability, undefined)
+      assert.equal(s.type, 'Chưa rõ')
+    }
+    for (const [oldId, id] of Object.entries(data.aliases ?? {})) {
+      assert.ok(!ids.has(oldId) && ids.has(id))
+    }
+    assert.ok(data.stations.some((s) => s.brand === 'EV Power' && s.current && s.source))
+    assert.ok(!data.stations.some((s) => s.brand.startsWith('Cà phê') || s.province === 'Thừa Thiên Huế'))
+    for (const s of data.stations.filter((s) => s.id.startsWith('dl-') && !s.source)) {
+      if (!s.pillars?.length) assert.equal(s.chargers, null)
+      if (!s.availability) assert.equal(s.status, 'Chưa rõ')
+    }
+  })
+})
+
+describe('Lịch trình ô tô', () => {
+  const road: [number, number][] = [[106, 11], [106, 11], [107, 11], [107, 12]]
+  const a = makeStation({ lat: 11.001, lng: 106.25, brand: 'EBOOST', vehicle: 'car', type: 'Công cộng', status: 'Đang hoạt động' })
+  const b = { ...a, lat: 11.5, lng: 107, id: 'b', brand: 'EV-One' }
+  const food: Place = { id: 'f', lat: 11, lng: 106.26, kind: 'restaurant', name: 'Cơm', address: '', country: 'VN' }
+
+  it('chiếu lên đoạn đường, bỏ điểm gần đường chim bay và trạm không phù hợp', () => {
+    const stops = alongRoute(road, [
+      b, { ...a, lat: 11.5, lng: 106.5 }, { ...a, type: 'Cá nhân' },
+      { ...a, vehicle: 'bike' }, { ...a, status: 'Tạm dừng' }, a, food
+    ], 220)
+    assert.deepEqual(stops.map(s => s.point), [a, food, b])
+    assert.ok(Math.abs(stops[0].offset - 0.111) < 0.002)
+    assert.ok(Math.abs(stops[2].km - 165) < 1)
+    assert.deepEqual(alongRoute([], [a], 0), [])
+  })
+
+  it('lọc mạng vẫn giữ quán ăn và xếp điểm dừng theo chiều đi', () => {
+    const stops = alongRoute(road, [a, b, food, { ...a, lat: 11.003 }], 220)
+    const picks = suggestStops(stops, 'vetc', 1, 30)
+    assert.deepEqual(picks.map(s => s.point), [a, food])
+    assert.deepEqual(suggestStops(stops, 'all', 0.05, 30).map(s => s.point), [food,b])
+    const url = new URL(tripUrl(a, b, picks))
+    assert.equal(url.searchParams.get('waypoints'), '11.001,106.25|11,106.26')
+    assert.ok(!new URL(tripUrl(a,b,[])).searchParams.has('waypoints'))
   })
 })

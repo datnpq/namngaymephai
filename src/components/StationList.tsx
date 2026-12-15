@@ -1,10 +1,14 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { Station, UserLocation } from '../types'
 import { haversineKm } from '../utils/distance'
 import { StationCard } from './StationCard'
 
+const PAGE_SIZE = 80
+
 interface StationListProps {
   stations: Station[]
+  saved: Set<string>
+  onToggleSaved: (id: string) => void
   userLocation: UserLocation | null
   selectedId: string | null
   loading?: boolean
@@ -16,6 +20,8 @@ interface StationListProps {
 
 export function StationList({
   stations,
+  saved,
+  onToggleSaved,
   userLocation,
   selectedId,
   loading = false,
@@ -25,13 +31,22 @@ export function StationList({
   onEmptyAction
 }: StationListProps) {
   const listRef = useRef<HTMLDivElement>(null)
+  const [limit, setLimit] = useState(PAGE_SIZE)
+
+  useEffect(() => {
+    setLimit(PAGE_SIZE)
+  }, [stations])
 
   useEffect(() => {
     if (selectedId === null) return
+    const idx = stations.findIndex((s) => s.id === selectedId)
+    if (idx >= limit) {
+      setLimit(idx + PAGE_SIZE)
+    }
     listRef.current
       ?.querySelector(`[data-station-id="${selectedId}"]`)
       ?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
-  }, [selectedId])
+  }, [selectedId, stations, limit])
 
   if (loading) {
     return (
@@ -45,7 +60,7 @@ export function StationList({
     return (
       <div className="station-list station-list--empty">
         <p>{emptyMessage ?? 'Không tìm thấy trạm nào phù hợp.'}</p>
-        <p>Thử đổi từ khóa hoặc bộ lọc.</p>
+
         {emptyActionLabel && onEmptyAction && (
           <button type="button" className="station-list__action" onClick={onEmptyAction}>
             {emptyActionLabel}
@@ -55,18 +70,32 @@ export function StationList({
     )
   }
 
+  const visible = stations.slice(0, limit)
+  const remaining = stations.length - visible.length
+
   return (
     <div className="station-list" ref={listRef}>
-      {stations.map((station) => (
+      {visible.map((station) => (
         <div key={station.id} data-station-id={station.id}>
           <StationCard
             station={station}
+            saved={saved.has(station.id)}
+            onToggleSaved={() => onToggleSaved(station.id)}
             distanceKm={userLocation ? haversineKm(userLocation, station) : undefined}
             selected={station.id === selectedId}
             onClick={() => onSelect(station.id)}
           />
         </div>
       ))}
+      {remaining > 0 && (
+        <button
+          type="button"
+          className="station-list__more"
+          onClick={() => setLimit((n) => n + PAGE_SIZE)}
+        >
+          Xem thêm {Math.min(remaining, PAGE_SIZE)} trạm (còn {remaining})
+        </button>
+      )}
     </div>
   )
 }

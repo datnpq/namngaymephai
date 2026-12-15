@@ -3,23 +3,38 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/icons/noodle.svg" />
-    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
     <meta name="theme-color" content="#0f766e" />
-    <meta name="description" content="Bản đồ trạm sạc xe điện SolarEV, EverCharge & EV-One trên toàn quốc — tìm trạm, coi trụ sạc chi tiết, lọc theo hãng và trạng thái, chỉ đường." />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Mé Phải EV" />
+    <meta name="description" content="Bản đồ trạm sạc xe điện VinFast, EV Power, SolarEV, EverCharge, EV-One trên toàn quốc — tìm trạm, coi trụ sạc chi tiết, lọc theo hãng và trạng thái, chỉ đường." />
     <link rel="canonical" href="https://namngaymephai.com/app/" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="vi_VN" />
     <meta property="og:site_name" content="Nằm Ngay Mé Phải" />
     <meta property="og:url" content="https://namngaymephai.com/app/" />
     <meta property="og:title" content="Bản đồ trạm sạc EV — Nằm Ngay Mé Phải" />
-    <meta property="og:description" content="Tìm trạm sạc SolarEV, EverCharge & EV-One gần bạn, coi trụ AC/DC, công suất kW, trạng thái trống và chỉ đường một chạm." />
+    <meta property="og:description" content="Tìm trạm sạc VinFast, EV Power, SolarEV, EverCharge, EV-One gần bạn, coi trụ AC/DC, công suất kW, lưu trạm và chỉ đường một chạm." />
     <meta property="og:image" content="https://namngaymephai.com/og-mephai.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <title>Bản đồ trạm sạc EV — Nằm Ngay Mé Phải</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div style="display:grid;place-items:center;height:100dvh;font-family:system-ui,sans-serif;color:#6e6e73;background:#f5f5f7;font-size:14px">
+        Đang tải bản đồ trạm sạc…
+      </div>
+    </div>
+    <noscript>
+      <p style="padding:24px;font-family:system-ui,sans-serif;text-align:center">
+        Vui lòng bật JavaScript để xem bản đồ trạm sạc Nằm Ngay Mé Phải.
+      </p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

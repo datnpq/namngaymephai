@@ -1,0 +1,95 @@
+{
+  "label": "EVIA",
+  "url": "https://eviahcx.com/tong-hop-mang-luoi-tram-sac-o-to-dien-evia-tphcm-cu-chi-va-tay-ninh-6",
+  "observedOn": "2026-12-14",
+  "items": [
+    {
+      "id": "an-khanh",
+      "brand": "EVIA",
+      "name": "EVIA · An Khánh",
+      "address": "71 Đường 66, An Khánh, Thủ Đức, TP. Hồ Chí Minh",
+      "province": "TP. Hồ Chí Minh",
+      "lat": 10.8125278,
+      "lng": 106.7299167,
+      "maxPowerKw": 160,
+      "status": "Đang hoạt động"
+    },
+    {
+      "id": "go-vap",
+      "brand": "EVIA",
+      "name": "EVIA · Gò Vấp",
+      "address": "262/1 Quang Trung, Gò Vấp, TP. Hồ Chí Minh",
+      "province": "TP. Hồ Chí Minh",
+      "lat": 10.8303426,
+      "lng": 106.6704151,
+      "maxPowerKw": 160,
+      "status": "Đang hoạt động"
+    },
+    {
+      "id": "winwin",
+      "brand": "EVIA",
+      "name": "EVIA · Winwin Auto",
+      "address": "811/8 Nguyễn Duy Trinh, Phú Hữu, Thủ Đức, TP. Hồ Chí Minh",
+      "province": "TP. Hồ Chí Minh",
+      "lat": 10.7928167,
+      "lng": 106.7916399,
+      "maxPowerKw": 160,
+      "status": "Đang hoạt động"
+    },
+    {
+      "id": "tan-tao",
+      "brand": "EVIA",
+      "name": "EVIA · Tân Tạo",
+      "address": "100 Tập Đoàn 6B, Tân Tạo, Bình Tân, TP. Hồ Chí Minh",
+      "province": "TP. Hồ Chí Minh",
+      "lat": 10.7280254,
+      "lng": 106.5991642,
+      "maxPowerKw": 160,
+      "status": "Đang hoạt động"
+    },
+    {
+      "id": "cu-chi-1",
+      "brand": "EVIA",
+      "name": "EVIA · Củ Chi 1",
+      "address": "243 Phan Văn Khải, Củ Chi, TP. Hồ Chí Minh",
+      "province": "TP. Hồ Chí Minh",
+      "lat": 10.9379589,
+      "lng": 106.5427092,
+      "maxPowerKw": 160,
+      "status": "Đang hoạt động"
+    },
+    {
+      "id": "cu-chi-2",
+      "brand": "EVIA",
+      "name": "EVIA · Củ Chi 2",
+      "address": "620 Phan Văn Khải, cây xăng Phước Thạnh 2, Củ Chi, TP. Hồ Chí Minh",
+      "province": "TP. Hồ Chí Minh",
+      "lat": 10.9994868,
+      "lng": 106.4428877,
+      "maxPowerKw": 240,
+      "status": "Đang hoạt động"
+    },
+    {
+      "id": "tay-ninh",
+      "brand": "EVIA",
+      "name": "EVIA · Truông Mít",
+      "address": "Tổ 17, Truông Mít, Dương Minh Châu, Tây Ninh",
+      "province": "Tây Ninh",
+      "lat": 11.2314722,
+      "lng": 106.259,
+      "maxPowerKw": 160,
+      "status": "Đang hoạt động"
+    },
+    {
+      "id": "dat-do",
+      "brand": "EVIA",
+      "name": "EVIA · Đất Đỏ",
+      "address": "Tổ 2, ấp Tân Hội, Phước Hội, Đất Đỏ, TP. Hồ Chí Minh",
+      "province": "TP. Hồ Chí Minh",
+      "lat": 10.442639,
+      "lng": 107.287139,
+      "maxPowerKw": 160,
+      "status": "Đang hoạt động"
+    }
+  ]
+}

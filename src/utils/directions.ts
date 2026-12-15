@@ -1,6 +1,11 @@
-import type { Station } from '../types'
+export function directionsUrl(coords: { lat: number; lng: number }): string {
+  const dest = encodeURIComponent(`${coords.lat},${coords.lng}`)
+  return `https://www.google.com/maps/dir/?api=1&destination=${dest}`
+}
 
-export function directionsUrl(station: Station): string {
-  const destination = encodeURIComponent(`${station.lat},${station.lng}`)
-  return `https://www.google.com/maps/dir/?api=1&destination=${destination}`
+export function nearbyPlaceSearchUrl(
+  coords: { lat: number; lng: number },
+  query: string
+): string {
+  return `https://www.google.com/maps/search/${encodeURIComponent(query)}/@${coords.lat},${coords.lng},16z`
 }

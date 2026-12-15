@@ -1,58 +1,167 @@
+import { isVetcPartner } from './utils/networks'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { RotateCcw, WifiOff, Zap } from 'lucide-react'
-import type { StationFilter, StationsData, UserLocation } from './types'
+import { TripPlanner } from './components/TripPlanner'
+import './styles/trip.css'
+import { ChevronUp, ChevronDown, Route, Coffee, Download, Palette, RotateCcw, Utensils, WifiOff, Zap } from 'lucide-react'
+import type {
+  AppMode,
+  Place,
+  PlaceFilter,
+  Station,
+  StationFilter,
+  StationsData,
+  UserLocation
+} from './types'
 import { fetchStations } from './data/stations'
+import { fetchPlaces } from './data/places'
 import { formatKm, haversineKm } from './utils/distance'
+import { isStationAvailable, matchesCharge, stationMaxPower, stationStats } from './utils/pillars'
+import { normalizeText } from './utils/text'
 import { useGeolocation } from './hooks/useGeolocation'
 import { useIsMobile } from './hooks/useIsMobile'
+import { useSavedStations } from './hooks/useSavedStations'
+import { usePwaInstall } from './hooks/usePwaInstall'
 import type { Selection } from './hooks/useMapLibre'
+import {
+  fetchBestRoute,
+  isRoutingConfigured,
+  type AnchorPoint,
+  type RoutePreview
+} from './utils/navigation'
 import { MapView } from './components/MapView'
 import { FilterBar, RADIUS_OPTIONS } from './components/FilterBar'
+import { PlaceFilterBar } from './components/PlaceFilterBar'
 import { StatsBar } from './components/StatsBar'
 import { StationList } from './components/StationList'
+import { PlaceList } from './components/PlaceList'
+import { StationDetail } from './components/StationDetail'
+import { PlaceDetail } from './components/PlaceDetail'
 import { MobileTopBar } from './components/mobile/MobileTopBar'
 import { MobileSheet, type SheetSnap } from './components/mobile/MobileSheet'
-import { StationDetail } from './components/mobile/StationDetail'
+import { InstallGuideModal } from './components/mobile/InstallBanner'
 
-function normalizeText(value: string): string {
-  return value
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/\p{M}/gu, '')
-    .replace(/đ/g, 'd')
-}
-
-const DEFAULT_FILTER: StationFilter = {
+const DEFAULT_STATION_FILTER: StationFilter = {
   query: '',
+  country: 'all',
   status: 'all',
   type: 'all',
+  vehicle: 'all',
   brand: 'all',
-  onlyDc: false,
-  onlyAvailable: false
+  venueBrand: 'all',
+  vetcPartner: false,
+  province: 'all',
+  charge: 'all',
+  onlySaved: false,
+  onlyAvailable: false,
+  sort: 'auto'
 }
 
+const DEFAULT_PLACE_FILTER: PlaceFilter = {
+  query: '',
+  country: 'all',
+  province: 'all',
+  tag: 'all',
+  nearStationOnly: false,
+  hasHoursOnly: false
+}
+
+function parseInitialMode(): AppMode {
+  const m = new URLSearchParams(window.location.search).get('mode')
+  if (m === 'cafes' || m === 'food') return m
+  return 'stations'
+}
+
+const THEME_KEY = 'nnmp.theme'
+
 export default function App() {
+  const [collapsed, setCollapsed] = useState(false)
+  const [planning, setPlanning] = useState(false)
+  const [tumlum, setTumlum] = useState(() => {
+    try {
+      return localStorage.getItem(THEME_KEY) !== 'classic'
+    } catch {
+      return true
+    }
+  })
+
+  useEffect(() => {
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', tumlum ? '#eef1ff' : '#0f766e')
+  }, [tumlum])
+
+  const themeLabel = tumlum ? 'Chuyển sang giao diện cũ' : 'Dùng giao diện TùmLum'
+  const themeButton = (
+    <button
+      type="button"
+      className="theme-switch"
+      aria-label={themeLabel}
+      title={themeLabel}
+      onClick={() => {
+        setTumlum(!tumlum)
+        try {
+          localStorage.setItem(THEME_KEY, tumlum ? 'classic' : 'tumlum')
+        } catch {
+          // Vẫn đổi được giao diện trong phiên này nếu trình duyệt chặn lưu trữ.
+        }
+      }}
+    >
+      <Palette size={19} strokeWidth={2.3} aria-hidden="true" />
+    </button>
+  )
+  const [mode, setMode] = useState<AppMode>(parseInitialMode)
   const [data, setData] = useState<StationsData | null>(null)
+  const [cafes, setCafes] = useState<Place[] | null>(null)
+  const [food, setFood] = useState<Place[] | null>(null)
+  const [showCafesOverlay, setShowCafesOverlay] = useState(false)
   const [loadError, setLoadError] = useState<string | null>(null)
-  const [filter, setFilter] = useState<StationFilter>(DEFAULT_FILTER)
+  const [stationFilter, setStationFilter] = useState<StationFilter>(DEFAULT_STATION_FILTER)
+  const [placeFilter, setPlaceFilter] = useState<PlaceFilter>(DEFAULT_PLACE_FILTER)
   const [selection, setSelection] = useState<Selection | null>(null)
   const [nearMe, setNearMe] = useState(false)
   const [nearMeRadiusKm, setNearMeRadiusKm] = useState<number>(RADIUS_OPTIONS[0])
+  const [anchorPoint, setAnchorPoint] = useState<AnchorPoint | null>(null)
+  const [routePreview, setRoutePreview] = useState<RoutePreview | null>(null)
+  const [routeLoading, setRouteLoading] = useState(false)
+  const [routeError, setRouteError] = useState<string | null>(null)
   const [sheetSnap, setSheetSnap] = useState<SheetSnap>('half')
   const [isOnline, setIsOnline] = useState(() => navigator.onLine)
   const initialUrlHandledRef = useRef(false)
+  const pendingPlaceIdRef = useRef<string | null>(
+    new URLSearchParams(window.location.search).get('place')
+  )
+  const pendingRouteTargetRef = useRef<{
+    id: string
+    lat: number
+    lng: number
+    vehicle?: 'car' | 'bike'
+  } | null>(null)
   const searchInputRef = useRef<HTMLInputElement>(null)
   const geo = useGeolocation()
   const isMobile = useIsMobile()
+  const pwa = usePwaInstall()
+  const { saved, toggleSaved, temporary } = useSavedStations()
 
   const loadStations = useCallback(() => {
     setLoadError(null)
-    fetchStations().then(setData).catch((err: Error) => setLoadError(err.message))
+    fetchStations()
+      .then(setData)
+      .catch((err: Error) => setLoadError(err.message))
   }, [])
 
   useEffect(() => {
     loadStations()
   }, [loadStations])
+
+  // Tải lazy dữ liệu Cà phê / Ăn uống khi mở tab hoặc khi xem chi tiết trạm
+  useEffect(() => {
+    const needCafes = mode === 'cafes' || showCafesOverlay || (mode === 'stations' && selection !== null)
+    const needFood = planning || mode === 'food' || (mode === 'stations' && selection !== null)
+    if (needCafes && cafes === null) {
+      fetchPlaces('cafes').then((res) => setCafes(res.places))
+    }
+    if (needFood && food === null) {
+      fetchPlaces('food').then((res) => setFood(res.places))
+    }
+  }, [mode, showCafesOverlay, selection, cafes, food, planning])
 
   useEffect(() => {
     const onOnline = () => setIsOnline(true)
@@ -65,15 +174,18 @@ export default function App() {
     }
   }, [])
 
-  // Phím tắt desktop: "/" hoặc Ctrl/Cmd+K để tìm, Escape để bỏ chọn / rời ô tìm
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      if (planning) return
       if ((e.key === 'k' && (e.ctrlKey || e.metaKey)) || (e.key === '/' && !isMobile)) {
         const tag = (e.target as HTMLElement | null)?.tagName
         if (e.key === '/' && (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT')) return
         e.preventDefault()
-        searchInputRef.current?.focus()
-        searchInputRef.current?.select()
+        setCollapsed(false)
+        requestAnimationFrame(() => {
+          searchInputRef.current?.focus()
+          searchInputRef.current?.select()
+        })
       } else if (e.key === 'Escape') {
         if (document.activeElement === searchInputRef.current) {
           searchInputRef.current?.blur()
@@ -84,85 +196,395 @@ export default function App() {
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [isMobile])
+  }, [isMobile, planning])
 
   const stations = data?.stations ?? null
+  const activePlaces = mode === 'cafes' ? cafes : mode === 'food' ? food : null
 
-  // Đọc ?station=<id> khi tải trang lần đầu
+  // Đọc ?station=<id>, ?place=<id>, ?nearme=1 khi tải trang lần đầu
   useEffect(() => {
     if (!stations || initialUrlHandledRef.current) return
     initialUrlHandledRef.current = true
-    const id = new URLSearchParams(window.location.search).get('station')
-    if (id && stations.some((s) => s.id === id)) {
-      setSelection({ id, origin: 'list' })
+    const params = new URLSearchParams(window.location.search)
+    const requested = params.get('station')
+    const stationId = requested && (data?.aliases?.[requested] ?? requested)
+    if (mode === 'stations' && stationId && stations.some((s) => s.id === stationId)) {
+      setSelection({ id: stationId, origin: 'list' })
     }
-  }, [stations])
+    if (params.get('nearme') === '1') {
+      setNearMe(true)
+      geo.locate()
+    }
+  }, [stations, mode, geo, data])
 
-  // Đồng bộ lựa chọn trạm lên URL (?station=<id>) để dễ chia sẻ và F5 không mất
+  // Áp dụng ?place=<id> sau khi cafes/food tải xong
+  useEffect(() => {
+    const pendingId = pendingPlaceIdRef.current
+    if (!pendingId || !activePlaces) return
+    pendingPlaceIdRef.current = null
+    if (activePlaces.some((p) => p.id === pendingId)) {
+      setSelection({ id: pendingId, origin: 'list' })
+    }
+  }, [activePlaces])
+
+  // Đồng bộ URL (?station=<id> hoặc ?mode=...&place=<id>)
   useEffect(() => {
     if (!initialUrlHandledRef.current) return
     const url = new URL(window.location.href)
-    if (selection) url.searchParams.set('station', selection.id)
-    else url.searchParams.delete('station')
+    if (mode === 'stations') {
+      url.searchParams.delete('mode')
+      url.searchParams.delete('place')
+      if (selection) url.searchParams.set('station', selection.id)
+      else url.searchParams.delete('station')
+    } else {
+      url.searchParams.delete('station')
+      url.searchParams.set('mode', mode)
+      if (selection) url.searchParams.set('place', selection.id)
+      else url.searchParams.delete('place')
+    }
     const next = `${url.pathname}${url.search}${url.hash}`
     const current = `${window.location.pathname}${window.location.search}${window.location.hash}`
     if (next !== current) window.history.replaceState(null, '', next)
-  }, [selection])
+  }, [mode, selection])
 
-  const brands = useMemo(
-    () => [...new Set((stations ?? []).map((s) => s.brand))].sort(),
-    [stations]
+  const countries = useMemo(() => {
+    const list =
+      mode === 'stations'
+        ? (stations ?? []).map((s) => s.country || 'VN')
+        : (activePlaces ?? []).map((p) => p.country || 'VN')
+    return [...new Set(list)].sort()
+  }, [mode, stations, activePlaces])
+
+  const venueBrands = useMemo(() => [...new Set((stations ?? []).flatMap(s => s.venueBrand ? [s.venueBrand] : []))]
+    .sort((a, b) => a.localeCompare(b, 'vi')), [stations])
+
+  const brands = useMemo(() => {
+    const counts = new Map<string, number>()
+    for (const s of stations ?? []) {
+      counts.set(s.brand, (counts.get(s.brand) ?? 0) + 1)
+    }
+    return [...counts.keys()].sort((a, b) => (counts.get(b) ?? 0) - (counts.get(a) ?? 0))
+  }, [stations])
+
+  const stationSearchIndex = useMemo(() => {
+    const map = new Map<string, string>()
+    for (const s of stations ?? []) {
+      const hardware = s.pillars.map((p) => `${p.vendor ?? ''} ${p.model ?? ''}`).join(' ')
+      map.set(
+        s.id,
+        normalizeText(
+          `${s.name} ${s.address} ${s.mapAddress} ${s.province ?? ''} ${s.brand} ${s.owner} ${s.venueBrand ?? ''} ${s.venueBrand === 'Omoda & Jaecoo' ? 'omada' : ''} ${isVetcPartner(s.brand) ? 'vetc' : ''} ${s.code ?? ''} ${hardware}`
+        )
+      )
+    }
+    return map
+  }, [stations])
+
+  const placeSearchIndex = useMemo(() => {
+    const map = new Map<string, string>()
+    for (const p of activePlaces ?? []) {
+      map.set(
+        p.id,
+        normalizeText(
+          `${p.name} ${p.brand ?? ''} ${p.address} ${p.district ?? ''} ${p.province ?? ''} ${(p.tags ?? []).join(' ')}`
+        )
+      )
+    }
+    return map
+  }, [activePlaces])
+
+  const brandCounts = useMemo(() => {
+    const counts: Record<string, number> = {}
+    for (const s of stations ?? []) {
+      if (stationFilter.country !== 'all' && s.country !== stationFilter.country) continue
+      counts[s.brand] = (counts[s.brand] ?? 0) + 1
+    }
+    return counts
+  }, [stations, stationFilter.country])
+
+  const stationProvinces = useMemo(
+    () =>
+      [
+        ...new Set(
+          (stations ?? [])
+            .filter((s) => stationFilter.country === 'all' || s.country === stationFilter.country)
+            .map((s) => s.province)
+            .filter((p): p is string => Boolean(p))
+        )
+      ].sort((a, b) => a.localeCompare(b, 'vi')),
+    [stations, stationFilter.country]
   )
 
-  const baseFiltered = useMemo(() => {
+  const placeProvinces = useMemo(
+    () =>
+      [
+        ...new Set(
+          (activePlaces ?? [])
+            .filter((p) => placeFilter.country === 'all' || p.country === placeFilter.country)
+            .map((p) => p.province)
+            .filter((p): p is string => Boolean(p))
+        )
+      ].sort((a, b) => a.localeCompare(b, 'vi')),
+    [activePlaces, placeFilter.country]
+  )
+
+  const placeTags = useMemo(() => {
+    const counts = new Map<string, number>()
+    for (const p of activePlaces ?? []) {
+      for (const t of p.tags ?? []) {
+        counts.set(t, (counts.get(t) ?? 0) + 1)
+      }
+    }
+    return [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([t]) => t)
+  }, [activePlaces])
+
+  const baseStations = useMemo(() => {
     if (!stations) return []
-    const query = normalizeText(filter.query.trim())
+    const query = normalizeText(stationFilter.query.trim())
     return stations.filter((s) => {
-      if (filter.brand !== 'all' && s.brand !== filter.brand) return false
-      if (filter.status !== 'all' && s.status !== filter.status) return false
-      if (filter.type !== 'all' && s.type !== filter.type) return false
-      if (filter.onlyDc && !s.pillars.some((p) => p.current === 'DC')) return false
-      if (filter.onlyAvailable && !s.pillars.some((p) => p.status === 'available')) return false
-      if (query && !normalizeText(`${s.name} ${s.address} ${s.brand}`).includes(query)) return false
+      if (stationFilter.country !== 'all' && s.country !== stationFilter.country) return false
+      if (stationFilter.onlySaved && !saved.has(s.id)) return false
+      if (stationFilter.venueBrand !== 'all' && stationFilter.venueBrand !== s.venueBrand) return false
+      if (stationFilter.vetcPartner && !isVetcPartner(s.brand)) return false
+      if (stationFilter.brand !== 'all' && s.brand !== stationFilter.brand) return false
+      if (stationFilter.province !== 'all' && s.province !== stationFilter.province) return false
+      if (stationFilter.status !== 'all' && s.status !== stationFilter.status) return false
+      if (stationFilter.type !== 'all' && s.type !== stationFilter.type) return false
+      if (
+        stationFilter.vehicle === 'unknown'
+          ? !!s.vehicle
+          : stationFilter.vehicle !== 'all' && s.vehicle !== 'all' && s.vehicle !== stationFilter.vehicle
+      )
+        return false
+      if (!matchesCharge(s, stationFilter.charge)) return false
+      if (stationFilter.onlyAvailable && !isStationAvailable(s)) return false
+      if (query && !(stationSearchIndex.get(s.id) ?? '').includes(query)) return false
       return true
     })
-  }, [stations, filter])
+  }, [stations, stationFilter, stationSearchIndex, saved])
 
-  const filtered = useMemo(() => {
-    if (!geo.location) return baseFiltered
-    const from = geo.location
-    const list = nearMe
-      ? baseFiltered.filter((s) => haversineKm(from, s) <= nearMeRadiusKm)
-      : [...baseFiltered]
-    return list.sort((a, b) => haversineKm(from, a) - haversineKm(from, b))
-  }, [baseFiltered, nearMe, nearMeRadiusKm, geo.location])
+  const referenceOrigin = anchorPoint ?? geo.location
+  const nearMeEffective = nearMe || !!anchorPoint
 
-  // Bỏ chọn nếu trạm đang chọn bị bộ lọc ẩn đi
-  useEffect(() => {
-    if (!stations || !selection) return
-    if (!filtered.some((s) => s.id === selection.id)) {
-      setSelection(null)
+  const filteredStations = useMemo(() => {
+    const from = referenceOrigin
+    const list =
+      nearMeEffective && from
+        ? baseStations.filter((s) => haversineKm(from, s) <= nearMeRadiusKm)
+        : [...baseStations]
+
+    if (stationFilter.sort === 'power') {
+      return list.sort((a, b) => {
+        const diff = (stationMaxPower(b) ?? 0) - (stationMaxPower(a) ?? 0)
+        if (diff !== 0) return diff
+        return from ? haversineKm(from, a) - haversineKm(from, b) : 0
+      })
     }
-  }, [stations, filtered, selection])
 
-  const selectedStation = useMemo(
-    () => (selection ? (filtered.find((s) => s.id === selection.id) ?? null) : null),
-    [selection, filtered]
+    if (stationFilter.sort === 'available') {
+      return list.sort((a, b) => {
+        const diff = stationStats(b).availablePillars - stationStats(a).availablePillars
+        if (diff !== 0) return diff
+        return from ? haversineKm(from, a) - haversineKm(from, b) : 0
+      })
+    }
+
+    if (from) {
+      return list.sort((a, b) => haversineKm(from, a) - haversineKm(from, b))
+    }
+
+    // Khi chưa có vị trí, ưu tiên trạm công cộng có thông số rõ ràng.
+    const rank = (s: Station) =>
+      Number(s.status === 'Đang hoạt động') * 4 +
+      Number(s.type === 'Công cộng') * 2 +
+      Number(!!stationMaxPower(s))
+    return list.sort((a, b) => rank(b) - rank(a))
+  }, [baseStations, nearMeEffective, nearMeRadiusKm, referenceOrigin, stationFilter.sort])
+
+  const basePlaces = useMemo(() => {
+    if (!activePlaces) return []
+    const query = normalizeText(placeFilter.query.trim())
+    return activePlaces.filter((p) => {
+      if (placeFilter.country !== 'all' && p.country !== placeFilter.country) return false
+      if (placeFilter.province !== 'all' && p.province !== placeFilter.province) return false
+      if (placeFilter.tag !== 'all' && !(p.tags ?? []).includes(placeFilter.tag)) return false
+      if (placeFilter.nearStationOnly && !p.nearStationId) return false
+      if (placeFilter.hasHoursOnly && !p.openHours) return false
+      if (query && !(placeSearchIndex.get(p.id) ?? '').includes(query)) return false
+      return true
+    })
+  }, [activePlaces, placeFilter, placeSearchIndex])
+
+  const filteredPlaces = useMemo(() => {
+    const from = referenceOrigin
+    if (!from) return basePlaces
+    const list = nearMeEffective
+      ? basePlaces.filter((p) => haversineKm(from, p) <= nearMeRadiusKm)
+      : [...basePlaces]
+    return list.sort((a, b) => haversineKm(from, a) - haversineKm(from, b))
+  }, [basePlaces, nearMeEffective, nearMeRadiusKm, referenceOrigin])
+
+  const mapPlaces = useMemo(() => {
+    if (mode === 'stations') return cafes ?? []
+    return filteredPlaces
+  }, [mode, cafes, filteredPlaces])
+
+  // Bỏ chọn nếu item đang chọn bị bộ lọc ẩn đi
+  useEffect(() => {
+    if (!selection) return
+    if (mode === 'stations') {
+      if (!stations) return
+      if (!filteredStations.some((s) => s.id === selection.id)) setSelection(null)
+    } else {
+      if (!activePlaces) return
+      if (!filteredPlaces.some((p) => p.id === selection.id)) setSelection(null)
+    }
+  }, [mode, stations, activePlaces, filteredStations, filteredPlaces, selection])
+
+  const selectedStationIndex = useMemo(
+    () =>
+      mode === 'stations' && selection ? filteredStations.findIndex((s) => s.id === selection.id) : -1,
+    [mode, selection, filteredStations]
   )
+  const selectedStation = selectedStationIndex >= 0 ? filteredStations[selectedStationIndex] : null
+
+  const selectedPlaceIndex = useMemo(
+    () =>
+      mode !== 'stations' && selection ? filteredPlaces.findIndex((p) => p.id === selection.id) : -1,
+    [mode, selection, filteredPlaces]
+  )
+  const selectedPlace = selectedPlaceIndex >= 0 ? filteredPlaces[selectedPlaceIndex] : null
 
   const nearestFallback = useMemo(() => {
-    if (!nearMe || !geo.location || filtered.length > 0 || baseFiltered.length === 0) return null
-    const from = geo.location
+    const activeBase = mode === 'stations' ? baseStations : basePlaces
+    const activeCount = mode === 'stations' ? filteredStations.length : filteredPlaces.length
+    if (!nearMeEffective || !referenceOrigin || activeCount > 0 || activeBase.length === 0) return null
+    const from = referenceOrigin
     let closestKm = Infinity
-    for (const s of baseFiltered) {
-      const km = haversineKm(from, s)
+    for (const item of activeBase) {
+      const km = haversineKm(from, item)
       if (km < closestKm) closestKm = km
     }
     const nextRadius = RADIUS_OPTIONS.find((r) => r > nearMeRadiusKm) ?? null
     return { closestKm, nextRadius }
-  }, [nearMe, geo.location, filtered.length, baseFiltered, nearMeRadiusKm])
+  }, [
+    mode,
+    nearMeEffective,
+    referenceOrigin,
+    baseStations,
+    basePlaces,
+    filteredStations.length,
+    filteredPlaces.length,
+    nearMeRadiusKm
+  ])
+
+  const loadRoute = useCallback(
+    async (
+      origin: { lat: number; lng: number },
+      target: { id: string; lat: number; lng: number; vehicle?: 'car' | 'bike' }
+    ) => {
+      setRouteLoading(true)
+      setRouteError(null)
+      try {
+        const res = await fetchBestRoute(target.id, origin, target, { vehicle: target.vehicle })
+        if (!res) {
+          setRoutePreview(null)
+          setRouteError('Không tìm được tuyến đường — hãy dùng nút Chỉ đường bên cạnh.')
+        } else {
+          setRoutePreview(res)
+        }
+      } catch {
+        setRoutePreview(null)
+        setRouteError('Lỗi tải tuyến đường — thử lại hoặc mở Google Maps.')
+      } finally {
+        setRouteLoading(false)
+      }
+    },
+    []
+  )
+
+  // Xóa tuyến cũ khi đổi item đang chọn
+  useEffect(() => {
+    setRoutePreview(null)
+    setRouteError(null)
+    setRouteLoading(false)
+    pendingRouteTargetRef.current = null
+  }, [selection?.id, mode])
+
+  // Hoàn tất vẽ tuyến nếu vừa xin GPS xong
+  useEffect(() => {
+    const pending = pendingRouteTargetRef.current
+    if (!pending) return
+    if (geo.location) {
+      pendingRouteTargetRef.current = null
+      loadRoute(geo.location, pending)
+    } else if (geo.error && !geo.locating) {
+      pendingRouteTargetRef.current = null
+      setRouteLoading(false)
+      setRouteError(geo.error)
+    }
+  }, [geo.location, geo.error, geo.locating, loadRoute])
+
+  const handlePreviewRoute = (target: {
+    id: string
+    lat: number
+    lng: number
+    vehicle?: 'car' | 'bike'
+  }) => {
+    if (referenceOrigin) {
+      loadRoute(referenceOrigin, target)
+    } else {
+      pendingRouteTargetRef.current = target
+      setRouteError(null)
+      setRouteLoading(true)
+      geo.locate()
+    }
+  }
+
+  const handleClearRoute = () => {
+    pendingRouteTargetRef.current = null
+    setRoutePreview(null)
+    setRouteError(null)
+    setRouteLoading(false)
+  }
+
+  const handlePickAnchor = (anchor: AnchorPoint) => {
+    setAnchorPoint(anchor)
+    setSelection(null)
+    setNearMe(true)
+    setStationFilter((f) => ({ ...f, query: '', province: 'all' }))
+    setPlaceFilter((f) => ({ ...f, query: '', province: 'all' }))
+    if (isMobile) setSheetSnap('half')
+  }
+
+  const handleClearAnchor = () => {
+    setAnchorPoint(null)
+    if (!geo.location) setNearMe(false)
+  }
+
+  const handleModeChange = (nextMode: AppMode) => {
+    if (nextMode === mode) return
+    setMode(nextMode)
+    setSelection(null)
+  }
+
+  const handleOpenPlace = (targetMode: Exclude<AppMode, 'stations'>, placeId: string) => {
+    pendingPlaceIdRef.current = placeId
+    setMode(targetMode)
+    setPlaceFilter(DEFAULT_PLACE_FILTER)
+    setSelection({ id: placeId, origin: 'list' })
+    if (isMobile) setSheetSnap('half')
+  }
+
+  const handleOpenStation = (stationId: string) => {
+    setMode('stations')
+    setStationFilter(DEFAULT_STATION_FILTER)
+    setSelection({ id: stationId, origin: 'list' })
+    if (isMobile) setSheetSnap('half')
+  }
 
   const handleNearMe = () => {
+    setAnchorPoint(null)
     if (nearMe && geo.location) {
       setNearMe(false)
       return
@@ -172,7 +594,11 @@ export default function App() {
   }
 
   const handleReset = () => {
-    setFilter(DEFAULT_FILTER)
+    if (mode === 'stations') setStationFilter(DEFAULT_STATION_FILTER)
+    else setPlaceFilter(DEFAULT_PLACE_FILTER)
+    setAnchorPoint(null)
+    setRoutePreview(null)
+    setRouteError(null)
     setNearMe(false)
     setNearMeRadiusKm(RADIUS_OPTIONS[0])
   }
@@ -188,37 +614,52 @@ export default function App() {
 
   const handleClearSelection = useCallback(() => {
     setSelection(null)
-  }, [])
+    if (isMobile) setSheetSnap('peek')
+  }, [isMobile])
 
-  const totalChargers = useMemo(
-    () => filtered.reduce((sum, s) => sum + s.chargers, 0),
-    [filtered]
+  const recordedAvailable = useMemo(
+    () => filteredStations.filter(isStationAvailable).length,
+    [filteredStations]
   )
 
-  const countLabel =
-    stations === null
-      ? 'Đang tải dữ liệu…'
-      : nearMe && geo.location
-        ? `${filtered.length} trạm trong bán kính ${nearMeRadiusKm} km`
-        : `${filtered.length} trạm`
+  const activeCount = mode === 'stations' ? filteredStations.length : filteredPlaces.length
+  const unitLabel = mode === 'stations' ? 'trạm' : mode === 'cafes' ? 'quán cafe' : 'quán ăn'
+  const isLoadingList = mode === 'stations' ? stations === null : activePlaces === null
+
+  const countLabel = isLoadingList
+    ? 'Đang tải dữ liệu…'
+    : nearMeEffective && referenceOrigin
+      ? anchorPoint
+        ? `${activeCount.toLocaleString('vi-VN')} ${unitLabel} quanh ${anchorPoint.label} (${nearMeRadiusKm} km)`
+        : `${activeCount.toLocaleString('vi-VN')} ${unitLabel} trong bán kính ${nearMeRadiusKm} km`
+      : `${activeCount.toLocaleString('vi-VN')} ${unitLabel}`
 
   const emptyStateProps = nearestFallback
     ? {
-        emptyMessage: `Không có trạm nào trong bán kính ${nearMeRadiusKm} km (trạm gần nhất cách ${formatKm(nearestFallback.closestKm)}).`,
+        emptyMessage: `Không có ${unitLabel} nào trong bán kính ${nearMeRadiusKm} km (gần nhất cách ${formatKm(nearestFallback.closestKm)}).`,
         emptyActionLabel: nearestFallback.nextRadius
           ? `Mở rộng ${nearestFallback.nextRadius} km`
-          : 'Xem tất cả trạm',
+          : `Xem tất cả ${unitLabel}`,
         onEmptyAction: () => {
           if (nearestFallback.nextRadius) setNearMeRadiusKm(nearestFallback.nextRadius)
           else setNearMe(false)
         }
       }
-    : {}
+    : mode === 'stations'
+      ? {
+          emptyMessage:
+            stationFilter.onlySaved && !saved.size
+              ? 'Chạm vào trái tim trên thẻ trạm để lưu vào thiết bị này.'
+              : 'Không có trạm khớp với bộ lọc. Một số trạm thiếu thông tin.',
+          emptyActionLabel: 'Xóa bộ lọc',
+          onEmptyAction: handleReset
+        }
+      : {}
 
   if (loadError) {
     return (
       <div className="app-error">
-        <h1>Bản đồ trạm sạc</h1>
+        <h1>Bản đồ trạm sạc &amp; Cà phê</h1>
         <p>{loadError}</p>
         <button type="button" className="btn btn--near-me btn--retry" onClick={loadStations}>
           <RotateCcw size={15} strokeWidth={2.2} aria-hidden="true" />
@@ -228,30 +669,63 @@ export default function App() {
     )
   }
 
+  if (planning) return (
+    <TripPlanner tumlum={tumlum} stations={stations} food={food} location={geo.location}
+      onClose={() => setPlanning(false)} />
+  )
+
   // ---------- Mobile: map fullscreen + topbar nổi + bottom sheet ----------
   if (isMobile) {
+    const activeTitle = selectedStation?.name ?? selectedPlace?.name
     return (
-      <div className="m-app">
+      <div className="m-app" data-theme={tumlum ? 'tumlum' : 'classic'}>
         <div className="m-map">
           <MapView
+            tumlum={tumlum}
             variant="mobile"
-            stations={filtered}
+            mode={mode}
+            stations={filteredStations}
+            places={mapPlaces}
+            showCafesOverlay={showCafesOverlay}
+            onToggleCafesOverlay={() => setShowCafesOverlay((v) => !v)}
+            provinceFilter={mode === 'stations' ? stationFilter.province : placeFilter.province}
+            routeCoords={routePreview?.coordinates ?? null}
+            anchorPoint={anchorPoint}
             selection={selection}
             userLocation={geo.location}
-            nearMe={nearMe}
+            nearMe={nearMe && !anchorPoint}
             onSelect={handleSelect}
             onClearSelection={handleClearSelection}
             onUserLocation={handleUserLocation}
           />
         </div>
+        {temporary && (
+          <div className="offline-pill" role="status">
+            Chỉ lưu được trong phiên này
+          </div>
+        )}
         <MobileTopBar
-          filter={filter}
-          brands={brands}
-          onChange={setFilter}
+          onTrip={() => setPlanning(true)}
+          themeButton={themeButton}
+          mode={mode}
+          onModeChange={handleModeChange}
+          stationFilter={stationFilter}
+          placeFilter={placeFilter}
+          countries={countries}
+          brands={brands} venueBrands={venueBrands}
+          provinces={mode === 'stations' ? stationProvinces : placeProvinces}
+          placeTags={placeTags}
+          localMatchCount={activeCount}
+          searchFocus={referenceOrigin}
+          anchorPoint={anchorPoint}
+          onStationFilterChange={setStationFilter}
+          onPlaceFilterChange={setPlaceFilter}
+          onPickAnchor={handlePickAnchor}
+          onClearAnchor={handleClearAnchor}
           onNearMe={handleNearMe}
           onReset={handleReset}
           locating={geo.locating}
-          nearMeActive={nearMe && !!geo.location}
+          nearMeActive={nearMeEffective && !!referenceOrigin}
           nearMeRadiusKm={nearMeRadiusKm}
           onRadiusChange={setNearMeRadiusKm}
         />
@@ -264,15 +738,31 @@ export default function App() {
         <MobileSheet
           snap={sheetSnap}
           onSnapChange={setSheetSnap}
+          headerAction={
+            !pwa.installed && !activeTitle ? (
+              <button
+                type="button"
+                className="m-sheet__install-btn"
+                onClick={pwa.triggerInstall}
+                aria-label="Lưu app về điện thoại"
+              >
+                <Download size={13} strokeWidth={2.4} aria-hidden="true" />
+                <span>Lưu app</span>
+              </button>
+            ) : undefined
+          }
           header={
             <div className="m-sheet__title">
-              {selectedStation ? (
-                <strong>{selectedStation.name}</strong>
+              {activeTitle ? (
+                <strong>{activeTitle}</strong>
               ) : (
                 <>
                   <strong>{countLabel}</strong>
-                  {stations !== null && (
-                    <span className="m-sheet__sub"> · {totalChargers} điểm sạc</span>
+                  {mode === 'stations' && stations !== null && (
+                    <span className="m-sheet__sub">
+                      {' '}
+                      · {recordedAvailable.toLocaleString('vi-VN')} từng báo trống
+                    </span>
                   )}
                   {geo.error && nearMe && <span className="m-sheet__error"> · {geo.error}</span>}
                 </>
@@ -282,86 +772,383 @@ export default function App() {
         >
           {selectedStation ? (
             <StationDetail
+              saved={saved.has(selectedStation.id)}
+              onToggleSaved={() => toggleSaved(selectedStation.id)}
               station={selectedStation}
-              distanceKm={geo.location ? haversineKm(geo.location, selectedStation) : undefined}
-              onBack={handleClearSelection}
+              cafes={cafes ?? []}
+              food={food ?? []}
+              distanceKm={referenceOrigin ? haversineKm(referenceOrigin, selectedStation) : undefined}
+              datasetUpdatedAt={data?.updatedAt}
+              canPreviewRoute={isRoutingConfigured() && isOnline}
+              routePreview={routePreview?.targetId === selectedStation.id ? routePreview : null}
+              routeLoading={routeLoading}
+              routeError={routeError}
+              onPreviewRoute={() =>
+                handlePreviewRoute({
+                  id: selectedStation.id,
+                  lat: selectedStation.lat,
+                  lng: selectedStation.lng,
+                  vehicle: selectedStation.vehicle === 'bike' ? 'bike' : 'car'
+                })
+              }
+              onClearRoute={handleClearRoute}
+              onBack={() => setSelection(null)}
+              onOpenPlace={handleOpenPlace}
+              onPrev={
+                selectedStationIndex > 0
+                  ? () =>
+                      setSelection({
+                        id: filteredStations[selectedStationIndex - 1].id,
+                        origin: 'list'
+                      })
+                  : undefined
+              }
+              onNext={
+                selectedStationIndex >= 0 && selectedStationIndex < filteredStations.length - 1
+                  ? () =>
+                      setSelection({
+                        id: filteredStations[selectedStationIndex + 1].id,
+                        origin: 'list'
+                      })
+                  : undefined
+              }
+              positionLabel={`${selectedStationIndex + 1}/${filteredStations.length}`}
+            />
+          ) : selectedPlace ? (
+            <PlaceDetail
+              place={selectedPlace}
+              stations={stations ?? []}
+              distanceKm={referenceOrigin ? haversineKm(referenceOrigin, selectedPlace) : undefined}
+              canPreviewRoute={isRoutingConfigured() && isOnline}
+              routePreview={routePreview?.targetId === selectedPlace.id ? routePreview : null}
+              routeLoading={routeLoading}
+              routeError={routeError}
+              onPreviewRoute={() =>
+                handlePreviewRoute({
+                  id: selectedPlace.id,
+                  lat: selectedPlace.lat,
+                  lng: selectedPlace.lng
+                })
+              }
+              onClearRoute={handleClearRoute}
+              onBack={() => setSelection(null)}
+              onOpenStation={handleOpenStation}
+              onPrev={
+                selectedPlaceIndex > 0
+                  ? () =>
+                      setSelection({
+                        id: filteredPlaces[selectedPlaceIndex - 1].id,
+                        origin: 'list'
+                      })
+                  : undefined
+              }
+              onNext={
+                selectedPlaceIndex >= 0 && selectedPlaceIndex < filteredPlaces.length - 1
+                  ? () =>
+                      setSelection({
+                        id: filteredPlaces[selectedPlaceIndex + 1].id,
+                        origin: 'list'
+                      })
+                  : undefined
+              }
+              positionLabel={`${selectedPlaceIndex + 1}/${filteredPlaces.length}`}
             />
           ) : (
-            <StationList
-              stations={filtered}
-              userLocation={geo.location}
-              selectedId={null}
-              loading={stations === null}
-              onSelect={(id) => handleSelect({ id, origin: 'list' })}
-              {...emptyStateProps}
-            />
+            <>
+              {mode === 'stations' ? (
+                <StationList
+                  saved={saved}
+                  onToggleSaved={toggleSaved}
+                  stations={filteredStations}
+                  userLocation={referenceOrigin}
+                  selectedId={null}
+                  loading={stations === null}
+                  onSelect={(id) => handleSelect({ id, origin: 'list' })}
+                  {...emptyStateProps}
+                />
+              ) : (
+                <PlaceList
+                  places={filteredPlaces}
+                  userLocation={referenceOrigin}
+                  selectedId={null}
+                  loading={activePlaces === null}
+                  onSelect={(id) => handleSelect({ id, origin: 'list' })}
+                  {...emptyStateProps}
+                />
+              )}
+            </>
           )}
         </MobileSheet>
+        {pwa.guideOpen && <InstallGuideModal platform={pwa.platform} onClose={pwa.closeGuide} />}
       </div>
     )
   }
 
   // ---------- Desktop: sidebar + map ----------
   return (
-    <div className="app">
+    <div className="app" data-theme={tumlum ? 'tumlum' : 'classic'}>
       <aside className="panel">
+        {temporary && <div role="status">Chỉ lưu được trong phiên này</div>}
         <header className="panel__header">
           <div className="panel__brand-row">
             <h1 className="panel__title">
               <span className="panel__title-icon" aria-hidden="true">
                 <Zap size={17} strokeWidth={2.4} fill="currentColor" />
               </span>
-              Bản đồ trạm sạc
+              <span>Nằm Ngay <span className="wordmark-end">Mé Phải</span></span>
             </h1>
+            {themeButton}
             <a className="panel__home-link" href="/" title="Trang giới thiệu Nằm Ngay Mé Phải">
-              namngaymephai
+              Trang chủ
             </a>
           </div>
+
+          <div className="mode-tabs" role="tablist" aria-label="Chọn loại địa điểm">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={mode === 'stations'}
+              className={`mode-tab ${mode === 'stations' ? 'mode-tab--stations' : ''}`}
+              onClick={() => handleModeChange('stations')}
+            >
+              <Zap size={14} strokeWidth={2.3} aria-hidden="true" />
+              <span>Trạm sạc</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={mode === 'cafes'}
+              className={`mode-tab ${mode === 'cafes' ? 'mode-tab--cafes' : ''}`}
+              onClick={() => handleModeChange('cafes')}
+            >
+              <Coffee size={14} strokeWidth={2.3} aria-hidden="true" />
+              <span>Cà phê</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={mode === 'food'}
+              className={`mode-tab ${mode === 'food' ? 'mode-tab--food' : ''}`}
+              onClick={() => handleModeChange('food')}
+            >
+              <Utensils size={14} strokeWidth={2.3} aria-hidden="true" />
+              <span>Ăn uống</span>
+            </button>
+          </div>
+
           {!isOnline && (
             <p className="panel__offline" role="status">
               <WifiOff size={13} strokeWidth={2.2} aria-hidden="true" />
-              <span>Đang ngoại tuyến — dùng dữ liệu trạm đã lưu</span>
+              <span>Đang ngoại tuyến — dùng dữ liệu đã lưu</span>
             </p>
           )}
-          <StatsBar stations={filtered} />
-          <FilterBar
-            filter={filter}
-            brands={brands}
-            searchInputRef={searchInputRef}
-            onChange={setFilter}
-            onNearMe={handleNearMe}
-            onReset={handleReset}
-            locating={geo.locating}
-            nearMeActive={nearMe && !!geo.location}
-            nearMeRadiusKm={nearMeRadiusKm}
-            onRadiusChange={setNearMeRadiusKm}
-          />
+
+          <div className="browse-actions">
+            <button onClick={() => setCollapsed(!collapsed)} aria-expanded={!collapsed} aria-controls="browse-filters">
+              {collapsed ? <ChevronDown size={17} /> : <ChevronUp size={17} />}
+              {collapsed ? 'Hiện bộ lọc' : 'Thu bộ lọc'}
+            </button>
+            <button className="trip-launch" onClick={() => setPlanning(true)}>
+              <Route size={16} /> Lên lịch trình
+            </button>
+          </div>
+          <div id="browse-filters" hidden={collapsed}>
+          <StatsBar mode={mode} stations={filteredStations} places={filteredPlaces} />
+
+          {mode === 'stations' ? (
+            <FilterBar
+              filter={stationFilter}
+              countries={countries}
+              brands={brands} venueBrands={venueBrands}
+              brandCounts={brandCounts}
+              provinces={stationProvinces}
+              localMatchCount={activeCount}
+              searchFocus={referenceOrigin}
+              anchorPoint={anchorPoint}
+              searchInputRef={searchInputRef}
+              onChange={setStationFilter}
+              onPickAnchor={handlePickAnchor}
+              onClearAnchor={handleClearAnchor}
+              onNearMe={handleNearMe}
+              onReset={handleReset}
+              locating={geo.locating}
+              nearMeActive={nearMeEffective && !!referenceOrigin}
+              nearMeRadiusKm={nearMeRadiusKm}
+              onRadiusChange={setNearMeRadiusKm}
+            />
+          ) : (
+            <PlaceFilterBar
+              kind={mode}
+              filter={placeFilter}
+              countries={countries}
+              provinces={placeProvinces}
+              tags={placeTags}
+              localMatchCount={activeCount}
+              searchFocus={referenceOrigin}
+              anchorPoint={anchorPoint}
+              searchInputRef={searchInputRef}
+              onChange={setPlaceFilter}
+              onPickAnchor={handlePickAnchor}
+              onClearAnchor={handleClearAnchor}
+              onNearMe={handleNearMe}
+              onReset={handleReset}
+              locating={geo.locating}
+              nearMeActive={nearMeEffective && !!referenceOrigin}
+              nearMeRadiusKm={nearMeRadiusKm}
+              onRadiusChange={setNearMeRadiusKm}
+            />
+          )}
+
           {geo.error && nearMe && <p className="panel__geo-error">{geo.error}</p>}
+          </div>
           <p className="panel__count" aria-live="polite">
             {countLabel}
-            {data && (
+            {data && mode === 'stations' && (
               <span className="panel__updated">
                 {' '}
-                · dữ liệu {new Date(data.updatedAt).toLocaleDateString('vi-VN')}
+                · Bản tổng hợp {new Date(data.updatedAt).toLocaleDateString('vi-VN')} · Theo đợt
               </span>
             )}
           </p>
         </header>
-        <StationList
-          stations={filtered}
-          userLocation={geo.location}
-          selectedId={selection?.id ?? null}
-          loading={stations === null}
-          onSelect={(id) => setSelection({ id, origin: 'list' })}
-          {...emptyStateProps}
-        />
+
+        <div className="panel__body">
+          {mode === 'stations' ? (
+            <StationList
+              saved={saved}
+              onToggleSaved={toggleSaved}
+              stations={filteredStations}
+              userLocation={referenceOrigin}
+              selectedId={selection?.id ?? null}
+              loading={stations === null}
+              onSelect={(id) => setSelection({ id, origin: 'list' })}
+              {...emptyStateProps}
+            />
+          ) : (
+            <PlaceList
+              places={filteredPlaces}
+              userLocation={referenceOrigin}
+              selectedId={selection?.id ?? null}
+              loading={activePlaces === null}
+              onSelect={(id) => setSelection({ id, origin: 'list' })}
+              {...emptyStateProps}
+            />
+          )}
+
+          {selectedStation && (
+            <div
+              className="panel__detail-drawer"
+              role="region"
+              aria-label={`Chi tiết ${selectedStation.name}`}
+            >
+              <StationDetail
+                saved={saved.has(selectedStation.id)}
+                onToggleSaved={() => toggleSaved(selectedStation.id)}
+                station={selectedStation}
+                cafes={cafes ?? []}
+                food={food ?? []}
+                distanceKm={referenceOrigin ? haversineKm(referenceOrigin, selectedStation) : undefined}
+                datasetUpdatedAt={data?.updatedAt}
+                canPreviewRoute={isRoutingConfigured() && isOnline}
+                routePreview={routePreview?.targetId === selectedStation.id ? routePreview : null}
+                routeLoading={routeLoading}
+                routeError={routeError}
+                onPreviewRoute={() =>
+                  handlePreviewRoute({
+                    id: selectedStation.id,
+                    lat: selectedStation.lat,
+                    lng: selectedStation.lng,
+                    vehicle: selectedStation.vehicle === 'bike' ? 'bike' : 'car'
+                  })
+                }
+                onClearRoute={handleClearRoute}
+                onBack={handleClearSelection}
+                onOpenPlace={handleOpenPlace}
+                onPrev={
+                  selectedStationIndex > 0
+                    ? () =>
+                        setSelection({
+                          id: filteredStations[selectedStationIndex - 1].id,
+                          origin: 'list'
+                        })
+                    : undefined
+                }
+                onNext={
+                  selectedStationIndex >= 0 && selectedStationIndex < filteredStations.length - 1
+                    ? () =>
+                        setSelection({
+                          id: filteredStations[selectedStationIndex + 1].id,
+                          origin: 'list'
+                        })
+                    : undefined
+                }
+                positionLabel={`${selectedStationIndex + 1}/${filteredStations.length}`}
+              />
+            </div>
+          )}
+
+          {selectedPlace && (
+            <div
+              className="panel__detail-drawer"
+              role="region"
+              aria-label={`Chi tiết ${selectedPlace.name}`}
+            >
+              <PlaceDetail
+                place={selectedPlace}
+                stations={stations ?? []}
+                distanceKm={referenceOrigin ? haversineKm(referenceOrigin, selectedPlace) : undefined}
+                canPreviewRoute={isRoutingConfigured() && isOnline}
+                routePreview={routePreview?.targetId === selectedPlace.id ? routePreview : null}
+                routeLoading={routeLoading}
+                routeError={routeError}
+                onPreviewRoute={() =>
+                  handlePreviewRoute({
+                    id: selectedPlace.id,
+                    lat: selectedPlace.lat,
+                    lng: selectedPlace.lng
+                  })
+                }
+                onClearRoute={handleClearRoute}
+                onBack={handleClearSelection}
+                onOpenStation={handleOpenStation}
+                onPrev={
+                  selectedPlaceIndex > 0
+                    ? () =>
+                        setSelection({
+                          id: filteredPlaces[selectedPlaceIndex - 1].id,
+                          origin: 'list'
+                        })
+                    : undefined
+                }
+                onNext={
+                  selectedPlaceIndex >= 0 && selectedPlaceIndex < filteredPlaces.length - 1
+                    ? () =>
+                        setSelection({
+                          id: filteredPlaces[selectedPlaceIndex + 1].id,
+                          origin: 'list'
+                        })
+                    : undefined
+                }
+                positionLabel={`${selectedPlaceIndex + 1}/${filteredPlaces.length}`}
+              />
+            </div>
+          )}
+        </div>
       </aside>
       <main className="map-container">
         <MapView
-          stations={filtered}
+          tumlum={tumlum}
+          mode={mode}
+          stations={filteredStations}
+          places={mapPlaces}
+          showCafesOverlay={showCafesOverlay}
+          onToggleCafesOverlay={() => setShowCafesOverlay((v) => !v)}
+          provinceFilter={mode === 'stations' ? stationFilter.province : placeFilter.province}
+          routeCoords={routePreview?.coordinates ?? null}
+          anchorPoint={anchorPoint}
           selection={selection}
           userLocation={geo.location}
-          nearMe={nearMe}
+          nearMe={nearMe && !anchorPoint}
           onSelect={setSelection}
           onClearSelection={handleClearSelection}
           onUserLocation={handleUserLocation}

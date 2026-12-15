@@ -1,23 +1,25 @@
 import { useEffect, useRef, useState } from 'react'
 import maplibregl from 'maplibre-gl'
 import type { GeoJSONSource, MapLayerMouseEvent, StyleSpecification } from 'maplibre-gl'
-import type { Pillar, Station, UserLocation } from '../types'
+import type { AppMode, Place, Station, UserLocation } from '../types'
 import { toGeoJSON } from '../data/stations'
+import { placesToGeoJSON } from '../data/places'
+import { getBrandMeta, REGISTERED_BRAND_KEYS } from '../utils/brands'
 import { directionsUrl } from '../utils/directions'
-import { shareStation } from '../utils/share'
-import {
-  availableCount,
-  CONNECTOR_STATUS_LABEL,
-  PILLAR_STATUS_LABEL,
-  pillarLabel
-} from '../utils/pillars'
+import { sharePlace, shareStation } from '../utils/share'
+import { stationStats } from '../utils/pillars'
+import { vietmapStyleUrl } from '../utils/vietmap'
+import { goongStyleUrl } from '../utils/goong'
+import type { AnchorPoint } from '../utils/navigation'
 
 const VIETNAM_CENTER: [number, number] = [108.2772, 14.0583]
 const SOURCE_ID = 'stations'
+const PLACE_SOURCE_ID = 'places'
 const USER_SOURCE_ID = 'user-location'
-const BRAND_KEYS = ['solarev', 'evercharge', 'evone']
+const ROUTE_SOURCE_ID = 'route-preview'
+const ANCHOR_SOURCE_ID = 'search-anchor'
 
-export type MapStyleKey = 'light' | 'dark' | 'satellite'
+export type MapStyleKey = 'light' | 'dark' | 'satellite' | 'vietmap' | 'goong'
 
 const SATELLITE_STYLE: StyleSpecification = {
   version: 8,
@@ -36,10 +38,15 @@ const SATELLITE_STYLE: StyleSpecification = {
   layers: [{ id: 'satellite', type: 'raster', source: 'satellite' }]
 }
 
+const VIETMAP_STYLE = vietmapStyleUrl('tm')
+const GOONG_STYLE = goongStyleUrl('goong_map_web')
+
 const MAP_STYLES: Record<MapStyleKey, string | StyleSpecification> = {
   light: 'https://tiles.openfreemap.org/styles/liberty',
   dark: 'https://tiles.openfreemap.org/styles/dark',
-  satellite: SATELLITE_STYLE
+  satellite: SATELLITE_STYLE,
+  vietmap: VIETMAP_STYLE ?? 'https://tiles.openfreemap.org/styles/liberty',
+  goong: GOONG_STYLE ?? 'https://tiles.openfreemap.org/styles/liberty'
 }
 
 export interface Selection {
@@ -48,7 +55,15 @@ export interface Selection {
 }
 
 interface UseMapLibreOptions {
+  tumlum: boolean
+  mode: AppMode
   stations: Station[]
+  places: Place[]
+  trip?: boolean
+  showCafesOverlay: boolean
+  provinceFilter?: string
+  routeCoords?: [number, number][] | null
+  anchorPoint?: AnchorPoint | null
   selection: Selection | null
   userLocation: UserLocation | null
   nearMe: boolean
@@ -64,53 +79,98 @@ function escapeHtml(value: string): string {
   )
 }
 
-function pillarHtml(pillar: Pillar, index: number): string {
-  const detail = [pillar.vendor, pillar.model].filter(Boolean).join(' ')
-  const connectors = pillar.connectors.length
-    ? `<div class="popup__connectors">${pillar.connectors
-        .map(
-          (c) =>
-            `<span class="chip chip--${c.status}">Cổng ${c.id}: ${CONNECTOR_STATUS_LABEL[c.status]}</span>`
-        )
-        .join('')}</div>`
-    : ''
-  return `
-    <li class="popup__pillar">
-      <div class="popup__pillar-row">
-        <span class="popup__pillar-name">${escapeHtml(pillar.name || `Trụ ${index + 1}`)}</span>
-        <span class="popup__pillar-power">${pillarLabel(pillar)}</span>
-        <span class="chip chip--${pillar.status}">${PILLAR_STATUS_LABEL[pillar.status]}</span>
-      </div>
-      ${detail ? `<p class="popup__pillar-detail">${escapeHtml(detail)}</p>` : ''}
-      ${connectors}
-    </li>`
+function availabilitySummaryHtml(station: Station): string {
+  const stats = stationStats(station)
+  const parts: string[] = []
+  if (stats.maxPowerKw) {
+    const currents = stats.currents.join('/')
+    parts.push(
+      `<span class="chip chip--power">⚡ ${currents ? `${currents} ` : ''}tối đa ${stats.maxPowerKw} kW</span>`
+    )
+  }
+  if (station.status === 'Tạm dừng') {
+    parts.push(`<span class="chip chip--unavailable">Tạm dừng</span>`)
+  } else if (stats.totalPillars > 0) {
+    if (stats.availablePillars > 0) {
+      const connNote =
+        stats.totalConnectors > 0
+          ? ` (${stats.availableConnectors}/${stats.totalConnectors} cổng)`
+          : ''
+      parts.push(
+        `<span class="chip chip--available">${stats.availablePillars}/${stats.totalPillars} trụ trống${connNote}</span>`
+      )
+    } else if (stats.busyPillars > 0) {
+      parts.push(`<span class="chip chip--charging">Đang sạc (${stats.busyPillars} trụ bận)</span>`)
+    } else if (stats.faultedPillars > 0) {
+      parts.push(`<span class="chip chip--faulted">Trụ đang lỗi</span>`)
+    } else {
+      parts.push(`<span class="chip chip--unknown">${stats.unavailablePillars === stats.totalPillars ? 'Không khả dụng' : 'Chưa rõ tình trạng trụ'}</span>`)
+    }
+  } else if (station.availability === 'available') {
+    parts.push(`<span class="chip chip--available">Sẵn sàng</span>`)
+  } else if (station.availability === 'busy') {
+    parts.push(`<span class="chip chip--charging">Kín chỗ</span>`)
+  } else {
+    parts.push(`<span class="chip chip--unknown">${station.current || 'Chưa rõ tình trạng trụ'}</span>`)
+  }
+  return `<div class="popup__summary">${parts.join('')}</div>`
 }
 
-function popupHtml(station: Station): string {
+function stationPopupHtml(station: Station): string {
   const active = station.status === 'Đang hoạt động'
-  const pillars = station.pillars
-  const pillarsSection = pillars.length
-    ? `
-      <p class="popup__pillars-title">Trụ sạc (${availableCount(pillars)}/${pillars.length} sẵn sàng)</p>
-      <ul class="popup__pillars">${pillars.map(pillarHtml).join('')}</ul>`
-    : `<p class="popup__pillars-title popup__pillars-title--muted">⚡ ${station.chargers} điểm sạc — chưa có dữ liệu chi tiết trụ</p>`
+  const brand = getBrandMeta(station.brand)
+  const showOwner = station.owner && station.owner !== station.brand
   return `
     <div class="popup">
+      <div class="popup__brand-row">
+        <span class="brand-badge brand-badge--sm" style="--brand-color:${brand.color};--brand-bg:${brand.softBg};--brand-border:${brand.border}">
+          <img class="brand-badge__logo" src="${brand.logo}" alt="" aria-hidden="true" />
+          <span class="brand-badge__name">${escapeHtml(brand.name)}</span>
+        </span>
+        ${station.code ? `<span class="popup__code">${escapeHtml(station.code)}</span>` : ''}
+        <span class="badge ${active ? 'badge--active' : station.status === 'Tạm dừng' ? 'badge--paused' : 'badge--neutral'}">${station.status}</span>
+      </div>
       <h3 class="popup__name">${escapeHtml(station.name)}</h3>
       ${station.address ? `<p class="popup__address">${escapeHtml(station.address)}</p>` : ''}
-      <div class="popup__meta">
-        <span class="badge badge--owner">${escapeHtml(station.brand)}</span>
-        <span class="badge ${active ? 'badge--active' : 'badge--paused'}">${station.status}</span>
-        <span class="badge badge--neutral">${station.type}</span>
-      </div>
-      ${pillarsSection}
+      ${showOwner ? `<p class="popup__owner">Vận hành: ${escapeHtml(station.owner)}</p>` : ''}
+      <small>Trạng thái ghi nhận theo đợt</small>
+      ${availabilitySummaryHtml(station)}
       <div class="popup__actions">
         <a class="popup__directions" href="${directionsUrl(station)}" target="_blank" rel="noopener noreferrer">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
           Chỉ đường
         </a>
-        <button type="button" class="popup__share" data-share-station="${escapeHtml(station.id)}">
+        <button type="button" class="popup__share" data-share-id="${escapeHtml(station.id)}">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          <span>Chia sẻ</span>
+        </button>
+      </div>
+    </div>`
+}
+
+function placePopupHtml(place: Place): string {
+  const isCafe = place.kind === 'cafe'
+  const badgeText = isCafe ? '☕ Cà phê' : place.kind === 'fast_food' ? '🍔 Ăn nhanh' : '🍜 Quán ăn'
+  const badgeClass = isCafe ? 'badge--cafe' : 'badge--food'
+  const tagsHtml = (place.tags ?? [])
+    .slice(0, 3)
+    .map((t) => `<span class="chip chip--power">${escapeHtml(t)}</span>`)
+    .join('')
+  return `
+    <div class="popup">
+      <div class="popup__brand-row">
+        <span class="badge ${badgeClass}">${badgeText}</span>
+        ${place.brand ? `<span class="popup__code">${escapeHtml(place.brand)}</span>` : ''}
+      </div>
+      <h3 class="popup__name">${escapeHtml(place.name)}</h3>
+      ${place.address ? `<p class="popup__address">${escapeHtml(place.address)}</p>` : ''}
+      ${place.openHours ? `<p class="popup__owner">Giờ mở: ${escapeHtml(place.openHours)}</p>` : ''}
+      ${tagsHtml ? `<div class="popup__summary">${tagsHtml}</div>` : ''}
+      <div class="popup__actions">
+        <a class="popup__directions" href="${directionsUrl(place)}" target="_blank" rel="noopener noreferrer">
+          Chỉ đường
+        </a>
+        <button type="button" class="popup__share" data-share-id="${escapeHtml(place.id)}">
           <span>Chia sẻ</span>
         </button>
       </div>
@@ -132,42 +192,144 @@ function userLocationGeoJSON(loc: UserLocation | null): GeoJSON.FeatureCollectio
   }
 }
 
-function applySelectedStyle(map: maplibregl.Map, selectedId: string | null) {
-  if (!map.getLayer('unclustered-point')) return
-  const id = selectedId ?? ''
-  map.setPaintProperty('unclustered-point', 'circle-radius', [
-    'case',
-    ['==', ['get', 'id'], id],
-    18,
-    14
-  ])
-  map.setPaintProperty('unclustered-point', 'circle-stroke-width', [
-    'case',
-    ['==', ['get', 'id'], id],
-    3.5,
-    2.5
-  ])
-  map.setPaintProperty('unclustered-point', 'circle-color', [
-    'case',
-    ['==', ['get', 'id'], id],
-    '#ccfbf1',
-    '#ffffff'
-  ])
+function routeGeoJSON(
+  coords: [number, number][] | null | undefined
+): GeoJSON.FeatureCollection<GeoJSON.LineString> {
+  return {
+    type: 'FeatureCollection',
+    features:
+      coords && coords.length >= 2
+        ? [
+            {
+              type: 'Feature',
+              geometry: { type: 'LineString', coordinates: coords },
+              properties: {}
+            }
+          ]
+        : []
+  }
 }
 
-async function setupStationLayers(
+function anchorGeoJSON(anchor: AnchorPoint | null | undefined): GeoJSON.FeatureCollection<GeoJSON.Point> {
+  return {
+    type: 'FeatureCollection',
+    features: anchor
+      ? [
+          {
+            type: 'Feature',
+            geometry: { type: 'Point', coordinates: [anchor.lng, anchor.lat] },
+            properties: { label: anchor.label }
+          }
+        ]
+      : []
+  }
+}
+
+function applySelectedStyle(map: maplibregl.Map, selectedId: string | null) {
+  const id = selectedId ?? ''
+  if (map.getLayer('unclustered-point')) {
+    map.setPaintProperty('unclustered-point', 'circle-radius', [
+      'case',
+      ['==', ['get', 'id'], id],
+      21,
+      16
+    ])
+    map.setPaintProperty('unclustered-point', 'circle-stroke-width', [
+      'case',
+      ['==', ['get', 'id'], id],
+      4,
+      2.8
+    ])
+    map.setPaintProperty('unclustered-point', 'circle-color', [
+      'case',
+      ['==', ['get', 'id'], id],
+      '#ccfbf1',
+      '#ffffff'
+    ])
+  }
+  if (map.getLayer('unclustered-icon')) {
+    map.setLayoutProperty('unclustered-icon', 'icon-size', [
+      'case',
+      ['==', ['get', 'id'], id],
+      0.9,
+      0.72
+    ])
+  }
+  if (map.getLayer('place-points')) {
+    map.setPaintProperty('place-points', 'circle-radius', [
+      'case',
+      ['==', ['get', 'id'], id],
+      13,
+      9
+    ])
+    map.setPaintProperty('place-points', 'circle-stroke-width', [
+      'case',
+      ['==', ['get', 'id'], id],
+      3.5,
+      2.2
+    ])
+  }
+}
+
+function applyModeVisibility(map: maplibregl.Map, mode: AppMode, showCafesOverlay: boolean) {
+  const showStations = mode === 'stations'
+  const showPlaces = mode !== 'stations' || showCafesOverlay
+
+  for (const id of ['clusters', 'cluster-count', 'unclustered-point', 'unclustered-icon']) {
+    if (map.getLayer(id)) {
+      map.setLayoutProperty(id, 'visibility', showStations ? 'visible' : 'none')
+    }
+  }
+  for (const id of ['place-clusters', 'place-cluster-count', 'place-points']) {
+    if (map.getLayer(id)) {
+      map.setLayoutProperty(id, 'visibility', showPlaces ? 'visible' : 'none')
+    }
+  }
+
+  const placeColor = mode === 'food' ? '#b3282d' : '#92400e'
+  const placeClusterMid = mode === 'food' ? '#991b1b' : '#78350f'
+  if (map.getLayer('place-clusters')) {
+    map.setPaintProperty('place-clusters', 'circle-color', [
+      'step',
+      ['get', 'point_count'],
+      placeColor,
+      25,
+      placeClusterMid
+    ])
+  }
+  if (map.getLayer('place-points')) {
+    map.setPaintProperty('place-points', 'circle-color', placeColor)
+  }
+}
+
+function clusterTextFontForStyle(styleKey: MapStyleKey): string[] {
+  return styleKey === 'goong' ? ['OpenSans Bold'] : ['Noto Sans Bold']
+}
+
+async function setupLayers(
   map: maplibregl.Map,
-  data: GeoJSON.GeoJSON,
+  disposed: () => boolean,
+  stationsData: GeoJSON.GeoJSON,
+  placesData: GeoJSON.GeoJSON,
+  mode: AppMode,
+  showCafesOverlay: boolean,
   userLoc: UserLocation | null,
-  selectedId: string | null
+  selectedId: string | null,
+  styleKey: MapStyleKey,
+  routeCoords?: [number, number][] | null,
+  anchorPoint?: AnchorPoint | null
 ) {
   await Promise.allSettled(
-    BRAND_KEYS.map(async (key) => {
+    REGISTERED_BRAND_KEYS.map(async (key) => {
       const image = await map.loadImage(`/icons/brands/${key}.png`)
-      if (!map.hasImage(`brand-${key}`)) map.addImage(`brand-${key}`, image.data)
+      if (disposed()) return
+      if (!map.hasImage(`brand-${key}`)) {
+        const width = 'width' in image.data ? image.data.width : 64
+        map.addImage(`brand-${key}`, image.data, { pixelRatio: Math.max(1, width / 32) })
+      }
     })
   )
-  if (map.getSource(SOURCE_ID)) return
+  if (disposed() || map.getSource(SOURCE_ID)) return
 
   map.addSource(USER_SOURCE_ID, {
     type: 'geojson',
@@ -197,9 +359,113 @@ async function setupStationLayers(
     }
   })
 
+  map.addSource(ROUTE_SOURCE_ID, {
+    type: 'geojson',
+    data: routeGeoJSON(routeCoords)
+  })
+
+  map.addLayer({
+    id: 'route-casing',
+    type: 'line',
+    source: ROUTE_SOURCE_ID,
+    layout: { 'line-cap': 'round', 'line-join': 'round' },
+    paint: {
+      'line-color': '#ffffff',
+      'line-width': 8,
+      'line-opacity': 0.92
+    }
+  })
+
+  map.addLayer({
+    id: 'route-line',
+    type: 'line',
+    source: ROUTE_SOURCE_ID,
+    layout: { 'line-cap': 'round', 'line-join': 'round' },
+    paint: {
+      'line-color': '#0284c7',
+      'line-width': 4.5,
+      'line-opacity': 0.95
+    }
+  })
+
+  map.addSource(ANCHOR_SOURCE_ID, {
+    type: 'geojson',
+    data: anchorGeoJSON(anchorPoint)
+  })
+
+  map.addLayer({
+    id: 'anchor-halo',
+    type: 'circle',
+    source: ANCHOR_SOURCE_ID,
+    paint: {
+      'circle-radius': 18,
+      'circle-color': '#b3282d',
+      'circle-opacity': 0.16
+    }
+  })
+
+  map.addLayer({
+    id: 'anchor-dot',
+    type: 'circle',
+    source: ANCHOR_SOURCE_ID,
+    paint: {
+      'circle-radius': 7,
+      'circle-color': '#b3282d',
+      'circle-stroke-width': 2.5,
+      'circle-stroke-color': '#ffffff'
+    }
+  })
+
+  map.addSource(PLACE_SOURCE_ID, {
+    type: 'geojson',
+    data: placesData,
+    cluster: true,
+    clusterMaxZoom: 15,
+    clusterRadius: 48
+  })
+
+  map.addLayer({
+    id: 'place-clusters',
+    type: 'circle',
+    source: PLACE_SOURCE_ID,
+    filter: ['has', 'point_count'],
+    paint: {
+      'circle-color': ['step', ['get', 'point_count'], '#92400e', 25, '#78350f'],
+      'circle-radius': ['step', ['get', 'point_count'], 15, 25, 19, 100, 24],
+      'circle-stroke-width': 2,
+      'circle-stroke-color': '#fef3c7'
+    }
+  })
+
+  map.addLayer({
+    id: 'place-cluster-count',
+    type: 'symbol',
+    source: PLACE_SOURCE_ID,
+    filter: ['has', 'point_count'],
+    layout: {
+      'text-field': '{point_count_abbreviated}',
+      'text-font': clusterTextFontForStyle(styleKey),
+      'text-size': 12
+    },
+    paint: { 'text-color': '#ffffff' }
+  })
+
+  map.addLayer({
+    id: 'place-points',
+    type: 'circle',
+    source: PLACE_SOURCE_ID,
+    filter: ['!', ['has', 'point_count']],
+    paint: {
+      'circle-color': '#92400e',
+      'circle-radius': 9,
+      'circle-stroke-width': 2.2,
+      'circle-stroke-color': '#ffffff'
+    }
+  })
+
   map.addSource(SOURCE_ID, {
     type: 'geojson',
-    data,
+    data: stationsData,
     cluster: true,
     clusterMaxZoom: 14,
     clusterRadius: 50
@@ -212,8 +478,8 @@ async function setupStationLayers(
     filter: ['has', 'point_count'],
     paint: {
       'circle-color': ['step', ['get', 'point_count'], '#14b8a6', 5, '#0d9488', 10, '#0f766e'],
-      'circle-radius': ['step', ['get', 'point_count'], 16, 5, 20, 10, 26],
-      'circle-stroke-width': 2,
+      'circle-radius': ['step', ['get', 'point_count'], 17, 5, 21, 10, 27],
+      'circle-stroke-width': 2.5,
       'circle-stroke-color': '#ffffff'
     }
   })
@@ -225,7 +491,7 @@ async function setupStationLayers(
     filter: ['has', 'point_count'],
     layout: {
       'text-field': '{point_count_abbreviated}',
-      'text-font': ['Noto Sans Bold'],
+      'text-font': clusterTextFontForStyle(styleKey),
       'text-size': 13
     },
     paint: { 'text-color': '#ffffff' }
@@ -238,9 +504,19 @@ async function setupStationLayers(
     filter: ['!', ['has', 'point_count']],
     paint: {
       'circle-color': '#ffffff',
-      'circle-radius': 14,
-      'circle-stroke-width': 2.5,
-      'circle-stroke-color': ['case', ['get', 'active'], '#0d9488', '#94a3b8']
+      'circle-radius': 16,
+      'circle-stroke-width': 2.8,
+      'circle-stroke-color': [
+        'match',
+        ['get', 'pinState'],
+        'available',
+        '#0d9488',
+        'busy',
+        '#d97706',
+        'unknown',
+        '#64748b',
+        '#94a3b8'
+      ]
     }
   })
 
@@ -251,19 +527,28 @@ async function setupStationLayers(
     filter: ['!', ['has', 'point_count']],
     layout: {
       'icon-image': ['concat', 'brand-', ['get', 'brandKey']],
-      'icon-size': 0.34,
+      'icon-size': 0.72,
       'icon-allow-overlap': true
     },
     paint: {
-      'icon-opacity': ['case', ['get', 'active'], 1, 0.55]
+      'icon-opacity': ['case', ['get', 'active'], 1, 0.5]
     }
   })
 
+  applyModeVisibility(map, mode, showCafesOverlay)
   applySelectedStyle(map, selectedId)
 }
 
 export function useMapLibre({
+  tumlum,
+  mode,
   stations,
+  places,
+  trip = false,
+  showCafesOverlay,
+  provinceFilter = 'all',
+  routeCoords = null,
+  anchorPoint = null,
   selection,
   userLocation,
   nearMe,
@@ -275,11 +560,15 @@ export function useMapLibre({
   const containerRef = useRef<HTMLDivElement>(null)
   const mapRef = useRef<maplibregl.Map | null>(null)
   const popupRef = useRef<maplibregl.Popup | null>(null)
+  const hoverPopupRef = useRef<maplibregl.Popup | null>(null)
   const programmaticCloseRef = useRef(false)
   const wasNearMeActiveRef = useRef(false)
+  const prevProvinceRef = useRef(provinceFilter)
   const [styleKey, setStyleKey] = useState<MapStyleKey>('light')
+  const styleKeyRef = useRef<MapStyleKey>('light')
+  styleKeyRef.current = styleKey
   const [globe, setGlobe] = useState(false)
-  // tăng sau mỗi lần style load xong để effect dữ liệu chạy lại (setStyle xóa source)
+  const [mapError, setMapError] = useState<string | null>(null)
   const [styleGeneration, setStyleGeneration] = useState(0)
 
   const onSelectRef = useRef(onSelect)
@@ -288,12 +577,22 @@ export function useMapLibre({
   onClearSelectionRef.current = onClearSelection
   const onUserLocationRef = useRef(onUserLocation)
   onUserLocationRef.current = onUserLocation
+  const modeRef = useRef(mode)
+  modeRef.current = mode
   const stationsRef = useRef(stations)
   stationsRef.current = stations
+  const placesRef = useRef(places)
+  placesRef.current = places
+  const showCafesOverlayRef = useRef(showCafesOverlay)
+  showCafesOverlayRef.current = showCafesOverlay
   const selectionRef = useRef(selection)
   selectionRef.current = selection
   const userLocationRef = useRef(userLocation)
   userLocationRef.current = userLocation
+  const routeCoordsRef = useRef(routeCoords)
+  routeCoordsRef.current = routeCoords
+  const anchorPointRef = useRef(anchorPoint)
+  anchorPointRef.current = anchorPoint
   const globeRef = useRef(globe)
   globeRef.current = globe
   const isMobileRef = useRef(isMobile)
@@ -307,18 +606,32 @@ export function useMapLibre({
     programmaticCloseRef.current = false
   }
 
+  const closeHoverPopup = () => {
+    if (!hoverPopupRef.current) return
+    hoverPopupRef.current.remove()
+    hoverPopupRef.current = null
+  }
+
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return
 
-    const map = new maplibregl.Map({
-      container: containerRef.current,
-      style: MAP_STYLES.light,
-      center: VIETNAM_CENTER,
-      zoom: 5.2
-    })
+    let map: maplibregl.Map
+    try {
+      map = new maplibregl.Map({
+        container: containerRef.current,
+        style: MAP_STYLES.light,
+        center: VIETNAM_CENTER,
+        ...(trip && window.innerWidth <= 900 ? { attributionControl: { compact: true } } : {}),
+        zoom: 5.2
+      })
+    } catch {
+      setMapError(
+        'Trình duyệt không hỗ trợ WebGL để hiển thị bản đồ — bạn vẫn có thể tra cứu và chỉ đường từ danh sách.'
+      )
+      return
+    }
     mapRef.current = map
 
-    // mobile: không cần nút zoom (pinch), geolocate nằm bottom-right phía trên sheet
     if (!isMobileRef.current) {
       map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right')
     }
@@ -328,56 +641,200 @@ export function useMapLibre({
       trackUserLocation: true,
       showUserLocation: true
     })
-    map.addControl(geolocate, isMobileRef.current ? 'bottom-right' : 'top-right')
+    map.addControl(geolocate, 'top-right')
     geolocate.on('geolocate', (e) => {
       onUserLocationRef.current({ lat: e.coords.latitude, lng: e.coords.longitude })
     })
 
-    // chạy cho style đầu tiên và mỗi lần setStyle
     map.on('style.load', async () => {
       map.setProjection({ type: globeRef.current ? 'globe' : 'mercator' })
-      await setupStationLayers(
+      await setupLayers(
         map,
+        () => mapRef.current !== map,
         toGeoJSON(stationsRef.current),
+        placesToGeoJSON(placesRef.current),
+        modeRef.current,
+        showCafesOverlayRef.current,
         userLocationRef.current,
-        selectionRef.current?.id ?? null
+        selectionRef.current?.id ?? null,
+        styleKeyRef.current,
+        routeCoordsRef.current,
+        anchorPointRef.current
       )
+      if (mapRef.current !== map) return
       setStyleGeneration((g) => g + 1)
+    })
+
+    map.on('error', (ev) => {
+      const current = styleKeyRef.current
+      if (current !== 'vietmap' && current !== 'goong') return
+      const err = ev?.error as { status?: number; message?: string } | undefined
+      const status = err?.status
+      if (status === 401 || status === 403 || status === 429 || !map.isStyleLoaded()) {
+        styleKeyRef.current = 'light'
+        setStyleKey('light')
+        map.setStyle(MAP_STYLES.light)
+      }
     })
 
     map.on('click', async (e: MapLayerMouseEvent) => {
       if (!map.getLayer('clusters')) return
-      const stationFeature = map.queryRenderedFeatures(e.point, {
-        layers: ['unclustered-icon', 'unclustered-point']
-      })[0]
-      if (stationFeature) {
-        onSelectRef.current({ id: stationFeature.properties.id as string, origin: 'map' })
-        return
+
+      if (modeRef.current === 'stations') {
+        const stationFeature = map.queryRenderedFeatures(e.point, {
+          layers: ['unclustered-icon', 'unclustered-point']
+        })[0]
+        if (stationFeature) {
+          closeHoverPopup()
+          onSelectRef.current({ id: stationFeature.properties.id as string, origin: 'map' })
+          return
+        }
+
+        const clusterFeature = map.queryRenderedFeatures(e.point, { layers: ['clusters'] })[0]
+        if (clusterFeature) {
+          closeHoverPopup()
+          const clusterId = clusterFeature.properties.cluster_id as number
+          const source = map.getSource(SOURCE_ID) as GeoJSONSource
+          const zoom = await source.getClusterExpansionZoom(clusterId)
+          map.easeTo({
+            center: (clusterFeature.geometry as GeoJSON.Point).coordinates as [number, number],
+            zoom,
+            duration: 900,
+            easing: (t) => 1 - Math.pow(1 - t, 3)
+          })
+          return
+        }
       }
 
-      const clusterFeature = map.queryRenderedFeatures(e.point, { layers: ['clusters'] })[0]
-      if (clusterFeature) {
-        const clusterId = clusterFeature.properties.cluster_id as number
-        const source = map.getSource(SOURCE_ID) as GeoJSONSource
-        const zoom = await source.getClusterExpansionZoom(clusterId)
-        map.easeTo({
-          center: (clusterFeature.geometry as GeoJSON.Point).coordinates as [number, number],
-          zoom,
-          duration: 900,
-          easing: (t) => 1 - Math.pow(1 - t, 3)
-        })
-        return
+      if (map.getLayer('place-points') && (modeRef.current !== 'stations' || showCafesOverlayRef.current)) {
+        const placeFeature = map.queryRenderedFeatures(e.point, { layers: ['place-points'] })[0]
+        if (placeFeature) {
+          closeHoverPopup()
+          const id = placeFeature.properties.id as string
+          if (trip || modeRef.current !== 'stations') {
+            onSelectRef.current({ id, origin: 'map' })
+          } else {
+            const place = placesRef.current.find((p) => p.id === id)
+            if (place) {
+              closePopup()
+              popupRef.current = new maplibregl.Popup({ offset: 14, maxWidth: '320px' })
+                .setLngLat([place.lng, place.lat])
+                .setHTML(placePopupHtml(place))
+                .addTo(map)
+            }
+          }
+          return
+        }
+
+        const placeCluster = map.queryRenderedFeatures(e.point, { layers: ['place-clusters'] })[0]
+        if (placeCluster) {
+          closeHoverPopup()
+          const clusterId = placeCluster.properties.cluster_id as number
+          const source = map.getSource(PLACE_SOURCE_ID) as GeoJSONSource
+          const zoom = await source.getClusterExpansionZoom(clusterId)
+          map.easeTo({
+            center: (placeCluster.geometry as GeoJSON.Point).coordinates as [number, number],
+            zoom,
+            duration: 800,
+            easing: (t) => 1 - Math.pow(1 - t, 3)
+          })
+          return
+        }
       }
 
       onClearSelectionRef.current()
     })
 
-    for (const layer of ['clusters', 'unclustered-point', 'unclustered-icon']) {
+    if (!isMobileRef.current) {
+      map.on('mousemove', (e: MapLayerMouseEvent) => {
+        if (!map.getLayer('unclustered-point')) return
+        if (modeRef.current === 'stations') {
+          const feature = map.queryRenderedFeatures(e.point, {
+            layers: ['unclustered-icon', 'unclustered-point']
+          })[0]
+          if (feature) {
+            const id = feature.properties.id as string
+            if (selectionRef.current?.id === id) {
+              closeHoverPopup()
+              return
+            }
+            const st = stationsRef.current.find((s) => s.id === id)
+            if (!st) return
+            const coords = (feature.geometry as GeoJSON.Point).coordinates as [number, number]
+            const stats = stationStats(st)
+            const power = stats.maxPowerKw ? ` · ${stats.maxPowerKw} kW` : ''
+            const avail =
+              st.status === 'Tạm dừng'
+                ? 'Tạm dừng'
+                : st.pillars.some((p) => p.status !== 'unknown')
+                  ? `${stats.availablePillars}/${stats.totalPillars} trụ trống`
+                  : st.availability === 'available'
+                    ? 'Sẵn sàng'
+                    : st.availability === 'busy'
+                      ? 'Kín chỗ'
+                      : st.current || 'Chưa rõ tình trạng trụ'
+            const html = `<div class="hover-tip"><strong>${escapeHtml(st.name)}</strong><span>${escapeHtml(st.brand)}${power} · Ghi nhận: ${avail}</span></div>`
+            if (!hoverPopupRef.current) {
+              hoverPopupRef.current = new maplibregl.Popup({
+                closeButton: false,
+                closeOnClick: false,
+                offset: 18,
+                className: 'map-hover-popup'
+              })
+            }
+            hoverPopupRef.current.setLngLat(coords).setHTML(html).addTo(map)
+            return
+          }
+        }
+
+        if (map.getLayer('place-points') && (modeRef.current !== 'stations' || showCafesOverlayRef.current)) {
+          const pf = map.queryRenderedFeatures(e.point, { layers: ['place-points'] })[0]
+          if (pf) {
+            const id = pf.properties.id as string
+            if (selectionRef.current?.id === id) {
+              closeHoverPopup()
+              return
+            }
+            const coords = (pf.geometry as GeoJSON.Point).coordinates as [number, number]
+            const name = escapeHtml(String(pf.properties.name ?? ''))
+            const sub = [pf.properties.brand, pf.properties.openHours]
+              .filter(Boolean)
+              .map((v) => escapeHtml(String(v)))
+              .join(' · ')
+            const html = `<div class="hover-tip"><strong>${name}</strong>${sub ? `<span>${sub}</span>` : ''}</div>`
+            if (!hoverPopupRef.current) {
+              hoverPopupRef.current = new maplibregl.Popup({
+                closeButton: false,
+                closeOnClick: false,
+                offset: 14,
+                className: 'map-hover-popup'
+              })
+            }
+            hoverPopupRef.current.setLngLat(coords).setHTML(html).addTo(map)
+            return
+          }
+        }
+
+        closeHoverPopup()
+      })
+    }
+
+    for (const layer of [
+      'clusters',
+      'unclustered-point',
+      'unclustered-icon',
+      'place-clusters',
+      'place-points'
+    ]) {
       map.on('mouseenter', layer, () => (map.getCanvas().style.cursor = 'pointer'))
-      map.on('mouseleave', layer, () => (map.getCanvas().style.cursor = ''))
+      map.on('mouseleave', layer, () => {
+        map.getCanvas().style.cursor = ''
+        if (layer !== 'clusters' && layer !== 'place-clusters') closeHoverPopup()
+      })
     }
 
     return () => {
+      closeHoverPopup()
       closePopup()
       map.remove()
       mapRef.current = null
@@ -391,6 +848,41 @@ export function useMapLibre({
     const source = map.getSource(SOURCE_ID) as GeoJSONSource | undefined
     source?.setData(toGeoJSON(stations))
   }, [stations, styleGeneration])
+
+  // Đổi màu trên lớp hiện tại để giữ nguyên vị trí, mức zoom và trạm đã chọn.
+  useEffect(() => {
+    const map = mapRef.current
+    if (!map || !styleGeneration || !map.getLayer('clusters')) return
+    map.setPaintProperty('clusters', 'circle-color', tumlum ? '#ffc93c' : [
+      'step', ['get', 'point_count'], '#14b8a6', 5, '#0d9488', 10, '#0f766e'
+    ])
+    map.setPaintProperty('clusters', 'circle-radius', [
+      'step', ['get', 'point_count'], tumlum ? 15 : 17, 5, tumlum ? 18 : 21, 10, tumlum ? 22 : 27
+    ])
+    map.setPaintProperty('clusters', 'circle-stroke-color', tumlum ? '#1b1a3a' : '#ffffff')
+    map.setPaintProperty('cluster-count', 'text-color', tumlum ? '#1b1a3a' : '#ffffff')
+  }, [tumlum, styleGeneration])
+
+  useEffect(() => {
+    const map = mapRef.current
+    if (!map || styleGeneration === 0) return
+    const source = map.getSource(PLACE_SOURCE_ID) as GeoJSONSource | undefined
+    source?.setData(placesToGeoJSON(places))
+  }, [places, styleGeneration])
+
+  useEffect(() => {
+    const map = mapRef.current
+    if (!map || styleGeneration === 0) return
+    applyModeVisibility(map, mode, showCafesOverlay)
+    if (!map.getLayer('place-clusters')) return
+    map.setPaintProperty('place-clusters', 'circle-stroke-color', tumlum ? '#1b1a3a' : '#fef3c7')
+    map.setPaintProperty('place-cluster-count', 'text-color', tumlum ? '#1b1a3a' : '#ffffff')
+    if (tumlum) {
+      const color = mode === 'food' ? '#19b98a' : '#ff81a5'
+      map.setPaintProperty('place-clusters', 'circle-color', color)
+      map.setPaintProperty('place-points', 'circle-color', color)
+    }
+  }, [mode, showCafesOverlay, styleGeneration, tumlum])
 
   useEffect(() => {
     const map = mapRef.current
@@ -413,7 +905,70 @@ export function useMapLibre({
   useEffect(() => {
     const map = mapRef.current
     if (!map || styleGeneration === 0) return
+    const source = map.getSource(ROUTE_SOURCE_ID) as GeoJSONSource | undefined
+    source?.setData(routeGeoJSON(routeCoords))
 
+    if (routeCoords && routeCoords.length >= 2) {
+      if (trip) map.resize()
+      let minLng = Infinity
+      let minLat = Infinity
+      let maxLng = -Infinity
+      let maxLat = -Infinity
+      for (const [lng, lat] of routeCoords) {
+        if (lng < minLng) minLng = lng
+        if (lat < minLat) minLat = lat
+        if (lng > maxLng) maxLng = lng
+        if (lat > maxLat) maxLat = lat
+      }
+      const mapHeight = containerRef.current?.clientHeight ?? window.innerHeight
+      const safeBottom = Math.min(Math.round(window.innerHeight * 0.48), Math.max(mapHeight - 100, 0))
+      map.fitBounds(
+        [
+          [minLng, minLat],
+          [maxLng, maxLat]
+        ],
+        {
+          padding: isMobileRef.current
+            ? { top: 130, right: 36, bottom: safeBottom + 24, left: 36 }
+            : { top: 80, right: 72, bottom: 72, left: 72 },
+          ...(trip ? { pitch: 0, bearing: 0, padding: Math.min(72, Math.round(mapHeight * 0.16)) } : {}),
+          maxZoom: 15.8,
+          duration: 950
+        }
+      )
+      if (trip) {
+        const markers = [routeCoords[0], routeCoords[routeCoords.length - 1]].map((point, i) => {
+          const el = document.createElement('span')
+          el.className = 'trip-pin'
+          el.textContent = i ? 'B' : 'A'
+          return new maplibregl.Marker({ element: el }).setLngLat(point).addTo(map)
+        })
+        return () => { markers.forEach(marker => marker.remove()) }
+      }
+    }
+  }, [routeCoords, styleGeneration, trip])
+
+  useEffect(() => {
+    const map = mapRef.current
+    if (!map || styleGeneration === 0) return
+    const source = map.getSource(ANCHOR_SOURCE_ID) as GeoJSONSource | undefined
+    source?.setData(anchorGeoJSON(anchorPoint))
+
+    if (anchorPoint && !selectionRef.current) {
+      map.flyTo({
+        center: [anchorPoint.lng, anchorPoint.lat],
+        zoom: 13.4,
+        duration: 1100,
+        essential: true
+      })
+    }
+  }, [anchorPoint, styleGeneration])
+
+  useEffect(() => {
+    const map = mapRef.current
+    if (!map || styleGeneration === 0) return
+
+    closeHoverPopup()
     applySelectedStyle(map, selection?.id ?? null)
 
     if (!selection) {
@@ -421,46 +976,51 @@ export function useMapLibre({
       return
     }
 
-    const station = stationsRef.current.find((s) => s.id === selection.id)
-    if (!station) {
+    const station =
+      mode === 'stations' ? stationsRef.current.find((s) => s.id === selection.id) : undefined
+    const place =
+      trip || mode !== 'stations' ? placesRef.current.find((p) => p.id === selection.id) : undefined
+    const target = station ?? place
+
+    if (!target) {
       closePopup()
       return
     }
 
-    // mobile: bottom sheet che nửa dưới → đẩy tâm camera lên vùng còn thấy được
+    const mapHeight = containerRef.current?.clientHeight ?? window.innerHeight
+    const safeBottom = Math.min(Math.round(window.innerHeight * 0.45), Math.max(mapHeight - 100, 0))
     const padding = isMobileRef.current
-      ? { bottom: Math.round(window.innerHeight * 0.45), top: 0, left: 0, right: 0 }
-      : undefined
+      ? { bottom: safeBottom, top: 0, left: 0, right: 0 }
+      : { bottom: 0, top: 0, left: 0, right: 0 }
 
     if (selection.origin === 'list') {
-      // bay cinematic: vẽ cung cao, hạ xuống với camera nghiêng
       map.flyTo({
-        center: [station.lng, station.lat],
-        zoom: Math.max(map.getZoom(), 15.2),
-        pitch: 52,
-        bearing: -18,
-        duration: 2400,
-        curve: 1.6,
+        center: [target.lng, target.lat],
+        zoom: Math.max(map.getZoom(), 15.4),
+        pitch: 50,
+        bearing: -16,
+        duration: 2000,
+        curve: 1.5,
         essential: true,
         padding
       })
     } else {
       map.easeTo({
-        center: [station.lng, station.lat],
-        zoom: Math.max(map.getZoom(), 14.5),
+        center: [target.lng, target.lat],
+        zoom: Math.max(map.getZoom(), 14.8),
         pitch: Math.max(map.getPitch(), 40),
-        duration: 900,
+        duration: 850,
         easing: (t) => 1 - Math.pow(1 - t, 3),
         padding
       })
     }
 
-    // mobile không dùng popup — chi tiết trạm hiện trong bottom sheet
     if (!isMobileRef.current) {
       closePopup()
-      const popup = new maplibregl.Popup({ offset: 14, maxWidth: '340px' })
-        .setLngLat([station.lng, station.lat])
-        .setHTML(popupHtml(station))
+      const html = station ? stationPopupHtml(station) : place ? placePopupHtml(place) : ''
+      const popup = new maplibregl.Popup({ offset: 18, maxWidth: '340px' })
+        .setLngLat([target.lng, target.lat])
+        .setHTML(html)
         .addTo(map)
       popup.on('close', () => {
         if (!programmaticCloseRef.current) {
@@ -468,9 +1028,9 @@ export function useMapLibre({
           onClearSelectionRef.current()
         }
       })
-      const shareBtn = popup.getElement()?.querySelector<HTMLButtonElement>('[data-share-station]')
+      const shareBtn = popup.getElement()?.querySelector<HTMLButtonElement>('[data-share-id]')
       shareBtn?.addEventListener('click', async () => {
-        const result = await shareStation(station)
+        const result = station ? await shareStation(station) : await sharePlace(place!)
         if (result === 'copied') {
           const label = shareBtn.querySelector('span')
           if (label) {
@@ -484,10 +1044,51 @@ export function useMapLibre({
       popupRef.current = popup
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selection, styleGeneration])
+  }, [selection, styleGeneration, mode])
+
+  useEffect(() => {
+    const map = mapRef.current
+    if (!map || styleGeneration === 0) return
+    const prev = prevProvinceRef.current
+    prevProvinceRef.current = provinceFilter
+    if (provinceFilter === prev || provinceFilter === 'all' || selectionRef.current) return
+
+    const points: { lat: number; lng: number }[] = mode === 'stations' ? stations : places
+    if (points.length === 0) return
+
+    if (points.length === 1) {
+      map.flyTo({ center: [points[0].lng, points[0].lat], zoom: 13.5, duration: 900, essential: true })
+      return
+    }
+
+    let minLng = Infinity
+    let minLat = Infinity
+    let maxLng = -Infinity
+    let maxLat = -Infinity
+    for (const p of points) {
+      if (p.lng < minLng) minLng = p.lng
+      if (p.lat < minLat) minLat = p.lat
+      if (p.lng > maxLng) maxLng = p.lng
+      if (p.lat > maxLat) maxLat = p.lat
+    }
+    map.fitBounds(
+      [
+        [minLng, minLat],
+        [maxLng, maxLat]
+      ],
+      {
+        padding: isMobileRef.current
+          ? { top: 120, right: 32, bottom: 260, left: 32 }
+          : { top: 64, right: 64, bottom: 64, left: 64 },
+        maxZoom: 13.2,
+        duration: 900
+      }
+    )
+  }, [provinceFilter, mode, stations, places, styleGeneration])
 
   const changeStyle = (key: MapStyleKey) => {
-    if (key === styleKey) return
+    if (key === styleKeyRef.current) return
+    styleKeyRef.current = key
     setStyleKey(key)
     mapRef.current?.setStyle(MAP_STYLES[key])
   }
@@ -498,5 +1099,5 @@ export function useMapLibre({
     mapRef.current?.setProjection({ type: next ? 'globe' : 'mercator' })
   }
 
-  return { containerRef, styleKey, changeStyle, globe, toggleGlobe }
+  return { containerRef, styleKey, changeStyle, globe, toggleGlobe, mapError }
 }
