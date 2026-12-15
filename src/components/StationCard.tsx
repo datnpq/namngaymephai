@@ -5,7 +5,7 @@ import { Navigation, PlugZap } from 'lucide-react'
 import type { Station } from '../types'
 import { directionsUrl } from '../utils/directions'
 import { formatKm } from '../utils/distance'
-import { pillarSummary, stationStats } from '../utils/pillars'
+import { knownChargeFacts, pillarSummary, stationStats } from '../utils/pillars'
 import { BrandBadge } from './BrandBadge'
 
 interface StationCardProps {
@@ -115,7 +115,7 @@ export function StationCard({
           <span>
             {station.powerLabel ||
               (station.maxPowerKw ? station.maxPowerKw + ' kW' : station.current) ||
-              (station.chargers ? `${station.chargers} điểm sạc` : 'Chưa rõ công suất')}
+              (station.chargers ? `${station.chargers} điểm sạc` : knownChargeFacts(station))}
             {availabilityText && (
               <span
                 className={`station-card__availability station-card__availability--${availabilityTone}`}

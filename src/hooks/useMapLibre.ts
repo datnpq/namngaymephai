@@ -14,6 +14,20 @@ import type { AnchorPoint } from '../utils/navigation'
 
 const VIETNAM_CENTER: [number, number] = [108.2772, 14.0583]
 const SOURCE_ID = 'stations'
+// VinFast chiếm phần lớn số trạm nên gom riêng một nguồn, cụm màu xanh nằm dưới cụm các mạng khác.
+const VF_SOURCE_ID = 'stations-vf'
+const STATION_POINT_LAYERS = ['unclustered-icon', 'unclustered-point', 'vf-icon', 'vf-point']
+const STATION_CLUSTER_LAYERS = ['clusters', 'vf-clusters']
+const STATION_LAYERS = [...STATION_CLUSTER_LAYERS, 'cluster-count', 'vf-cluster-count', ...STATION_POINT_LAYERS]
+
+type StationCollection = ReturnType<typeof toGeoJSON>
+
+function splitVinFast(data: StationCollection): { others: StationCollection; vinfast: StationCollection } {
+  const others: StationCollection['features'] = []
+  const vinfast: StationCollection['features'] = []
+  for (const f of data.features) (f.properties?.brandKey === 'vinfast' ? vinfast : others).push(f)
+  return { others: { ...data, features: others }, vinfast: { ...data, features: vinfast } }
+}
 const PLACE_SOURCE_ID = 'places'
 const USER_SOURCE_ID = 'user-location'
 const ROUTE_SOURCE_ID = 'route-preview'
@@ -227,34 +241,44 @@ function anchorGeoJSON(anchor: AnchorPoint | null | undefined): GeoJSON.FeatureC
 
 function applySelectedStyle(map: maplibregl.Map, selectedId: string | null) {
   const id = selectedId ?? ''
-  if (map.getLayer('unclustered-point')) {
-    map.setPaintProperty('unclustered-point', 'circle-radius', [
+  for (const [pointLayer, iconLayer] of [['unclustered-point', 'unclustered-icon'], ['vf-point', 'vf-icon']]) {
+    applySelectedPoint(map, id, pointLayer, iconLayer)
+  }
+  applySelectedPlace(map, id)
+}
+
+function applySelectedPoint(map: maplibregl.Map, id: string, pointLayer: string, iconLayer: string) {
+  if (map.getLayer(pointLayer)) {
+    map.setPaintProperty(pointLayer, 'circle-radius', [
       'case',
       ['==', ['get', 'id'], id],
       21,
       16
     ])
-    map.setPaintProperty('unclustered-point', 'circle-stroke-width', [
+    map.setPaintProperty(pointLayer, 'circle-stroke-width', [
       'case',
       ['==', ['get', 'id'], id],
       4,
       2.8
     ])
-    map.setPaintProperty('unclustered-point', 'circle-color', [
+    map.setPaintProperty(pointLayer, 'circle-color', [
       'case',
       ['==', ['get', 'id'], id],
       '#ccfbf1',
       '#ffffff'
     ])
   }
-  if (map.getLayer('unclustered-icon')) {
-    map.setLayoutProperty('unclustered-icon', 'icon-size', [
+  if (map.getLayer(iconLayer)) {
+    map.setLayoutProperty(iconLayer, 'icon-size', [
       'case',
       ['==', ['get', 'id'], id],
       0.9,
       0.72
     ])
   }
+}
+
+function applySelectedPlace(map: maplibregl.Map, id: string) {
   if (map.getLayer('place-points')) {
     map.setPaintProperty('place-points', 'circle-radius', [
       'case',
@@ -275,7 +299,7 @@ function applyModeVisibility(map: maplibregl.Map, mode: AppMode, showCafesOverla
   const showStations = mode === 'stations'
   const showPlaces = mode !== 'stations' || showCafesOverlay
 
-  for (const id of ['clusters', 'cluster-count', 'unclustered-point', 'unclustered-icon']) {
+  for (const id of STATION_LAYERS) {
     if (map.getLayer(id)) {
       map.setLayoutProperty(id, 'visibility', showStations ? 'visible' : 'none')
     }
@@ -309,7 +333,7 @@ function clusterTextFontForStyle(styleKey: MapStyleKey): string[] {
 async function setupLayers(
   map: maplibregl.Map,
   disposed: () => boolean,
-  stationsData: GeoJSON.GeoJSON,
+  stationsData: StationCollection,
   placesData: GeoJSON.GeoJSON,
   mode: AppMode,
   showCafesOverlay: boolean,
@@ -465,9 +489,12 @@ async function setupLayers(
     }
   })
 
+  const { others, vinfast } = splitVinFast(stationsData)
+  addVinFastLayers(map, vinfast, styleKey)
+
   map.addSource(SOURCE_ID, {
     type: 'geojson',
-    data: stationsData,
+    data: others,
     cluster: true,
     clusterMaxZoom: 14,
     clusterRadius: 50
@@ -539,6 +566,83 @@ async function setupLayers(
 
   applyModeVisibility(map, mode, showCafesOverlay)
   applySelectedStyle(map, selectedId)
+}
+
+const PIN_STROKE: maplibregl.ExpressionSpecification = [
+  'match',
+  ['get', 'pinState'],
+  'available',
+  '#0d9488',
+  'busy',
+  '#d97706',
+  'unknown',
+  '#64748b',
+  '#94a3b8'
+]
+
+function addVinFastLayers(map: maplibregl.Map, data: StationCollection, styleKey: MapStyleKey) {
+  map.addSource(VF_SOURCE_ID, {
+    type: 'geojson',
+    data,
+    cluster: true,
+    clusterMaxZoom: 14,
+    clusterRadius: 60
+  })
+  map.addLayer({
+    id: 'vf-clusters',
+    type: 'circle',
+    source: VF_SOURCE_ID,
+    filter: ['has', 'point_count'],
+    paint: {
+      'circle-color': '#eaf1ff',
+      'circle-radius': ['step', ['get', 'point_count'], 17, 10, 21, 100, 25, 1000, 29],
+      'circle-stroke-width': 2,
+      'circle-stroke-color': '#1456d9'
+    }
+  })
+  map.addLayer({
+    id: 'vf-cluster-count',
+    type: 'symbol',
+    source: VF_SOURCE_ID,
+    filter: ['has', 'point_count'],
+    layout: {
+      'text-field': [
+        'format',
+        ['get', 'point_count_abbreviated'], { 'font-scale': 1 },
+        '\nVinFast', { 'font-scale': 0.62 }
+      ],
+      'text-font': clusterTextFontForStyle(styleKey),
+      'text-size': 12,
+      'text-line-height': 1
+    },
+    paint: { 'text-color': '#1456d9' }
+  })
+  map.addLayer({
+    id: 'vf-point',
+    type: 'circle',
+    source: VF_SOURCE_ID,
+    filter: ['!', ['has', 'point_count']],
+    paint: {
+      'circle-color': '#ffffff',
+      'circle-radius': 16,
+      'circle-stroke-width': 2.8,
+      'circle-stroke-color': PIN_STROKE
+    }
+  })
+  map.addLayer({
+    id: 'vf-icon',
+    type: 'symbol',
+    source: VF_SOURCE_ID,
+    filter: ['!', ['has', 'point_count']],
+    layout: {
+      'icon-image': 'brand-vinfast',
+      'icon-size': 0.72,
+      'icon-allow-overlap': true
+    },
+    paint: {
+      'icon-opacity': ['case', ['get', 'active'], 1, 0.5]
+    }
+  })
 }
 
 export function useMapLibre({
@@ -684,7 +788,7 @@ export function useMapLibre({
 
       if (modeRef.current === 'stations') {
         const stationFeature = map.queryRenderedFeatures(e.point, {
-          layers: ['unclustered-icon', 'unclustered-point']
+          layers: STATION_POINT_LAYERS
         })[0]
         if (stationFeature) {
           closeHoverPopup()
@@ -692,11 +796,11 @@ export function useMapLibre({
           return
         }
 
-        const clusterFeature = map.queryRenderedFeatures(e.point, { layers: ['clusters'] })[0]
+        const clusterFeature = map.queryRenderedFeatures(e.point, { layers: STATION_CLUSTER_LAYERS })[0]
         if (clusterFeature) {
           closeHoverPopup()
           const clusterId = clusterFeature.properties.cluster_id as number
-          const source = map.getSource(SOURCE_ID) as GeoJSONSource
+          const source = map.getSource(clusterFeature.source) as GeoJSONSource
           const zoom = await source.getClusterExpansionZoom(clusterId)
           map.easeTo({
             center: (clusterFeature.geometry as GeoJSON.Point).coordinates as [number, number],
@@ -752,7 +856,7 @@ export function useMapLibre({
         if (!map.getLayer('unclustered-point')) return
         if (modeRef.current === 'stations') {
           const feature = map.queryRenderedFeatures(e.point, {
-            layers: ['unclustered-icon', 'unclustered-point']
+            layers: STATION_POINT_LAYERS
           })[0]
           if (feature) {
             const id = feature.properties.id as string
@@ -822,16 +926,15 @@ export function useMapLibre({
     }
 
     for (const layer of [
-      'clusters',
-      'unclustered-point',
-      'unclustered-icon',
+      ...STATION_CLUSTER_LAYERS,
+      ...STATION_POINT_LAYERS,
       'place-clusters',
       'place-points'
     ]) {
       map.on('mouseenter', layer, () => (map.getCanvas().style.cursor = 'pointer'))
       map.on('mouseleave', layer, () => {
         map.getCanvas().style.cursor = ''
-        if (layer !== 'clusters' && layer !== 'place-clusters') closeHoverPopup()
+        if (!STATION_CLUSTER_LAYERS.includes(layer) && layer !== 'place-clusters') closeHoverPopup()
       })
     }
 
@@ -847,8 +950,9 @@ export function useMapLibre({
   useEffect(() => {
     const map = mapRef.current
     if (!map || styleGeneration === 0) return
-    const source = map.getSource(SOURCE_ID) as GeoJSONSource | undefined
-    source?.setData(toGeoJSON(stations))
+    const { others, vinfast } = splitVinFast(toGeoJSON(stations))
+    ;(map.getSource(SOURCE_ID) as GeoJSONSource | undefined)?.setData(others)
+    ;(map.getSource(VF_SOURCE_ID) as GeoJSONSource | undefined)?.setData(vinfast)
   }, [stations, styleGeneration])
 
   // Đổi màu trên lớp hiện tại để giữ nguyên vị trí, mức zoom và trạm đã chọn.
@@ -863,6 +967,11 @@ export function useMapLibre({
     ])
     map.setPaintProperty('clusters', 'circle-stroke-color', tumlum ? '#1b1a3a' : '#ffffff')
     map.setPaintProperty('cluster-count', 'text-color', tumlum ? '#1b1a3a' : '#ffffff')
+    if (map.getLayer('vf-clusters')) {
+      map.setPaintProperty('vf-clusters', 'circle-color', tumlum ? '#dfe8ff' : '#eaf1ff')
+      map.setPaintProperty('vf-clusters', 'circle-stroke-color', tumlum ? '#1b1a3a' : '#1456d9')
+      map.setPaintProperty('vf-clusters', 'circle-stroke-width', tumlum ? 2.5 : 2)
+    }
   }, [tumlum, styleGeneration])
 
   useEffect(() => {

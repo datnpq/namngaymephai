@@ -128,11 +128,12 @@ export function StationDetail({
       ? station.mapAddress
       : null
 
-  const powerValue = stats.maxPowerKw ? `${stats.maxPowerKw} kW` : 'Chưa rõ'
+  const noPowerData = !stats.maxPowerKw && !stats.currents.length && !station.powerLabel && !station.chargers
+  const powerValue = stats.maxPowerKw ? `${stats.maxPowerKw} kW` : noPowerData ? 'Chưa có số liệu' : 'Chưa rõ'
   const powerSub =
     stats.currents.length > 0
       ? stats.currents.join(' & ')
-      : station.powerLabel || (station.chargers ? `${station.chargers} điểm sạc` : 'Chưa rõ AC/DC')
+      : station.powerLabel || (station.chargers ? `${station.chargers} điểm sạc` : 'Nguồn chưa công bố trụ')
 
   const hasPillarStatus = pillars.some((p) => p.status !== 'unknown')
   const availabilityValue =

@@ -133,3 +133,15 @@ export function matchesCharge(station: Station, filter: ChargeFilter): boolean {
   const current = filter === 'dc' ? 'DC' : 'AC'
   return station.current === current || station.pillars.some((p) => p.current === current)
 }
+
+// Dòng thay cho "Chưa rõ công suất" khi nguồn dữ liệu không có trụ/kW:
+// nói những gì đã biết (loại xe, giờ mở) và nói rõ phần còn thiếu.
+export function knownChargeFacts(station: Station): string {
+  const parts: string[] = []
+  if (station.vehicle === 'car') parts.push('Sạc ô tô')
+  else if (station.vehicle === 'bike') parts.push('Sạc xe máy')
+  else if (station.vehicle === 'all') parts.push('Ô tô & xe máy')
+  if (station.is24h) parts.push('Mở 24/7')
+  parts.push('chưa có số trụ, kW')
+  return parts.join(' · ')
+}
