@@ -79,7 +79,7 @@ export function Networks({ brands, value, onChange, counts, vetc }: {
 }) {
   return <Picker title="Mạng sạc" value={value} onChange={onChange} choices={[
     { value: 'all', label: 'Mọi mạng sạc' },
-    ...(vetc ? [{ value: 'vetc', label: 'Đối tác VETC', mark: 'vetc' }] : []),
+    ...(vetc ? [{ value: 'others', label: 'Ngoài VinFast' }, { value: 'vetc', label: 'Đối tác VETC', mark: 'vetc' }] : []),
     ...brands.map(b => ({ value: b, label: b, mark: b,
       detail: counts ? (counts[b] ?? 0).toLocaleString('vi-VN') + ' trạm' : undefined }))
   ]} />

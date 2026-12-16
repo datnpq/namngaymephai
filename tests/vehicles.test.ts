@@ -1,3 +1,4 @@
+import { matchesNetwork, isVetcPartner } from '../src/utils/networks.ts'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { VEHICLES, defaultScope, inScope, vehicleById, vehicleShares } from '../src/community/vehicles.ts'
@@ -37,4 +38,16 @@ test('vehicle stats stay hidden until enough members share', () => {
   assert.equal(s?.brands[0].brand, 'Wuling')
   assert.equal(s?.brands[0].share, 60)
   assert.equal(s?.nonVinFast, 60)
+})
+
+test('Mini EV và Bingo mặc định ngoài VinFast, giữ lựa chọn cả khi lên lịch trình', () => {
+  for (const id of ['wuling-mini', 'wuling-bingo']) {
+    const scope = defaultScope(vehicleById(id))
+    assert.equal(scope, 'others')
+    assert.equal(matchesNetwork('VinFast', scope), false)
+    for (const brand of ['TMT-EGREEN', 'ESKY Charge', 'SolarEV', 'ChargeLink']) {
+      assert.ok(matchesNetwork(brand, scope))
+      assert.equal(matchesNetwork(brand, 'vetc'), isVetcPartner(brand))
+    }
+  }
 })

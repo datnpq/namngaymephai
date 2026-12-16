@@ -1,3 +1,4 @@
+import { matchesCharge } from '../utils/pillars'
 import { Networks } from './Picker'
 import { track } from '../analytics'
 import { MountainSnow, Sailboat, Waves, Palmtree } from 'lucide-react'
@@ -70,10 +71,12 @@ interface Props {
   tumlum: boolean
   /** Dòng xe của tôi (nếu có trong bảng xe) để điền sẵn */
   preferredModel?: string
+  initialNetwork: string
+  miniEV: boolean
   onClose: () => void
 }
 
-export function TripPlanner({ stations, food, location, tumlum, preferredModel, onClose }: Props) {
+export function TripPlanner({ stations, food, location, tumlum, preferredModel, initialNetwork, miniEV, onClose }: Props) {
   const [battery, setBattery] = useState<Battery>(() => {
     const preset = cars.find(([name]) => name === preferredModel)
     return { model: preset ? preset[0] : '', range: preset ? Math.floor(preset[1] * 0.7) : 0, start: 80, reserve: 15, target: 80 }
@@ -88,7 +91,8 @@ export function TripPlanner({ stations, food, location, tumlum, preferredModel, 
   const [route, setRoute] = useState<RoutePreview | null>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
-  const [network, setNetwork] = useState('all')
+  const [network, setNetwork] = useState(initialNetwork)
+  const [acOnly, setAcOnly] = useState(miniEV)
   const [radius, setRadius] = useState(1)
   const [selected, setSelected] = useState<Stop[]>([])
   const [selection, setSelection] = useState<Selection | null>(null)
@@ -101,10 +105,12 @@ export function TripPlanner({ stations, food, location, tumlum, preferredModel, 
   }, [gps.location])
 
   const nearby = useMemo(() => route && stations && food
-    ? alongRoute(route.coordinates, [...stations, ...food], route.distanceMeters / 1000)
-    : [], [route, stations, food])
-  const brands = useMemo(() => [...new Set(nearby.flatMap(({ point }) =>
-    'owner' in point ? [point.brand] : []))].sort(), [nearby])
+    ? alongRoute(route.coordinates, [...(acOnly ? stations.filter(s => matchesCharge(s, 'ac')) : stations), ...food], route.distanceMeters / 1000)
+    : [], [route, stations, food, acOnly])
+  const brands = useMemo(() => [...new Set([
+    ...nearby.flatMap(({ point }) => 'owner' in point ? [point.brand] : []),
+    ...(['all', 'others', 'vetc'].includes(network) ? [] : [network])
+  ])].sort(), [nearby, network])
   const planEV = useMemo(() => route && battery.model && stations && food
     ? planBattery(nearby, food, route.distanceMeters / 1000, battery, network, radius)
     : null, [route, stations, food, nearby, battery, network, radius])
@@ -159,7 +165,7 @@ export function TripPlanner({ stations, food, location, tumlum, preferredModel, 
       setManual(false)
       setRoute(result)
       track('trip_planned', { distance_km: Math.round(result.distanceMeters / 1000) })
-      setNetwork('all')
+      setNetwork(initialNetwork)
       setSelected([])
       resetView()
     } catch {
@@ -194,6 +200,10 @@ export function TripPlanner({ stations, food, location, tumlum, preferredModel, 
         <Endpoint label="Đến" point={end} pick={setEnd} />
         {(error || gps.error) && <p role="alert">{error || gps.error}</p>}
         <BatteryFields value={battery} change={setBattery} />
+        {miniEV && <label className="trip-ac">
+          <input type="checkbox" checked={acOnly} onChange={e => setAcOnly(e.target.checked)} />
+          Mini EV · Chỉ gợi ý điểm có AC
+        </label>}
         <button className="trip-primary" disabled={!start || !end || invalid} onClick={() => start && end && plan(start, end)}>
           {busy ? 'Đang tìm đường…' : 'Tìm điểm dừng'}
         </button>
@@ -251,6 +261,7 @@ export function TripPlanner({ stations, food, location, tumlum, preferredModel, 
             {!battery.model.startsWith('VinFast') && <small>Đã loại trạm VinFast cho xe này.</small>}
           </div>}
           {!automatic && <p>{manual && 'Tự chọn không tính lại pin. '}Khoảng cách theo đường thẳng tới tuyến. Kiểm tra lối vào và khả năng sạc.</p>}
+          {acOnly && <p>Đang lọc AC cho Mini EV. Hỏi trước về ổ cắm 220 V. <button onClick={() => { setAcOnly(false); resetView() }}>Bỏ lọc AC</button></p>}
           {network === 'vetc' && <p>Đối tác cấp mạng. Kiểm tra từng trụ trên VETC.</p>}
           {!automatic && stations && !chargers.length && <p>Chưa có trạm phù hợp. Thử đổi mạng hoặc mở rộng phạm vi.</p>}
           {!automatic && food && !meals.length && <p>Chưa có dữ liệu quán ăn trong phạm vi này.</p>}

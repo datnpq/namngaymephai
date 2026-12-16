@@ -136,7 +136,7 @@ export function CommunityProfile(props: CommunityProfileProps) {
                 <strong>{vehicle?.label ?? 'Chưa khai báo xe'}</strong>
                 <small>
                   {vehicle
-                    ? profile?.vehiclePublic ? 'Đang hiện trên bảng xếp hạng' : 'Chỉ mình bạn thấy'
+                    ? profile?.vehicle !== vehicle.id ? 'Chỉ trên máy này · Bấm để lưu vào hồ sơ' : profile.vehiclePublic ? 'Đang hiện trên bảng xếp hạng' : 'Chỉ mình bạn thấy'
                     : 'Khai báo để app ưu tiên trạm hợp xe, nhận huy hiệu Chính chủ'}
                 </small>
               </span>

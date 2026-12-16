@@ -31,8 +31,20 @@ test('Trạm đa dòng điện tìm được bằng cả AC và DC, điểm kh�
   assert.ok(mixed)
   assert.ok(matchesCharge({...mixed, pillars: []}, 'ac'))
   assert.ok(matchesCharge({...mixed, pillars: []}, 'dc'))
-  const sites = stations.filter(s => s.id.startsWith('rv-'))
+  const sites = stations.filter(s => s.id.startsWith('rv-') && s.sourceLabel === 'Renewable Vietnam')
   assert.ok(sites.length > 0)
   assert.ok(sites.every(s => s.access && s.type !== 'Công cộng' && s.source && s.maxPowerKw))
   assert.ok(sites.some(s => s.venueBrand === 'Ford' && s.addressUrl))
+})
+
+test('ChargeLink giữ ID cũ, hai trạm Cát Lái và công suất riêng từng trụ', () => {
+  const stations: Station[] = JSON.parse(readFileSync(new URL('../public/data/stations.json', import.meta.url), 'utf8')).stations
+  const points = stations.filter(s => s.brand === 'ChargeLink')
+  assert.ok(points.length >= 15)
+  assert.ok(points.every(s => s.source?.startsWith('https://app.chargelink.vn/tram-sac/') && s.type === 'Công cộng'))
+  assert.equal(points.find(s => s.id === 'rv-0a493166945e3d')?.name, '15 Trương Văn Bang')
+  assert.ok(points.some(s => s.address.startsWith('2A Trương Văn Bang')))
+  const rg = points.find(s => s.id === 'rv-d25675e0f6caae')
+  assert.equal(rg?.maxPowerKw, 120)
+  assert.deepEqual(rg?.pillars.map(p => p.power), [120, 60])
 })

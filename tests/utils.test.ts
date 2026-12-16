@@ -213,7 +213,7 @@ describe('directions, brands & stations helpers', () => {
     for (const s of data.stations.filter(s => s.sourceLabel)) {
       assert.ok(s.source?.startsWith('https://') && s.observedOn)
       assert.equal(s.availability, undefined)
-      assert.equal(s.type, 'Chưa rõ')
+      assert.equal(s.type, s.sourceLabel === 'ChargeLink' ? 'Công cộng' : 'Chưa rõ')
     }
     assert.equal(ids.size, data.stations.length)
     for (const s of data.stations) {
@@ -446,7 +446,7 @@ describe('Bộ lọc và độ tin cậy của trạm', () => {
     for (const s of data.stations.filter(s => s.sourceLabel)) {
       assert.ok(s.source?.startsWith('https://') && s.observedOn)
       assert.equal(s.availability, undefined)
-      assert.equal(s.type, 'Chưa rõ')
+      assert.equal(s.type, s.sourceLabel === 'ChargeLink' ? 'Công cộng' : 'Chưa rõ')
     }
     for (const [oldId, id] of Object.entries(data.aliases ?? {})) {
       assert.ok(!ids.has(oldId) && ids.has(id))

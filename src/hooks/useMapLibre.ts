@@ -271,13 +271,15 @@ function applySelectedPlace(map: maplibregl.Map, id: string) {
   }
 }
 
-function applyModeVisibility(map: maplibregl.Map, mode: AppMode, showCafesOverlay: boolean) {
+function applyModeVisibility(map: maplibregl.Map, mode: AppMode, showCafesOverlay: boolean, hasVinFast: boolean, hasOthers: boolean) {
   const showStations = mode === 'stations'
   const showPlaces = mode !== 'stations' || showCafesOverlay
 
   for (const id of STATION_LAYERS) {
     if (map.getLayer(id)) {
-      map.setLayoutProperty(id, 'visibility', showStations ? 'visible' : 'none')
+      // Ẩn nhóm đã bỏ chọn ngay cả khi MapLibre đang dựng lại cụm trong worker.
+      const visible = showStations && (id.startsWith('vf-') ? hasVinFast : hasOthers)
+      map.setLayoutProperty(id, 'visibility', visible ? 'visible' : 'none')
     }
   }
   for (const id of ['place-clusters', 'place-cluster-count', 'place-points']) {
@@ -530,7 +532,7 @@ async function setupLayers(
     }
   })
 
-  applyModeVisibility(map, mode, showCafesOverlay)
+  applyModeVisibility(map, mode, showCafesOverlay, vinfast.features.length > 0, others.features.length > 0)
   applySelectedStyle(map, selectedId)
 }
 
@@ -928,7 +930,7 @@ export function useMapLibre({
   useEffect(() => {
     const map = mapRef.current
     if (!map || styleGeneration === 0) return
-    applyModeVisibility(map, mode, showCafesOverlay)
+    applyModeVisibility(map, mode, showCafesOverlay, stations.some(s => s.brand === 'VinFast'), stations.some(s => s.brand !== 'VinFast'))
     if (!map.getLayer('place-clusters')) return
     map.setPaintProperty('place-clusters', 'circle-stroke-color', tumlum ? '#1b1a3a' : '#fef3c7')
     map.setPaintProperty('place-cluster-count', 'text-color', tumlum ? '#1b1a3a' : '#ffffff')
@@ -937,7 +939,7 @@ export function useMapLibre({
       map.setPaintProperty('place-clusters', 'circle-color', color)
       map.setPaintProperty('place-points', 'circle-color', color)
     }
-  }, [mode, showCafesOverlay, styleGeneration, tumlum])
+  }, [mode, showCafesOverlay, styleGeneration, tumlum, stations])
 
   useEffect(() => {
     const map = mapRef.current

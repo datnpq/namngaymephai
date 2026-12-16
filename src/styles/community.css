@@ -188,18 +188,6 @@
 }
 .net-scope__car span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
 
-.vehicle-nudge {
-  display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 10px;
-  margin: 0 0 12px; padding: 10px 12px; color: #1b1a3a;
-  background: #fff8e1; border: 2px dashed #1b1a3a; border-radius: 14px;
-}
-.vehicle-nudge p { margin: 0; font-size: 13px; line-height: 1.4 }
-.vehicle-nudge__go {
-  padding: 7px 12px; font: inherit; font-size: 13px; font-weight: 800; color: #1b1a3a;
-  background: #ffc93c; border: 2px solid #1b1a3a; border-radius: 10px; cursor: pointer;
-}
-.vehicle-nudge__x { display: grid; place-items: center; width: 28px; height: 28px; background: none; border: 0; cursor: pointer; color: #57577a }
-
 /* Chọn xe */
 .vp-head { padding: 24px 22px 6px; background: linear-gradient(160deg, #e8fbf4, #fff 75%) }
 .vp-head h2 { margin: 4px 0 6px; font-size: 22px }
@@ -240,10 +228,49 @@
 .cm-fleet li i { display: block; height: 8px; background: linear-gradient(90deg, #2f3bd6, #0d9488); border-radius: 999px }
 .cm-fleet li b { text-align: right }
 
-.net-scope__vetc {
-  display: inline-flex; align-items: center; gap: 6px; margin: -2px 0 10px; padding: 7px 12px;
-  font: inherit; font-size: 12.5px; font-weight: 800; color: #1b1a3a;
-  background: #fff; border: 1.5px solid #1b1a3a; border-radius: 999px; cursor: pointer;
+.net-scope, .net-quick {
+  flex: none; margin: 4px 12px 8px; gap: 6px;
 }
-.net-scope__vetc small { font-weight: 700; opacity: .65 }
-.net-scope__vetc[aria-pressed="true"] { color: #fff; background: #0d9488; border-color: #0d9488 }
+.net-scope__seg { flex: 1 1 auto }
+.net-scope__car { max-width: 32%; padding: 0 7px; min-width: 0 }
+.net-scope__car svg { flex-shrink: 0 }
+.net-quick { display: flex; margin-top: 0; flex-wrap: wrap; gap: 4px }
+.net-quick button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 3px; flex: auto;
+  padding: 5px 7px; min-height: 34px; color: #1b1a3a; background: white;
+  border: 1.5px solid #1b1a3a; border-radius: 12px; cursor: pointer;
+  font: inherit; font-size: 12px; font-weight: 700;
+}
+.net-quick button[aria-pressed=true] { background: #087267; color: white; border-color: #087267 }
+.net-scope__btn:hover:not([aria-checked=true]), .net-quick button:hover:not([aria-pressed=true]) { background: #e8fbf4 }
+.vp-modal .vp-actions {
+  position: sticky; bottom: 0; background: white; border-top: 1px solid #dce1ef;
+  padding: 8px 16px max(12px, env(safe-area-inset-bottom));
+}
+.vp-actions button { margin-top: 0; min-height: 40px }
+.vp-modal .vp-option { min-height: 38px; text-align: left }
+.vp-modal .vp-public { line-height: 1.45 }
+.vp-modal .vp-public input { width: 18px; height: 18px; flex-shrink: 0 }
+.vp-modal .vp-privacy { font-size: 12.5px; line-height: 1.45 }
+@media (max-width: 430px) {
+  .net-scope, .net-quick { margin-inline: 9px }
+  .net-scope__btn { padding: 3px; font-size: 11.5px }
+  .net-scope__car { font-size: 11.5px; padding: 0 4px }
+  .net-quick button { font-size: 11.5px; padding-inline: 4px }
+}
+@media (max-width: 370px) {
+  .net-scope__car svg, .net-quick svg { display: none }
+  .net-scope__car { max-width: 27% }
+  .net-quick button { font-size: 11px; padding-inline: 3px }
+}
+@media (max-height: 530px) {
+  .m-app .m-sheet__results { overflow-y: auto }
+  .m-app .m-sheet__results .station-list { flex: 1 0 150px }
+}
+
+.trip-ac { display: flex; align-items: center; gap: 8px; margin: 10px 0; font-size: 14px; cursor: pointer }
+.trip-ac input { width: 18px; height: 18px }
+.net-scope__car span { white-space: normal; line-height: 1.2; overflow-wrap: anywhere }
+@media (max-height: 650px) and (min-width: 901px) {
+  .panel .panel__header:has(.browse-actions) { max-height: max(49dvh, calc(100dvh - 246px)) }
+}

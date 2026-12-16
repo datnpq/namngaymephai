@@ -9,6 +9,7 @@ import { loadEvPower } from './providers/evpower.mjs'
 import { loadSolarEv } from './providers/solarev.mjs'
 import { loadEverCharge } from './providers/evercharge.mjs'
 import { loadEvOne } from './providers/evone.mjs'
+import { addChargeLink } from './providers/chargelink.mjs'
 import { addDirectory } from './providers/rv.mjs'
 import { addSurvey } from './providers/survey.mjs'
 import { loadDiLab } from './providers/dilab.mjs'
@@ -26,7 +27,8 @@ const extraStations = existsSync(join(rawDir, 'dilab-charging.json'))
 // Chỉ gộp bản ghi giống hệt nhau, giữ liên kết cũ cho các ID đã gộp.
 const aliases = {}
 const seen = new Map()
-const stations = addDirectory(rawDir, addSurvey(rawDir, [...primaryStations, ...extraStations])).filter((station) => {
+const directory = addDirectory(rawDir, addSurvey(rawDir, [...primaryStations, ...extraStations]))
+const stations = addChargeLink(rawDir, directory).filter((station) => {
   if (station.province === 'Thừa Thiên Huế') station.province = 'Huế'
   const { id, ...fields } = station
   const fingerprint = JSON.stringify(fields)

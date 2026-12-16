@@ -34,7 +34,6 @@ import { isNative } from './platform'
 import { readStoredVehicle, useVehicle } from './hooks/useVehicle'
 import { NetworkScope } from './components/NetworkScope'
 import { VehiclePicker } from './components/VehiclePicker'
-import { VehicleNudge } from './components/VehicleNudge'
 import { defaultScope, inScope, isVinFastNetwork, vehicleById } from './community/vehicles'
 import { track } from './analytics'
 import { usePwaInstall } from './hooks/usePwaInstall'
@@ -178,24 +177,55 @@ export default function App() {
     [vehicle]
   )
 
-  // Đồng bộ xe giữa máy và hồ sơ Community: hồ sơ có xe thì lấy theo hồ sơ,
-  // hồ sơ chưa có mà máy đã chọn thì gửi lên (và nhận thưởng khai báo).
+  // Xe chọn khi chưa đăng nhập chỉ nằm trên máy. Chỉ lưu vào hồ sơ khi người dùng bấm Lưu.
   const vehicleSyncedFor = useRef<string | null>(null)
   useEffect(() => {
+    if (!auth.user) {
+      vehicleSyncedFor.current = null
+      return
+    }
     const profile = community.profile
-    if (!auth.user || !profile || vehicleSyncedFor.current === auth.user.uid) return
+    if (!profile || vehicleSyncedFor.current === auth.user.uid) return
     vehicleSyncedFor.current = auth.user.uid
-    if (profile.vehicle && profile.vehicle !== vehicle?.id) setVehicle(profile.vehicle, 'sync')
-    else if (!profile.vehicle && vehicle) void community.saveProfile({ vehicle: vehicle.id }).catch(() => {})
-  }, [auth.user, community, vehicle, setVehicle])
+    if (!profile.vehicle || profile.vehicle === vehicle?.id) return
+    setVehicle(profile.vehicle)
+    if (!selection && !new URLSearchParams(window.location.search).has('station')) {
+      const scope = defaultScope(vehicleById(profile.vehicle))
+      setStationFilter(f => ({ ...f, network: scope, brand: 'all', vetcPartner: false }))
+    }
+  }, [auth.user, community.profile, vehicle, selection, setVehicle])
 
+  function updateStationFilter(next: StationFilter) {
+    if (next.brand !== stationFilter.brand && next.brand !== 'all') {
+      if (!inScope(next.brand, next.network)) next = { ...next, network: 'all' }
+      if (!isVetcPartner(next.brand)) next = { ...next, vetcPartner: false }
+    } else if (next.vetcPartner && !stationFilter.vetcPartner) {
+      next = { ...next, network: 'others', brand: 'all' }
+    }
+    setStationFilter(next)
+  }
+
+  function switchScope(network: StationFilter['network']) {
+    setStationFilter(f => ({ ...f, network, vetcPartner: false, brand: 'all' }))
+  }
+
+  function quickNetwork(value: string) {
+    setStationFilter(f => ({
+      ...f, network: 'others', vetcPartner: value === 'vetc' && !f.vetcPartner,
+      brand: value === 'vetc' || value === f.brand ? 'all' : value
+    }))
+  }
+
+  const [vehicleError, setVehicleError] = useState('')
   function saveVehicle(id: string | null, vehiclePublic: boolean) {
+    setVehicleError('')
     setVehicle(id)
     setVehiclePickerOpen(false)
-    setStationFilter((f) => ({ ...f, network: defaultScope(vehicleById(id)) }))
-    if (auth.user) void community.saveProfile({ vehicle: id, vehiclePublic: id ? vehiclePublic : false }).catch(() => {})
+    switchScope(defaultScope(vehicleById(id)))
+    if (auth.user) void community.saveProfile({ vehicle: id, vehiclePublic: id ? vehiclePublic : false })
+      .catch(() => setVehicleError('Chưa đồng bộ được xe. Thay đổi chỉ áp dụng trên máy này.'))
   }
-  const accountNotice = auth.error ?? (syncError ? 'Chưa đồng bộ được trạm đã lưu, vẫn giữ trên máy này' : null)
+  const accountNotice = vehicleError || (auth.error ?? (syncError ? 'Chưa đồng bộ được trạm đã lưu, vẫn giữ trên máy này' : null))
 
   // GA4: màn hình theo chế độ, và nội dung được mở.
   useEffect(() => {
@@ -426,16 +456,13 @@ export default function App() {
     return [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([t]) => t)
   }, [activePlaces])
 
-  const baseStations = useMemo(() => {
+  const stationCandidates = useMemo(() => {
     if (!stations) return []
     const query = normalizeText(stationFilter.query.trim())
     return stations.filter((s) => {
       if (stationFilter.country !== 'all' && s.country !== stationFilter.country) return false
       if (stationFilter.onlySaved && !saved.has(s.id)) return false
       if (stationFilter.venueBrand !== 'all' && stationFilter.venueBrand !== s.venueBrand) return false
-      if (stationFilter.vetcPartner && !isVetcPartner(s.brand)) return false
-      if (stationFilter.brand !== 'all' && s.brand !== stationFilter.brand) return false
-      if (!inScope(s.brand, stationFilter.network)) return false
       if (stationFilter.province !== 'all' && s.province !== stationFilter.province) return false
       if (stationFilter.type !== 'all' && s.type !== stationFilter.type) return false
       if (
@@ -451,16 +478,26 @@ export default function App() {
     })
   }, [stations, stationFilter, stationSearchIndex, saved])
 
-  const scopeCounts = useMemo(() => {
-    let vinfast = 0
-    for (const s of stations ?? []) if (isVinFastNetwork(s.brand)) vinfast++
-    let vetc = 0
-    for (const s of stations ?? []) if (isVetcPartner(s.brand)) vetc++
-    return { vinfast, others: (stations?.length ?? 0) - vinfast, vetc }
-  }, [stations])
-
   const referenceOrigin = anchorPoint ?? geo.location
   const nearMeEffective = nearMe || !!anchorPoint
+
+  // Số trên mỗi nút là kết quả sau khi chuyển nhóm, giữ truy vấn và bán kính.
+  const scopeCounts = useMemo(() => {
+    let vinfast = 0, others = 0, vetc = 0
+    for (const s of stationCandidates) {
+      if (nearMeEffective && referenceOrigin && haversineKm(referenceOrigin, s) > nearMeRadiusKm) continue
+      if (isVinFastNetwork(s.brand)) vinfast++
+      else others++
+      if (isVetcPartner(s.brand)) vetc++
+    }
+    return { vinfast, others, vetc }
+  }, [stationCandidates, nearMeEffective, referenceOrigin, nearMeRadiusKm])
+
+  const baseStations = useMemo(() => stationCandidates.filter(s =>
+    inScope(s.brand, stationFilter.network) &&
+    (!stationFilter.vetcPartner || isVetcPartner(s.brand)) &&
+    (stationFilter.brand === 'all' || stationFilter.brand === s.brand)
+  ), [stationCandidates, stationFilter.network, stationFilter.vetcPartner, stationFilter.brand])
 
   const filteredStations = useMemo(() => {
     const from = referenceOrigin
@@ -783,6 +820,9 @@ export default function App() {
   if (planning) return (
     <TripPlanner tumlum={tumlum} stations={stations} food={food} location={geo.location}
       preferredModel={vehicle?.tripModel}
+      miniEV={vehicle?.id === 'wuling-mini'}
+      initialNetwork={stationFilter.brand !== 'all' ? stationFilter.brand : stationFilter.vetcPartner ? 'vetc'
+        : stationFilter.network === 'vinfast' ? 'VinFast' : stationFilter.network}
       onClose={() => setPlanning(false)} />
   )
 
@@ -817,7 +857,7 @@ export default function App() {
           </div>
         )}
         {accountNotice && (
-          <button type="button" className="offline-pill" role="status" onClick={auth.clearError}>
+          <button type="button" className="offline-pill" role="status" onClick={() => { setVehicleError(''); auth.clearError() }}>
             {accountNotice}
           </button>
         )}
@@ -835,7 +875,7 @@ export default function App() {
           localMatchCount={activeCount}
           searchFocus={referenceOrigin}
           anchorPoint={anchorPoint}
-          onStationFilterChange={setStationFilter}
+          onStationFilterChange={updateStationFilter}
           onPlaceFilterChange={setPlaceFilter}
           onPickAnchor={handlePickAnchor}
           onClearAnchor={handleClearAnchor}
@@ -989,11 +1029,10 @@ export default function App() {
                     vehicle={vehicle}
                     vetcOnly={stationFilter.vetcPartner}
                     vetcCount={scopeCounts.vetc}
-                    onVetcChange={(vetcPartner) => setStationFilter((f) => ({ ...f, vetcPartner }))}
-                    onChange={(network) => setStationFilter((f) => ({ ...f, network }))}
+                    brand={stationFilter.brand} onQuick={quickNetwork}
+                    onChange={switchScope}
                     onPickVehicle={() => setVehiclePickerOpen(true)}
                   />
-                  {!vehicle && <VehicleNudge othersCount={scopeCounts.others} onPick={() => setVehiclePickerOpen(true)} />}
                 </>
               )}
               {mode === 'stations' ? (
@@ -1047,7 +1086,6 @@ export default function App() {
             loginEnabled={auth.enabled}
             vehiclePublic={community.profile?.vehiclePublic ?? false}
             bonusClaimed={community.profile?.vehicleBonus ?? false}
-            othersCount={scopeCounts.others}
             onSave={saveVehicle}
             onSignIn={auth.signIn}
             onClose={() => setVehiclePickerOpen(false)}
@@ -1070,7 +1108,7 @@ export default function App() {
       <aside className="panel">
         {temporary && <div role="status">Chỉ lưu được trong phiên này</div>}
         {accountNotice && (
-          <button type="button" className="account-notice" role="status" onClick={auth.clearError}>
+          <button type="button" className="account-notice" role="status" onClick={() => { setVehicleError(''); auth.clearError() }}>
             {accountNotice}
           </button>
         )}
@@ -1154,7 +1192,7 @@ export default function App() {
               searchFocus={referenceOrigin}
               anchorPoint={anchorPoint}
               searchInputRef={searchInputRef}
-              onChange={setStationFilter}
+              onChange={updateStationFilter}
               onPickAnchor={handlePickAnchor}
               onClearAnchor={handleClearAnchor}
               onNearMe={handleNearMe}
@@ -1212,11 +1250,10 @@ export default function App() {
                 vehicle={vehicle}
                 vetcOnly={stationFilter.vetcPartner}
                 vetcCount={scopeCounts.vetc}
-                onVetcChange={(vetcPartner) => setStationFilter((f) => ({ ...f, vetcPartner }))}
-                onChange={(network) => setStationFilter((f) => ({ ...f, network }))}
+                brand={stationFilter.brand} onQuick={quickNetwork}
+                onChange={switchScope}
                 onPickVehicle={() => setVehiclePickerOpen(true)}
               />
-              {!vehicle && <VehicleNudge othersCount={scopeCounts.others} onPick={() => setVehiclePickerOpen(true)} />}
             </>
           )}
           {mode === 'stations' ? (
@@ -1397,7 +1434,6 @@ export default function App() {
           loginEnabled={auth.enabled}
           vehiclePublic={community.profile?.vehiclePublic ?? false}
           bonusClaimed={community.profile?.vehicleBonus ?? false}
-          othersCount={scopeCounts.others}
           onSave={saveVehicle}
           onSignIn={auth.signIn}
           onClose={() => setVehiclePickerOpen(false)}

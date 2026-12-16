@@ -9,15 +9,18 @@ interface NetworkScopeProps {
   vetcOnly: boolean
   vetcCount: number
   onChange: (scope: Scope) => void
-  onVetcChange: (on: boolean) => void
+  brand: string
+  onQuick: (brand: string) => void
   onPickVehicle: () => void
 }
 
 // Chọn nhanh: tất cả, chỉ VinFast, hay chỉ các mạng sạc khác (TMT, SolarEV, Esky, EV One…).
 export function NetworkScope(props: NetworkScopeProps) {
-  const { value, vinfastCount, othersCount, vehicle, vetcOnly, vetcCount, onChange, onVetcChange, onPickVehicle } = props
+  const { value, vinfastCount, othersCount, vehicle, vetcOnly, vetcCount, onChange, brand, onQuick, onPickVehicle } = props
+  const carLabel = vehicle?.brand === 'Wuling' && vehicle.id !== 'wuling'
+    ? vehicle.label.replace('Wuling ', '') : vehicle?.label.replace(/ \(.*\)$/, '') ?? 'Chọn xe'
   const options: { id: Scope; label: string; count?: number }[] = [
-    { id: 'all', label: 'Tất cả' },
+    { id: 'all', label: 'Tất cả', count: vinfastCount + othersCount },
     { id: 'vinfast', label: 'VinFast', count: vinfastCount },
     { id: 'others', label: 'Ngoài VinFast', count: othersCount }
   ]
@@ -39,23 +42,26 @@ export function NetworkScope(props: NetworkScopeProps) {
           </button>
         ))}
       </div>
-      <button type="button" className="net-scope__car" onClick={onPickVehicle} title="Xe của tôi">
+      <button type="button" className="net-scope__car" onClick={onPickVehicle} title={vehicle?.label ?? "Xe của tôi"} aria-label={vehicle ? "Xe của tôi · " + vehicle.label : "Chọn xe"}>
         <Car size={14} aria-hidden="true" />
-        <span>{vehicle ? vehicle.label.replace(/ \(.*\)$/, '') : 'Xe của tôi?'}</span>
+        <span>{carLabel}</span>
       </button>
     </div>
     {value === 'others' && (
-      <button
-        type="button"
-        className="net-scope__vetc"
-        aria-pressed={vetcOnly}
-        onClick={() => onVetcChange(!vetcOnly)}
-        title="Các mạng sạc thanh toán được qua app VETC"
-      >
-        <BadgeCheck size={14} aria-hidden="true" />
-        Chỉ trạm đối tác VETC
-        <small>{vetcCount.toLocaleString('vi-VN')}</small>
-      </button>
+      <div className="net-quick" role="group" aria-label="Lọc nhanh mạng sạc">
+        <button
+          type="button" aria-pressed={vetcOnly} onClick={() => onQuick('vetc')}
+          title="Mạng đối tác VETC. Kiểm tra từng điểm trên ứng dụng VETC."
+        >
+          <BadgeCheck size={14} aria-hidden="true" /> VETC {vetcCount}
+        </button>
+        {['TMT-EGREEN', 'SolarEV', 'ESKY Charge', 'ChargeLink'].map(name => (
+          <button key={name} type="button" aria-pressed={brand === name}
+            title={name} onClick={() => onQuick(name)}>
+            {name === 'TMT-EGREEN' ? 'TMT' : name === 'ESKY Charge' ? 'Esky' : name}
+          </button>
+        ))}
+      </div>
     )}
     </>
   )

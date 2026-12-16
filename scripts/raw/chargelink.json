@@ -1,0 +1,253 @@
+{
+  "observedOn": "2026-12-16",
+  "rows": [
+    {
+      "id": "cl-f0ec763c",
+      "name": "77 đường số 6",
+      "address": "77 đường số 6, Phường Long Trường, TP. Hồ Chí Minh",
+      "province": "TP. Hồ Chí Minh",
+      "lat": 10.800321,
+      "lng": 106.815107,
+      "source": "https://app.chargelink.vn/tram-sac/phuong-long-truong-ho-chi-minh-f0ec763c/",
+      "is24h": true,
+      "powerAndPorts": [
+        [
+          120,
+          2
+        ],
+        [
+          120,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "rv-bb7dfe648c3bbd",
+      "name": "Livotek · Trung Mỹ Tây",
+      "address": "7 Tân Chánh Hiệp 36, Phường Trung Mỹ Tây, TP. Hồ Chí Minh",
+      "province": "TP. Hồ Chí Minh",
+      "lat": 10.856546,
+      "lng": 106.62364,
+      "source": "https://app.chargelink.vn/tram-sac/phuong-trung-my-tay-ho-chi-minh-7e0fba2b/",
+      "is24h": true,
+      "powerAndPorts": [
+        [
+          50,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "rv-0a493166945e3d",
+      "name": "15 Trương Văn Bang",
+      "address": "15 Trương Văn Bang, Phường Cát Lái, TP. Hồ Chí Minh",
+      "province": "TP. Hồ Chí Minh",
+      "lat": 10.781362,
+      "lng": 106.750013,
+      "source": "https://app.chargelink.vn/tram-sac/phuong-cat-lai-ho-chi-minh-50b1601e/",
+      "is24h": true,
+      "powerAndPorts": [
+        [
+          60,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cl-33be4e13",
+      "name": "Solarviet · An Phú Đông",
+      "address": "189/1A Võ Thị Liễu, Phường An Phú Đông, TP. Hồ Chí Minh",
+      "province": "TP. Hồ Chí Minh",
+      "lat": 10.857153,
+      "lng": 106.699295,
+      "source": "https://app.chargelink.vn/tram-sac/phuong-an-phu-dong-ho-chi-minh-33be4e13/",
+      "is24h": true,
+      "powerAndPorts": [
+        [
+          60,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cl-74891335",
+      "name": "223 Trần Văn Chẩm",
+      "address": "223 Trần Văn Chẩm, Xã Củ Chi, TP. Hồ Chí Minh",
+      "province": "TP. Hồ Chí Minh",
+      "lat": 10.981902,
+      "lng": 106.517725,
+      "source": "https://app.chargelink.vn/tram-sac/xa-cu-chi-ho-chi-minh-74891335/",
+      "is24h": true,
+      "powerAndPorts": [
+        [
+          60,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cl-0b6166b5",
+      "name": "Saigon Pickleball",
+      "address": "2A Trương Văn Bang, Phường Cát Lái, TP. Hồ Chí Minh",
+      "province": "TP. Hồ Chí Minh",
+      "lat": 10.781244,
+      "lng": 106.750222,
+      "source": "https://app.chargelink.vn/tram-sac/phuong-cat-lai-ho-chi-minh-0b6166b5/",
+      "is24h": true,
+      "powerAndPorts": [
+        [
+          60,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "rv-883e9ea9ffa844",
+      "name": "Tigon Coffee · Khang Khôi Auto",
+      "address": "460/6 Lê Văn Lương, Phường Tân Hưng, TP. Hồ Chí Minh",
+      "province": "TP. Hồ Chí Minh",
+      "lat": 10.736563,
+      "lng": 106.701621,
+      "source": "https://app.chargelink.vn/tram-sac/phuong-tan-hung-ho-chi-minh-5a33408c/",
+      "is24h": true,
+      "powerAndPorts": [
+        [
+          60,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "rv-237a74de20e85b",
+      "name": "Vảy Coffee",
+      "address": "279 Liên Phường, Phường Phước Long, TP. Hồ Chí Minh",
+      "province": "TP. Hồ Chí Minh",
+      "lat": 10.806246,
+      "lng": 106.789978,
+      "source": "https://app.chargelink.vn/tram-sac/phuong-phuoc-long-ho-chi-minh-80fa1f5a/",
+      "is24h": true,
+      "powerAndPorts": [
+        [
+          60,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cl-3b507dca",
+      "name": "KĐT An Phú An Khánh",
+      "address": "Lô CT02, đường 37, KĐT An Phú An Khánh, Phường Bình Trưng, TP. Hồ Chí Minh",
+      "province": "TP. Hồ Chí Minh",
+      "lat": 10.791083,
+      "lng": 106.738065,
+      "source": "https://app.chargelink.vn/tram-sac/phuong-binh-trung-ho-chi-minh-3b507dca/",
+      "is24h": true,
+      "powerAndPorts": [
+        [
+          120,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cl-599883e6",
+      "name": "474 Thanh Niên, Tân Vĩnh Lộc",
+      "address": "474 Thanh Niên, Tân Vĩnh Lộc, Xã Tân Vĩnh Lộc, TP. Hồ Chí Minh",
+      "province": "TP. Hồ Chí Minh",
+      "lat": 10.822296,
+      "lng": 106.522621,
+      "source": "https://app.chargelink.vn/tram-sac/xa-tan-vinh-loc-ho-chi-minh-599883e6/",
+      "is24h": true,
+      "powerAndPorts": [
+        [
+          120,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "rv-a31137d6c5cd37",
+      "name": "39 Thoại Ngọc Hầu",
+      "address": "39 Thoại Ngọc Hầu, Phường Tân Châu, An Giang",
+      "province": "An Giang",
+      "lat": 10.800139,
+      "lng": 105.242626,
+      "source": "https://app.chargelink.vn/tram-sac/phuong-tan-chau-an-giang-86b19af5/",
+      "is24h": true,
+      "powerAndPorts": [
+        [
+          40,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "rv-d25675e0f6caae",
+      "name": "1099 Lâm Quang Ky",
+      "address": "1099 Lâm Quang Ky, Phường Rạch Giá, An Giang",
+      "province": "An Giang",
+      "lat": 9.956692,
+      "lng": 105.106854,
+      "source": "https://app.chargelink.vn/tram-sac/phuong-rach-gia-an-giang-66035fbb/",
+      "is24h": true,
+      "powerAndPorts": [
+        [
+          120,
+          2
+        ],
+        [
+          60,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "rv-3b9133f8d74643",
+      "name": "637 Mạc Cửu",
+      "address": "637 Mạc Cửu, Phường Rạch Giá, An Giang",
+      "province": "An Giang",
+      "lat": 10.028012,
+      "lng": 105.089467,
+      "source": "https://app.chargelink.vn/tram-sac/phuong-rach-gia-an-giang-9c6d4864/",
+      "is24h": true,
+      "powerAndPorts": [
+        [
+          120,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cl-fef74ba1",
+      "name": "Gara oto Thành Triều, QL27",
+      "address": "Gara oto Thành Triều, QL27, Xã Đắk Liêng, Đắk Lắk",
+      "province": "Đắk Lắk",
+      "lat": 12.621424,
+      "lng": 108.12869,
+      "source": "https://app.chargelink.vn/tram-sac/xa-dak-lieng-dak-lak-fef74ba1/",
+      "is24h": true,
+      "powerAndPorts": [
+        [
+          60,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "rv-4caad7e81bfb79",
+      "name": "264 Nguyễn Văn Rốp",
+      "address": "264 Nguyễn Văn Rốp, Phường Tân Ninh, Tây Ninh",
+      "province": "Tây Ninh",
+      "lat": 11.296808,
+      "lng": 106.109945,
+      "source": "https://app.chargelink.vn/tram-sac/phuong-tan-ninh-tay-ninh-2fac8517/",
+      "is24h": true,
+      "powerAndPorts": [
+        [
+          120,
+          2
+        ]
+      ]
+    }
+  ]
+}

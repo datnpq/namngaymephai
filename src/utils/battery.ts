@@ -1,7 +1,7 @@
 import type { Place, Station } from '../types'
 import { haversineKm } from './distance.ts'
 import { stationMaxPower } from './pillars.ts'
-import { isVetcPartner } from './networks.ts'
+import { matchesNetwork } from './networks.ts'
 import type { Stop } from './trip.ts'
 
 export const vinfastSource = 'https://vinfastauto.com/vn_vi/cau-hoi-thuong-gap/cau-hoi-xe-o-to/san-pham'
@@ -60,7 +60,7 @@ export function planBattery(stops: Stop[], food: Place[], total: number, b: Batt
         point.access !== undefined || point.type === 'Cá nhân' || point.status === 'Tạm dừng' || point.availability === 'offline' ||
         (point.vehicle !== 'car' && point.vehicle !== 'all')) return false
     if (!b.model.startsWith('VinFast') && point.brand === 'VinFast') return false
-    return network === 'vetc' ? isVetcPartner(point.brand) : network === 'all' || point.brand === network
+    return matchesNetwork(point.brand, network)
   }).sort((a,b) => a.km - b.km)
   const usable = (soc: number) => (soc - b.reserve) * b.range / 100
   const remaining = (km: number) => Math.floor(b.reserve + km * 100 / b.range + 1e-8)

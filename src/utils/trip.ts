@@ -1,7 +1,7 @@
 import type { Station, Place, UserLocation } from '../types'
 import { haversineKm } from './distance.ts'
 import { stationMaxPower } from './pillars.ts'
-import { isVetcPartner } from './networks.ts'
+import { matchesNetwork } from './networks.ts'
 
 export interface Stop {
   point: Station | Place
@@ -63,7 +63,7 @@ export function suggestStops(stops: Stop[], network: string, radius: number, leg
     const station = 'owner' in point
     let score = offset + 0.4 * Math.abs((km % leg) / leg - 0.5)
     if (station) {
-      if (network === 'vetc' ? !isVetcPartner(point.brand) : network !== 'all' && point.brand !== network) continue
+      if (!matchesNetwork(point.brand, network)) continue
       if (point.type !== 'Công cộng') score += 0.6
       if (point.status !== 'Đang hoạt động') score += 0.3
       if ((stationMaxPower(point) ?? 0) >= 60) score -= 0.25

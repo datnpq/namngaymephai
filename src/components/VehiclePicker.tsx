@@ -9,7 +9,6 @@ interface VehiclePickerProps {
   loginEnabled: boolean
   vehiclePublic: boolean
   bonusClaimed: boolean
-  othersCount: number
   onSave: (id: string | null, vehiclePublic: boolean) => void
   onSignIn: () => void
   onClose: () => void
@@ -17,7 +16,7 @@ interface VehiclePickerProps {
 
 // Chọn "xe của tôi": để app ưu tiên đúng trạm, và để khoe trên bảng xếp hạng nếu muốn.
 export function VehiclePicker(props: VehiclePickerProps) {
-  const { value, signedIn, loginEnabled, vehiclePublic, bonusClaimed, othersCount, onSave, onSignIn, onClose } = props
+  const { value, signedIn, loginEnabled, vehiclePublic, bonusClaimed, onSave, onSignIn, onClose } = props
   const [picked, setPicked] = useState<string | null>(value?.id ?? null)
   const [show, setShow] = useState(vehiclePublic)
 
@@ -43,12 +42,15 @@ export function VehiclePicker(props: VehiclePickerProps) {
           <p className="cm-kicker">Xe của tôi</p>
           <h2 id="vp-title">Bạn đang chạy xe gì?</h2>
           <p>
-            App sẽ ưu tiên trạm hợp với xe bạn. Đi Wuling, BYD, MG…? Mình gom sẵn {othersCount.toLocaleString('vi-VN')} trạm
-            của các mạng ngoài VinFast, khỏi lạc giữa rừng pin VinFast.
+            {signedIn ? 'Lưu vào hồ sơ để dùng trên nhiều thiết bị. Chỉ hiện xe trên bảng xếp hạng khi bạn đồng ý.'
+              : 'Chọn để lọc bản đồ. Xe chỉ lưu trên máy này, không cần đăng nhập.'}
           </p>
         </div>
 
         <div className="vp-body">
+          {picked === 'wuling-mini' && (
+            <p className="vp-effect">Mini EV dùng nguồn AC 220 V theo <a href="https://wuling-ev.vn/pdf/huong-dan-sac-dien-xe-mini-ev.pdf" target="_blank" rel="noreferrer">hướng dẫn của Wuling</a>. Trên bản đồ, chọn Lọc → Loại sạc → AC và hỏi điểm đặt về ổ cắm trước khi đi.</p>
+          )}
           {groups.map((g) => (
             <section key={g.kind}>
               <h3>
@@ -61,7 +63,7 @@ export function VehiclePicker(props: VehiclePickerProps) {
                     key={v.id}
                     className="vp-option"
                     aria-pressed={picked === v.id}
-                    onClick={() => setPicked(v.id)}
+                    onClick={() => { setPicked(v.id); if (v.id !== value?.id) setShow(false) }}
                   >
                     {picked === v.id && <Check size={13} aria-hidden="true" />}
                     {v.label}
@@ -75,14 +77,14 @@ export function VehiclePicker(props: VehiclePickerProps) {
             <p className="vp-effect">
               {isVinFastVehicle(pickedOption)
                 ? 'Bản đồ hiện tất cả trạm, VinFast lẫn các mạng khác.'
-                : 'Bản đồ sẽ mặc định chỉ hiện trạm ngoài VinFast. Muốn xem lại VinFast thì bấm "Tất cả" ở đầu danh sách.'}
+                : 'Mặc định xem trạm ngoài VinFast. Lọc theo mạng chưa xác nhận được cổng sạc có hợp xe bạn hay không.'}
             </p>
           )}
 
           {signedIn ? (
             <label className="vp-public">
               <input type="checkbox" checked={show} onChange={(e) => setShow(e.target.checked)} />
-              Hiện dòng xe cạnh tên tôi trên bảng xếp hạng
+              Hiện dòng xe cạnh tên tôi trên bảng xếp hạng (tùy chọn)
             </label>
           ) : loginEnabled ? (
             <button type="button" className="vp-login" onClick={onSignIn}>
@@ -92,7 +94,7 @@ export function VehiclePicker(props: VehiclePickerProps) {
           {signedIn && !bonusClaimed && (
             <p className="vp-bonus">Khai báo lần đầu: +{POINTS.vehicle} điểm và huy hiệu Chính chủ.</p>
           )}
-          <p className="vp-privacy">Chỉ lưu dòng xe, không lưu biển số hay thông tin cá nhân.</p>
+          <p className="vp-privacy">Không cần biển số hay số khung. {signedIn && 'Hãng xe được tính vào thống kê chung của cộng đồng khi có ít nhất 5 thành viên chia sẻ. '}Bạn có thể bỏ chọn xe bất cứ lúc nào.</p>
         </div>
 
         <div className="vp-actions">
@@ -102,7 +104,7 @@ export function VehiclePicker(props: VehiclePickerProps) {
             </button>
           )}
           <button type="button" className="community-cta" disabled={!picked} onClick={() => onSave(picked, show)}>
-            Lưu xe của tôi
+            {signedIn ? 'Lưu vào hồ sơ' : 'Lưu trên máy'}
           </button>
         </div>
       </div>
