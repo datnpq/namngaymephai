@@ -16,6 +16,13 @@ Hai chỗ trống dưới đây xuất hiện trong trang chính sách, trang đ
 | `[[OPERATOR_LEGAL_NAME]]` | Tên pháp lý của cá nhân hoặc tổ chức vận hành. Phải khớp tên nhà phát triển trên hai cửa hàng. |
 | `[[CONTACT_EMAIL]]` | Email nhận câu hỏi về dữ liệu và hỗ trợ. Phải có người đọc thật. |
 
+Hai chỗ trống nữa chỉ nằm trong `templates/` và chỉ cần khi làm liên kết mở thẳng vào app:
+
+| Chỗ trống | Điền gì |
+| --- | --- |
+| `[[ANDROID_SHA256_FINGERPRINT]]` | Dấu vân tay SHA-256 của khoá *App signing*, lấy ở Play Console → Release → Setup → App signing. |
+| `[[APPLE_TEAM_ID]]` | Application Identifier Prefix (Team ID) của App ID trên developer.apple.com. |
+
 Hai trang pháp lý do AI soạn dựa trên mã nguồn. Nên nhờ người có chuyên môn pháp lý đọc lại trước khi công bố, nhất là phần trẻ em, phần giới hạn trách nhiệm và việc có cần ghi luật áp dụng hay không (hiện chưa ghi).
 
 ## Các file
@@ -30,7 +37,7 @@ Hai trang pháp lý do AI soạn dựa trên mã nguồn. Nên nhờ người c�
 | [`content-rating.md`](content-rating.md) | Ghi chú xếp hạng nội dung và độ tuổi. |
 | [`screenshots.md`](screenshots.md) | Danh sách ảnh cần chụp và kích thước bắt buộc. |
 | [`release-checklist.md`](release-checklist.md) | Việc phải xong trước khi nộp, gồm các điểm dễ bị từ chối. |
-| [`templates/`](templates/) | Mẫu `assetlinks.json` và `apple-app-site-association`. |
+| [`templates/`](templates/README.md) | Mẫu `assetlinks.json` và `apple-app-site-association`, kèm hướng dẫn. |
 | [`check-listing.mjs`](check-listing.mjs) | Kiểm tra giới hạn độ dài của mọi đoạn văn bản listing. |
 
 Sau khi sửa câu chữ listing, chạy:
@@ -53,6 +60,7 @@ Quy định cửa hàng thay đổi thường xuyên. Mở lại các trang này
 - Nhãn quyền riêng tư: https://developer.apple.com/app-store/app-privacy-details/
 - Xếp hạng độ tuổi: https://developer.apple.com/help/app-store-connect/reference/app-information/age-ratings-values-and-definitions
 - Yêu cầu sắp áp dụng (Xcode 26, privacy manifest): https://developer.apple.com/news/upcoming-requirements/
+- Associated Domains và file `apple-app-site-association`: https://developer.apple.com/documentation/xcode/supporting-associated-domains
 
 **Google Play**
 
@@ -64,6 +72,7 @@ Quy định cửa hàng thay đổi thường xuyên. Mở lại các trang này
 - Thử nghiệm kín 12 người trong 14 ngày với tài khoản cá nhân mới: https://support.google.com/googleplay/android-developer/answer/14151465
 - Chính sách User Data: https://support.google.com/googleplay/android-developer/answer/9888076
 - Digital Asset Links: https://developer.android.com/training/app-links/configure-assetlinks
+- Chính sách nội dung do người dùng tạo, chính sách quyền vị trí: **chưa đối chiếu**, xem mục cuối
 
 **Firebase, Google Analytics, Cloudflare**
 
@@ -75,6 +84,9 @@ Quy định cửa hàng thay đổi thường xuyên. Mở lại các trang này
 
 **Chưa đối chiếu được**
 
-- Trang Apple về Associated Domains (https://developer.apple.com/documentation/xcode/supporting-associated-domains) không đọc được bằng công cụ. Mẫu AASA viết theo định dạng `appIDs` + `components` quen dùng; kiểm lại trên trang đó.
 - Bộ câu hỏi xếp hạng nội dung IARC của Play và mức tuổi Apple sẽ gán: chỉ thấy được khi điền trong console.
-- Chính sách quyền vị trí của Play (trang riêng) và điều khoản lưu dữ liệu của Goong, Vietmap.
+- Chính sách quyền vị trí và chính sách nội dung do người dùng tạo của Play (các trang riêng), và điều khoản lưu dữ liệu của Goong, Vietmap.
+- Tên chính xác của các lựa chọn trong form Data safety (ví dụ mục “tạo tài khoản”): ghi theo trí nhớ về giao diện console.
+- Trang Apple không nói rõ `Content-Type` phải có của file `apple-app-site-association`; mẫu đề xuất `application/json`.
+- Hướng dẫn Capacitor về deep link được tra cho bản hiện hành; tài liệu riêng cho Capacitor 9 chưa có trong nguồn tra cứu.
+- Không có gì trong thư mục này được thử trên console thật hay trên máy thật.
