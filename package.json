@@ -15,7 +15,11 @@
   },
   "dependencies": {
     "@capacitor-firebase/authentication": "^9.0.0",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/app-launcher": "^9.0.2",
     "@capacitor/core": "^9.2.0",
+    "@capacitor/geolocation": "^9.0.0",
+    "@capacitor/share": "^9.0.2",
     "firebase": "^13.5.1",
     "lucide-react": "^1.23.0",
     "maplibre-gl": "^5.19.0",

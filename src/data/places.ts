@@ -1,8 +1,11 @@
 import type { Place, PlacesData, Station } from '../types'
 import { haversineKm } from '../utils/distance.ts'
+import { loadFreshData } from '../native/freshData.ts'
 
 export async function fetchPlaces(kind: 'cafes' | 'food'): Promise<PlacesData> {
   try {
+    const fresh = await loadFreshData<PlacesData>(kind)
+    if (fresh) return fresh
     const res = await fetch(`/data/${kind}.json`)
     if (!res.ok) return { updatedAt: '', places: [] }
     return res.json()

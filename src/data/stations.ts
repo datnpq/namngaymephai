@@ -1,15 +1,20 @@
 import type { Station, StationsData } from '../types'
 import { brandKey, REGISTERED_BRAND_KEYS } from '../utils/brands.ts'
 import { isStationAvailable, stationMaxPower } from '../utils/pillars.ts'
+import { loadFreshData } from '../native/freshData.ts'
 
 export { brandKey }
 
 const REGISTERED_SET = new Set(REGISTERED_BRAND_KEYS)
 
 export async function fetchStations(): Promise<StationsData> {
-  const res = await fetch('/data/stations.json')
-  if (!res.ok) throw new Error(`Không tải được dữ liệu trạm (HTTP ${res.status})`)
-  const data = (await res.json()) as StationsData
+  // Trong app: ưu tiên bản mới hơn đã tải về từ lần mở trước (trên web luôn là null).
+  let data = await loadFreshData<StationsData>('stations')
+  if (!data) {
+    const res = await fetch('/data/stations.json')
+    if (!res.ok) throw new Error(`Không tải được dữ liệu trạm (HTTP ${res.status})`)
+    data = (await res.json()) as StationsData
+  }
   return {
     updatedAt: data.updatedAt,
     aliases: data.aliases,

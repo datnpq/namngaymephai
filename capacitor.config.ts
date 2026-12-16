@@ -17,6 +17,14 @@ const config: CapacitorConfig = {
     }
   },
   plugins: {
+    SystemBars: {
+      // Tràn viền: WebView nằm dưới thanh trạng thái và thanh điều hướng, CSS tự chừa chỗ
+      // bằng env(safe-area-inset-*). WebView cũ (Chromium < 140) được Capacitor đệm lề thay.
+      insetsHandling: 'native',
+      initialViewportFitValueHint: 'cover',
+      // Nền app sáng: chữ và biểu tượng trên thanh hệ thống màu tối.
+      style: 'LIGHT'
+    },
     FirebaseAuthentication: {
       // Đăng nhập bằng màn hình Google / Apple gốc, rồi đưa token cho Firebase JS SDK.
       // apple.com chỉ được app iOS dùng (App Store yêu cầu khi đã có đăng nhập Google).

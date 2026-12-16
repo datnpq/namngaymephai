@@ -24,6 +24,8 @@ import { matchesCharge, stationMaxPower } from './utils/pillars'
 import { normalizeText } from './utils/text'
 import { useGeolocation } from './hooks/useGeolocation'
 import { useIsMobile } from './hooks/useIsMobile'
+import { useAppLinks, useBackHandler } from './native/back'
+import type { AppLink } from './native/links'
 import { useSavedStations } from './hooks/useSavedStations'
 import { useAuth } from './hooks/useAuth'
 import { AccountButton } from './components/AccountButton'
@@ -759,6 +761,53 @@ export default function App() {
     setSelection(null)
     if (isMobile) setSheetSnap('peek')
   }, [isMobile])
+
+  // ---------- App iOS/Android (trên web các hook này không làm gì) ----------
+  // Nút Back của Android đóng lớp mở sau cùng trước; hết lớp thì app mới lui về nền.
+  useBackHandler(isMobile && sheetSnap === 'full' && !selection && !planning, () => setSheetSnap('half'))
+  useBackHandler(selection !== null && !planning, () => {
+    if (isMobile && selection?.origin === 'list') backToList()
+    else handleClearSelection()
+  })
+  useBackHandler(planning, () => setPlanning(false))
+  useBackHandler(profileOpen, () => setProfileOpen(false))
+  useBackHandler(vehiclePickerOpen, () => setVehiclePickerOpen(false))
+
+  // Link mở app (https://namngaymephai.com/app/?station=..&place=..&mode=..): áp dụng như khi web đọc URL.
+  const [appLink, setAppLink] = useState<AppLink | null>(null)
+  useAppLinks(setAppLink)
+  useEffect(() => {
+    if (!appLink || !stations) return
+    setAppLink(null)
+    setProfileOpen(false)
+    setVehiclePickerOpen(false)
+    document.querySelector<HTMLDialogElement>('dialog[open]')?.close()
+    setPlanning(appLink.trip)
+    // Bỏ các bộ lọc đang bật để trạm/quán trong link không bị ẩn.
+    setAnchorPoint(null)
+    setNearMe(appLink.nearMe)
+    if (appLink.nearMe && !geo.location) geo.locate()
+    setMode(appLink.mode)
+    if (isMobile) setSheetSnap('half')
+    if (appLink.mode === 'stations') {
+      const id = appLink.station && (data?.aliases?.[appLink.station] ?? appLink.station)
+      const target = id ? stations.find((s) => s.id === id) : undefined
+      if (target) {
+        setStationFilter(inScope(target.brand, userDefaultFilter.network)
+          ? userDefaultFilter
+          : { ...userDefaultFilter, network: 'all' })
+        setSelection({ id: target.id, origin: 'list' })
+      } else {
+        setSelection(null)
+      }
+    } else if (appLink.place) {
+      pendingPlaceIdRef.current = appLink.place
+      setPlaceFilter(DEFAULT_PLACE_FILTER)
+      setSelection({ id: appLink.place, origin: 'list' })
+    } else {
+      setSelection(null)
+    }
+  }, [appLink, stations])
 
   const versionButton = (
     <button type="button" className="release-link" aria-haspopup="dialog" title="Có gì mới?" onClick={showRelease}>

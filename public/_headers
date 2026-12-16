@@ -1,0 +1,5 @@
+# App iOS/Android (https://localhost, capacitor://localhost) tải dữ liệu mới từ đây.
+# Dữ liệu công khai nên cho mọi nguồn đọc; mở ETag để app biết file đã đổi hay chưa mà không phải tải lại.
+/data/*
+  Access-Control-Allow-Origin: *
+  Access-Control-Expose-Headers: ETag

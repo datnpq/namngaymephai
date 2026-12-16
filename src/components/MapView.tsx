@@ -7,6 +7,8 @@ import { REGISTERED_BRANDS } from '../utils/brands'
 import { isVietmapTilesConfigured } from '../utils/vietmap'
 import { isGoongTilesConfigured } from '../utils/goong'
 import type { AnchorPoint } from '../utils/navigation'
+import { useBackHandler } from '../native/back'
+import { setStatusBarDark } from '../native/bridge'
 
 interface MapViewProps {
   tumlum: boolean
@@ -45,7 +47,11 @@ export function MapView({ variant = 'desktop', ...props }: MapViewProps) {
     isMobile: variant === 'mobile'
   })
   const [layersOpen, setLayersOpen] = useState(false)
+  // App: nút Back đóng bảng chọn lớp bản đồ, thanh trạng thái đổi màu chữ theo nền bản đồ.
+  useBackHandler(layersOpen, () => setLayersOpen(false))
+  useEffect(() => setStatusBarDark(variant === 'mobile' && (styleKey === 'dark' || styleKey === 'satellite')), [variant, styleKey])
   const [legendOpen, setLegendOpen] = useState(false)
+  useBackHandler(legendOpen, () => setLegendOpen(false))
   const fabStackRef = useRef<HTMLDivElement>(null)
   const hasOverlayCafes = props.mode === 'stations' && props.places.length > 0
 
