@@ -1,21 +1,21 @@
-# Add project specific ProGuard rules here.
-# You can control the set of applied configuration files using the
-# proguardFiles setting in build.gradle.
+# Quy tắc R8 riêng của app Nằm Ngay Mé Phải (bản release bật minifyEnabled).
 #
-# For more details, see
-#   http://developer.android.com/guide/developing/tools/proguard.html
+# Không cần thêm quy tắc keep cho các thư viện dưới đây vì chúng tự mang theo
+# "consumer rules" và R8 gộp vào khi build:
+#   - Capacitor (node_modules/@capacitor/android/capacitor/proguard-rules.pro):
+#     giữ mọi lớp kế thừa com.getcapacitor.Plugin, các annotation @CapacitorPlugin,
+#     @PluginMethod, @PermissionCallback, @ActivityCallback mà bridge đọc bằng reflection.
+#   - @capacitor-firebase/authentication (chỉ có -dontwarn cho Facebook / Play Games,
+#     là các SDK app này không dùng).
+#   - Firebase Auth, Google Play services, androidx.credentials và googleid
+#     (quy tắc nằm sẵn trong các file AAR).
+# Cách kiểm tra sau khi nâng cấp thư viện: docs/native/android-release.md, mục "Kiểm tra R8".
+#
+# Nếu sau này thêm plugin hoặc mã native dùng reflection mà không có consumer rules,
+# thêm quy tắc keep cho đúng gói đó ở đây, ví dụ:
+#-keep class com.vidu.plugin.** { *; }
 
-# If your project uses WebView with JS, uncomment the following
-# and specify the fully qualified class name to the JavaScript interface
-# class:
-#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
-#   public *;
-#}
-
-# Uncomment this to preserve the line number information for
-# debugging stack traces.
-#-keepattributes SourceFile,LineNumberTable
-
-# If you keep the line number information, uncomment this to
-# hide the original source file name.
-#-renamesourcefileattribute SourceFile
+# Giữ số dòng để stack trace trong Play Console / Crashlytics đọc được
+# (giải mã bằng mapping.txt, file này nằm sẵn trong AAB).
+-keepattributes SourceFile,LineNumberTable
+-renamesourcefileattribute SourceFile
