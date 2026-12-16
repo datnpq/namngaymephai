@@ -9,7 +9,9 @@
     "preview": "vite preview",
     "test": "node --test --experimental-strip-types tests/*.test.ts",
     "check:functions": "tsc -p tsconfig.functions.json",
-    "build:native": "tsc -b && vite build --mode native && node scripts/finish-native-build.mjs && npx cap sync"
+    "build:native": "tsc -b && vite build --mode native && node scripts/finish-native-build.mjs && npx cap sync",
+    "android:version": "node scripts/android-version.mjs",
+    "android:bundle": "npm run build:native && node scripts/android-release.mjs"
   },
   "dependencies": {
     "@capacitor-firebase/authentication": "^9.0.0",
