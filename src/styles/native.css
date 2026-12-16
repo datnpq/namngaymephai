@@ -1,0 +1,27 @@
+/* Vùng an toàn cho app tràn viền (Android targetSdk 35+, iPhone tai thỏ).
+   Bố cục điện thoại đã dùng env(safe-area-inset-*) trong mobile.css; file này lo phần còn lại.
+   Trên web các giá trị env() bằng 0 nên không đổi gì. */
+
+/* Bố cục máy tính bảng (rộng hơn 900px): bảng bên trái và lịch trình không chui dưới thanh trạng thái. */
+@media (min-width: 901px) {
+  .app > .panel {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .trip {
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* Hồ sơ, chọn xe: bảng trượt từ đáy không bị thanh điều hướng che. */
+@media (max-width: 900px) {
+  .cm-backdrop { padding-top: env(safe-area-inset-top) }
+  .cm-modal { padding-bottom: env(safe-area-inset-bottom) }
+}
+
+/* Hộp thoại ở giữa màn hình: chừa thanh trạng thái và thanh điều hướng. */
+.pick-dialog, .release-dialog {
+  max-height: min(88dvh, calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
+}

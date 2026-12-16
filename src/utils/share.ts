@@ -1,6 +1,7 @@
 import { publicAppUrl } from '../platform.ts'
 import type { Place, Station } from '../types'
 import { track } from '../analytics.ts'
+import { nativeApi } from '../native/bridge.ts'
 
 export function stationShareUrl(stationId: string): string {
   return `${publicAppUrl()}?station=${encodeURIComponent(stationId)}`
@@ -12,6 +13,15 @@ export function placeShareUrl(place: Pick<Place, 'id' | 'kind'>): string {
 }
 
 async function shareUrl(title: string, text: string, url: string): Promise<'shared' | 'copied' | 'cancelled'> {
+  // Trong app: dùng bảng chia sẻ của máy. Lỗi thì rơi xuống cách của web.
+  const native = await nativeApi()
+  if (native) {
+    try {
+      return await native.share({ title, text, url })
+    } catch {
+      // Thử tiếp bằng Web Share / sao chép liên kết.
+    }
+  }
   if (navigator.share) {
     try {
       await navigator.share({ title, text, url })
