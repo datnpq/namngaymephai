@@ -121,10 +121,6 @@ jobs:
           git status --short -- ios
           git diff --exit-code -- ios || echo "::warning::cap sync đã sửa file trong ios/ - hãy chạy lại sync và commit phần thay đổi."
 
-      - name: List schemes
-        working-directory: ios/App
-        run: xcodebuild -list -project App.xcodeproj
-
       - name: Resolve Swift packages
         working-directory: ios/App
         run: |
@@ -132,6 +128,10 @@ jobs:
             -project App.xcodeproj -scheme App \
             -clonedSourcePackagesDirPath "$RUNNER_TEMP/spm" \
             2>&1 | tee "$RUNNER_TEMP/xcodebuild-resolve.log"
+
+      - name: List schemes
+        working-directory: ios/App
+        run: xcodebuild -list -project App.xcodeproj -clonedSourcePackagesDirPath "$RUNNER_TEMP/spm"
 
       - name: Build (Debug, iOS Simulator, code signing off)
         working-directory: ios/App
