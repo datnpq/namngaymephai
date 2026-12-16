@@ -782,6 +782,8 @@ export default function App() {
     setProfileOpen(false)
     setVehiclePickerOpen(false)
     document.querySelector<HTMLDialogElement>('dialog[open]')?.close()
+    // Link không mang gì (chỉ mở app): giữ nguyên màn hình đang xem.
+    if (!appLink.trip && !appLink.station && !appLink.place && !appLink.nearMe && appLink.mode === mode) return
     setPlanning(appLink.trip)
     // Bỏ các bộ lọc đang bật để trạm/quán trong link không bị ẩn.
     setAnchorPoint(null)
