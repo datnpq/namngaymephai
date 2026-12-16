@@ -9,9 +9,10 @@ const config: CapacitorConfig = {
   backgroundColor: '#f7f4ee',
   plugins: {
     FirebaseAuthentication: {
-      // Đăng nhập bằng màn hình Google gốc, rồi đưa token cho Firebase JS SDK.
+      // Đăng nhập bằng màn hình Google / Apple gốc, rồi đưa token cho Firebase JS SDK.
+      // apple.com chỉ được app iOS dùng (App Store yêu cầu khi đã có đăng nhập Google).
       skipNativeAuth: true,
-      providers: ['google.com']
+      providers: ['google.com', 'apple.com']
     }
   }
 }

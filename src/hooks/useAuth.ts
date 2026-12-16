@@ -1,7 +1,57 @@
-import { useEffect, useState } from 'react'
-import type { AuthUser } from '../firebase'
-import { authErrorMessage, hadSession, isLoginEnabled, signInWithGoogle, signOutUser, watchAuth } from '../firebase'
+import { useEffect, useState, useSyncExternalStore } from 'react'
+import type { AuthUser, SignInMethod } from '../firebase'
+import {
+  authErrorMessage,
+  canSignInWithApple,
+  hadSession,
+  isLoginEnabled,
+  signInWithApple,
+  signInWithGoogle,
+  signOutUser,
+  watchAuth
+} from '../firebase'
 import { track } from '../analytics'
+
+// ---------- Hộp chọn cách đăng nhập (chỉ dùng trong app iOS) ----------
+// Nút "Đăng nhập" nằm ở nhiều nơi (thanh trên, báo cáo trạm, Xe của tôi) và đều gọi signIn().
+// Trên iOS, signIn() mở hộp chọn Apple / Google; hộp này do AccountButton vẽ ra.
+
+let pendingChoice: ((method: SignInMethod | null) => void) | null = null
+const chooserListeners = new Set<() => void>()
+
+function notifyChooser() {
+  chooserListeners.forEach((listener) => listener())
+}
+
+function subscribeChooser(listener: () => void) {
+  chooserListeners.add(listener)
+  return () => {
+    chooserListeners.delete(listener)
+  }
+}
+
+function askSignInMethod(): Promise<SignInMethod | null> {
+  // Không có nơi nào vẽ hộp chọn thì đi thẳng tới Apple, đúng yêu cầu của App Store.
+  if (chooserListeners.size === 0) return Promise.resolve('apple')
+  pendingChoice?.(null)
+  return new Promise((resolve) => {
+    pendingChoice = resolve
+    notifyChooser()
+  })
+}
+
+function answerSignInMethod(method: SignInMethod | null) {
+  const resolve = pendingChoice
+  pendingChoice = null
+  notifyChooser()
+  resolve?.(method)
+}
+
+/** Cho AccountButton: hộp chọn có đang mở không, và trả lời lựa chọn (null = đóng). */
+export function useSignInChooser() {
+  const open = useSyncExternalStore(subscribeChooser, () => pendingChoice !== null, () => false)
+  return { open, choose: answerSignInMethod }
+}
 
 export function useAuth() {
   const [user, setUser] = useState<AuthUser | null>(null)
@@ -23,13 +73,22 @@ export function useAuth() {
     }
   }, [watching])
 
-  async function signIn() {
-    setBusy(true)
+  // Nhiều nơi gắn thẳng signIn vào onClick nên tham số có thể là sự kiện click:
+  // chỉ nhận đúng hai giá trị 'apple' / 'google'.
+  async function signIn(requested?: unknown) {
+    if (busy) return
     setError(null)
+    let method: SignInMethod | null
+    if (requested === 'apple' || requested === 'google') method = requested
+    else method = canSignInWithApple ? await askSignInMethod() : 'google'
+    if (!method) return
+    setBusy(true)
     try {
-      await signInWithGoogle()
+      if (method === 'apple') await signInWithApple()
+      else await signInWithGoogle()
       setWatching(true)
-      track('login', { method: 'Google' })
+      // Chỉ gửi tên cách đăng nhập, không kèm thông tin cá nhân.
+      track('login', { method: method === 'apple' ? 'Apple' : 'Google' })
     } catch (err) {
       setError(authErrorMessage(err))
     } finally {

@@ -183,6 +183,31 @@
 .account-btn:disabled { opacity: .6; cursor: progress }
 .account-btn + .theme-switch,
 .m-app .station-filters .account-btn + .theme-switch { margin-left: 8px }
+/* Hộp chọn cách đăng nhập trong app iOS: <dialog> modal, luôn nằm trên mọi hộp thoại khác */
+.signin-dialog {
+  width: min(440px, calc(100% - 32px)); max-width: none; max-height: 88vh; margin: auto; padding: 0; overflow: auto;
+  color: #1b1a3a; background: #fff; border: 2px solid #1b1a3a; border-radius: 22px; box-shadow: 6px 6px 0 #1b1a3a;
+}
+.signin-dialog::backdrop { background: rgba(15, 23, 42, .45); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px) }
+.signin-modal { position: relative; padding: 26px 20px 20px; text-align: center }
+.signin-modal .cm-kicker { margin-top: 0 }
+.signin-modal h2 { margin: 4px 26px 8px; font-size: 21px; line-height: 1.25 }
+.signin-lead { margin: 0 0 18px; font-size: 14px; line-height: 1.5; color: #3b3a5c }
+.signin-actions { display: grid; gap: 10px }
+.signin-btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; min-height: 50px; padding: 0 16px;
+  font: inherit; font-size: 17px; font-weight: 600; line-height: 1;
+  border-radius: 12px; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.signin-btn__logo { width: 20px; height: 20px; flex-shrink: 0 }
+/* Nút Apple: nền đen chữ trắng theo Human Interface Guidelines (hộp thoại luôn nền trắng) */
+.signin-btn--apple { color: #fff; background: #000; border: 1px solid #000 }
+.signin-btn--apple .signin-btn__logo { margin-top: -3px }
+.signin-btn--apple:active { background: #2b2b2b }
+.signin-btn--google { color: #1f1f1f; background: #fff; border: 1px solid #747775 }
+.signin-btn--google:active { background: #f1f3f4 }
+.signin-note { margin: 14px 0 0; font-size: 12.5px; line-height: 1.45; color: #64748b }
 .account-notice {
   margin: 8px 12px 0;
   padding: 8px 12px;
