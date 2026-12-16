@@ -42,9 +42,31 @@ function vnDayKey(now = Date.now()): string {
   return new Date(now + 7 * 3600 * 1000).toISOString().slice(0, 10)
 }
 
+async function uidHash(uid: string): Promise<string> {
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(uid))
+  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('')
+}
+
+interface DeletedMark {
+  deleted_at: number
+  day_key: string | null
+  day_count: number
+}
+
 export async function ensureUser(env: Env, user: VerifiedUser): Promise<UserRow> {
-  await env.DB.prepare('INSERT OR IGNORE INTO users (uid, nickname, created_at) VALUES (?, ?, ?)')
-    .bind(user.uid, defaultNickname(user.name), Date.now())
+  const existing = await env.DB.prepare('SELECT * FROM users WHERE uid = ?').bind(user.uid).first<UserRow>()
+  if (existing) return existing
+  // Chưa có hồ sơ: kiểm tra xem uid này vừa xóa tài khoản không. Phiên đăng nhập có từ trước lúc xóa
+  // (máy khác còn token) không được tạo lại hồ sơ; đăng nhập lại sau đó thì được, và hạn mức
+  // báo cáo trong ngày được giữ nguyên để xóa tài khoản không thành cách lách giới hạn.
+  const mark = await env.DB.prepare('SELECT deleted_at, day_key, day_count FROM deleted_accounts WHERE uid_hash = ?')
+    .bind(await uidHash(user.uid))
+    .first<DeletedMark>()
+  if (mark && user.authTime * 1000 <= mark.deleted_at) {
+    throw new HttpError(401, 'Tài khoản này đã được xóa. Đăng nhập lại nếu bạn muốn tạo hồ sơ mới.')
+  }
+  await env.DB.prepare('INSERT OR IGNORE INTO users (uid, nickname, created_at, day_key, day_count) VALUES (?, ?, ?, ?, ?)')
+    .bind(user.uid, defaultNickname(user.name), Date.now(), mark?.day_key ?? '', mark?.day_count ?? 0)
     .run()
   const row = await env.DB.prepare('SELECT * FROM users WHERE uid = ?').bind(user.uid).first<UserRow>()
   if (!row) throw new Error('Không tạo được hồ sơ')
@@ -109,7 +131,9 @@ export async function submitReport(env: Env, user: VerifiedUser, report: PillarR
     .all<ReportRow>()
   const mine = existing.find((r) => r.uid === user.uid)
   const others = existing.filter((r) => r.uid !== user.uid)
-  const match = others.find((r) => reportsMatch(report, { pillars: r.pillars, maxKw: r.max_kw, current: r.current }))
+  // Báo cáo của tài khoản đã xóa không được dùng để xác nhận: nếu không, một người có thể
+  // xóa tài khoản rồi tự khớp với chính báo cáo cũ của mình.
+  const match = others.filter((r) => !r.uid.startsWith(DELETED_UID_PREFIX)).find((r) => reportsMatch(report, { pillars: r.pillars, maxKw: r.max_kw, current: r.current }))
 
   const statements: D1PreparedStatement[] = []
   let pointsEarned = 0
@@ -294,11 +318,30 @@ export interface DeleteOutcome {
  *
  * Hàm này không gọi ensureUser: gọi lặp lại không tạo lại hồ sơ.
  */
+const DELETED_MARK_TTL_MS = 2 * 24 * 3600 * 1000
+
 export async function deleteAccount(env: Env, uid: string): Promise<DeleteOutcome> {
   const tombstone = DELETED_UID_PREFIX + crypto.randomUUID()
-  const [reports, users] = await env.DB.batch([
+  const now = Date.now()
+  const hash = await uidHash(uid)
+  const me = await env.DB.prepare('SELECT day_key, day_count FROM users WHERE uid = ?')
+    .bind(uid)
+    .first<{ day_key: string | null; day_count: number }>()
+  const statements = [
     env.DB.prepare('UPDATE reports SET uid = ? WHERE uid = ?').bind(tombstone, uid),
-    env.DB.prepare('DELETE FROM users WHERE uid = ?').bind(uid)
-  ])
+    env.DB.prepare('DELETE FROM users WHERE uid = ?').bind(uid),
+    env.DB.prepare('DELETE FROM deleted_accounts WHERE deleted_at < ?').bind(now - DELETED_MARK_TTL_MS),
+    // Gọi lặp lại (không còn hồ sơ) chỉ cập nhật thời điểm, giữ hạn mức đã ghi.
+    me
+      ? env.DB.prepare(
+          `INSERT INTO deleted_accounts (uid_hash, deleted_at, day_key, day_count) VALUES (?, ?, ?, ?)
+           ON CONFLICT(uid_hash) DO UPDATE SET deleted_at = excluded.deleted_at, day_key = excluded.day_key, day_count = excluded.day_count`
+        ).bind(hash, now, me.day_key, me.day_count)
+      : env.DB.prepare(
+          `INSERT INTO deleted_accounts (uid_hash, deleted_at) VALUES (?, ?)
+           ON CONFLICT(uid_hash) DO UPDATE SET deleted_at = excluded.deleted_at`
+        ).bind(hash, now)
+  ]
+  const [reports, users] = await env.DB.batch(statements)
   return { profileDeleted: (users.meta.changes ?? 0) > 0, reportsKept: reports.meta.changes ?? 0 }
 }

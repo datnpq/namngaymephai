@@ -19,6 +19,7 @@ export function showRelease() {
         <li><b>Giữ lại trạm yêu thích</b>Bấm trái tim để lưu trạm. Đăng nhập Google để đồng bộ giữa các thiết bị.</li>
       </ul>
       <p class="release-note">Công suất trên bản đồ là thông tin tham khảo. Kiểm tra quyền vào và loại cổng sạc trước khi đi.</p>
+      <p class="release-legal"><a href="https://namngaymephai.com/chinh-sach-bao-mat/" target="_blank" rel="noopener">Chính sách bảo mật</a> · <a href="https://namngaymephai.com/dieu-khoan/" target="_blank" rel="noopener">Điều khoản</a></p>
       <button class="release-done">Đã hiểu</button>
     </form>`
   dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close() })

@@ -28,7 +28,9 @@ export function useBackHandler(active: boolean, onBack: () => void): void {
 
 /** Trả về false khi không còn gì để đóng: lúc đó app được phép thoát. */
 export function handleBack(): boolean {
-  const dialog = document.querySelector<HTMLDialogElement>('dialog[open]')
+  // Hộp thoại lồng nhau: đóng cái trong cùng (mở sau) trước.
+  const open = document.querySelectorAll<HTMLDialogElement>('dialog[open]')
+  const dialog = open.length ? open[open.length - 1] : null
   if (dialog) {
     dialog.close()
     return true

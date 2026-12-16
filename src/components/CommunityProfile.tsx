@@ -282,6 +282,11 @@ export function CommunityProfile(props: CommunityProfileProps) {
               <button type="button" className="cm-delete-open" onClick={openRemoval}>
                 <Trash2 size={15} aria-hidden="true" /> Xóa tài khoản
               </button>
+              <p className="cm-legal">
+                <a href={`${WEB_ORIGIN}/chinh-sach-bao-mat/`} target="_blank" rel="noopener">Chính sách bảo mật</a>
+                {' · '}
+                <a href={`${WEB_ORIGIN}/dieu-khoan/`} target="_blank" rel="noopener">Điều khoản</a>
+              </p>
             </div>
           </div>
         ) : (

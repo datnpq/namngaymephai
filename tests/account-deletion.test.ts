@@ -22,8 +22,8 @@ import {
   type DeletionSteps
 } from '../src/accountDeletion.ts'
 
-const an = { uid: 'uid-an', name: 'Nguyễn Văn An' }
-const binh = { uid: 'uid-binh', name: 'Trần Thị Bình' }
+const an = { uid: 'uid-an', name: 'Nguyễn Văn An', authTime: 1000 }
+const binh = { uid: 'uid-binh', name: 'Trần Thị Bình', authTime: 1000 }
 const report = { stationId: 'st-1', pillars: 4, maxKw: 120, current: 'DC' as const }
 
 // Hai người báo khớp nhau ở st-1, An còn báo riêng st-2 và khai báo xe công khai.
@@ -93,27 +93,46 @@ describe('deleteAccount (D1)', () => {
     db.close()
   })
 
-  it('lets later reports match an anonymised one without crediting anyone who is gone', async () => {
+  it('never lets an anonymised report confirm a new one', async () => {
     const db = createTestDb()
     await submitReport(db.env, an, report)
     await deleteAccount(db.env, an.uid)
     const outcome = await submitReport(db.env, binh, report)
-    assert.equal(outcome.confirmed, true)
+    assert.equal(outcome.confirmed, false)
     assert.deepEqual(db.rows('SELECT uid FROM users'), [{ uid: binh.uid }])
-    assert.deepEqual(db.rows('SELECT confirmed FROM reports'), [{ confirmed: 1 }, { confirmed: 1 }])
-    assert.deepEqual(db.rows('SELECT confirmed, reports FROM station_facts'), [{ confirmed: 1, reports: 2 }])
+    assert.deepEqual(db.rows('SELECT confirmed FROM station_facts'), [{ confirmed: 0 }])
+    db.close()
+  })
+
+  it('cannot be used to confirm your own data or reset the daily limit', async () => {
+    const db = createTestDb()
+    await submitReport(db.env, an, report)
+    await deleteAccount(db.env, an.uid)
+    const back = { ...an, authTime: Math.floor(Date.now() / 1000) + 60 }
+    const outcome = await submitReport(db.env, back, report)
+    assert.equal(outcome.confirmed, false)
+    assert.deepEqual(db.rows('SELECT day_count FROM users'), [{ day_count: 2 }])
+    db.close()
+  })
+
+  it('rejects a session that predates the deletion instead of re-creating the profile', async () => {
+    const db = await seed()
+    await deleteAccount(db.env, an.uid)
+    await assert.rejects(ensureUser(db.env, an), (err: Error & { status?: number }) => err.status === 401)
+    assert.deepEqual(db.rows('SELECT uid FROM users'), [{ uid: binh.uid }])
     db.close()
   })
 
   it('gives a returning user a fresh profile and lets them report the same station again', async () => {
     const db = await seed()
     await deleteAccount(db.env, an.uid)
-    const fresh = publicProfile(await ensureUser(db.env, an))
+    const back = { ...an, authTime: Math.floor(Date.now() / 1000) + 60 }
+    const fresh = publicProfile(await ensureUser(db.env, back))
     assert.equal(fresh.points, 0)
     assert.equal(fresh.reportCount, 0)
     assert.equal(fresh.vehicle, null)
     // UNIQUE (uid, station_id) không vướng báo cáo cũ đã ẩn danh.
-    await submitReport(db.env, an, report)
+    await submitReport(db.env, back, report)
     assert.equal(db.rows("SELECT * FROM reports WHERE station_id = 'st-1'").length, 3)
     db.close()
   })
@@ -203,16 +222,13 @@ describe('DELETE /api/me', () => {
     db.close()
   })
 
-  it('GET /api/me after deletion starts from an empty profile', async () => {
+  it('GET /api/me with the pre-deletion token is refused and re-creates nothing', async () => {
     const db = await seed()
     const authorization = `Bearer ${await idToken(an.uid)}`
     await call(onRequestDelete, db.env, 'DELETE', { authorization })
-    const me = (await (await call(onRequestGet as Handler, db.env, 'GET', { authorization })).json()) as {
-      profile: { points: number; vehicle: string | null }; reports: unknown[]
-    }
-    assert.equal(me.profile.points, 0)
-    assert.equal(me.profile.vehicle, null)
-    assert.deepEqual(me.reports, [])
+    const res = await call(onRequestGet as Handler, db.env, 'GET', { authorization })
+    assert.equal(res.status, 401)
+    assert.deepEqual(db.rows('SELECT uid FROM users'), [{ uid: binh.uid }])
     db.close()
   })
 })

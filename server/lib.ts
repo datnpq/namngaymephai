@@ -116,6 +116,8 @@ function decodePart<T>(part: string): T {
 export interface VerifiedUser {
   uid: string
   name: string | null
+  /** Thời điểm đăng nhập (giây). Dùng để từ chối phiên có từ trước khi tài khoản bị xóa. */
+  authTime: number
 }
 
 export async function verifyFirebaseToken(token: string, projectId: string): Promise<VerifiedUser> {
@@ -149,7 +151,7 @@ export async function verifyFirebaseToken(token: string, projectId: string): Pro
   if (!payload.iat || payload.iat > now + skew) throw new HttpError(401, 'Phiên đăng nhập không hợp lệ')
   if (payload.auth_time && payload.auth_time > now + skew) throw new HttpError(401, 'Phiên đăng nhập không hợp lệ')
   if (!payload.sub || payload.sub.length > 128) throw new HttpError(401, 'Phiên đăng nhập không hợp lệ')
-  return { uid: payload.sub, name: payload.name ?? null }
+  return { uid: payload.sub, name: payload.name ?? null, authTime: payload.auth_time ?? payload.iat }
 }
 
 export async function requireUser(request: Request, env: Env): Promise<VerifiedUser> {

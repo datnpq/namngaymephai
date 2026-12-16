@@ -102,7 +102,8 @@ function SignInChooser() {
             <span>Đăng nhập bằng Google</span>
           </button>
         </div>
-        <p className="signin-note">Với Apple, bạn có thể ẩn email của mình. Nằm Ngay Mé Phải không bao giờ hiện email của bạn.</p>
+        <p className="signin-note">Với Apple, bạn có thể ẩn email của mình. Nằm Ngay Mé Phải không bao giờ hiện email của bạn.{' '}
+          <a href="https://namngaymephai.com/chinh-sach-bao-mat/" target="_blank" rel="noopener">Chính sách bảo mật</a></p>
       </div>
     </dialog>,
     document.body

@@ -35,3 +35,5 @@ body:has(> footer) .release-dialog { --release-ink: #2b1d14; --release-accent: #
 .release-dialog .release-note { font-size: 13px; padding: 10px; background: white; border-radius: 10px }
 .release-dialog .release-done { width: 100%; margin-top: 16px; min-height: 44px; box-shadow: 2px 2px var(--release-ink) }
 body:has(.release-dialog[open]) { overflow: hidden }
+.release-dialog .release-legal { font-size: 13px; text-align: center; margin: 8px 0 }
+.release-dialog .release-legal a { color: inherit }
