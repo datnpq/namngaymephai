@@ -1,0 +1,344 @@
+import { after, describe, it } from 'node:test'
+import assert from 'node:assert/strict'
+import { createTestDb } from './helpers/d1.ts'
+import {
+  DELETED_UID_PREFIX,
+  deleteAccount,
+  ensureUser,
+  leaderboard,
+  publicProfile,
+  recentReports,
+  submitReport,
+  updateProfile,
+  vehicleStats
+} from '../server/community.ts'
+import { preflight } from '../server/lib.ts'
+import { onRequestDelete, onRequestGet } from '../functions/api/me.ts'
+import {
+  AccountDeletionError,
+  deletionErrorMessage,
+  runAccountDeletion,
+  signedInRecently,
+  type DeletionSteps
+} from '../src/accountDeletion.ts'
+
+const an = { uid: 'uid-an', name: 'Nguyễn Văn An' }
+const binh = { uid: 'uid-binh', name: 'Trần Thị Bình' }
+const report = { stationId: 'st-1', pillars: 4, maxKw: 120, current: 'DC' as const }
+
+// Hai người báo khớp nhau ở st-1, An còn báo riêng st-2 và khai báo xe công khai.
+async function seed() {
+  const db = createTestDb()
+  await submitReport(db.env, an, report)
+  await submitReport(db.env, binh, report)
+  await submitReport(db.env, an, { stationId: 'st-2', pillars: 2, maxKw: 60, current: 'DC' })
+  await updateProfile(db.env, an, { vehicle: 'vf8', vehiclePublic: true })
+  await updateProfile(db.env, binh, { vehicle: 'vf8' })
+  return db
+}
+
+describe('deleteAccount (D1)', () => {
+  it('removes the profile, points and vehicle of the deleted user only', async () => {
+    const db = await seed()
+    const binhBefore = publicProfile(await ensureUser(db.env, binh))
+    const outcome = await deleteAccount(db.env, an.uid)
+    assert.deepEqual(outcome, { profileDeleted: true, reportsKept: 2 })
+
+    assert.deepEqual(db.rows('SELECT uid FROM users'), [{ uid: binh.uid }])
+    assert.deepEqual(await recentReports(db.env, an.uid), [])
+    const leaders = await leaderboard(db.env)
+    assert.equal(leaders.length, 1)
+    assert.equal(leaders[0].nickname, binhBefore.nickname)
+    assert.deepEqual(publicProfile(await ensureUser(db.env, binh)), binhBefore)
+    assert.equal((await recentReports(db.env, binh.uid)).length, 1)
+    db.close()
+  })
+
+  it('keeps contributed station data but detaches it from the uid', async () => {
+    const db = await seed()
+    const factsBefore = db.rows('SELECT * FROM station_facts ORDER BY station_id')
+    await deleteAccount(db.env, an.uid)
+
+    assert.deepEqual(db.rows('SELECT * FROM station_facts ORDER BY station_id'), factsBefore)
+    const kept = db.rows<{ uid: string; station_id: string; pillars: number; confirmed: number }>(
+      'SELECT uid, station_id, pillars, confirmed FROM reports WHERE uid != ? ORDER BY station_id', binh.uid
+    )
+    assert.deepEqual(kept.map((r) => [r.station_id, r.pillars, r.confirmed]), [['st-1', 4, 1], ['st-2', 2, 0]])
+    // Một mã ẩn danh duy nhất cho cả tài khoản, không chứa và không suy ra được từ uid cũ.
+    assert.equal(new Set(kept.map((r) => r.uid)).size, 1)
+    assert.match(kept[0].uid, new RegExp(`^${DELETED_UID_PREFIX}[0-9a-f-]{36}$`))
+    assert.equal(JSON.stringify(db.rows('SELECT * FROM reports')).includes(an.uid), false)
+    assert.equal(JSON.stringify(db.rows('SELECT * FROM users')).includes(an.uid), false)
+    db.close()
+  })
+
+  it('uses a different anonymous id for every deleted account', async () => {
+    const db = await seed()
+    await deleteAccount(db.env, an.uid)
+    await deleteAccount(db.env, binh.uid)
+    const uids = db.rows<{ uid: string }>("SELECT DISTINCT uid FROM reports WHERE station_id = 'st-1'")
+    assert.equal(uids.length, 2)
+    assert.equal(db.rows('SELECT * FROM users').length, 0)
+    assert.equal(await vehicleStats(db.env), null)
+    db.close()
+  })
+
+  it('is idempotent and never re-creates the profile', async () => {
+    const db = await seed()
+    await deleteAccount(db.env, an.uid)
+    assert.deepEqual(await deleteAccount(db.env, an.uid), { profileDeleted: false, reportsKept: 0 })
+    assert.deepEqual(await deleteAccount(db.env, 'uid-never-seen'), { profileDeleted: false, reportsKept: 0 })
+    assert.deepEqual(db.rows('SELECT uid FROM users'), [{ uid: binh.uid }])
+    assert.equal(db.rows('SELECT * FROM reports').length, 3)
+    db.close()
+  })
+
+  it('lets later reports match an anonymised one without crediting anyone who is gone', async () => {
+    const db = createTestDb()
+    await submitReport(db.env, an, report)
+    await deleteAccount(db.env, an.uid)
+    const outcome = await submitReport(db.env, binh, report)
+    assert.equal(outcome.confirmed, true)
+    assert.deepEqual(db.rows('SELECT uid FROM users'), [{ uid: binh.uid }])
+    assert.deepEqual(db.rows('SELECT confirmed FROM reports'), [{ confirmed: 1 }, { confirmed: 1 }])
+    assert.deepEqual(db.rows('SELECT confirmed, reports FROM station_facts'), [{ confirmed: 1, reports: 2 }])
+    db.close()
+  })
+
+  it('gives a returning user a fresh profile and lets them report the same station again', async () => {
+    const db = await seed()
+    await deleteAccount(db.env, an.uid)
+    const fresh = publicProfile(await ensureUser(db.env, an))
+    assert.equal(fresh.points, 0)
+    assert.equal(fresh.reportCount, 0)
+    assert.equal(fresh.vehicle, null)
+    // UNIQUE (uid, station_id) không vướng báo cáo cũ đã ẩn danh.
+    await submitReport(db.env, an, report)
+    assert.equal(db.rows("SELECT * FROM reports WHERE station_id = 'st-1'").length, 3)
+    db.close()
+  })
+})
+
+// ---------- DELETE /api/me với ID token thật (ký bằng khóa tạo tại chỗ, JWKS được giả lập) ----------
+
+const PROJECT = 'test-project'
+const keyPair = await crypto.subtle.generateKey(
+  { name: 'RSASSA-PKCS1-v1_5', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256' },
+  true,
+  ['sign', 'verify']
+)
+const jwk = { ...(await crypto.subtle.exportKey('jwk', keyPair.publicKey)), kid: 'test-key' }
+const realFetch = globalThis.fetch
+globalThis.fetch = (async (input: Parameters<typeof fetch>[0]) => {
+  if (String(input).includes('securetoken@system.gserviceaccount.com')) {
+    return new Response(JSON.stringify({ keys: [jwk] }), { headers: { 'cache-control': 'max-age=3600' } })
+  }
+  throw new Error(`unexpected fetch in test: ${String(input)}`)
+}) as typeof fetch
+after(() => {
+  globalThis.fetch = realFetch
+})
+
+const b64url = (data: string | ArrayBuffer) =>
+  Buffer.from(typeof data === 'string' ? Buffer.from(data) : new Uint8Array(data)).toString('base64url')
+
+async function idToken(uid: string, overrides: Record<string, unknown> = {}): Promise<string> {
+  const now = Math.floor(Date.now() / 1000)
+  const header = b64url(JSON.stringify({ alg: 'RS256', kid: 'test-key', typ: 'JWT' }))
+  const payload = b64url(JSON.stringify({
+    aud: PROJECT, iss: `https://securetoken.google.com/${PROJECT}`, sub: uid, name: 'Nguyễn Văn An',
+    iat: now - 10, exp: now + 3600, auth_time: now - 10, ...overrides
+  }))
+  const signature = await crypto.subtle.sign('RSASSA-PKCS1-v1_5', keyPair.privateKey, Buffer.from(`${header}.${payload}`))
+  return `${header}.${payload}.${b64url(signature)}`
+}
+
+type Handler = typeof onRequestDelete
+function call(handler: Handler, env: unknown, method: string, headers: Record<string, string> = {}) {
+  const request = new Request('https://namngaymephai.com/api/me', { method, headers })
+  return handler({ request, env } as unknown as Parameters<Handler>[0]) as Promise<Response>
+}
+
+describe('DELETE /api/me', () => {
+  it('rejects requests without a valid Firebase ID token and deletes nothing', async () => {
+    const db = await seed()
+    assert.equal((await call(onRequestDelete, db.env, 'DELETE')).status, 401)
+    const forged = (await idToken(an.uid)).slice(0, -6) + 'AAAAAA'
+    assert.equal((await call(onRequestDelete, db.env, 'DELETE', { authorization: `Bearer ${forged}` })).status, 401)
+    const otherProject = await idToken(an.uid, { aud: 'someone-else' })
+    assert.equal((await call(onRequestDelete, db.env, 'DELETE', { authorization: `Bearer ${otherProject}` })).status, 401)
+    const expired = await idToken(an.uid, { exp: Math.floor(Date.now() / 1000) - 3600 })
+    assert.equal((await call(onRequestDelete, db.env, 'DELETE', { authorization: `Bearer ${expired}` })).status, 401)
+    assert.equal(db.rows('SELECT * FROM users').length, 2)
+    db.close()
+  })
+
+  it('deletes only the account the token belongs to, and can be repeated', async () => {
+    const db = await seed()
+    const authorization = `Bearer ${await idToken(an.uid)}`
+    const first = await call(onRequestDelete, db.env, 'DELETE', { authorization })
+    assert.equal(first.status, 200)
+    assert.deepEqual(await first.json(), { deleted: true, profileDeleted: true, reportsKept: 2 })
+    assert.deepEqual(db.rows('SELECT uid FROM users'), [{ uid: binh.uid }])
+
+    const again = await call(onRequestDelete, db.env, 'DELETE', { authorization })
+    assert.equal(again.status, 200)
+    assert.deepEqual(await again.json(), { deleted: true, profileDeleted: false, reportsKept: 0 })
+    assert.deepEqual(db.rows('SELECT uid FROM users'), [{ uid: binh.uid }])
+    db.close()
+  })
+
+  it('answers the native app with CORS, and preflight allows DELETE', async () => {
+    const db = await seed()
+    const authorization = `Bearer ${await idToken(an.uid)}`
+    const res = await call(onRequestDelete, db.env, 'DELETE', { authorization, origin: 'capacitor://localhost' })
+    assert.equal(res.headers.get('access-control-allow-origin'), 'capacitor://localhost')
+
+    for (const origin of ['https://localhost', 'capacitor://localhost']) {
+      const pre = await call(preflight as Handler, db.env, 'OPTIONS', { origin })
+      assert.equal(pre.status, 204)
+      assert.match(pre.headers.get('access-control-allow-methods') ?? '', /\bDELETE\b/)
+    }
+    assert.equal((await call(preflight as Handler, db.env, 'OPTIONS', { origin: 'https://evil.example' })).status, 403)
+    db.close()
+  })
+
+  it('GET /api/me after deletion starts from an empty profile', async () => {
+    const db = await seed()
+    const authorization = `Bearer ${await idToken(an.uid)}`
+    await call(onRequestDelete, db.env, 'DELETE', { authorization })
+    const me = (await (await call(onRequestGet as Handler, db.env, 'GET', { authorization })).json()) as {
+      profile: { points: number; vehicle: string | null }; reports: unknown[]
+    }
+    assert.equal(me.profile.points, 0)
+    assert.equal(me.profile.vehicle, null)
+    assert.deepEqual(me.reports, [])
+    db.close()
+  })
+})
+
+// ---------- Thứ tự các bước phía app ----------
+
+function fakeSteps(overrides: Partial<DeletionSteps> = {}, needsReauth = true) {
+  const calls: string[] = []
+  const log = (name: string) => async () => {
+    calls.push(name)
+  }
+  const steps: DeletionSteps = {
+    needsReauth: () => needsReauth,
+    reauthenticate: log('reauth'),
+    deleteCommunity: log('community'),
+    deleteCloudSaved: log('saved'),
+    deleteAuthUser: log('auth'),
+    cleanup: log('cleanup'),
+    ...overrides
+  }
+  return { calls, steps, log }
+}
+
+const fails = (code: string, message = code) => async () => {
+  throw Object.assign(new Error(message), { code })
+}
+
+describe('runAccountDeletion (client flow)', () => {
+  it('re-authenticates first, deletes data, then the auth user last', async () => {
+    const { calls, steps } = fakeSteps()
+    const stages: string[] = []
+    await runAccountDeletion(steps, (s) => stages.push(s))
+    assert.deepEqual(calls, ['reauth', 'community', 'saved', 'auth', 'cleanup'])
+    assert.deepEqual(stages, ['reauth', 'community', 'saved', 'auth'])
+  })
+
+  it('skips re-authentication right after a sign-in', async () => {
+    const { calls, steps } = fakeSteps({}, false)
+    await runAccountDeletion(steps)
+    assert.deepEqual(calls, ['community', 'saved', 'auth', 'cleanup'])
+  })
+
+  it('deletes nothing when the user cancels re-authentication', async () => {
+    const { calls, steps } = fakeSteps({ reauthenticate: fails('auth/popup-closed-by-user') })
+    await assert.rejects(runAccountDeletion(steps), (err: unknown) => {
+      assert.ok(err instanceof AccountDeletionError)
+      assert.equal(err.stage, 'reauth')
+      assert.match(deletionErrorMessage(err), /chưa có gì bị xóa/)
+      return true
+    })
+    assert.deepEqual(calls, [])
+  })
+
+  it('refuses a different Google account before deleting anything', async () => {
+    const { calls, steps } = fakeSteps({ reauthenticate: fails('auth/user-mismatch') })
+    await assert.rejects(runAccountDeletion(steps), (err: unknown) => {
+      assert.match(deletionErrorMessage(err), /tài khoản Google khác/)
+      return true
+    })
+    assert.deepEqual(calls, [])
+  })
+
+  it('keeps the sign-in when the server delete fails, and passes on the server message', async () => {
+    const { calls, steps } = fakeSteps({ deleteCommunity: fails('', 'Cộng đồng đang quá tải hôm nay, quay lại sau 7 giờ sáng nhé.') })
+    await assert.rejects(runAccountDeletion(steps), (err: unknown) => {
+      assert.ok(err instanceof AccountDeletionError)
+      assert.equal(err.stage, 'community')
+      assert.match(deletionErrorMessage(err), /quá tải/)
+      return true
+    })
+    assert.deepEqual(calls, ['reauth'])
+  })
+
+  it('never deletes the auth user while cloud data is still there', async () => {
+    const { calls, steps } = fakeSteps({ deleteCloudSaved: fails('permission-denied') })
+    await assert.rejects(runAccountDeletion(steps), (err: unknown) => {
+      assert.ok(err instanceof AccountDeletionError)
+      assert.equal(err.stage, 'saved')
+      assert.match(deletionErrorMessage(err), /Bấm xóa lần nữa/)
+      return true
+    })
+    assert.deepEqual(calls, ['reauth', 'community'])
+  })
+
+  it('re-authenticates once and retries when Firebase still wants a recent login', async () => {
+    let attempts = 0
+    const { calls, steps, log } = fakeSteps({}, false)
+    steps.deleteAuthUser = async () => {
+      attempts++
+      if (attempts === 1) await fails('auth/requires-recent-login')()
+      await log('auth')()
+    }
+    await runAccountDeletion(steps)
+    assert.deepEqual(calls, ['community', 'saved', 'reauth', 'auth', 'cleanup'])
+    assert.equal(attempts, 2)
+  })
+
+  it('reports a late re-authentication failure as an unfinished last step, not as "nothing deleted"', async () => {
+    const { steps } = fakeSteps({
+      deleteAuthUser: fails('auth/requires-recent-login'),
+      reauthenticate: fails('auth/popup-blocked')
+    }, false)
+    await assert.rejects(runAccountDeletion(steps), (err: unknown) => {
+      assert.ok(err instanceof AccountDeletionError)
+      assert.equal(err.stage, 'auth')
+      assert.doesNotMatch(deletionErrorMessage(err), /chưa có gì bị xóa/i)
+      return true
+    })
+  })
+
+  it('still succeeds when the final sign-out cleanup fails', async () => {
+    const { steps } = fakeSteps({ cleanup: fails('whatever') })
+    await runAccountDeletion(steps)
+  })
+})
+
+describe('signedInRecently', () => {
+  const now = Date.parse('2026-12-16T10:00:00Z')
+  it('is true only within a few minutes of the last sign-in', () => {
+    assert.equal(signedInRecently('Wed, 16 Dec 2026 09:58:00 GMT', now), true)
+    assert.equal(signedInRecently('Wed, 16 Dec 2026 09:55:00 GMT', now), false)
+    assert.equal(signedInRecently('Tue, 15 Dec 2026 10:00:00 GMT', now), false)
+  })
+  it('is false for missing, invalid or future timestamps', () => {
+    assert.equal(signedInRecently(undefined, now), false)
+    assert.equal(signedInRecently('not a date', now), false)
+    assert.equal(signedInRecently('Wed, 16 Dec 2026 11:00:00 GMT', now), false)
+  })
+})

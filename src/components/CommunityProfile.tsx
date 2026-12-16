@@ -1,10 +1,20 @@
 import { useEffect, useState, type CSSProperties, type FormEvent } from 'react'
-import { Award, Car, Crown, LogOut, Pencil, Trophy, X } from 'lucide-react'
+import { Award, Car, Crown, LogOut, Pencil, Trash2, TriangleAlert, Trophy, X } from 'lucide-react'
 import type { AuthUser } from '../firebase'
 import { LEVELS, POINTS, formatCommunityFact } from '../community/rules'
 import { useCountUp } from '../hooks/useCountUp'
 import { fetchLeaderboard, type Leader, type MyReport, type Profile, type ProfilePatch, type VehicleStats } from '../community/api'
 import type { VehicleOption } from '../community/vehicles'
+import { deleteMyAccount, deletionErrorMessage, type DeletionStage } from '../accountDeletion'
+import { WEB_ORIGIN } from '../platform'
+import { track } from '../analytics'
+
+const DELETION_STAGE_TEXT: Record<DeletionStage, string> = {
+  reauth: 'Đang chờ bạn xác nhận lại với Google…',
+  community: 'Đang xóa hồ sơ Community…',
+  saved: 'Đang xóa trạm đã lưu trên tài khoản…',
+  auth: 'Đang gỡ tài khoản đăng nhập…'
+}
 
 interface CommunityProfileProps {
   user: AuthUser
@@ -29,6 +39,12 @@ export function CommunityProfile(props: CommunityProfileProps) {
   const [editing, setEditing] = useState(false)
   const [nickname, setNickname] = useState(profile?.nickname ?? '')
   const [nickError, setNickError] = useState<string | null>(null)
+  // Xóa tài khoản: idle → confirm (nói rõ mất gì, phải tick đồng ý) → working.
+  const [removal, setRemoval] = useState<'idle' | 'confirm' | 'working'>('idle')
+  const [agreed, setAgreed] = useState(false)
+  const [removalStage, setRemovalStage] = useState<DeletionStage | null>(null)
+  const [removalError, setRemovalError] = useState<string | null>(null)
+  const removing = removal === 'working'
 
   useEffect(() => {
     if (tab !== 'top' || leaders) return
@@ -39,10 +55,14 @@ export function CommunityProfile(props: CommunityProfileProps) {
   }, [tab, leaders])
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape' || removal === 'working') return // đang xóa thì không cho đóng giữa chừng
+      if (removal === 'confirm') setRemoval('idle')
+      else onClose()
+    }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [onClose])
+  }, [onClose, removal])
 
   async function saveNickname(event: FormEvent) {
     event.preventDefault()
@@ -56,17 +76,93 @@ export function CommunityProfile(props: CommunityProfileProps) {
     }
   }
 
+  function openRemoval() {
+    setAgreed(false)
+    setRemovalError(null)
+    setRemovalStage(null)
+    setRemoval('confirm')
+  }
+
+  // Gọi thẳng từ cú bấm: trên web bước xác nhận lại mở popup Google.
+  async function removeAccount() {
+    if (!agreed || removing) return
+    setRemoval('working')
+    setRemovalError(null)
+    try {
+      await deleteMyAccount(setRemovalStage)
+    } catch (err) {
+      setRemovalError(deletionErrorMessage(err))
+      setRemovalStage(null)
+      setRemoval('confirm')
+      return
+    }
+    track('delete_account')
+    // Tài khoản không còn: đóng hồ sơ và đưa app về trạng thái chưa đăng nhập.
+    onSignOut()
+  }
+
   const levelIndex = profile ? LEVELS.findIndex((l) => l.name === profile.level) : 0
   const shownPoints = useCountUp(profile?.points ?? 0, 900)
   const toNext = profile?.nextLevel ? profile.nextLevel.min - profile.points : 0
 
   return (
-    <div className="cm-backdrop" role="dialog" aria-modal="true" aria-labelledby="cm-title" onClick={onClose}>
+    <div className="cm-backdrop" role="dialog" aria-modal="true" aria-labelledby={removal === 'idle' ? 'cm-title' : 'cm-delete-title'}
+      onClick={removing ? undefined : onClose}>
       <div className="cm-modal" onClick={(e) => e.stopPropagation()}>
-        <button type="button" className="cm-close" aria-label="Đóng hồ sơ" onClick={onClose}>
+        <button type="button" className="cm-close" aria-label="Đóng hồ sơ" onClick={onClose} disabled={removing}>
           <X size={18} />
         </button>
 
+        {removal !== 'idle' ? (
+          <div className="cm-delete">
+            <span className="cm-delete-icon" aria-hidden="true"><TriangleAlert size={26} /></span>
+            <h2 id="cm-delete-title">Xóa tài khoản vĩnh viễn?</h2>
+            <p className="cm-delete-who">
+              Tài khoản <b>{profile?.nickname ?? user.name}</b> sẽ bị xóa khỏi Nằm Ngay Mé Phải.{' '}
+              <strong>Việc này không thể hoàn tác.</strong>
+            </p>
+
+            <h3>Sẽ bị xóa hẳn</h3>
+            <ul className="cm-delete-list is-gone">
+              <li>Hồ sơ Community: tên hiển thị, {profile?.points ?? 0} điểm, cấp bậc, huy hiệu và vị trí trên bảng xếp hạng</li>
+              <li>Xe đã khai báo trong hồ sơ</li>
+              <li>Danh sách trạm đã lưu đang đồng bộ trên tài khoản</li>
+              <li>Tài khoản đăng nhập của bạn ở Nằm Ngay Mé Phải (tài khoản Google của bạn thì không bị đụng tới)</li>
+            </ul>
+
+            <h3>Được giữ lại</h3>
+            <ul className="cm-delete-list">
+              <li>Số trụ &amp; kW bạn đã góp cho các trạm, ở dạng ẩn danh, không còn gắn với bạn</li>
+              <li>Trạm đã lưu và xe đã chọn trên máy này, giống như khi đăng xuất</li>
+            </ul>
+
+            <p className="cm-delete-note">
+              Đăng nhập lại sau này sẽ là một tài khoản mới tinh, điểm và cấp bậc cũ không khôi phục được.
+              Để chắc là chính bạn, Google có thể hỏi lại tài khoản trước khi xóa.{' '}
+              <a href={`${WEB_ORIGIN}/xoa-tai-khoan/`} target="_blank" rel="noopener noreferrer">Xem chi tiết</a>
+            </p>
+
+            <label className="cm-delete-agree">
+              <input type="checkbox" checked={agreed} disabled={removing} onChange={(e) => setAgreed(e.target.checked)} />
+              <span>Tôi hiểu là không khôi phục được và vẫn muốn xóa tài khoản</span>
+            </label>
+
+            {removalError && <p className="cm-delete-error" role="alert">{removalError}</p>}
+            <p className="cm-delete-status" role="status" aria-live="polite">
+              {removing ? DELETION_STAGE_TEXT[removalStage ?? 'reauth'] : ''}
+            </p>
+
+            <div className="cm-delete-actions">
+              <button type="button" className="cm-delete-cancel" onClick={() => setRemoval('idle')} disabled={removing} autoFocus>
+                Giữ tài khoản
+              </button>
+              <button type="button" className="cm-delete-confirm" onClick={removeAccount} disabled={!agreed || removing}>
+                <Trash2 size={15} aria-hidden="true" /> {removing ? 'Đang xóa…' : 'Xóa vĩnh viễn'}
+              </button>
+            </div>
+          </div>
+        ) : (
+        <>
         <div className="cm-hero" data-level={levelIndex}>
           {user.photoUrl ? (
             <img className="cm-avatar" src={user.photoUrl} alt="" referrerPolicy="no-referrer" />
@@ -179,9 +275,14 @@ export function CommunityProfile(props: CommunityProfileProps) {
               </ul>
             )}
 
-            <button type="button" className="cm-logout" onClick={onSignOut}>
-              <LogOut size={15} aria-hidden="true" /> Đăng xuất (trạm đã lưu vẫn còn trên máy)
-            </button>
+            <div className="cm-account-actions">
+              <button type="button" className="cm-logout" onClick={onSignOut}>
+                <LogOut size={15} aria-hidden="true" /> Đăng xuất (trạm đã lưu vẫn còn trên máy)
+              </button>
+              <button type="button" className="cm-delete-open" onClick={openRemoval}>
+                <Trash2 size={15} aria-hidden="true" /> Xóa tài khoản
+              </button>
+            </div>
           </div>
         ) : (
           <div className="cm-body">
@@ -223,6 +324,8 @@ export function CommunityProfile(props: CommunityProfileProps) {
               </>
             )}
           </div>
+        )}
+        </>
         )}
       </div>
     </div>

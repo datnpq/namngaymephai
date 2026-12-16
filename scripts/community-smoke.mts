@@ -1,12 +1,13 @@
 // Chạy luồng Community trên D1 cục bộ (wrangler), không cần đăng nhập Google.
 // Usage: node --experimental-strip-types scripts/community-smoke.mts
 import { getPlatformProxy } from 'wrangler'
-import { allFacts, ensureUser, leaderboard, publicProfile, submitReport, updateProfile, vehicleStats } from '../server/community.ts'
+import { allFacts, deleteAccount, ensureUser, leaderboard, publicProfile, recentReports, submitReport, updateProfile, vehicleStats } from '../server/community.ts'
 import type { Env } from '../server/lib.ts'
 
 const { env, dispose } = await getPlatformProxy<Env>()
 try {
-  await env.DB.prepare("DELETE FROM reports WHERE uid LIKE 'smoke-%'").run()
+  // Báo cáo của tài khoản đã xóa mang mã ẩn danh, nên dọn theo trạm chứ không chỉ theo uid.
+  await env.DB.prepare("DELETE FROM reports WHERE uid LIKE 'smoke-%' OR station_id = 'smoke-1'").run()
   await env.DB.prepare("DELETE FROM users WHERE uid LIKE 'smoke-%'").run()
   await env.DB.prepare("DELETE FROM station_facts WHERE station_id = 'smoke-1'").run()
   const a = { uid: 'smoke-a', name: 'Ngô Phan Quốc Đạt' }
@@ -30,7 +31,17 @@ try {
   console.log('profile A', publicProfile(await ensureUser(env, users[0])))
   console.log('leaders with vehicle', (await leaderboard(env)).map((l) => [l.nickname, l.points, l.vehicle]))
   console.log('fleet', JSON.stringify(await vehicleStats(env)))
-  await env.DB.prepare("DELETE FROM reports WHERE uid LIKE 'smoke-%'").run()
+
+  // Xóa tài khoản: hồ sơ biến mất, báo cáo ở lại dưới mã ẩn danh, số liệu trạm không đổi.
+  console.log('delete A', await deleteAccount(env, a.uid))
+  console.log('delete A again (expect nothing left)', await deleteAccount(env, a.uid))
+  console.log('A user rows (expect 0)', (await env.DB.prepare('SELECT COUNT(*) AS n FROM users WHERE uid = ?').bind(a.uid).first<{ n: number }>())?.n)
+  console.log('A reports by uid (expect [])', await recentReports(env, a.uid))
+  console.log('reports left on smoke-1', (await env.DB.prepare("SELECT uid, pillars, max_kw, confirmed FROM reports WHERE station_id = 'smoke-1'").all()).results)
+  console.log('facts after delete', (await allFacts(env))['smoke-1'])
+  console.log('leaders after delete', (await leaderboard(env)).map((l) => [l.nickname, l.points]))
+  console.log('A signs in again (fresh profile)', publicProfile(await ensureUser(env, a)).points)
+  await env.DB.prepare("DELETE FROM reports WHERE uid LIKE 'smoke-%' OR station_id = 'smoke-1'").run()
   await env.DB.prepare("DELETE FROM users WHERE uid LIKE 'smoke-%'").run()
   await env.DB.prepare("DELETE FROM station_facts WHERE station_id = 'smoke-1'").run()
 } finally {

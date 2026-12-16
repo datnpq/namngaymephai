@@ -263,3 +263,42 @@ export async function updateProfile(env: Env, user: VerifiedUser, patch: Profile
   await env.DB.prepare(`UPDATE users SET ${sets.join(', ')} WHERE uid = ?`).bind(...values, user.uid).run()
   return bonus
 }
+
+// ---------- Xóa tài khoản ----------
+
+/** Tiền tố của mã ẩn danh thay cho uid trên các báo cáo còn giữ lại sau khi xóa tài khoản. */
+export const DELETED_UID_PREFIX = 'deleted:'
+
+export interface DeleteOutcome {
+  /** Có hồ sơ để xóa hay không (gọi lại lần hai vẫn thành công, chỉ là không còn gì để xóa). */
+  profileDeleted: boolean
+  /** Số báo cáo được giữ lại dưới dạng ẩn danh. */
+  reportsKept: number
+}
+
+/**
+ * Xóa tài khoản Community của một người (App Store và Google Play bắt buộc phải có).
+ *
+ * - Bảng `users`: xóa hẳn cả dòng, gồm tên hiển thị, điểm, cấp bậc, huy hiệu, xe đã khai báo
+ *   và hạn mức báo cáo trong ngày. Người đó biến mất khỏi bảng xếp hạng và thống kê hãng xe.
+ * - Bảng `reports`: GIỮ số trụ / kW người đó đã góp để dữ liệu trạm vẫn dùng được, nhưng thay uid
+ *   bằng một mã ngẫu nhiên `deleted:<uuid>`. Mã này không suy ra từ uid (không băm), nên không ai,
+ *   kể cả chúng ta, nối lại được báo cáo với tài khoản Google cũ. Mỗi lần xóa dùng một mã nên
+ *   ràng buộc UNIQUE (uid, station_id) vẫn đúng mà không cần migration.
+ * - Bảng `station_facts`: không chứa uid, giữ nguyên.
+ *
+ * Báo cáo ẩn danh vẫn được dùng để đối chiếu với báo cáo mới (không thì dữ liệu chờ xác nhận của
+ * người đã xóa sẽ kẹt mãi). Hệ quả đã cân nhắc: xóa rồi đăng ký lại có thể tự "khớp" với báo cáo
+ * cũ của mình. Chấp nhận được vì xóa tài khoản làm mất toàn bộ điểm, và việc đó không lợi hơn
+ * dùng hai tài khoản Google. Phần thưởng cho phía ẩn danh tự rơi vào hư không (không còn dòng users).
+ *
+ * Hàm này không gọi ensureUser: gọi lặp lại không tạo lại hồ sơ.
+ */
+export async function deleteAccount(env: Env, uid: string): Promise<DeleteOutcome> {
+  const tombstone = DELETED_UID_PREFIX + crypto.randomUUID()
+  const [reports, users] = await env.DB.batch([
+    env.DB.prepare('UPDATE reports SET uid = ? WHERE uid = ?').bind(tombstone, uid),
+    env.DB.prepare('DELETE FROM users WHERE uid = ?').bind(uid)
+  ])
+  return { profileDeleted: (users.meta.changes ?? 0) > 0, reportsKept: reports.meta.changes ?? 0 }
+}

@@ -86,7 +86,7 @@ function setSessionFlag(on: boolean) {
 
 let authPromise: Promise<Auth> | null = null
 
-async function getAuthInstance(): Promise<Auth> {
+export async function getAuthInstance(): Promise<Auth> {
   authPromise ??= (async () => {
     const { getAuth, initializeAuth, indexedDBLocalPersistence } = await import('firebase/auth')
     const app = await getFirebaseApp()
