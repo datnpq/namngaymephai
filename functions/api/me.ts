@@ -1,5 +1,5 @@
 import { HttpError, json, requireUser, route, preflight } from '../../server/lib.ts'
-import { ensureUser, publicProfile, recentReports, updateProfile, type ProfilePatch } from '../../server/community.ts'
+import { deleteAccount, ensureUser, publicProfile, recentReports, updateProfile, type ProfilePatch } from '../../server/community.ts'
 import { cleanNickname } from '../../src/community/rules.ts'
 import { vehicleById } from '../../src/community/vehicles.ts'
 
@@ -33,6 +33,14 @@ export const onRequestPatch = route(async ({ request, env }) => {
   const pointsEarned = await updateProfile(env, user, patch)
   const row = await ensureUser(env, user)
   return json({ profile: publicProfile(row), pointsEarned })
+})
+
+// Xóa tài khoản Community: xóa hồ sơ, giữ số liệu trạm đã góp dưới dạng ẩn danh
+// (xem deleteAccount). App sau đó tự xóa bản lưu trên Firestore và tài khoản Firebase.
+// Cố ý không gọi ensureUser để gọi lại nhiều lần vẫn an toàn và không tạo lại hồ sơ.
+export const onRequestDelete = route(async ({ request, env }) => {
+  const user = await requireUser(request, env)
+  return json({ deleted: true, ...(await deleteAccount(env, user.uid)) })
 })
 
 export const onRequestOptions = preflight

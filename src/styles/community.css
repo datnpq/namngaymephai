@@ -274,3 +274,46 @@
 @media (max-height: 650px) and (min-width: 901px) {
   .panel .panel__header:has(.browse-actions) { max-height: max(49dvh, calc(100dvh - 246px)) }
 }
+
+/* Xóa tài khoản: nút mở nằm cuối hồ sơ, bước xác nhận thay cho nội dung hồ sơ. */
+.cm-account-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; margin-top: 18px }
+.cm-account-actions .cm-logout { margin-top: 0 }
+.cm-delete-open {
+  display: inline-flex; align-items: center; gap: 6px; padding: 8px 0;
+  font: inherit; font-size: 13px; font-weight: 600; color: #b91c1c; background: none; border: 0; cursor: pointer;
+}
+.cm-delete-open:hover { text-decoration: underline }
+.cm-delete { padding: 26px 20px 22px }
+.cm-delete-icon {
+  display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 12px;
+  color: #b91c1c; background: #fee2e2; border: 2px solid #1b1a3a; border-radius: 16px;
+}
+.cm-delete h2 { margin: 0 0 8px; padding-right: 36px; font-size: 21px; line-height: 1.25; color: #1b1a3a }
+.cm-delete h3 { margin: 16px 0 6px; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: #64748b }
+.cm-delete-who { margin: 0; font-size: 14px; line-height: 1.5; color: #334155 }
+.cm-delete-who strong { color: #b91c1c }
+.cm-delete-list { display: grid; gap: 6px; margin: 0; padding: 12px 14px 12px 30px; font-size: 13.5px; line-height: 1.45; color: #334155; background: #f8fafc; border-radius: 12px }
+.cm-delete-list.is-gone { color: #7f1d1d; background: #fef2f2; border: 1.5px solid #fecaca }
+.cm-delete-note { margin: 14px 0 0; font-size: 12.5px; line-height: 1.5; color: #64748b }
+.cm-delete-note a { color: inherit; font-weight: 600 }
+.cm-delete-agree {
+  display: flex; align-items: flex-start; gap: 10px; margin-top: 16px; padding: 12px;
+  font-size: 13.5px; font-weight: 600; line-height: 1.4; color: #1b1a3a;
+  border: 1.5px solid #1b1a3a; border-radius: 12px; cursor: pointer;
+}
+.cm-delete-agree input { flex: none; width: 18px; height: 18px; margin: 1px 0 0; accent-color: #b91c1c }
+.cm-delete-error { margin: 12px 0 0; padding: 10px 12px; font-size: 13px; line-height: 1.45; color: #7f1d1d; background: #fef2f2; border-radius: 10px }
+.cm-delete-status { min-height: 18px; margin: 10px 0 0; font-size: 12.5px; color: #64748b }
+.cm-delete-status:empty { min-height: 0; margin: 0 }
+.cm-delete-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px }
+.cm-delete-actions button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 46px; padding: 10px 12px;
+  font: inherit; font-size: 14px; font-weight: 800; border: 2px solid #1b1a3a; border-radius: 12px; cursor: pointer;
+}
+.cm-delete-cancel { color: #1b1a3a; background: #fff; box-shadow: 3px 3px 0 #1b1a3a }
+.cm-delete-confirm { color: #fff; background: #b91c1c }
+.cm-delete-actions button:disabled { cursor: not-allowed; opacity: .45; box-shadow: none }
+.cm-close:disabled { opacity: .4; cursor: not-allowed }
+@media (max-width: 380px) {
+  .cm-delete-actions { grid-template-columns: 1fr }
+}

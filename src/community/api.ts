@@ -1,7 +1,8 @@
 import type { CommunityFact } from '../types'
 import type { Badge, Current } from './rules'
-import { getIdToken } from '../firebase'
-import { API_BASE } from '../platform'
+// Đuôi .ts để file này import được trong Node (test luồng xóa tài khoản).
+import { getIdToken } from '../firebase.ts'
+import { API_BASE } from '../platform.ts'
 
 export interface Profile {
   nickname: string
@@ -82,6 +83,11 @@ export interface ProfilePatch {
 
 export function updateProfile(patch: ProfilePatch) {
   return request<{ profile: Profile; pointsEarned: number }>('/api/me', { method: 'PATCH', body: JSON.stringify(patch) }, true)
+}
+
+/** Xóa hồ sơ Community trên máy chủ. Chỉ là một bước của việc xóa tài khoản: dùng deleteMyAccount() trong src/accountDeletion.ts. */
+export function deleteMe() {
+  return request<{ deleted: boolean; profileDeleted: boolean; reportsKept: number }>('/api/me', { method: 'DELETE' }, true)
 }
 
 export function sendReport(report: { stationId: string; pillars: number; maxKw: number; current: Current }) {
