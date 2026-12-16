@@ -51,6 +51,7 @@ export function MapView({ variant = 'desktop', ...props }: MapViewProps) {
   useBackHandler(layersOpen, () => setLayersOpen(false))
   useEffect(() => setStatusBarDark(variant === 'mobile' && (styleKey === 'dark' || styleKey === 'satellite')), [variant, styleKey])
   const [legendOpen, setLegendOpen] = useState(false)
+  useBackHandler(legendOpen, () => setLegendOpen(false))
   const fabStackRef = useRef<HTMLDivElement>(null)
   const hasOverlayCafes = props.mode === 'stations' && props.places.length > 0
 
