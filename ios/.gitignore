@@ -1,0 +1,20 @@
+App/build
+App/Pods
+App/output
+App/App/public
+DerivedData
+xcuserdata
+
+# Cordova plugins for Capacitor
+capacitor-cordova-ios-plugins
+
+# Generated Config files
+App/App/capacitor.config.json
+App/App/config.xml
+
+# Symlink tới node_modules do `npx cap sync ios` tạo lại trên mỗi máy
+# (git trên Windows không giữ được symlink, commit vào sẽ hỏng build).
+App/CapApp-SPM/symlinks
+
+# Cấu hình Firebase do chủ dự án tự đặt vào, không commit (repo công khai)
+App/App/GoogleService-Info.plist

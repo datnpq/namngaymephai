@@ -1,0 +1,172 @@
+# Kiểm tra biên dịch app iOS trên máy macOS của GitHub (không ký, không phát hành).
+# Dự án ios/ được tạo và chỉnh trên Windows nên đây là nơi DUY NHẤT xác nhận nó build được.
+name: iOS build check
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'ios/**'
+      - 'src/**'
+      - 'app/**'
+      - 'capacitor.config.ts'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'vite.config.ts'
+      - 'scripts/finish-native-build.mjs'
+      - '.github/workflows/ios.yml'
+  pull_request:
+    paths:
+      - 'ios/**'
+      - 'src/**'
+      - 'app/**'
+      - 'capacitor.config.ts'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'vite.config.ts'
+      - 'scripts/finish-native-build.mjs'
+      - '.github/workflows/ios.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  simulator-build:
+    name: Build for iOS Simulator (no signing)
+    runs-on: macos-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+    steps:
+      - uses: actions/checkout@v5
+
+      # Capacitor 9 CLI cần Node >= 24.
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Toolchain versions
+        run: |
+          sw_vers
+          xcodebuild -version
+          swift --version
+          node --version
+          # CapApp-SPM/Package.swift dùng swift-tools-version 6.1 (package traits) => cần Xcode 16.3+.
+          swift_version="$(swift --version 2>&1 | sed -nE 's/.*Swift version ([0-9]+\.[0-9]+).*/\1/p' | head -n1)"
+          echo "Swift ${swift_version}"
+          major="${swift_version%%.*}"; minor="${swift_version#*.}"
+          if [ -z "$swift_version" ] || [ "$major" -lt 6 ] || { [ "$major" -eq 6 ] && [ "$minor" -lt 1 ]; }; then
+            echo "::error::Cần Swift 6.1 trở lên (Xcode 16.3+). Hãy đổi runs-on sang ảnh macOS mới hơn."
+            exit 1
+          fi
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate plists
+        run: |
+          plutil -lint ios/App/App/Info.plist ios/App/App/App.entitlements
+          plutil -lint ios/App/App.xcodeproj/project.pbxproj
+
+      # File thật bị gitignore (repo công khai). Bản giả này chỉ để Xcode có đủ file khi biên dịch.
+      - name: Stub GoogleService-Info.plist
+        run: |
+          if [ ! -f ios/App/App/GoogleService-Info.plist ]; then
+            cat > ios/App/App/GoogleService-Info.plist <<'PLIST'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>CLIENT_ID</key>
+            <string>000000000000-ci.apps.googleusercontent.com</string>
+            <key>REVERSED_CLIENT_ID</key>
+            <string>com.googleusercontent.apps.000000000000-ci</string>
+            <key>API_KEY</key>
+            <string>ci-placeholder-not-a-real-key</string>
+            <key>GCM_SENDER_ID</key>
+            <string>000000000000</string>
+            <key>PLIST_VERSION</key>
+            <string>1</string>
+            <key>BUNDLE_ID</key>
+            <string>com.namngaymephai.app</string>
+            <key>PROJECT_ID</key>
+            <string>ci-placeholder</string>
+            <key>GOOGLE_APP_ID</key>
+            <string>1:000000000000:ios:0000000000000000000000</string>
+          </dict>
+          </plist>
+          PLIST
+          fi
+          plutil -lint ios/App/App/GoogleService-Info.plist
+
+      # tsc + vite build --mode native + cap sync (chép web vào ios/App/App/public, viết Package.swift).
+      - name: Build web bundle and sync Capacitor
+        run: npm run build:native
+
+      - name: Check synced iOS project
+        run: |
+          test -f ios/App/App/public/index.html
+          test -f ios/App/App/capacitor.config.json
+          test -f ios/App/CapApp-SPM/symlinks/capacitor-ios/Package.swift
+          cat ios/App/CapApp-SPM/Package.swift
+          grep -q 'swift-tools-version: 6.1' ios/App/CapApp-SPM/Package.swift
+          grep -q 'traits: \["Google"\]' ios/App/CapApp-SPM/Package.swift
+          # cap sync không nên làm thay đổi file đã commit trong ios/ (chỉ cảnh báo, vẫn build tiếp).
+          git status --short -- ios
+          git diff --exit-code -- ios || echo "::warning::cap sync đã sửa file trong ios/ - hãy chạy lại sync và commit phần thay đổi."
+
+      - name: List schemes
+        working-directory: ios/App
+        run: xcodebuild -list -project App.xcodeproj
+
+      - name: Resolve Swift packages
+        working-directory: ios/App
+        run: |
+          xcodebuild -resolvePackageDependencies \
+            -project App.xcodeproj -scheme App \
+            -clonedSourcePackagesDirPath "$RUNNER_TEMP/spm" \
+            2>&1 | tee "$RUNNER_TEMP/xcodebuild-resolve.log"
+
+      - name: Build (Debug, iOS Simulator, code signing off)
+        working-directory: ios/App
+        run: |
+          xcodebuild build \
+            -project App.xcodeproj -scheme App \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$RUNNER_TEMP/DerivedData" \
+            -clonedSourcePackagesDirPath "$RUNNER_TEMP/spm" \
+            -skipPackagePluginValidation -skipMacroValidation \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            2>&1 | tee "$RUNNER_TEMP/xcodebuild-build.log"
+
+      - name: Check built app
+        run: |
+          app="$RUNNER_TEMP/DerivedData/Build/Products/Debug-iphonesimulator/App.app"
+          test -d "$app"
+          test -f "$app/public/index.html"
+          test -f "$app/GoogleService-Info.plist"
+          plutil -p "$app/Info.plist"
+          check() { /usr/libexec/PlistBuddy -c "Print :$1" "$app/Info.plist"; }
+          [ "$(check CFBundleIdentifier)" = "com.namngaymephai.app" ]
+          [ "$(check CFBundleDisplayName)" = "Nằm Ngay Mé Phải" ]
+          [ "$(check ITSAppUsesNonExemptEncryption)" = "false" ]
+          check NSLocationWhenInUseUsageDescription
+          check CFBundleURLTypes:0:CFBundleURLSchemes:0 | grep -q '^com\.googleusercontent\.apps\.'
+          # Icon nộp App Store không được có kênh alpha.
+          [ "$(sips -g hasAlpha 'ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png' | awk '/hasAlpha/ {print $2}')" = "no" ]
+
+      - name: Upload xcodebuild logs
+        if: failure()
+        uses: actions/upload-artifact@v5
+        with:
+          name: xcodebuild-logs
+          path: ${{ runner.temp }}/xcodebuild-*.log
+          if-no-files-found: ignore
