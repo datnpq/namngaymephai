@@ -11,7 +11,7 @@ Bản web và app iOS/Android chạy cùng một mã (`src/`), nên bảng này 
 | 1 | Email, tên hiển thị, URL ảnh đại diện Google, Firebase UID | Đăng nhập Google (`src/firebase.ts` → `signInWithGoogle`) | Firebase Authentication (Google) | Có | Tài khoản | Tuỳ chọn. Nút chỉ hiện khi `VITE_ENABLE_LOGIN=1` |
 | 2 | Địa chỉ IP, user agent lúc đăng nhập | Đăng nhập | Firebase Authentication tự ghi (theo tài liệu Firebase) | Có | Chống lạm dụng | Đi kèm đăng nhập |
 | 3 | Danh sách mã trạm đã lưu, `updatedAt` | Đã đăng nhập và lưu trạm (`saveCloudSaved`) | Cloud Firestore `users/{uid}` | Có | Đồng bộ giữa các máy | Tuỳ chọn |
-| 4 | Firebase ID token (chứa UID, tên) | Mỗi lần gọi `/api/me`, `/api/reports` | Cloudflare Pages Functions. Máy chủ chỉ lấy `sub` và `name` (`server/lib.ts`) | Có | Xác thực | Đi kèm Community |
+| 4 | Firebase ID token (chứa UID, tên, email, URL ảnh đại diện; máy chủ không lưu token) | Mỗi lần gọi `/api/me`, `/api/reports` | Cloudflare Pages Functions. Máy chủ chỉ lấy `sub` và `name` (`server/lib.ts`) | Có | Xác thực | Đi kèm Community |
 | 5 | Hồ sơ Community: UID, tên hiển thị, điểm, các bộ đếm, `day_key`, `created_at` | Lần đầu gọi `/api/me` (`ensureUser`) | Cloudflare D1, bảng `users` | Có | Community, bảng xếp hạng | Tuỳ chọn |
 | 6 | Báo cáo trạm: UID, mã trạm, số trụ, kW tối đa, AC/DC, thời điểm | Gửi báo cáo (`POST /api/reports`) | Cloudflare D1, bảng `reports`; số gộp sang `station_facts` (không có UID) | Có (bảng `reports`) | Bổ sung dữ liệu trạm | Tuỳ chọn |
 | 7 | Xe của tôi: mã dòng xe, cờ hiện công khai | Chọn xe khi đã đăng nhập (`PATCH /api/me`) | Cloudflare D1, bảng `users` | Có | Lọc trạm, thống kê hãng xe | Tuỳ chọn |

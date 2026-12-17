@@ -67,7 +67,7 @@ npx cap sync ios
    Theo tài liệu Firebase, app chỉ chạy trên nền tảng Apple thì **để trống** Services ID, Apple Team ID,
    private key và key ID.
 3. Đăng nhập Google trong app iOS cần thêm `REVERSED_CLIENT_ID` (lấy trong `GoogleService-Info.plist`)
-   vào URL Types của target App. Xem `setup-google.md` của plugin.
+   vào URL Types của target App. Xem https://github.com/capawesome-team/capacitor-firebase/blob/main/packages/authentication/docs/setup-google.md
 
 ### 5. Services ID và key: khi nào mới cần
 

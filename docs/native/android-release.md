@@ -126,8 +126,9 @@ bản đang cài có fingerprint trong Firebase. Vào
 | Upload key | AAB/APK release cài trực tiếp (chưa qua Play) | `keytool -list -v -keystore <file.jks> -alias upload` hoặc trang App signing | SHA-1 và SHA-256 |
 | **Play app signing key** | Bản người dùng cài từ Google Play (mọi kênh, kể cả Internal testing) | Play Console → App signing | **SHA-1 và SHA-256** |
 
-- Google Sign-In cần SHA-1. SHA-256 cần cho một số dịch vụ khác (App Links, Play Integrity /
-  App Check, xác thực số điện thoại); thêm luôn để sau này khỏi thiếu.
+- Google Sign-In cần SHA-1. SHA-256 cần cho Play Integrity / App Check và xác thực số điện
+  thoại; thêm luôn để sau này khỏi thiếu. App Links thì KHÔNG lấy từ Firebase: nó dùng SHA-256 của
+  Play app signing key trong file `/.well-known/assetlinks.json` trên website.
 - Thiếu fingerprint của **Play app signing key** là lỗi hay gặp nhất: đăng nhập chạy trên bản build
   ở máy nhưng hỏng trên bản cài từ Play.
 - Sau khi thêm fingerprint, **tải lại `google-services.json`** từ Firebase console, chép vào

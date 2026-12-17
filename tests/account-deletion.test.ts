@@ -22,8 +22,8 @@ import {
   type DeletionSteps
 } from '../src/accountDeletion.ts'
 
-const an = { uid: 'uid-an', name: 'Nguyễn Văn An', authTime: 1000 }
-const binh = { uid: 'uid-binh', name: 'Trần Thị Bình', authTime: 1000 }
+const an = { uid: 'uid-an', name: 'Nguyễn Văn An', authTime: 1000, provider: null }
+const binh = { uid: 'uid-binh', name: 'Trần Thị Bình', authTime: 1000, provider: null }
 const report = { stationId: 'st-1', pillars: 4, maxKw: 120, current: 'DC' as const }
 
 // Hai người báo khớp nhau ở st-1, An còn báo riêng st-2 và khai báo xe công khai.
@@ -64,9 +64,9 @@ describe('deleteAccount (D1)', () => {
       'SELECT uid, station_id, pillars, confirmed FROM reports WHERE uid != ? ORDER BY station_id', binh.uid
     )
     assert.deepEqual(kept.map((r) => [r.station_id, r.pillars, r.confirmed]), [['st-1', 4, 1], ['st-2', 2, 0]])
-    // Một mã ẩn danh duy nhất cho cả tài khoản, không chứa và không suy ra được từ uid cũ.
-    assert.equal(new Set(kept.map((r) => r.uid)).size, 1)
-    assert.match(kept[0].uid, new RegExp(`^${DELETED_UID_PREFIX}[0-9a-f-]{36}$`))
+    // Mỗi báo cáo một mã ẩn danh riêng, không chứa và không suy ra được từ uid cũ.
+    assert.equal(new Set(kept.map((r) => r.uid)).size, kept.length)
+    for (const r of kept) assert.match(r.uid, new RegExp(`^${DELETED_UID_PREFIX}[0-9a-f]{32}$`))
     assert.equal(JSON.stringify(db.rows('SELECT * FROM reports')).includes(an.uid), false)
     assert.equal(JSON.stringify(db.rows('SELECT * FROM users')).includes(an.uid), false)
     db.close()

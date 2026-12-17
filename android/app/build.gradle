@@ -39,7 +39,7 @@ def nnmpVersion = {
 // -PnnmpKeystoreProperties=<đường dẫn> hoặc biến môi trường NNMP_KEYSTORE_PROPERTIES.
 // Không có file: bản release vẫn cấu hình và build được, chỉ là KHÔNG được ký.
 def keystorePropsPath = project.findProperty('nnmpKeystoreProperties') ?: System.getenv('NNMP_KEYSTORE_PROPERTIES')
-def keystorePropsFile = keystorePropsPath ? file(keystorePropsPath) : rootProject.file('keystore.properties')
+def keystorePropsFile = keystorePropsPath ? (new File(keystorePropsPath.toString()).isAbsolute() ? new File(keystorePropsPath.toString()) : rootProject.file(keystorePropsPath)) : rootProject.file('keystore.properties')
 def keystoreProps = null
 if (keystorePropsFile.exists()) {
     keystoreProps = new Properties()

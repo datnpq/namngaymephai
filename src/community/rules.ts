@@ -108,9 +108,10 @@ export function reportsMatch(a: Omit<PillarReport, 'stationId'>, b: Omit<PillarR
 }
 
 // Tên hiển thị công khai: lấy tên gọi (chữ cuối trong tên tiếng Việt), không bao giờ lộ email.
-export function defaultNickname(displayName: string | null | undefined): string {
+// Google trả tên kiểu "Họ Đệm Tên" (tên gọi là chữ cuối); Apple ghép "Tên Họ" (tên gọi là chữ đầu).
+export function defaultNickname(displayName: string | null | undefined, provider?: string | null): string {
   const words = (displayName ?? '').trim().split(/\s+/).filter(Boolean)
-  const name = words.length ? words[words.length - 1] : ''
+  const name = words.length ? (provider === 'apple.com' ? words[0] : words[words.length - 1]) : ''
   return name && !name.includes('@') ? name.slice(0, 24) : 'Phượt thủ'
 }
 

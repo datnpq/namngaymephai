@@ -289,6 +289,7 @@
           <li>lưu hoặc bỏ lưu trạm, chia sẻ, góp số liệu trạm, đăng nhập, đăng xuất;</li>
           <li>việc bấm liên kết ra ngoài: chữ trên nút chỉ đường, hoặc tên miền của trang được mở.</li>
         </ul>
+        <p>Trên web, Google Analytics lưu một mã ngẫu nhiên trong cookie của namngaymephai.com (<code>_ga</code>, <code>_ga_…</code>); xoá cookie trong trình duyệt để đặt lại mã. Nếu bạn đăng nhập, phiên đăng nhập cũng được lưu trên máy bạn.</p>
         <p>Chúng tôi <strong>không</strong> gửi email, mã tài khoản hay toạ độ của bạn vào các sự kiện này, và không gắn tài khoản của bạn với Analytics. Google Analytics tự ghi thêm thông tin thiết bị, trình duyệt và khu vực ước chừng (cỡ thành phố) suy ra từ địa chỉ IP, kèm một mã ngẫu nhiên để phân biệt các lượt dùng.</p>
         <p>Thống kê chỉ chạy trên bản phát hành chính thức. Trên web, trình chặn theo dõi sẽ chặn được nó và ứng dụng vẫn chạy bình thường.</p>
       </section>
@@ -304,7 +305,7 @@
             <tbody>
               <tr><td>Google (Firebase Authentication, Cloud Firestore)</td><td>Đăng nhập, đồng bộ trạm đã lưu</td><td>Email, tên, ảnh đại diện, mã tài khoản, danh sách trạm đã lưu, địa chỉ IP</td></tr>
               <tr><td>Google Analytics 4</td><td>Thống kê sử dụng</td><td>Các sự kiện ở mục 4, thông tin thiết bị, khu vực ước chừng</td></tr>
-              <tr><td>Cloudflare (Pages, Functions, D1)</td><td>Đặt website, máy chủ và dữ liệu Community</td><td>Địa chỉ IP, hồ sơ và báo cáo Community</td></tr>
+              <tr><td>Cloudflare (Pages, Functions, D1)</td><td>Đặt website, máy chủ và dữ liệu Community</td><td>Địa chỉ IP, mã đăng nhập do Firebase cấp (có chứa tên và email; chỉ dùng để xác thực, không lưu), hồ sơ và báo cáo Community</td></tr>
               <tr><td>Goong, Vietmap</td><td>Bản đồ nền, tìm địa chỉ, tính đường đi</td><td>Địa chỉ IP, chữ bạn gõ trong ô tìm kiếm (khi ứng dụng gợi ý địa chỉ), toạ độ điểm đi và điểm đến, vùng bản đồ đang xem</td></tr>
               <tr><td>OpenFreeMap, Esri</td><td>Bản đồ nền và ảnh vệ tinh</td><td>Địa chỉ IP, vùng bản đồ đang xem</td></tr>
               <tr><td>Google Fonts</td><td>Phông chữ</td><td>Địa chỉ IP</td></tr>

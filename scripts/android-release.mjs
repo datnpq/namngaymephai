@@ -71,7 +71,11 @@ const args = [
 ]
 const result = isWindows
   ? // File .bat phải chạy qua shell; đường dẫn tuyệt đối trong ngoặc kép để không phụ thuộc PATH hay khoảng trắng.
-    spawnSync(`"${join(androidDir, 'gradlew.bat')}"`, args, { cwd: androidDir, env, stdio: 'inherit', shell: true })
+    // Ghép sẵn một dòng lệnh, bọc ngoặc kép tham số có khoảng trắng (Node không tự bọc khi shell: true).
+    spawnSync(
+      [`"${join(androidDir, 'gradlew.bat')}"`, ...args.map((a) => (/[\s"&|<>^]/.test(a) ? `"${a.replace(/"/g, '\\"')}"` : a))].join(' '),
+      { cwd: androidDir, env, stdio: 'inherit', shell: true }
+    )
   : spawnSync('./gradlew', args, { cwd: androidDir, env, stdio: 'inherit' })
 if (result.error) {
   console.error(result.error.message)

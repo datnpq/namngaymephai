@@ -1127,6 +1127,10 @@ export default function App() {
               setProfileOpen(false)
               void auth.signOut()
             }}
+            onDeleted={() => {
+              setProfileOpen(false)
+              community.notify('Đã xóa tài khoản của bạn')
+            }}
             onClose={() => setProfileOpen(false)}
           />
         )}
@@ -1474,6 +1478,10 @@ export default function App() {
           onSignOut={() => {
             setProfileOpen(false)
             void auth.signOut()
+          }}
+          onDeleted={() => {
+            setProfileOpen(false)
+            community.notify('Đã xóa tài khoản của bạn')
           }}
           onClose={() => setProfileOpen(false)}
         />

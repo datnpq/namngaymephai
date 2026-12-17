@@ -36,10 +36,12 @@ export function looksValid(name: DataName, data: unknown): boolean {
 
 function openDb(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
+    // IndexedDB kẹt thì bỏ qua, app vẫn dùng dữ liệu đóng gói.
+    const timer = setTimeout(() => reject(new Error('indexedDB quá chậm')), 1500)
     const req = indexedDB.open(DB_NAME, 1)
     req.onupgradeneeded = () => req.result.createObjectStore(STORE)
-    req.onsuccess = () => resolve(req.result)
-    req.onerror = () => reject(req.error)
+    req.onsuccess = () => { clearTimeout(timer); resolve(req.result) }
+    req.onerror = () => { clearTimeout(timer); reject(req.error) }
   })
 }
 

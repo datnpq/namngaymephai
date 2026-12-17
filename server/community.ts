@@ -66,7 +66,7 @@ export async function ensureUser(env: Env, user: VerifiedUser): Promise<UserRow>
     throw new HttpError(401, 'Tài khoản này đã được xóa. Đăng nhập lại nếu bạn muốn tạo hồ sơ mới.')
   }
   await env.DB.prepare('INSERT OR IGNORE INTO users (uid, nickname, created_at, day_key, day_count) VALUES (?, ?, ?, ?, ?)')
-    .bind(user.uid, defaultNickname(user.name), Date.now(), mark?.day_key ?? '', mark?.day_count ?? 0)
+    .bind(user.uid, defaultNickname(user.name, user.provider), Date.now(), mark?.day_key ?? '', mark?.day_count ?? 0)
     .run()
   const row = await env.DB.prepare('SELECT * FROM users WHERE uid = ?').bind(user.uid).first<UserRow>()
   if (!row) throw new Error('Không tạo được hồ sơ')
@@ -306,7 +306,7 @@ export interface DeleteOutcome {
  * - Bảng `users`: xóa hẳn cả dòng, gồm tên hiển thị, điểm, cấp bậc, huy hiệu, xe đã khai báo
  *   và hạn mức báo cáo trong ngày. Người đó biến mất khỏi bảng xếp hạng và thống kê hãng xe.
  * - Bảng `reports`: GIỮ số trụ / kW người đó đã góp để dữ liệu trạm vẫn dùng được, nhưng thay uid
- *   bằng một mã ngẫu nhiên `deleted:<uuid>`. Mã này không suy ra từ uid (không băm), nên không ai,
+ *   bằng một mã ngẫu nhiên `deleted:<hex>` riêng cho từng báo cáo. Mã này không suy ra từ uid (không băm), nên không ai,
  *   kể cả chúng ta, nối lại được báo cáo với tài khoản Google cũ. Mỗi lần xóa dùng một mã nên
  *   ràng buộc UNIQUE (uid, station_id) vẫn đúng mà không cần migration.
  * - Bảng `station_facts`: không chứa uid, giữ nguyên.
@@ -321,14 +321,14 @@ export interface DeleteOutcome {
 const DELETED_MARK_TTL_MS = 2 * 24 * 3600 * 1000
 
 export async function deleteAccount(env: Env, uid: string): Promise<DeleteOutcome> {
-  const tombstone = DELETED_UID_PREFIX + crypto.randomUUID()
   const now = Date.now()
   const hash = await uidHash(uid)
   const me = await env.DB.prepare('SELECT day_key, day_count FROM users WHERE uid = ?')
     .bind(uid)
     .first<{ day_key: string | null; day_count: number }>()
   const statements = [
-    env.DB.prepare('UPDATE reports SET uid = ? WHERE uid = ?').bind(tombstone, uid),
+    // Mỗi báo cáo một mã ngẫu nhiên riêng, để các báo cáo giữ lại không nối được thành dấu vết của một người.
+    env.DB.prepare("UPDATE reports SET uid = ? || lower(hex(randomblob(16))) WHERE uid = ?").bind(DELETED_UID_PREFIX, uid),
     env.DB.prepare('DELETE FROM users WHERE uid = ?').bind(uid),
     env.DB.prepare('DELETE FROM deleted_accounts WHERE deleted_at < ?').bind(now - DELETED_MARK_TTL_MS),
     // Gọi lặp lại (không còn hồ sơ) chỉ cập nhật thời điểm, giữ hạn mức đã ghi.

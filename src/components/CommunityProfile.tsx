@@ -26,12 +26,14 @@ interface CommunityProfileProps {
   onPickVehicle: () => void
   onOpenStation: (id: string) => void
   onSignOut: () => void
+  /** Xóa tài khoản xong (đã đăng xuất sẵn): đóng hồ sơ và báo cho người dùng. */
+  onDeleted: () => void
   onClose: () => void
 }
 
 // Hồ sơ thành viên Nằm Ngay Mé Phải Community: cấp bậc, huy hiệu, đóng góp và bảng xếp hạng.
 export function CommunityProfile(props: CommunityProfileProps) {
-  const { user, profile, reports, stationName, vehicle, onSaveProfile, onPickVehicle, onOpenStation, onSignOut, onClose } = props
+  const { user, profile, reports, stationName, vehicle, onSaveProfile, onPickVehicle, onOpenStation, onSignOut, onDeleted, onClose } = props
   const [tab, setTab] = useState<'me' | 'top'>('me')
   const [leaders, setLeaders] = useState<Leader[] | null>(null)
   const [vehicleStats, setVehicleStats] = useState<VehicleStats | null>(null)
@@ -97,8 +99,7 @@ export function CommunityProfile(props: CommunityProfileProps) {
       return
     }
     track('delete_account')
-    // Tài khoản không còn: đóng hồ sơ và đưa app về trạng thái chưa đăng nhập.
-    onSignOut()
+    onDeleted()
   }
 
   const levelIndex = profile ? LEVELS.findIndex((l) => l.name === profile.level) : 0

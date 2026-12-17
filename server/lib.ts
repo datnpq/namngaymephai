@@ -118,13 +118,15 @@ export interface VerifiedUser {
   name: string | null
   /** Thời điểm đăng nhập (giây). Dùng để từ chối phiên có từ trước khi tài khoản bị xóa. */
   authTime: number
+  /** Nguồn đăng nhập trong token (`google.com`, `apple.com`). */
+  provider: string | null
 }
 
 export async function verifyFirebaseToken(token: string, projectId: string): Promise<VerifiedUser> {
   const parts = token.split('.')
   if (parts.length !== 3) throw new HttpError(401, 'Phiên đăng nhập không hợp lệ')
   let header: { alg?: string; kid?: string }
-  let payload: { aud?: string; iss?: string; exp?: number; iat?: number; auth_time?: number; sub?: string; name?: string }
+  let payload: { aud?: string; iss?: string; exp?: number; iat?: number; auth_time?: number; sub?: string; name?: string; firebase?: { sign_in_provider?: string } }
   try {
     header = decodePart(parts[0])
     payload = decodePart(parts[1])
@@ -151,7 +153,7 @@ export async function verifyFirebaseToken(token: string, projectId: string): Pro
   if (!payload.iat || payload.iat > now + skew) throw new HttpError(401, 'Phiên đăng nhập không hợp lệ')
   if (payload.auth_time && payload.auth_time > now + skew) throw new HttpError(401, 'Phiên đăng nhập không hợp lệ')
   if (!payload.sub || payload.sub.length > 128) throw new HttpError(401, 'Phiên đăng nhập không hợp lệ')
-  return { uid: payload.sub, name: payload.name ?? null, authTime: payload.auth_time ?? payload.iat }
+  return { uid: payload.sub, name: payload.name ?? null, authTime: payload.auth_time ?? payload.iat, provider: payload.firebase?.sign_in_provider ?? null }
 }
 
 export async function requireUser(request: Request, env: Env): Promise<VerifiedUser> {

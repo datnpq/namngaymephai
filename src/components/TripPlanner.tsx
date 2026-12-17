@@ -10,6 +10,7 @@ import { ArrowLeft, ArrowUpDown, Check, LocateFixed, Navigation, Plus, Route, Ut
 import type { Place, Station, UserLocation } from '../types'
 import { useMapLibre, type Selection } from '../hooks/useMapLibre'
 import { useGeolocation } from '../hooks/useGeolocation'
+import { useBackHandler } from '../native/back'
 import { fetchBestRoute, formatRouteSummary, type AnchorPoint, type RoutePreview } from '../utils/navigation'
 import { alongRoute, suggestStops, tripUrl, type Stop } from '../utils/trip'
 import { formatKm, haversineKm } from '../utils/distance'
@@ -96,6 +97,9 @@ export function TripPlanner({ stations, food, location, tumlum, preferredModel, 
   const [radius, setRadius] = useState(1)
   const [selected, setSelected] = useState<Stop[]>([])
   const [selection, setSelection] = useState<Selection | null>(null)
+  // App: Back lùi từng lớp (bỏ chọn điểm dừng, rồi về màn nhập tuyến) trước khi đóng cả Lịch trình.
+  useBackHandler(!!route, () => { setRoute(null); setSelected([]); resetView() })
+  useBackHandler(selection !== null, () => setSelection(null))
   const [overview, setOverview] = useState(0)
   const request = useRef<AbortController | null>(null)
   const list = useRef<HTMLDivElement>(null)

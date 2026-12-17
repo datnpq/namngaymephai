@@ -129,6 +129,13 @@ jobs:
             -clonedSourcePackagesDirPath "$RUNNER_TEMP/spm" \
             2>&1 | tee "$RUNNER_TEMP/xcodebuild-resolve.log"
 
+      - name: Keep Package.resolved (commit it to pin SDK versions)
+        uses: actions/upload-artifact@v5
+        with:
+          name: Package.resolved
+          path: ios/App/App.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
+          if-no-files-found: warn
+
       - name: List schemes
         working-directory: ios/App
         run: xcodebuild -list -project App.xcodeproj -clonedSourcePackagesDirPath "$RUNNER_TEMP/spm"

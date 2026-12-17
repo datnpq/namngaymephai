@@ -71,6 +71,7 @@ describe('nicknames', () => {
     assert.equal(defaultNickname('Ngô Phan Quốc Đạt'), 'Đạt')
     assert.equal(defaultNickname('someone@example.com'), 'Phượt thủ')
     assert.equal(defaultNickname(null), 'Phượt thủ')
+    assert.equal(defaultNickname('An Nguyễn', 'apple.com'), 'An')
   })
 
   it('validates custom nicknames', () => {

@@ -5,11 +5,14 @@
 /* Bố cục máy tính bảng (rộng hơn 900px): bảng bên trái và lịch trình không chui dưới thanh trạng thái. */
 @media (min-width: 901px) {
   .app > .panel {
+    padding-left: env(safe-area-inset-left);
     padding-top: env(safe-area-inset-top);
     padding-bottom: env(safe-area-inset-bottom);
   }
   .trip {
     box-sizing: border-box;
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
     padding-top: env(safe-area-inset-top);
     padding-bottom: env(safe-area-inset-bottom);
   }
@@ -17,11 +20,12 @@
 
 /* Hồ sơ, chọn xe: bảng trượt từ đáy không bị thanh điều hướng che. */
 @media (max-width: 900px) {
-  .cm-backdrop { padding-top: env(safe-area-inset-top) }
-  .cm-modal { padding-bottom: env(safe-area-inset-bottom) }
+  /* Lặp tên lớp để thắng luật padding trong community.css/mobile.css nạp sau file này. */
+  .cm-backdrop.cm-backdrop { padding-top: env(safe-area-inset-top) }
+  .cm-modal.cm-modal { padding-bottom: env(safe-area-inset-bottom) }
 }
 
 /* Hộp thoại ở giữa màn hình: chừa thanh trạng thái và thanh điều hướng. */
-.pick-dialog, .release-dialog {
+dialog.pick-dialog, dialog.release-dialog {
   max-height: min(88dvh, calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
 }

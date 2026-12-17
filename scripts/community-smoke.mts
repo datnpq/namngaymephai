@@ -10,8 +10,8 @@ try {
   await env.DB.prepare("DELETE FROM reports WHERE uid LIKE 'smoke-%' OR station_id = 'smoke-1'").run()
   await env.DB.prepare("DELETE FROM users WHERE uid LIKE 'smoke-%'").run()
   await env.DB.prepare("DELETE FROM station_facts WHERE station_id = 'smoke-1'").run()
-  const a = { uid: 'smoke-a', name: 'Ngô Phan Quốc Đạt', authTime: 1000 }
-  const b = { uid: 'smoke-b', name: 'Trần Văn Bình', authTime: 1000 }
+  const a = { uid: 'smoke-a', name: 'Ngô Phan Quốc Đạt', authTime: 1000, provider: null }
+  const b = { uid: 'smoke-b', name: 'Trần Văn Bình', authTime: 1000, provider: null }
   const r = { stationId: 'smoke-1', pillars: 2, maxKw: 60, current: 'DC' as const }
   console.log('A first report', await submitReport(env, a, r))
   console.log('facts after A', (await allFacts(env))['smoke-1'])
@@ -24,7 +24,7 @@ try {
   console.log('leaders', await leaderboard(env))
 
   // Xe của tôi: thưởng đúng một lần, xe chỉ hiện trên bảng xếp hạng khi bật.
-  const users = ['a', 'b', 'c', 'd', 'e'].map((k) => ({ uid: `smoke-${k}`, name: `Smoke ${k.toUpperCase()}`, authTime: 1000 }))
+  const users = ['a', 'b', 'c', 'd', 'e'].map((k) => ({ uid: `smoke-${k}`, name: `Smoke ${k.toUpperCase()}`, authTime: 1000, provider: null }))
   const picks = ['wuling', 'wuling', 'byd-atto3', 'vf8', 'mg']
   for (let i = 0; i < users.length; i++) console.log('vehicle bonus', users[i].uid, await updateProfile(env, users[i], { vehicle: picks[i], vehiclePublic: i === 0 }))
   console.log('vehicle bonus again (expect 0)', await updateProfile(env, users[0], { vehicle: 'byd' }))

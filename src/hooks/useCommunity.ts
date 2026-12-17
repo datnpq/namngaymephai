@@ -78,5 +78,6 @@ export function useCommunity(user: AuthUser | null, active: boolean) {
     return res.profile
   }
 
-  return { facts, profile, reports, toast, report, refreshProfile, setProfile, saveProfile }
+  const notify = (text: string) => setToast({ id: Date.now(), text })
+  return { facts, profile, reports, toast, notify, report, refreshProfile, setProfile, saveProfile }
 }
