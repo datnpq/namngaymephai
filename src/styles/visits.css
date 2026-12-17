@@ -1,0 +1,42 @@
+.visits, .visit-dialog fieldset, .visit-dialog label, .visit-row {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; min-width: 0;
+}
+.visits {
+  margin: 12px 0; padding: 12px; background: #effbf6; color: #191936;
+  border: 2px solid #191936; border-radius: 16px; font-size: 14px; line-height: 1.4;
+  overflow-wrap: anywhere; text-align: left;
+}
+.visits > strong, .visit-head { display: flex; gap: 7px; align-items: center; font-size: 16px }
+.visit-row { gap: 2px; border-top: 1px solid #bdd9d4; padding-top: 7px }
+.visit-row span, .visit-dialog small { color: #494968; font-size: 13px }
+.visits button, .visit-dialog select {
+  font: inherit; font-weight: 650; background: white; color: #191936; cursor: pointer;
+  min-height: 42px; border: 1.5px solid #191936; border-radius: 12px; padding: 6px 10px;
+  white-space: normal; line-height: 1.25; max-width: 100%;
+}
+.visits button.visit-main {
+  background: #ffcb40; border-width: 2px; box-shadow: 2px 2px #191936; min-height: 44px;
+}
+.visits button:disabled { opacity: .55; cursor: default }
+.visit-dialog {
+  color: #191936; background: white; width: min(392px, 94vw); max-width: 94vw;
+  box-sizing: border-box; max-height: 90dvh; overflow-y: auto; overscroll-behavior: contain;
+  border: 2px solid #191936; border-radius: 20px; box-shadow: 4px 4px #191936;
+  margin: auto; padding: 14px; font-size: 14px; line-height: 1.4;
+}
+.visit-dialog::backdrop { background: #11123488 }
+.visit-head { justify-content: space-between; font-size: 18px }
+.visit-head button { display: grid; place-items: center; min-width: 42px }
+.visit-dialog fieldset { border: none; padding: 0; margin: 12px 0 0 }
+.visit-dialog label { font-weight: bold }
+.visit-dialog select { width: 100%; min-width: 0; font-size: 16px; white-space: nowrap; text-overflow: ellipsis }
+.visit-options { display: flex; gap: 6px; flex-wrap: wrap }
+.visit-options button { flex: 1 1 auto }
+.visit-options.access { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)) }
+.visit-options button[aria-pressed=true] { color: white; background: #333aca }
+.visit-dialog [role=alert] { color: #a21532 }
+
+@media (max-height: 600px) {
+  .visit-dialog { padding: 10px; max-height: 94dvh }
+  .visit-dialog fieldset { gap: 6px; margin-top: 6px }
+}

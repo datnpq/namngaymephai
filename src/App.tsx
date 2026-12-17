@@ -52,6 +52,7 @@ import { PlaceFilterBar } from './components/PlaceFilterBar'
 import { StatsBar } from './components/StatsBar'
 import { StationList } from './components/StationList'
 import { PlaceList } from './components/PlaceList'
+import { ChargeVisits } from './components/ChargeVisits'
 import { StationDetail } from './components/StationDetail'
 import { PlaceDetail } from './components/PlaceDetail'
 import { MobileTopBar } from './components/mobile/MobileTopBar'
@@ -574,6 +575,11 @@ export default function App() {
     [mode, selection, filteredStations]
   )
   const selectedStation = selectedStationIndex >= 0 ? filteredStations[selectedStationIndex] : null
+  const visitsSlot = selectedStation ? (
+    <ChargeVisits key={selectedStation.id + ':' + (auth.user?.uid ?? '')}
+      station={selectedStation} preferred={vehicle?.id} signedIn={!!auth.user}
+      enabled={auth.enabled} onSignIn={auth.signIn} />
+  ) : null
 
   const selectedPlaceIndex = useMemo(
     () =>
@@ -979,7 +985,7 @@ export default function App() {
         >
           {selectedStation ? (
             <StationDetail key={selectedStation.id}
-              communitySlot={
+              visitsSlot={visitsSlot} communitySlot={
                 <CommunityReport
                   station={selectedStation}
                   signedIn={Boolean(auth.user)}
@@ -1341,7 +1347,7 @@ export default function App() {
               aria-label={`Chi tiết ${selectedStation.name}`}
             >
               <StationDetail
-                communitySlot={
+                visitsSlot={visitsSlot} communitySlot={
                   <CommunityReport
                     station={selectedStation}
                     signedIn={Boolean(auth.user)}

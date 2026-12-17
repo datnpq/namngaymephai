@@ -1,3 +1,4 @@
+import type { Visit, VisitSummary } from './visits.ts'
 import type { CommunityFact } from '../types'
 import type { Badge, Current } from './rules'
 // Đuôi .ts để file này import được trong Node (test luồng xóa tài khoản).
@@ -96,4 +97,11 @@ export function sendReport(report: { stationId: string; pillars: number; maxKw: 
 
 export function fetchLeaderboard() {
   return request<{ leaders: Leader[]; vehicles: VehicleStats | null }>('/api/leaderboard')
+}
+
+export function stationVisits(id: string, signedIn: boolean, action?: Visit | 'remove') {
+  const options = !action ? {} : action === 'remove'
+    ? { method: 'DELETE' }
+    : { method: 'POST', body: JSON.stringify(action) }
+  return request<VisitSummary>('/api/visits?station=' + encodeURIComponent(id), options, signedIn || !!action)
 }

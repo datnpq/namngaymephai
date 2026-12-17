@@ -52,6 +52,7 @@ interface StationDetailProps {
   onNext?: () => void
   positionLabel?: string
   /** Khối Cộng đồng (báo số trụ & kW), App truyền vào */
+  visitsSlot?: ReactNode
   communitySlot?: ReactNode
 }
 
@@ -87,6 +88,7 @@ export function StationDetail({
   onPrev,
   onNext,
   positionLabel,
+  visitsSlot,
   communitySlot
 }: StationDetailProps) {
   const pillars = station.pillars
@@ -357,6 +359,7 @@ export function StationDetail({
 
       {routeError && <p className="detail-route-error">{routeError}</p>}
 
+      {visitsSlot}
       {pillars.length === 0 && communitySlot}
 
       {pillars.length > 0 ? (
