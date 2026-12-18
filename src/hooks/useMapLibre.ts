@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import maplibregl from 'maplibre-gl'
 import type { GeoJSONSource, MapLayerMouseEvent, StyleSpecification } from 'maplibre-gl'
 import type { AppMode, Place, Station, UserLocation } from '../types'
-import { toGeoJSON } from '../data/stations'
+import { splitStationSources, toGeoJSON } from '../data/stations'
 import { placesToGeoJSON } from '../data/places'
 import { getBrandMeta, REGISTERED_BRANDS } from '../utils/brands'
 import { directionsUrl } from '../utils/directions'
@@ -16,18 +16,14 @@ const VIETNAM_CENTER: [number, number] = [108.2772, 14.0583]
 const SOURCE_ID = 'stations'
 // VinFast chiếm phần lớn số trạm nên gom riêng một nguồn, cụm màu xanh nằm dưới cụm các mạng khác.
 const VF_SOURCE_ID = 'stations-vf'
-const STATION_POINT_LAYERS = ['unclustered-icon', 'unclustered-point', 'vf-icon', 'vf-point']
+// Trạm đang chọn nằm ở nguồn riêng, không gom cụm, vẽ trên cùng.
+const SELECTED_SOURCE_ID = 'station-selected'
+const SELECTED_LAYERS = ['selected-point', 'selected-icon']
+const STATION_POINT_LAYERS = ['selected-icon', 'selected-point', 'unclustered-icon', 'unclustered-point', 'vf-icon', 'vf-point']
 const STATION_CLUSTER_LAYERS = ['clusters', 'vf-clusters']
 const STATION_LAYERS = [...STATION_CLUSTER_LAYERS, 'cluster-count', 'vf-cluster-count', ...STATION_POINT_LAYERS]
 
 type StationCollection = ReturnType<typeof toGeoJSON>
-
-function splitVinFast(data: StationCollection): { others: StationCollection; vinfast: StationCollection } {
-  const others: StationCollection['features'] = []
-  const vinfast: StationCollection['features'] = []
-  for (const f of data.features) (f.properties?.brandKey === 'vinfast' ? vinfast : others).push(f)
-  return { others: { ...data, features: others }, vinfast: { ...data, features: vinfast } }
-}
 const PLACE_SOURCE_ID = 'places'
 const USER_SOURCE_ID = 'user-location'
 const ROUTE_SOURCE_ID = 'route-preview'
@@ -278,7 +274,7 @@ function applyModeVisibility(map: maplibregl.Map, mode: AppMode, showCafesOverla
   for (const id of STATION_LAYERS) {
     if (map.getLayer(id)) {
       // Ẩn nhóm đã bỏ chọn ngay cả khi MapLibre đang dựng lại cụm trong worker.
-      const visible = showStations && (id.startsWith('vf-') ? hasVinFast : hasOthers)
+      const visible = showStations && (SELECTED_LAYERS.includes(id) || (id.startsWith('vf-') ? hasVinFast : hasOthers))
       map.setLayoutProperty(id, 'visibility', visible ? 'visible' : 'none')
     }
   }
@@ -467,7 +463,7 @@ async function setupLayers(
     }
   })
 
-  const { others, vinfast } = splitVinFast(stationsData)
+  const { others, vinfast, selected } = splitStationSources(stationsData, selectedId)
   addVinFastLayers(map, vinfast, styleKey)
 
   map.addSource(SOURCE_ID, {
@@ -532,8 +528,41 @@ async function setupLayers(
     }
   })
 
-  applyModeVisibility(map, mode, showCafesOverlay, vinfast.features.length > 0, others.features.length > 0)
+  addSelectedLayers(map, selected)
+
+  const hasVinFast = vinfast.features.length > 0 || selected.features.some((f) => f.properties?.brandKey === 'vinfast')
+  const hasOthers = others.features.length > 0 || selected.features.some((f) => f.properties?.brandKey !== 'vinfast')
+  applyModeVisibility(map, mode, showCafesOverlay, hasVinFast, hasOthers)
   applySelectedStyle(map, selectedId)
+}
+
+function addSelectedLayers(map: maplibregl.Map, data: StationCollection) {
+  map.addSource(SELECTED_SOURCE_ID, { type: 'geojson', data })
+  map.addLayer({
+    id: 'selected-point',
+    type: 'circle',
+    source: SELECTED_SOURCE_ID,
+    paint: {
+      'circle-color': '#ccfbf1',
+      'circle-radius': 21,
+      'circle-stroke-width': 4,
+      'circle-stroke-color': ['case', ['==', ['get', 'brandKey'], 'vinfast'], '#1456d9', '#64748b']
+    }
+  })
+  map.addLayer({
+    id: 'selected-icon',
+    type: 'symbol',
+    source: SELECTED_SOURCE_ID,
+    layout: {
+      'icon-image': ['concat', 'brand-', ['get', 'brandKey']],
+      'icon-size': 0.9,
+      'icon-allow-overlap': true,
+      'icon-ignore-placement': true
+    },
+    paint: {
+      'icon-opacity': ['case', ['get', 'active'], 1, 0.5]
+    }
+  })
 }
 
 function addVinFastLayers(map: maplibregl.Map, data: StationCollection, styleKey: MapStyleKey) {
@@ -893,13 +922,17 @@ export function useMapLibre({
     }
   }, [])
 
+  const stationsGeo = useMemo(() => toGeoJSON(stations), [stations])
+  // Chỉ tách lại nguồn khi trạm được chọn thật sự có trên bản đồ (bỏ qua chọn quán).
+  const selectedStationId = selection && stations.some((s) => s.id === selection.id) ? selection.id : null
   useEffect(() => {
     const map = mapRef.current
     if (!map || styleGeneration === 0) return
-    const { others, vinfast } = splitVinFast(toGeoJSON(stations))
+    const { others, vinfast, selected } = splitStationSources(stationsGeo, selectedStationId)
     ;(map.getSource(SOURCE_ID) as GeoJSONSource | undefined)?.setData(others)
     ;(map.getSource(VF_SOURCE_ID) as GeoJSONSource | undefined)?.setData(vinfast)
-  }, [stations, styleGeneration])
+    ;(map.getSource(SELECTED_SOURCE_ID) as GeoJSONSource | undefined)?.setData(selected)
+  }, [stationsGeo, selectedStationId, styleGeneration])
 
   // Đổi màu trên lớp hiện tại để giữ nguyên vị trí, mức zoom và trạm đã chọn.
   useEffect(() => {
