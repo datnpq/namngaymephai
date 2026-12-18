@@ -55,7 +55,7 @@ Source notes for the survey networks live in `docs/khao-sat-mang-sac.md`.
 Firebase lives in `src/firebase.ts`: the SDK is loaded via dynamic `import()` so it stays out of the main bundle. Analytics (GA4, `G-…` measurement ID) starts from `main.tsx` in production builds only.
 - Events: send them through `track()` in `src/analytics.ts`. It is safe to call from Node tests and queues events until Analytics is ready. Current events: `screen_view`, `select_content`, `search`, `near_me`, `route_preview`, `trip_open`, `trip_planned`, `share`, `save_station`, `get_directions` (via a delegated click listener), `click_outbound`, `login`, `logout`, `delete_account`.
 - Never send email, uid or user coordinates as event params.
-- Google sign-in (`useAuth`, `AccountButton`) syncs saved stations to Firestore `users/{uid}.savedStations`, merging with localStorage and never overwriting. The button only shows when `VITE_ENABLE_LOGIN=1`.
+- Google sign-in (`useAuth`, `AccountButton`) syncs saved stations to Firestore `users/{uid}.savedStations`, merging with localStorage and never overwriting. The button only shows when `VITE_ENABLE_LOGIN=1`. `firestore.rules` is a copy of the live rules (owner-only read/write, which includes delete); edit them in the Firebase console and copy back.
 - `firebase/auth` is loaded at startup only if the `nnmp.signedIn` flag is set.
 
 ### Community backend (Cloudflare Pages Functions + D1)
