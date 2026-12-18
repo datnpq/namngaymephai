@@ -213,6 +213,10 @@ export function authErrorMessage(error: unknown): string | null {
   const message = String((error as { message?: string } | null)?.message ?? '')
   // Người dùng tự đóng màn hình đăng nhập trong app, hoặc bấm đăng nhập lần nữa khi màn hình cũ còn mở.
   if (/cancel|replaced by a newer call/i.test(message)) return null
+  // App Android: máy chưa có tài khoản Google nào (Credential Manager trả "No credentials available").
+  if (code === 'CREDENTIAL_NOT_AVAILABLE' || /no credentials available/i.test(message)) {
+    return 'Máy chưa có tài khoản Google. Thêm tài khoản trong Cài đặt của máy rồi thử lại nhé.'
+  }
   if (code === 'auth/account-exists-with-different-credential') {
     return 'Email này đã gắn với một cách đăng nhập khác. Bạn thử nút đăng nhập còn lại nhé.'
   }
