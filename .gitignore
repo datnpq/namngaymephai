@@ -14,3 +14,6 @@ ios/App/App/GoogleService-Info.plist
 keystore.properties
 
 .claude/worktrees
+
+# Ảnh store (14 MB), giữ trên máy, không đưa lên repo
+docs/store/screenshots/

@@ -63,6 +63,16 @@ Thứ tự là thứ tự hiển thị. Ba ảnh đầu quan trọng nhất vì 
 
 App chỉ có giao diện tiếng Việt, nên bản tiếng Anh dùng cùng ảnh chụp, chỉ đổi dòng chú thích.
 
+### Đã chụp (18/12/2026)
+
+Chụp từ máy ảo Android (Pixel 7, API 34, màn 1080 × 1920), vị trí giả ở trung tâm TP.HCM, không đăng nhập. Ảnh khung đã cắt thanh trạng thái và thanh điều hướng Android. Tên file theo số thứ tự ở bảng trên, nằm trong `docs/store/screenshots/`.
+
+- [x] 1, 2, 3, 4, 5, 6, 8: `raw/` (ảnh gốc), `play/` và `play-en/` (1080 × 1920), `appstore-1206x2622/` và `appstore-1206x2622-en/`, `appstore-1320x2868/` (chỉ tiếng Việt).
+- [ ] 7 (Cộng đồng): chưa chụp, cần bản có đăng nhập và tài khoản thử.
+- [x] Feature graphic: `play/feature-graphic-1024x500.png`.
+- [ ] iPad 13": chưa có. Cần chụp trên iPad thật hoặc simulator, hoặc bỏ iPad khỏi Supported Destinations.
+- Ảnh App Store dựng từ ảnh chụp Android. Nên chụp lại trên iPhone simulator khi có máy Mac.
+
 ## Quy tắc khi chụp
 
 - **Không lộ dữ liệu người thật.** Bảng xếp hạng chỉ có tên tài khoản thử; không để lộ email, ảnh đại diện hay vị trí nhà riêng của ai.
