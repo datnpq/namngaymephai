@@ -14,7 +14,9 @@ Yêu cầu trên máy build:
   `JAVA_HOME` / `ANDROID_HOME`.
 - `android/app/google-services.json` (tải từ Firebase console, đã gitignore). Thiếu file này
   vẫn build được nhưng đăng nhập Google không chạy, script sẽ cảnh báo.
-- `android/keystore.properties` để ký (mục 3). Thiếu file này vẫn build được nhưng AAB không được ký.
+- `android/keystore.properties` để ký (mục 3). Thiếu hoặc sai file này (thiếu khoá, `storeFile` không tồn tại)
+  thì `bundleRelease` / `assembleRelease` dừng và báo lỗi, không bao giờ ra AAB chưa ký. Bản debug
+  (`assembleDebug`, chạy từ Android Studio) không bị ảnh hưởng.
 
 Lệnh:
 
@@ -48,7 +50,8 @@ Vẫn có thể build bằng Android Studio hoặc `cd android && ./gradlew bund
   `build` (`--build <n>`, `-PnnmpBuildNumber=<n>` hoặc biến môi trường `NNMP_BUILD_NUMBER`)
   hoặc tăng `version` trong `package.json`.
 - Giới hạn: major 1..2099, minor và patch 0..99 (Play giới hạn `versionCode` tối đa 2.100.000.000).
-  Vượt giới hạn thì build dừng và báo lỗi.
+  Vượt giới hạn (hoặc `version` / số build sai dạng) thì build release dừng và báo lỗi. Bản debug vẫn
+  build được, khi đó dùng `versionCode` 1.
 - Tăng `version` theo semver thì `versionCode` luôn tăng. Đừng hạ `version` sau khi đã tải lên Play.
 - Quy tắc nằm ở hai nơi: `android/app/build.gradle` (dùng khi build) và
   `scripts/android-version.mjs` (in và kiểm tra trước). `scripts/android-release.mjs` truyền số nó

@@ -1,5 +1,10 @@
 apply plugin: 'com.android.application'
 
+// Lỗi cấu hình phát hành (phiên bản, keystore) KHÔNG ném ra lúc cấu hình, vì như vậy cả
+// assembleDebug cũng hỏng. Chúng được gom vào đây và chỉ làm build dừng khi một task release
+// thật sự chạy (task nnmpValidateRelease ở cuối file, preReleaseBuild phụ thuộc vào nó).
+def nnmpReleaseErrors = []
+
 // --- Phiên bản -------------------------------------------------------------
 // versionName lấy từ "version" trong package.json ở gốc repo (một nguồn duy nhất).
 // versionCode = major * 1_000_000 + minor * 10_000 + patch * 100 + build
@@ -8,28 +13,39 @@ apply plugin: 'com.android.application'
 //   - Ví dụ: 1.1.0 -> 1010000, 1.1.0 build 2 -> 1010002, 1.2.3 -> 1020300.
 // Cùng quy tắc này nằm trong scripts/android-version.mjs; sửa một nơi thì sửa cả hai.
 // Chi tiết: docs/native/android-release.md
+// Phiên bản sai thì bản debug vẫn build với versionCode 1; bản release dừng và báo lỗi.
 def nnmpVersion = {
-    def pkg = new groovy.json.JsonSlurper().parse(rootProject.file('../package.json'))
-    def name = pkg.version as String
+    def name = null
+    try {
+        def pkg = new groovy.json.JsonSlurper().parse(rootProject.file('../package.json'))
+        name = pkg.version as String
+    } catch (Exception e) {
+        nnmpReleaseErrors << "Không đọc được version trong package.json: ${e.message}"
+        return [name: '0.0.0', code: 1]
+    }
     def m = name =~ /^(\d+)\.(\d+)\.(\d+)$/
     if (!m.matches()) {
-        throw new GradleException("package.json version '${name}' phải có dạng X.Y.Z (không hậu tố) để tính versionCode")
+        nnmpReleaseErrors << "package.json version '${name}' phải có dạng X.Y.Z (không hậu tố) để tính versionCode"
+        return [name: name ?: '0.0.0', code: 1]
     }
     def major = m.group(1) as int
     def minor = m.group(2) as int
     def patch = m.group(3) as int
-    def buildRaw = (project.findProperty('nnmpBuildNumber') ?: System.getenv('NNMP_BUILD_NUMBER') ?: '0') as String
-    if (!(buildRaw ==~ /\d{1,2}/)) {
-        throw new GradleException("Số build '${buildRaw}' phải là số nguyên 0..99")
-    }
-    def build = buildRaw as int
     if (major < 1 || major > 2099 || minor > 99 || patch > 99) {
-        throw new GradleException("Phiên bản ${name} vượt giới hạn của quy tắc versionCode (major 1..2099, minor/patch 0..99)")
+        nnmpReleaseErrors << "Phiên bản ${name} vượt giới hạn của quy tắc versionCode (major 1..2099, minor/patch 0..99)"
+        return [name: name, code: 1]
+    }
+    def buildRaw = (project.findProperty('nnmpBuildNumber') ?: System.getenv('NNMP_BUILD_NUMBER') ?: '0') as String
+    def build = 0
+    if (buildRaw ==~ /\d{1,2}/) {
+        build = buildRaw as int
+    } else {
+        nnmpReleaseErrors << "Số build '${buildRaw}' phải là số nguyên 0..99"
     }
     def code = major * 1000000 + minor * 10000 + patch * 100 + build
     def expected = project.findProperty('nnmpExpectVersionCode')
     if (expected != null && (expected as String) != (code as String)) {
-        throw new GradleException("versionCode lệch: Gradle tính ${code}, scripts/android-version.mjs tính ${expected}. Hai nơi phải cùng một quy tắc.")
+        nnmpReleaseErrors << "versionCode lệch: Gradle tính ${code}, scripts/android-version.mjs tính ${expected}. Hai nơi phải cùng một quy tắc."
     }
     return [name: name, code: code]
 }()
@@ -37,22 +53,43 @@ def nnmpVersion = {
 // --- Ký bản release --------------------------------------------------------
 // Đọc android/keystore.properties (đã gitignore). Có thể trỏ sang file khác bằng
 // -PnnmpKeystoreProperties=<đường dẫn> hoặc biến môi trường NNMP_KEYSTORE_PROPERTIES.
-// Không có file: bản release vẫn cấu hình và build được, chỉ là KHÔNG được ký.
+// Thiếu hoặc sai file này: bản debug vẫn build bình thường, còn bản release dừng và báo lỗi
+// (không bao giờ tạo AAB/APK release chưa ký hoặc ký bằng khoá debug).
 def keystorePropsPath = project.findProperty('nnmpKeystoreProperties') ?: System.getenv('NNMP_KEYSTORE_PROPERTIES')
 def keystorePropsFile = keystorePropsPath ? (new File(keystorePropsPath.toString()).isAbsolute() ? new File(keystorePropsPath.toString()) : rootProject.file(keystorePropsPath)) : rootProject.file('keystore.properties')
-def keystoreProps = null
-if (keystorePropsFile.exists()) {
-    keystoreProps = new Properties()
-    keystorePropsFile.withInputStream { keystoreProps.load(it) }
-    ['storeFile', 'storePassword', 'keyAlias', 'keyPassword'].each { key ->
-        if (!keystoreProps.getProperty(key)?.trim()) {
-            throw new GradleException("${keystorePropsFile} thiếu '${key}'. Xem android/keystore.properties.example")
+def nnmpSigning = null
+if (keystorePropsFile.isFile()) {
+    try {
+        def props = new Properties()
+        keystorePropsFile.withInputStream { props.load(it) }
+        def missing = ['storeFile', 'storePassword', 'keyAlias', 'keyPassword'].findAll { !props.getProperty(it)?.trim() }
+        if (missing) {
+            missing.each { key ->
+                nnmpReleaseErrors << "${keystorePropsFile} thiếu '${key}'. Xem android/keystore.properties.example"
+            }
+        } else {
+            // Đường dẫn tương đối được tính từ thư mục chứa file properties.
+            def storePath = props.getProperty('storeFile').trim()
+            def store = new File(storePath)
+            store = store.isAbsolute() ? store : new File(keystorePropsFile.parentFile, storePath)
+            if (!store.isFile()) {
+                nnmpReleaseErrors << "Không thấy file keystore: ${store} (storeFile trong ${keystorePropsFile})"
+            } else {
+                nnmpSigning = [
+                    storeFile    : store,
+                    storePassword: props.getProperty('storePassword'),
+                    keyAlias     : props.getProperty('keyAlias').trim(),
+                    keyPassword  : props.getProperty('keyPassword'),
+                ]
+            }
         }
+    } catch (Exception e) {
+        nnmpReleaseErrors << "Không đọc được ${keystorePropsFile}: ${e.message}"
     }
 } else if (keystorePropsPath) {
-    throw new GradleException("Không thấy file keystore properties: ${keystorePropsFile}")
+    nnmpReleaseErrors << "Không thấy file keystore properties: ${keystorePropsFile}"
 } else {
-    logger.lifecycle("Không có android/keystore.properties: bản release sẽ KHÔNG được ký.")
+    nnmpReleaseErrors << "Không có android/keystore.properties nên không ký được bản release. Xem android/keystore.properties.example và docs/native/android-release.md"
 }
 
 def androidxAppCompatVersion = rootProject.ext.androidxAppCompatVersion
@@ -78,26 +115,42 @@ android {
         }
     }
     signingConfigs {
-        if (keystoreProps != null) {
+        if (nnmpSigning != null) {
             release {
-                // Đường dẫn tương đối được tính từ thư mục chứa file properties.
-                def storePath = keystoreProps.getProperty('storeFile').trim()
-                def store = new File(storePath)
-                storeFile store.isAbsolute() ? store : new File(keystorePropsFile.parentFile, storePath)
-                storePassword keystoreProps.getProperty('storePassword')
-                keyAlias keystoreProps.getProperty('keyAlias').trim()
-                keyPassword keystoreProps.getProperty('keyPassword')
+                storeFile nnmpSigning.storeFile
+                storePassword nnmpSigning.storePassword
+                keyAlias nnmpSigning.keyAlias
+                keyPassword nnmpSigning.keyPassword
             }
         }
     }
     buildTypes {
         release {
-            if (keystoreProps != null) {
+            // Không có cấu hình ký hợp lệ thì để trống; nnmpValidateRelease chặn build release.
+            if (nnmpSigning != null) {
                 signingConfig signingConfigs.release
             }
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
+    }
+}
+
+// Chạy trước mọi task của biến thể release (preReleaseBuild là gốc của bundleRelease,
+// assembleRelease, ...). Bản debug không phụ thuộc task này nên không bao giờ hỏng vì nó.
+def nnmpValidateRelease = tasks.register('nnmpValidateRelease') {
+    group = 'verification'
+    description = 'Kiểm tra phiên bản và keystore trước khi build bản release.'
+    def errors = nnmpReleaseErrors.collect { it.toString() }
+    doLast {
+        if (errors) {
+            throw new GradleException("Không build được bản release:\n" + errors.collect { "  - ${it}" }.join('\n'))
+        }
+    }
+}
+tasks.configureEach { task ->
+    if (task.name == 'preReleaseBuild') {
+        task.dependsOn(nnmpValidateRelease)
     }
 }
 

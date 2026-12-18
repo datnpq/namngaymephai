@@ -53,9 +53,15 @@ fallback('ANDROID_HOME', [
   env.HOME && join(env.HOME, 'Android/Sdk')
 ])
 
-const signed = Boolean(env.NNMP_KEYSTORE_PROPERTIES) || existsSync(join(androidDir, 'keystore.properties')) ||
+// Gradle (task nnmpValidateRelease) dừng build nếu thiếu hoặc sai cấu hình ký, nên không bao giờ ra AAB chưa ký.
+// Ở đây chỉ báo sớm trường hợp hay gặp nhất cho dễ hiểu.
+const hasKeystoreConfig = Boolean(env.NNMP_KEYSTORE_PROPERTIES) || existsSync(join(androidDir, 'keystore.properties')) ||
   gradleArgs.some((a) => a.startsWith('-PnnmpKeystoreProperties='))
-console.log(`Build AAB ${version.versionName} (versionCode ${version.versionCode})${signed ? '' : ', KHÔNG ký (chưa có android/keystore.properties)'}`)
+if (!hasKeystoreConfig) {
+  console.error('Chưa có android/keystore.properties nên không ký được AAB. Xem android/keystore.properties.example và docs/native/android-release.md (mục 3).')
+  process.exit(1)
+}
+console.log(`Build AAB ${version.versionName} (versionCode ${version.versionCode})`)
 
 const hasFirebaseConfig = existsSync(join(androidDir, 'app/google-services.json'))
 if (!hasFirebaseConfig) {
@@ -90,5 +96,4 @@ if (!existsSync(aab)) {
 }
 console.log(`\nXong: ${aab} (${(statSync(aab).size / 1048576).toFixed(1)} MB)`)
 console.log(`versionName ${version.versionName}, versionCode ${version.versionCode}`)
-if (!signed) console.log('Lưu ý: file này CHƯA được ký nên chưa tải lên Google Play được.')
 if (!hasFirebaseConfig) console.log('Lưu ý: bản này thiếu google-services.json, đừng tải lên Google Play.')
