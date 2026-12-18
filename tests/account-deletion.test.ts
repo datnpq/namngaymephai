@@ -16,7 +16,9 @@ import { preflight } from '../server/lib.ts'
 import { onRequestDelete, onRequestGet } from '../functions/api/me.ts'
 import {
   AccountDeletionError,
+  deletionDoneMessage,
   deletionErrorMessage,
+  removeCloudSaved,
   runAccountDeletion,
   signedInRecently,
   type DeletionSteps
@@ -244,7 +246,10 @@ function fakeSteps(overrides: Partial<DeletionSteps> = {}, needsReauth = true) {
     needsReauth: () => needsReauth,
     reauthenticate: log('reauth'),
     deleteCommunity: log('community'),
-    deleteCloudSaved: log('saved'),
+    deleteCloudSaved: async () => {
+      calls.push('saved')
+      return 'deleted' as const
+    },
     deleteAuthUser: log('auth'),
     cleanup: log('cleanup'),
     ...overrides
@@ -260,7 +265,7 @@ describe('runAccountDeletion (client flow)', () => {
   it('re-authenticates first, deletes data, then the auth user last', async () => {
     const { calls, steps } = fakeSteps()
     const stages: string[] = []
-    await runAccountDeletion(steps, (s) => stages.push(s))
+    assert.equal(await runAccountDeletion(steps, (s) => stages.push(s)), 'complete')
     assert.deepEqual(calls, ['reauth', 'community', 'saved', 'auth', 'cleanup'])
     assert.deepEqual(stages, ['reauth', 'community', 'saved', 'auth'])
   })
@@ -341,7 +346,72 @@ describe('runAccountDeletion (client flow)', () => {
 
   it('still succeeds when the final sign-out cleanup fails', async () => {
     const { steps } = fakeSteps({ cleanup: fails('whatever') })
-    await runAccountDeletion(steps)
+    assert.equal(await runAccountDeletion(steps), 'complete')
+  })
+})
+
+// ---------- Firestore users/{uid}: xóa hẳn, hay chỉ ghi rỗng được ----------
+
+function cloudSaved(remove: Array<'ok' | string>, empty: 'ok' | string) {
+  const calls: string[] = []
+  const outcome = (name: string, result: 'ok' | string) => async () => {
+    calls.push(name)
+    if (result !== 'ok') await fails(result)()
+  }
+  let attempt = 0
+  const ops = {
+    remove: () => outcome('remove', remove[attempt++] ?? 'ok')(),
+    empty: outcome('empty', empty)
+  }
+  return { calls, ops }
+}
+
+describe('cloud saved stations during deletion', () => {
+  it('delete OK: nothing is emptied and the flow reports a complete deletion', async () => {
+    const cloud = cloudSaved(['ok'], 'ok')
+    const { calls, steps } = fakeSteps({ deleteCloudSaved: () => removeCloudSaved(cloud.ops) }, false)
+    assert.equal(await runAccountDeletion(steps), 'complete')
+    assert.deepEqual(cloud.calls, ['remove'])
+    assert.deepEqual(calls, ['community', 'auth', 'cleanup'])
+    assert.equal(deletionDoneMessage('complete'), 'Đã xóa tài khoản của bạn')
+  })
+
+  it('delete rejected by rules but emptying OK: finishes, yet says a leftover record remains', async () => {
+    const cloud = cloudSaved(['permission-denied'], 'ok')
+    const { calls, steps } = fakeSteps({ deleteCloudSaved: () => removeCloudSaved(cloud.ops) }, false)
+    assert.equal(await runAccountDeletion(steps), 'leftover')
+    // Rules từ chối thì không thử xóa lại vô ích.
+    assert.deepEqual(cloud.calls, ['remove', 'empty'])
+    assert.deepEqual(calls, ['community', 'auth', 'cleanup'])
+    const message = deletionDoneMessage('leftover')
+    assert.notEqual(message, deletionDoneMessage('complete'))
+    assert.match(message, /bản ghi rỗng/)
+    // Tài khoản đã gỡ nên không thể mời người dùng bấm lại.
+    assert.doesNotMatch(message, /Bấm xóa lần nữa/i)
+  })
+
+  it('delete and emptying both rejected: stops before removing the sign-in so the user can retry', async () => {
+    const cloud = cloudSaved(['permission-denied'], 'unavailable')
+    const { calls, steps } = fakeSteps({ deleteCloudSaved: () => removeCloudSaved(cloud.ops) }, false)
+    await assert.rejects(runAccountDeletion(steps), (err: unknown) => {
+      assert.ok(err instanceof AccountDeletionError)
+      assert.equal(err.stage, 'saved')
+      assert.equal(err.code, 'permission-denied')
+      assert.match(deletionErrorMessage(err), /Bấm xóa lần nữa/)
+      return true
+    })
+    assert.deepEqual(cloud.calls, ['remove', 'empty'])
+    assert.deepEqual(calls, ['community'])
+  })
+
+  it('retries the delete once after a transient failure, once the data is emptied', async () => {
+    const recovered = cloudSaved(['unavailable', 'ok'], 'ok')
+    assert.equal(await removeCloudSaved(recovered.ops), 'deleted')
+    assert.deepEqual(recovered.calls, ['remove', 'empty', 'remove'])
+
+    const stillFailing = cloudSaved(['unavailable', 'unavailable'], 'ok')
+    assert.equal(await removeCloudSaved(stillFailing.ops), 'emptied')
+    assert.deepEqual(stillFailing.calls, ['remove', 'empty', 'remove'])
   })
 })
 
