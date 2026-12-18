@@ -1,7 +1,11 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { appleMapsUrl, isExternalHref, parseAppLink } from '../src/native/links.ts'
-import { isNewer, loadFreshData, looksValid, peekUpdatedAt, refreshData } from '../src/native/freshData.ts'
+import {
+  CACHE_SCHEMA, cachedWins, isNewer, loadFreshData, looksValid, peekUpdatedAt, refreshData, shouldStore, stampEntry,
+  usableMeta
+} from '../src/native/freshData.ts'
+import { STAMP_FILE, STAMP_NAMES, stampOf } from '../scripts/lib/data-stamp.mjs'
 import { nativeApi } from '../src/native/bridge.ts'
 import { directionsUrl, nearbyPlaceSearchUrl } from '../src/utils/directions.ts'
 import { tripUrl } from '../src/utils/trip.ts'
@@ -71,6 +75,58 @@ test('looksValid chặn dữ liệu rỗng hoặc sai dạng', () => {
   assert.equal(looksValid('stations', { stations: [] }), false)
   assert.equal(looksValid('cafes', { stations: new Array(1500).fill({}) }), false)
   assert.equal(looksValid('food', null), false)
+})
+
+const OLD = '2026-12-13T16:48:19.738Z'
+const NEW = '2026-12-16T02:15:27.117Z'
+const meta = (over: Record<string, unknown> = {}) =>
+  ({ schema: CACHE_SCHEMA, updatedAt: NEW, etag: null, checkedAt: 1, stored: true, ...over })
+
+test('tem đóng gói: script build ghi ra đúng dạng mà app đọc', () => {
+  const text = `{"updatedAt":"${OLD}","stations":[]}`
+  const entry = stampOf(text)
+  assert.deepEqual(entry, { updatedAt: OLD, length: text.length })
+  assert.equal(stampOf('<!doctype html>'), null)
+  assert.equal(STAMP_FILE, 'stamp.json')
+  assert.deepEqual(STAMP_NAMES, ['stations', 'cafes', 'food'])
+  const stamp = JSON.parse(JSON.stringify({ stations: entry }))
+  assert.deepEqual(stampEntry(stamp, 'stations'), entry)
+  assert.equal(stampEntry(stamp, 'cafes'), null)
+  assert.equal(stampEntry(null, 'stations'), null)
+  assert.equal(stampEntry({ stations: { updatedAt: 'hôm qua', length: 5 } }, 'stations'), null)
+  assert.equal(stampEntry({ stations: { updatedAt: OLD, length: '5' } }, 'stations'), null)
+})
+
+test('cachedWins: bản cất chỉ thắng khi mới hơn bản đóng gói', () => {
+  assert.equal(cachedWins(meta(), { updatedAt: OLD, length: 100 }), true)
+  assert.equal(cachedWins(meta(), { updatedAt: NEW, length: 100 }), false)
+  assert.equal(cachedWins(meta({ updatedAt: OLD }), { updatedAt: NEW, length: 100 }), false)
+  // Không rõ ngày bản đóng gói (thiếu tem và đọc file lỗi) thì dùng bản cất.
+  assert.equal(cachedWins(meta(), null), true)
+  assert.equal(cachedWins(meta(), { updatedAt: null, length: 100 }), true)
+  assert.equal(cachedWins(meta({ stored: false }), { updatedAt: OLD, length: 100 }), false)
+  assert.equal(cachedWins(undefined, null), false)
+})
+
+test('bản cất theo phiên bản khác bị bỏ qua', () => {
+  assert.ok(usableMeta(meta()))
+  // Bản cất từ trước khi có phiên bản.
+  const { schema: _schema, ...legacy } = meta()
+  assert.equal(usableMeta(legacy), null)
+  assert.equal(cachedWins(legacy, { updatedAt: OLD, length: 100 }), false)
+  assert.equal(usableMeta(meta({ schema: CACHE_SCHEMA + 1 })), null)
+  assert.equal(cachedWins(meta({ schema: CACHE_SCHEMA + 1 }), null), false)
+  assert.equal(usableMeta(meta({ updatedAt: 5 })), null)
+  assert.equal(usableMeta('rác'), null)
+})
+
+test('shouldStore: chỉ cất bản web mới hơn và không ngắn bất thường', () => {
+  const bundled = { updatedAt: OLD, length: 1000 }
+  assert.equal(shouldStore({ updatedAt: NEW, length: 1000 }, bundled), true)
+  assert.equal(shouldStore({ updatedAt: OLD, length: 1000 }, bundled), false)
+  assert.equal(shouldStore({ updatedAt: NEW, length: 400 }, bundled), false)
+  assert.equal(shouldStore({ updatedAt: NEW, length: 10 }, null), true)
+  assert.equal(shouldStore({ updatedAt: OLD, length: 600 }, { updatedAt: null, length: 1000 }), true)
 })
 
 test('ngoài app (web, Node) phần native không làm gì', async () => {

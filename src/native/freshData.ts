@@ -5,12 +5,28 @@ import { isNative, WEB_ORIGIN } from '../platform.ts'
 
 export type DataName = 'stations' | 'cafes' | 'food'
 
-interface Meta {
+/**
+ * Phiên bản cách cất dữ liệu trong IndexedDB. Đổi dạng Meta hoặc dạng nội dung cất (hay app cần
+ * dạng data/*.json khác) thì tăng số này: bản cất theo phiên bản khác bị bỏ qua và thay mới.
+ */
+export const CACHE_SCHEMA = 1
+
+export interface Meta {
+  schema: number
   updatedAt: string
   etag: string | null
   checkedAt: number
   stored: boolean
 }
+
+/** Thông tin bản đóng gói: ngày cập nhật và độ dài (String.length) của file. */
+export interface BundledInfo {
+  updatedAt: string | null
+  length: number
+}
+
+/** Tem do scripts/finish-native-build.mjs ghi cạnh data/*.json trong bản build app. */
+export const STAMP_PATH = '/data/stamp.json'
 
 const DB_NAME = 'nnmp-data'
 const STORE = 'files'
@@ -32,6 +48,39 @@ export function looksValid(name: DataName, data: unknown): boolean {
   if (!data || typeof data !== 'object') return false
   const rows = (data as Record<string, unknown>)[name === 'stations' ? 'stations' : 'places']
   return Array.isArray(rows) && rows.length >= MIN_ROWS[name]
+}
+
+/** Meta cất theo phiên bản khác (hoặc hỏng) thì coi như chưa có gì. */
+export function usableMeta(meta: unknown): Meta | null {
+  if (!meta || typeof meta !== 'object') return null
+  const m = meta as Partial<Meta>
+  if (m.schema !== CACHE_SCHEMA || typeof m.updatedAt !== 'string' || typeof m.checkedAt !== 'number') return null
+  return m as Meta
+}
+
+/** Đọc mục của một file trong tem đóng gói; tem thiếu hoặc sai dạng thì trả null. */
+export function stampEntry(stamp: unknown, name: DataName): BundledInfo | null {
+  if (!stamp || typeof stamp !== 'object') return null
+  const e = (stamp as Record<string, unknown>)[name]
+  if (!e || typeof e !== 'object') return null
+  const { updatedAt, length } = e as Record<string, unknown>
+  if (typeof updatedAt !== 'string' || Number.isNaN(Date.parse(updatedAt))) return null
+  if (typeof length !== 'number' || !Number.isFinite(length) || length <= 0) return null
+  return { updatedAt, length }
+}
+
+/** Bản đã cất được dùng khi nó cùng phiên bản và mới hơn bản đóng gói (không rõ ngày đóng gói thì dùng). */
+export function cachedWins(meta: unknown, bundled: BundledInfo | null): boolean {
+  const m = usableMeta(meta)
+  if (!m?.stored) return false
+  return !bundled?.updatedAt || isNewer(m.updatedAt, bundled.updatedAt)
+}
+
+/** Bản vừa tải từ web đáng cất khi mới hơn bản đóng gói và không ngắn bất thường. */
+export function shouldStore(remote: { updatedAt: string; length: number }, bundled: BundledInfo | null): boolean {
+  if (!bundled) return true
+  const newer = !bundled.updatedAt || isNewer(remote.updatedAt, bundled.updatedAt)
+  return newer && remote.length >= bundled.length / 2
 }
 
 function openDb(): Promise<IDBDatabase> {
@@ -65,18 +114,37 @@ const idbPut = (key: string, value: unknown) => withStore('readwrite', (s) => s.
 const idbDelete = (key: string) => withStore('readwrite', (s) => s.delete(key))
 const metaKey = (name: DataName) => name + ':meta'
 
-async function bundledText(name: DataName): Promise<string | null> {
+let stampPromise: Promise<unknown> | null = null
+
+/** Tem đóng gói, đọc một lần mỗi phiên. Bản build cũ hoặc web không có tem: trả null. */
+function bundledStamp(): Promise<unknown> {
+  stampPromise ??= fetch(STAMP_PATH)
+    .then((res) => (res.ok ? res.json() : null))
+    .catch(() => null)
+  return stampPromise
+}
+
+/**
+ * Ngày và độ dài bản đóng gói: lấy từ tem nhỏ nếu có, khỏi đọc cả file ~11 MB.
+ * Thiếu tem thì đọc file đóng gói như trước.
+ */
+async function bundledInfo(name: DataName): Promise<BundledInfo | null> {
+  const fromStamp = stampEntry(await bundledStamp(), name)
+  if (fromStamp) return fromStamp
   try {
     const res = await fetch(`/data/${name}.json`)
-    return res.ok ? await res.text() : null
+    if (!res.ok) return null
+    const text = await res.text()
+    return { updatedAt: peekUpdatedAt(text), length: text.length }
   } catch {
     return null
   }
 }
 
-async function forget(name: DataName, meta: Meta): Promise<void> {
+async function forget(name: DataName, meta: Meta | null): Promise<void> {
   await idbDelete(name)
-  await idbPut(metaKey(name), { ...meta, stored: false })
+  if (meta) await idbPut(metaKey(name), { ...meta, stored: false } satisfies Meta)
+  else await idbDelete(metaKey(name))
 }
 
 /**
@@ -86,12 +154,17 @@ async function forget(name: DataName, meta: Meta): Promise<void> {
 export async function loadFreshData<T>(name: DataName): Promise<T | null> {
   if (!isNative || typeof indexedDB === 'undefined') return null
   try {
-    const meta = await idbGet<Meta>(metaKey(name))
-    if (!meta?.stored) return null
+    const raw = await idbGet<unknown>(metaKey(name))
+    if (!raw) return null
+    const meta = usableMeta(raw)
+    // Bản cất theo phiên bản khác: bỏ, lần tải ngầm sau sẽ cất lại theo dạng mới.
+    if (!meta) {
+      await forget(name, null)
+      return null
+    }
+    if (!meta.stored) return null
     // Sau khi cập nhật app, bản đóng gói có thể mới hơn bản đã cất.
-    const bundled = await bundledText(name)
-    const bundledStamp = bundled ? peekUpdatedAt(bundled) : null
-    if (bundledStamp && !isNewer(meta.updatedAt, bundledStamp)) {
+    if (!cachedWins(meta, await bundledInfo(name))) {
       await forget(name, meta)
       return null
     }
@@ -112,7 +185,8 @@ export async function loadFreshData<T>(name: DataName): Promise<T | null> {
 
 async function refreshOne(name: DataName): Promise<void> {
   const url = `${WEB_ORIGIN}/data/${name}.json`
-  const meta = await idbGet<Meta>(metaKey(name))
+  // Meta theo phiên bản khác coi như chưa có, để không bị ETag cũ chặn việc cất lại.
+  const meta = usableMeta(await idbGet<unknown>(metaKey(name)))
   const now = Date.now()
 
   // Hỏi ETag trước để khỏi tải lại file lớn khi chưa có gì đổi.
@@ -133,16 +207,13 @@ async function refreshOne(name: DataName): Promise<void> {
   // Trang lỗi trả về HTML với mã 200 không được phép đè lên dữ liệu tốt.
   if (!stamp || !text.trimEnd().endsWith('}')) return
 
-  const bundled = await bundledText(name)
-  const bundledStamp = bundled ? peekUpdatedAt(bundled) : null
-  const newerThanBundle = !bundledStamp || isNewer(stamp, bundledStamp)
-  const sizeOk = !bundled || text.length >= bundled.length / 2
-  if (newerThanBundle && sizeOk) {
+  const next: Meta = { schema: CACHE_SCHEMA, updatedAt: stamp, etag, checkedAt: now, stored: false }
+  if (shouldStore({ updatedAt: stamp, length: text.length }, await bundledInfo(name))) {
     if (!(meta?.stored && meta.updatedAt === stamp)) await idbPut(name, text)
-    await idbPut(metaKey(name), { updatedAt: stamp, etag, checkedAt: now, stored: true } satisfies Meta)
+    await idbPut(metaKey(name), { ...next, stored: true } satisfies Meta)
   } else {
     await idbDelete(name)
-    await idbPut(metaKey(name), { updatedAt: stamp, etag, checkedAt: now, stored: false } satisfies Meta)
+    await idbPut(metaKey(name), next)
   }
 }
 
