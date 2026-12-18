@@ -47,6 +47,13 @@ Nếu job đỏ, tải artifact `xcodebuild-logs` và sửa theo log trước kh
    Để nguyên giá trị giữ chỗ thì bấm đăng nhập Google sẽ lỗi hoặc làm app thoát.
 4. Firebase console → Authentication → Sign-in method: bật **Google** (đã bật cho web) và **Apple**.
 
+Để khỏi lỡ nộp một bản chưa cấu hình, target `App` có build phase **Check Google sign-in config** (chạy
+`ios/App/scripts/check-google-config.sh` trước khi biên dịch). Với cấu hình **Release** (Archive, Profile), build dừng kèm
+thông báo lỗi nếu `GOOGLE_REVERSED_CLIENT_ID` còn là giá trị giữ chỗ `com.googleusercontent.apps.chua-cau-hinh`, đang trống,
+hoặc thiếu `ios/App/App/GoogleService-Info.plist`. Bản **Debug** (bấm Run, job CI build Simulator) không bị kiểm tra.
+`npx cap sync ios` không ghi lại build phase này (sync chỉ sửa `PRODUCT_BUNDLE_IDENTIFIER`); `npx cap add ios` tạo lại dự án
+thì mất, còn `npx cap migrate` bật `ENABLE_USER_SCRIPT_SANDBOXING` nên script và plist đã được khai báo sẵn trong Input Files.
+
 `AppDelegate.swift` không cần thêm `application(_:open:options:)` như tài liệu cũ của plugin: mẫu Capacitor 9 nhận URL qua
 `.onOpenURL` trong `App.swift` rồi phát `capacitorOpenURL` cho plugin.
 
