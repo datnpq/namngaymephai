@@ -11,6 +11,9 @@ import { initAnalytics } from './firebase'
 import { flushAnalyticsQueue, trackOutboundClicks } from './analytics'
 import { isNative } from './platform'
 
+// native.css dùng lớp này cho phần chỉ app mới cần (dải che thanh trạng thái...), bản web không đổi.
+if (isNative) document.documentElement.classList.add('native')
+
 window.addEventListener('vite:preloadError', () => {
   window.location.reload()
 })

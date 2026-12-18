@@ -138,6 +138,8 @@ export function initNative(): void {
     share,
     locate,
     setStatusBarDark(dark) {
+      // Dải nền dưới thanh trạng thái (native.css) đổi màu theo bản đồ.
+      document.documentElement.classList.toggle('status-dark', dark)
       void SystemBars.setStyle({
         style: dark ? SystemBarsStyle.Dark : SystemBarsStyle.Light,
         bar: SystemBarType.StatusBar

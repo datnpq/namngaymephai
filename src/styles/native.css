@@ -23,6 +23,34 @@
   /* Lặp tên lớp để thắng luật padding trong community.css/mobile.css nạp sau file này. */
   .cm-backdrop.cm-backdrop { padding-top: env(safe-area-inset-top) }
   .cm-modal.cm-modal { padding-bottom: env(safe-area-inset-bottom) }
+  /* Chọn xe: chân "Lưu trên máy" dính đáy đã tự chừa thanh điều hướng (community.css).
+     Bỏ phần đệm của hộp để chân chạm mép dưới, không còn dải danh sách lộ ra bên dưới. */
+  .cm-modal.cm-modal.vp-modal { padding-bottom: 0 }
+}
+
+/* ---- Chỉ trong app (main.tsx gắn lớp .native vào <html>) ---- */
+
+/* Dải nền dưới thanh trạng thái: ghim, nút bản đồ không vẽ lẫn dưới giờ/pin.
+   Màu theo kiểu bản đồ (lớp .status-dark do native/index.ts bật khi bản đồ tối/vệ tinh).
+   Lịch trình có nền riêng và tự chừa chỗ bên dưới nên không cần dải này. */
+html.native body:not(:has(.trip))::after {
+  content: '';
+  position: fixed; top: 0; left: 0; right: 0; z-index: 40;
+  height: env(safe-area-inset-top);
+  background: rgba(255, 255, 255, .92);
+  pointer-events: none;
+}
+html.native.status-dark body:not(:has(.trip))::after { background: rgba(15, 23, 42, .9) }
+
+/* Lịch trình trên điện thoại: cả khung (form cuộn được và bản đồ tuyến) bắt đầu dưới thanh trạng thái,
+   thay cho phần đệm trên đầu/nút bản đồ trong mobile.css. Máy tính bảng đã có luật ở đầu file. */
+@media (max-width: 900px) {
+  html.native .trip { box-sizing: border-box; padding-top: env(safe-area-inset-top) }
+  html.native .trip .trip-panel header { padding-top: 8px }
+  html.native .trip .trip-map > button { top: 8px }
+}
+@media (min-width: 540px) and (max-width: 900px) and (max-height: 500px) {
+  html.native .trip.planned .trip-panel header { padding-top: 4px }
 }
 
 /* Hộp thoại ở giữa màn hình: chừa thanh trạng thái và thanh điều hướng. */
