@@ -28,7 +28,31 @@ export async function fetchStations(): Promise<StationsData> {
   }
 }
 
-export function toGeoJSON(stations: Station[]): GeoJSON.FeatureCollection<GeoJSON.Point> {
+type StationCollection = GeoJSON.FeatureCollection<GeoJSON.Point>
+
+/**
+ * Chia điểm trạm cho bản đồ: VinFast và mạng khác gom cụm riêng, còn trạm đang chọn
+ * tách ra nguồn không gom cụm để luôn hiện thành ghim riêng (kể cả khi thu nhỏ bản đồ).
+ * Giữ nguyên tọa độ đã tách xòe của toGeoJSON.
+ */
+export function splitStationSources(data: StationCollection, selectedId: string | null): {
+  others: StationCollection; vinfast: StationCollection; selected: StationCollection
+} {
+  const others: StationCollection['features'] = []
+  const vinfast: StationCollection['features'] = []
+  const selected: StationCollection['features'] = []
+  for (const f of data.features) {
+    if (selectedId !== null && f.properties?.id === selectedId) selected.push(f)
+    else (f.properties?.brandKey === 'vinfast' ? vinfast : others).push(f)
+  }
+  return {
+    others: { ...data, features: others },
+    vinfast: { ...data, features: vinfast },
+    selected: { ...data, features: selected }
+  }
+}
+
+export function toGeoJSON(stations: Station[]): StationCollection {
   const coordGroups = new Map<string, Station[]>()
   for (const s of stations) {
     const key = `${s.lat.toFixed(6)},${s.lng.toFixed(6)}`

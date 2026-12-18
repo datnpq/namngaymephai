@@ -3,7 +3,8 @@ import { Networks } from './Picker'
 import { track } from '../analytics'
 import { MountainSnow, Sailboat, Waves, Palmtree } from 'lucide-react'
 import { BatteryFields } from './BatteryFields'
-import { cars, planBattery, validBattery, type Battery } from '../utils/battery'
+import { planBattery, presetBattery, validBattery, type Battery } from '../utils/battery'
+import { tripNetwork } from '../utils/networks'
 import { directionsUrl, nearbyPlaceSearchUrl } from '../utils/directions'
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowLeft, ArrowUpDown, Check, LocateFixed, Navigation, Plus, Route, Utensils, Zap } from 'lucide-react'
@@ -78,10 +79,19 @@ interface Props {
 }
 
 export function TripPlanner({ stations, food, location, tumlum, preferredModel, initialNetwork, miniEV, onClose }: Props) {
-  const [battery, setBattery] = useState<Battery>(() => {
-    const preset = cars.find(([name]) => name === preferredModel)
-    return { model: preset ? preset[0] : '', range: preset ? Math.floor(preset[1] * 0.7) : 0, start: 80, reserve: 15, target: 80 }
-  })
+  const [battery, setBatteryState] = useState<Battery>(() => presetBattery(preferredModel))
+  // Người dùng đã tự chọn xe trong Lịch trình (kể cả "Chỉ xem trạm và quán") thì không ghi đè nữa.
+  const carTouched = useRef(false)
+  function setBattery(next: Battery) {
+    carTouched.current = true
+    setBatteryState(next)
+  }
+  // "Xe của tôi" có thể tới sau khi đã mở Lịch trình (đồng bộ hồ sơ, mở bằng ?trip=1).
+  useEffect(() => {
+    if (carTouched.current) return
+    const next = presetBattery(preferredModel)
+    if (next.model) setBatteryState(b => b.model === next.model ? b : next)
+  }, [preferredModel])
   const [draft, setDraft] = useState(battery)
   const settings = useRef<HTMLDialogElement>(null)
   const [manual, setManual] = useState(false)
@@ -92,7 +102,10 @@ export function TripPlanner({ stations, food, location, tumlum, preferredModel, 
   const [route, setRoute] = useState<RoutePreview | null>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
-  const [network, setNetwork] = useState(initialNetwork)
+  // Mạng sạc theo xe đi trong Lịch trình, trừ khi người dùng tự chọn mạng ở đây.
+  const [pickedNetwork, setPickedNetwork] = useState<string | null>(null)
+  const network = pickedNetwork ?? tripNetwork(initialNetwork, battery.model)
+  const widened = pickedNetwork === null && network !== initialNetwork
   const [acOnly, setAcOnly] = useState(miniEV)
   const [radius, setRadius] = useState(1)
   const [selected, setSelected] = useState<Stop[]>([])
@@ -169,7 +182,7 @@ export function TripPlanner({ stations, food, location, tumlum, preferredModel, 
       setManual(false)
       setRoute(result)
       track('trip_planned', { distance_km: Math.round(result.distanceMeters / 1000) })
-      setNetwork(initialNetwork)
+      setPickedNetwork(null)
       setSelected([])
       resetView()
     } catch {
@@ -238,13 +251,14 @@ export function TripPlanner({ stations, food, location, tumlum, preferredModel, 
             <div className="trip-tools">
               <button onClick={() => settings.current?.close()}>Hủy</button>
               <button disabled={!!draft.model && !validBattery(draft)} onClick={() => {
+                if (draft.model !== battery.model) setPickedNetwork(null)
                 setBattery(draft); setManual(false); resetView(); settings.current?.close()
               }}>Tính lại</button>
             </div>
           </dialog>
           <div className="trip-tools">
             <Networks brands={brands} value={network} vetc
-              onChange={v => { setNetwork(v); resetView() }} />
+              onChange={v => { setPickedNetwork(v); resetView() }} />
             <select aria-label="Khoảng cách tới tuyến" value={radius} onChange={e => { setRadius(+e.target.value); resetView() }}>
               {[0.5,1,3].map(r => <option value={r} key={r}>Cách tuyến ≤ {r < 1 ? '500 m' : r + ' km'}</option>)}
             </select>
@@ -260,9 +274,14 @@ export function TripPlanner({ stations, food, location, tumlum, preferredModel, 
               <button className="radius-retry" onClick={() => { setRadius(3); resetView() }}>
                 Tìm lại trong 3 km
               </button>}
+            {automatic.arrival === null && network !== 'all' && battery.start > battery.reserve &&
+              <button className="radius-retry" onClick={() => { setPickedNetwork('all'); resetView() }}>
+                Thử mọi mạng sạc
+              </button>}
             <small>Tầm chạy {battery.range} km. Chưa tính độ dốc và đường vòng thực tế. Kiểm tra giắc, quyền vào và tình trạng trụ.</small>
             {!!meals.length && <small>{meals.length} quán ven đường để tham khảo, chưa tính vào lộ trình sạc.</small>}
             {!battery.model.startsWith('VinFast') && <small>Đã loại trạm VinFast cho xe này.</small>}
+            {widened && battery.model.startsWith('VinFast') && <small>Xe VinFast nên tìm cả trạm VinFast, không theo bộ lọc "Ngoài VinFast" trên bản đồ.</small>}
           </div>}
           {!automatic && <p>{manual && 'Tự chọn không tính lại pin. '}Khoảng cách theo đường thẳng tới tuyến. Kiểm tra lối vào và khả năng sạc.</p>}
           {acOnly && <p>Đang lọc AC cho Mini EV. Hỏi trước về ổ cắm 220 V. <button onClick={() => { setAcOnly(false); resetView() }}>Bỏ lọc AC</button></p>}

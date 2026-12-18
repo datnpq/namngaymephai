@@ -1,6 +1,7 @@
-import { planBattery, validBattery } from '../src/utils/battery.ts'
+import { planBattery, presetBattery, validBattery } from '../src/utils/battery.ts'
 import { alongRoute, suggestStops, tripUrl } from '../src/utils/trip.ts'
-import { isVetcPartner } from '../src/utils/networks.ts'
+import { isVetcPartner, tripNetwork } from '../src/utils/networks.ts'
+import { stationArtVehicle } from '../src/utils/spotArt.ts'
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
@@ -17,7 +18,7 @@ import {
   stationMaxPower,
   stationStats
 } from '../src/utils/pillars.ts'
-import { brandKey, toGeoJSON } from '../src/data/stations.ts'
+import { brandKey, splitStationSources, toGeoJSON } from '../src/data/stations.ts'
 import { nearbyPlaces, nearestStationForPlace, placesToGeoJSON } from '../src/data/places.ts'
 import { detectInstallPlatform } from '../src/utils/pwa.ts'
 import {
@@ -525,5 +526,59 @@ describe('Ước tính pin dọc tuyến', () => {
     assert.equal(planBattery(stops, [], 180, car, 'vetc', 1).arrival, null)
     assert.equal(planBattery([at(80, { access: 'unverified' })], [], 180, car, 'all', 1).arrival, null)
     assert.equal(planBattery([...stops, at(80, { brand: 'EBOOST' })], [], 180, car, 'vetc', 1).arrival, 30)
+  })
+})
+
+describe('Lịch trình theo xe đi', () => {
+  it('điền sẵn pin theo dòng xe, dòng lạ thì chỉ xem trạm và quán', () => {
+    assert.deepEqual(presetBattery('BYD Atto 3 Dynamic'), { model: 'BYD Atto 3 Dynamic', range: 287, start: 80, reserve: 15, target: 80 })
+    assert.equal(presetBattery(undefined).model, '')
+    assert.equal(presetBattery('Xe lạ').model, '')
+  })
+  it('xe VinFast không bị kẹt ở "Ngoài VinFast" thừa hưởng từ bản đồ', () => {
+    assert.equal(tripNetwork('others', 'VinFast VF 5'), 'all')
+    assert.equal(tripNetwork('others', 'BYD Atto 3 Dynamic'), 'others')
+    assert.equal(tripNetwork('VinFast', 'BYD Atto 3 Dynamic'), 'all')
+    assert.equal(tripNetwork('VinFast', 'VinFast VF 5'), 'VinFast')
+    assert.equal(tripNetwork('others', ''), 'others')
+    assert.equal(tripNetwork('EBOOST', 'VinFast VF 5'), 'EBOOST')
+    assert.equal(tripNetwork('vetc', 'VinFast VF 5'), 'vetc')
+  })
+  it('BYD trên bản đồ, VF 5 khi đi: lập được lộ trình qua trạm VinFast', () => {
+    const vf5 = presetBattery('VinFast VF 5')
+    const stops = [70, 140, 210].map(km => ({
+      point: makeStation({ id: 'vf' + km, brand: 'VinFast', vehicle: 'car', type: 'Công cộng', status: 'Đang hoạt động' }),
+      km, offset: 0
+    }))
+    assert.equal(planBattery(stops, [], 260, vf5, 'others', 1).arrival, null)
+    assert.notEqual(planBattery(stops, [], 260, vf5, tripNetwork('others', vf5.model), 1).arrival, null)
+  })
+})
+
+describe('Trạm đang chọn trên bản đồ', () => {
+  it('tách trạm đang chọn khỏi nguồn gom cụm và giữ tọa độ đã xòe', () => {
+    const a = makeStation({ id: 'a', brand: 'EV-One', lat: 10.79, lng: 106.68 })
+    const b = makeStation({ id: 'b', brand: 'NVCharge', lat: 10.79, lng: 106.68 })
+    const v = makeStation({ id: 'v', brand: 'VinFast', lat: 10.8, lng: 106.7 })
+    const geo = toGeoJSON([a, b, v])
+    const split = splitStationSources(geo, 'a')
+    assert.deepEqual(split.selected.features.map(f => f.properties?.id), ['a'])
+    assert.deepEqual(split.others.features.map(f => f.properties?.id), ['b'])
+    assert.deepEqual(split.vinfast.features.map(f => f.properties?.id), ['v'])
+    assert.deepEqual(split.selected.features[0].geometry.coordinates, geo.features[0].geometry.coordinates)
+    assert.notDeepEqual(split.selected.features[0].geometry.coordinates, [a.lng, a.lat])
+    assert.deepEqual(splitStationSources(geo, 'v').vinfast.features, [])
+    const none = splitStationSources(geo, null)
+    assert.equal(none.selected.features.length, 0)
+    assert.equal(none.others.features.length + none.vinfast.features.length, 3)
+  })
+})
+
+describe('Minh họa trạm', () => {
+  it('trạm chỉ cho xe máy vẽ xe máy, không vẽ ô tô', () => {
+    assert.equal(stationArtVehicle({ vehicle: 'bike' }), 'bike')
+    assert.equal(stationArtVehicle({ vehicle: 'car' }), 'car')
+    assert.equal(stationArtVehicle({ vehicle: 'all' }), 'car')
+    assert.equal(stationArtVehicle({}), 'car')
   })
 })

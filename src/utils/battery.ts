@@ -25,6 +25,12 @@ export interface Battery {
   target: number
 }
 
+/** Pin mặc định cho một dòng xe trong `cars` (70% tầm chạy công bố). Dòng lạ: chỉ xem trạm và quán. */
+export function presetBattery(model: string | undefined): Battery {
+  const preset = cars.find(([name]) => name === model)
+  return { model: preset ? preset[0] : '', range: preset ? Math.floor(preset[1] * 0.7) : 0, start: 80, reserve: 15, target: 80 }
+}
+
 export function validBattery(b: Battery) {
   return b.range >= 30 && b.range <= 1200 && b.start >= 1 && b.start <= 100 &&
     b.reserve >= 5 && b.reserve <= 40 && b.target >= 60 && b.target <= 100

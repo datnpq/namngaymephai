@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { Place, Station } from '../types'
+import { stationArtVehicle } from '../utils/spotArt'
 
 // Ảnh của trạm có ưu tiên. Minh họa theo danh mục khi nguồn chưa có ảnh.
 export function SpotArt({ spot }: { spot: Station | Place }) {
@@ -27,10 +28,18 @@ export function SpotArt({ spot }: { spot: Station | Place }) {
       <rect x="64" y="28" width="16" height="12" rx="2" fill="#414be0"/>
       <path d="M73 44l-6 10h5l-2 8 8-11h-6l3-7" fill="#ffc642" strokeWidth="1.6"/>
       <path d="M84 33q8 0 8 11v16q0 7-8 6M60 49q-6 0-6 8" fill="none"/>
-      <path d="M8 67V55l10-4 9-13h16l12 14 8 4v12H8Z" fill={accent}/>
-      <path d="M23 51l6-9h12l8 9Zm12-9v9" fill="#f1fbff"/>
-      <path d="M9 59h6m44 0h3" stroke="white"/>
-      {[21,51].map(x => <g key={x}><circle cx={x} cy="68" r="7" fill="#292645"/><circle cx={x} cy="68" r="3" fill="#fff"/></g>)}
+      {stationArtVehicle(spot) === 'bike' ? <>
+        <path d="M44 40h7l-6 26" fill="none" strokeWidth="3"/>
+        <path d="M40 38h8" strokeWidth="3"/>
+        <path d="M14 58q0-9 10-9h11l7 9v5H14Z" fill={accent}/>
+        <path d="M20 49q1-5 8-5h8" fill="#292645"/>
+        {[22,47].map(x => <g key={x}><circle cx={x} cy="68" r="6" fill="#292645"/><circle cx={x} cy="68" r="2.5" fill="#fff"/></g>)}
+      </> : <>
+        <path d="M8 67V55l10-4 9-13h16l12 14 8 4v12H8Z" fill={accent}/>
+        <path d="M23 51l6-9h12l8 9Zm12-9v9" fill="#f1fbff"/>
+        <path d="M9 59h6m44 0h3" stroke="white"/>
+        {[21,51].map(x => <g key={x}><circle cx={x} cy="68" r="7" fill="#292645"/><circle cx={x} cy="68" r="3" fill="#fff"/></g>)}
+      </>}
     </> : cafe ? <>
       <path d="M39 24q-8-5 0-12m13 12q-7-4 0-11" stroke={night ? 'white' : '#a55058'} fill="none"/>
       <ellipse cx="49" cy="68" rx="34" ry="7" fill="white"/>
