@@ -38,6 +38,7 @@ import { NetworkScope } from './components/NetworkScope'
 import { VehiclePicker } from './components/VehiclePicker'
 import { defaultScope, inScope, isVinFastNetwork, vehicleById } from './community/vehicles'
 import { track } from './analytics'
+import { deletionDoneMessage } from './accountDeletion'
 import { usePwaInstall } from './hooks/usePwaInstall'
 import type { Selection } from './hooks/useMapLibre'
 import {
@@ -1133,9 +1134,9 @@ export default function App() {
               setProfileOpen(false)
               void auth.signOut()
             }}
-            onDeleted={() => {
+            onDeleted={(outcome) => {
               setProfileOpen(false)
-              community.notify('Đã xóa tài khoản của bạn')
+              community.notify(deletionDoneMessage(outcome))
             }}
             onClose={() => setProfileOpen(false)}
           />
@@ -1485,9 +1486,9 @@ export default function App() {
             setProfileOpen(false)
             void auth.signOut()
           }}
-          onDeleted={() => {
+          onDeleted={(outcome) => {
             setProfileOpen(false)
-            community.notify('Đã xóa tài khoản của bạn')
+            community.notify(deletionDoneMessage(outcome))
           }}
           onClose={() => setProfileOpen(false)}
         />

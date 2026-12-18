@@ -5,7 +5,10 @@
 //   1. Xác nhận lại bằng Google nếu lần đăng nhập gần nhất đã lâu (Firebase đòi "đăng nhập gần đây"
 //      mới cho xóa). Làm TRƯỚC khi xóa bất cứ thứ gì: hủy ở bước này thì chưa mất gì.
 //   2. DELETE /api/me: xóa hồ sơ Community trên D1 (xem deleteAccount trong server/community.ts).
-//   3. Xóa bản lưu trạm trên Firestore users/{uid}.
+//   3. Xóa bản lưu trạm trên Firestore users/{uid}. Không xóa được document thì ít nhất ghi rỗng
+//      danh sách trạm và đi tiếp, nhưng kết quả là 'leftover' để app nói thật với người dùng.
+//      Ghi rỗng cũng không được thì dừng ở đây: tài khoản đăng nhập là chìa khóa duy nhất để
+//      chạm tới document đó, gỡ nó trước thì không còn ai xóa nổi dữ liệu nữa.
 //   4. Xóa tài khoản Firebase Auth.
 //   5. Đăng xuất, gỡ cờ nnmp.signedIn.
 // Bước nào hỏng thì dừng ở đó; mọi bước đều gọi lại được nên người dùng chỉ cần bấm xóa lần nữa.
@@ -33,12 +36,18 @@ export class AccountDeletionError extends Error {
   }
 }
 
+/** 'deleted': document đã biến mất. 'emptied': không xóa được, chỉ ghi rỗng được danh sách trạm. */
+export type CloudSavedOutcome = 'deleted' | 'emptied'
+
+/** 'complete': xóa sạch. 'leftover': tài khoản và dữ liệu đã xóa, còn sót một bản ghi rỗng. */
+export type DeletionOutcome = 'complete' | 'leftover'
+
 export interface DeletionSteps {
   /** Lần đăng nhập gần nhất đã quá lâu, phải hỏi lại Google trước khi xóa. */
   needsReauth: () => boolean
   reauthenticate: () => Promise<void>
   deleteCommunity: () => Promise<void>
-  deleteCloudSaved: () => Promise<void>
+  deleteCloudSaved: () => Promise<CloudSavedOutcome>
   deleteAuthUser: () => Promise<void>
   /** Dọn dẹp sau khi xóa xong (đăng xuất, gỡ cờ). Lỗi ở đây được bỏ qua. */
   cleanup: () => Promise<void>
@@ -50,11 +59,11 @@ const RECENT_LOGIN = 'auth/requires-recent-login'
 export async function runAccountDeletion(
   steps: DeletionSteps,
   onStage: (stage: DeletionStage) => void = () => {}
-): Promise<void> {
-  async function step(stage: DeletionStage, run: () => Promise<void>) {
+): Promise<DeletionOutcome> {
+  async function step<T>(stage: DeletionStage, run: () => Promise<T>): Promise<T> {
     onStage(stage)
     try {
-      await run()
+      return await run()
     } catch (err) {
       throw err instanceof AccountDeletionError ? err : new AccountDeletionError(stage, err)
     }
@@ -62,7 +71,7 @@ export async function runAccountDeletion(
 
   if (steps.needsReauth()) await step('reauth', steps.reauthenticate)
   await step('community', steps.deleteCommunity)
-  await step('saved', steps.deleteCloudSaved)
+  const saved = await step('saved', steps.deleteCloudSaved)
   try {
     await step('auth', steps.deleteAuthUser)
   } catch (err) {
@@ -76,6 +85,46 @@ export async function runAccountDeletion(
     await step('auth', steps.deleteAuthUser)
   }
   await steps.cleanup().catch(() => {})
+  return saved === 'deleted' ? 'complete' : 'leftover'
+}
+
+/**
+ * Câu báo (toast ~4 giây) sau khi xóa xong. Trường hợp 'leftover' không mời bấm lại: tài khoản
+ * đã gỡ nên không thử lại được nữa. Bản ghi còn sót chỉ chứa danh sách trạm rỗng.
+ */
+export function deletionDoneMessage(outcome: DeletionOutcome): string {
+  return outcome === 'complete'
+    ? 'Đã xóa tài khoản của bạn'
+    : 'Đã xóa tài khoản, chỉ còn sót một bản ghi rỗng chưa gỡ được'
+}
+
+export interface CloudSavedOps {
+  remove: () => Promise<void>
+  /** Ghi đè document bằng một danh sách trạm rỗng. */
+  empty: () => Promise<void>
+}
+
+/**
+ * Xóa bản lưu trạm trên tài khoản. Xóa không được (ví dụ rules chưa cho delete) thì ghi rỗng để
+ * dữ liệu không còn, và trả 'emptied' chứ không giả vờ đã xóa. Cả hai đều hỏng thì ném lỗi của
+ * lần xóa để luồng dừng lại trước bước gỡ tài khoản.
+ */
+export async function removeCloudSaved(ops: CloudSavedOps): Promise<CloudSavedOutcome> {
+  let failure: unknown
+  try {
+    await ops.remove()
+    return 'deleted'
+  } catch (err) {
+    failure = err
+  }
+  try {
+    await ops.empty()
+  } catch {
+    throw failure
+  }
+  // Bị rules từ chối thì thử lại cũng vậy. Lỗi khác (chập chờn mạng) thì đáng thử xóa thêm một lần.
+  if ((failure as { code?: unknown } | null)?.code === 'permission-denied') return 'emptied'
+  return ops.remove().then(() => 'deleted' as const, () => 'emptied' as const)
 }
 
 // Firebase cho xóa trong khoảng 5 phút sau khi đăng nhập; chừa 1 phút cho các bước phía trước.
@@ -156,26 +205,24 @@ async function reauthenticate(uid: string): Promise<void> {
   mustReauth = false
 }
 
-async function deleteCloudSaved(uid: string): Promise<void> {
+async function deleteCloudSaved(uid: string): Promise<CloudSavedOutcome> {
   const { getFirestore, doc, deleteDoc, setDoc } = await import('firebase/firestore/lite')
   const ref = doc(getFirestore(await getFirebaseApp()), 'users', uid)
-  try {
-    await deleteDoc(ref)
-  } catch {
-    // Rules có thể chưa cho xóa document: ít nhất ghi đè để không còn dữ liệu nào của người dùng.
-    await setDoc(ref, { savedStations: [] })
-  }
+  return removeCloudSaved({
+    remove: () => deleteDoc(ref),
+    empty: () => setDoc(ref, { savedStations: [] })
+  })
 }
 
 /**
  * Xóa tài khoản đang đăng nhập. Phải gọi trực tiếp từ một cú bấm của người dùng,
  * vì trên web bước xác nhận lại mở popup Google.
  */
-export async function deleteMyAccount(onStage?: (stage: DeletionStage) => void): Promise<void> {
+export async function deleteMyAccount(onStage?: (stage: DeletionStage) => void): Promise<DeletionOutcome> {
   const user = (await getAuthInstance()).currentUser
   if (!user) throw new AccountDeletionError('reauth', coded('account/not-signed-in'))
   const uid = user.uid
-  await runAccountDeletion(
+  return runAccountDeletion(
     {
       needsReauth: () => mustReauth || !signedInRecently(user.metadata.lastSignInTime),
       reauthenticate: () => reauthenticate(uid),

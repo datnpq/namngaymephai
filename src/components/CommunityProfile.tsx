@@ -5,7 +5,7 @@ import { LEVELS, POINTS, formatCommunityFact } from '../community/rules'
 import { useCountUp } from '../hooks/useCountUp'
 import { fetchLeaderboard, type Leader, type MyReport, type Profile, type ProfilePatch, type VehicleStats } from '../community/api'
 import type { VehicleOption } from '../community/vehicles'
-import { deleteMyAccount, deletionErrorMessage, type DeletionStage } from '../accountDeletion'
+import { deleteMyAccount, deletionErrorMessage, type DeletionOutcome, type DeletionStage } from '../accountDeletion'
 import { WEB_ORIGIN } from '../platform'
 import { track } from '../analytics'
 
@@ -26,8 +26,8 @@ interface CommunityProfileProps {
   onPickVehicle: () => void
   onOpenStation: (id: string) => void
   onSignOut: () => void
-  /** Xóa tài khoản xong (đã đăng xuất sẵn): đóng hồ sơ và báo cho người dùng. */
-  onDeleted: () => void
+  /** Xóa tài khoản xong (đã đăng xuất sẵn): đóng hồ sơ và báo cho người dùng, kể cả khi còn sót bản ghi rỗng. */
+  onDeleted: (outcome: DeletionOutcome) => void
   onClose: () => void
 }
 
@@ -90,8 +90,9 @@ export function CommunityProfile(props: CommunityProfileProps) {
     if (!agreed || removing) return
     setRemoval('working')
     setRemovalError(null)
+    let outcome: DeletionOutcome
     try {
-      await deleteMyAccount(setRemovalStage)
+      outcome = await deleteMyAccount(setRemovalStage)
     } catch (err) {
       setRemovalError(deletionErrorMessage(err))
       setRemovalStage(null)
@@ -99,7 +100,7 @@ export function CommunityProfile(props: CommunityProfileProps) {
       return
     }
     track('delete_account')
-    onDeleted()
+    onDeleted(outcome)
   }
 
   const levelIndex = profile ? LEVELS.findIndex((l) => l.name === profile.level) : 0
