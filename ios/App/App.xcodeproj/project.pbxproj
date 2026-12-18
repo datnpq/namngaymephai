@@ -171,7 +171,6 @@
 			);
 			inputPaths = (
 				"$(SRCROOT)/scripts/check-google-config.sh",
-				"$(SRCROOT)/App/GoogleService-Info.plist",
 			);
 			name = "Check Google sign-in config";
 			outputFileListPaths = (
