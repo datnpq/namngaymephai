@@ -1,6 +1,6 @@
 // Gửi sự kiện GA4 qua Firebase Analytics. An toàn khi chạy test trong Node (không có window).
 // Không gửi email, uid hay tọa độ người dùng.
-import { canMeasure, cohortEvent, entryType, safeLocation, safeReferrer } from './measurement.ts'
+import { canMeasure, cleanEntry, cohortEvent, entryType, safeLocation, safeReferrer } from './measurement.ts'
 import { initAnalytics, logAnalyticsEvent } from './firebase.ts'
 
 type Params = Record<string, string | number | boolean | undefined>
@@ -44,6 +44,10 @@ export function startMeasurement(page: 'home' | 'app') {
     excluded ||= localStorage.getItem('nnmp.noAnalytics') === '1'
   } catch { /* Dùng cờ hiện tại khi trình duyệt chặn lưu trữ. */ }
   if (!canMeasure(url, import.meta.env.PROD, navigator.webdriver, excluded)) return
+  const cleaned = cleanEntry(url)
+  if (url.href !== cleaned) {
+    try { window.history.replaceState(window.history.state, '', cleaned) } catch { return }
+  }
   enabled = true
   const location = safeLocation(url, document.referrer)
   const referrer = safeReferrer(document.referrer)

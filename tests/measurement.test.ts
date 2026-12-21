@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { canMeasure, cohortEvent, entryType, safeLocation, safeReferrer, vnDay } from '../src/measurement.ts'
+import { canMeasure, cleanEntry, cohortEvent, entryType, safeLocation, safeReferrer, vnDay } from '../src/measurement.ts'
 
 const live = 'https://namngaymephai.com/'
 test('GA4 production only, including home and map, excluding QA and previews', () => {
@@ -40,4 +40,10 @@ test('exact return days in Vietnam once per browser across home and app', () => 
     assert.equal(cohortEvent(storage, now), [1,7,30].includes(d) ? 'return_d'+d : null)
     assert.equal(cohortEvent(storage, now), null)
   }
+})
+
+test('automatic tag sees only campaign and navigation keys before startup', () => {
+  assert.equal(cleanEntry(new URL(live+'app/?station=sev-5&email=test&lat=12&trip=1&q=test#1,2')),live+'app/?station=sev-5&trip=1')
+  assert.equal(cleanEntry(new URL(live+'app/?mode=food&place=osm-node-123&nearme=1')),live+'app/?place=osm-node-123&mode=food&nearme=1')
+  assert.equal(cleanEntry(new URL(live+'?utm_source=threads&analytics=on&q=secret#faq')),live+'?utm_source=threads#faq')
 })

@@ -22,6 +22,18 @@ export function safeLocation(url: URL, referrer = '') {
   return page.href
 }
 
+// Thẻ đo tự động cũng có thể đọc trực tiếp location.href. Chỉ giữ tham số
+// điều hướng của ứng dụng, UTM và các mã chiến dịch quảng cáo chuẩn.
+export function cleanEntry(url: URL): string {
+  const page = new URL(safeLocation(url))
+  for (const key of ['station', 'place', 'mode', 'trip', 'nearme', 'gclid', 'gbraid', 'wbraid']) {
+    const value = url.searchParams.get(key)
+    if (value && /^[a-zA-Z0-9_-]{1,180}$/.test(value)) page.searchParams.set(key, value)
+  }
+  if (/^#[a-zA-Z][a-zA-Z0-9_-]*$/.test(url.hash)) page.hash = url.hash
+  return page.href
+}
+
 export function safeReferrer(value: string) {
   try {
     const url = new URL(value)
