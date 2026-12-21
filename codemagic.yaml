@@ -67,10 +67,11 @@ workflows:
       ios_signing:
         distribution_type: app_store
         bundle_identifier: com.namngaymephai.app
+      vars:
+        APP_STORE_APPLE_ID: "6850293713" # app Nằm Ngay Mé Phải trên App Store Connect (REALITECH, team 34U8G5UHPY)
       groups:
         # Nhóm biến tạo trong Codemagic UI (xem docs/native/codemagic.md):
         #   IOS_GOOGLE_SERVICE_PLIST  base64 của ios/App/App/GoogleService-Info.plist (Secret)
-        #   APP_STORE_APPLE_ID        Apple ID số của app trên App Store Connect
         #   VITE_*                    giống .env.local (cấu hình Firebase, khóa bản đồ, VITE_ENABLE_LOGIN=1)
         - nnmp_ios
     triggering:

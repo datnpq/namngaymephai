@@ -1,0 +1,15 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["34U8G5UHPY.com.namngaymephai.app"],
+        "components": [
+          {
+            "/": "/app/*",
+            "comment": "Bản đồ và các liên kết chia sẻ ?station=, ?place=, ?mode="
+          }
+        ]
+      }
+    ]
+  }
+}

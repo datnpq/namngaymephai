@@ -3,3 +3,7 @@
 /data/*
   Access-Control-Allow-Origin: *
   Access-Control-Expose-Headers: ETag
+
+# iOS Universal Links: file không có đuôi nên phải khai kiểu nội dung.
+/.well-known/apple-app-site-association
+  Content-Type: application/json
