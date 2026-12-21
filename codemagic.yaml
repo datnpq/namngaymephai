@@ -1,0 +1,105 @@
+# Codemagic (máy macOS M2, gói cá nhân miễn phí 500 phút/tháng). Hướng dẫn: docs/native/codemagic.md
+#
+# - ios-build: biên dịch thử cho iPhone Simulator, KHÔNG ký, không cần tài khoản Apple.
+#   Giống job GitHub .github/workflows/ios.yml, dùng để thử Codemagic chạy được.
+# - ios-testflight: ký số bằng App Store Connect API key rồi đẩy lên TestFlight.
+#   Cần tài khoản Apple Developer, app đã tạo trên App Store Connect và nhóm biến `nnmp_ios`.
+
+workflows:
+  ios-build:
+    name: iOS build (Simulator, không ký)
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      node: 24 # Capacitor 9 CLI cần Node >= 24
+      xcode: latest
+    triggering:
+      events: [] # chỉ chạy khi bấm tay
+    scripts:
+      - name: Cài thư viện
+        script: npm ci
+      - name: GoogleService-Info.plist giả (file thật bị gitignore)
+        script: |
+          cat > ios/App/App/GoogleService-Info.plist <<'PLIST'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>CLIENT_ID</key><string>000000000000-ci.apps.googleusercontent.com</string>
+            <key>REVERSED_CLIENT_ID</key><string>com.googleusercontent.apps.000000000000-ci</string>
+            <key>API_KEY</key><string>ci-placeholder-not-a-real-key</string>
+            <key>GCM_SENDER_ID</key><string>000000000000</string>
+            <key>PLIST_VERSION</key><string>1</string>
+            <key>BUNDLE_ID</key><string>com.namngaymephai.app</string>
+            <key>PROJECT_ID</key><string>ci-placeholder</string>
+            <key>GOOGLE_APP_ID</key><string>1:000000000000:ios:0000000000000000000000</string>
+          </dict>
+          </plist>
+          PLIST
+      - name: Build web và cap sync
+        script: npm run build:native
+      - name: Biên dịch cho iPhone Simulator
+        script: |
+          cd ios/App
+          xcodebuild build \
+            -project App.xcodeproj -scheme App \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$CM_BUILD_DIR/DerivedData" \
+            -skipPackagePluginValidation -skipMacroValidation \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
+          test -f "$CM_BUILD_DIR/DerivedData/Build/Products/Debug-iphonesimulator/App.app/public/index.html"
+    artifacts:
+      - DerivedData/Build/Products/Debug-iphonesimulator/App.app
+      - /tmp/xcodebuild_logs/*.log
+
+  ios-testflight:
+    name: iOS → TestFlight (ký số)
+    instance_type: mac_mini_m2
+    max_build_duration: 90
+    integrations:
+      # Tên khóa API đã thêm ở Codemagic: Team settings → Integrations → Developer Portal.
+      app_store_connect: nnmp-asc
+    environment:
+      node: 24
+      xcode: latest
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.namngaymephai.app
+      groups:
+        # Nhóm biến tạo trong Codemagic UI (xem docs/native/codemagic.md):
+        #   IOS_GOOGLE_SERVICE_PLIST  base64 của ios/App/App/GoogleService-Info.plist (Secret)
+        #   APP_STORE_APPLE_ID        Apple ID số của app trên App Store Connect
+        #   VITE_*                    giống .env.local (cấu hình Firebase, khóa bản đồ, VITE_ENABLE_LOGIN=1)
+        - nnmp_ios
+    triggering:
+      events: [] # chỉ chạy khi bấm tay
+    scripts:
+      - name: Cài thư viện
+        script: npm ci
+      - name: GoogleService-Info.plist thật
+        script: |
+          echo "$IOS_GOOGLE_SERVICE_PLIST" | base64 --decode > ios/App/App/GoogleService-Info.plist
+          plutil -lint ios/App/App/GoogleService-Info.plist
+      - name: Build web và cap sync
+        script: npm run build:native
+      - name: Cài hồ sơ ký số vào project
+        script: xcode-project use-profiles
+      - name: Build IPA (Release, có chốt chặn cấu hình Google)
+        script: |
+          # Số build = số lớn nhất trên TestFlight + 1; số phiên bản lấy từ package.json.
+          LATEST=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" 2>/dev/null || echo 0)
+          BUILD=$((LATEST + 1))
+          VERSION=$(node -p "require('./package.json').version")
+          echo "Phiên bản $VERSION ($BUILD)"
+          cd ios/App
+          xcode-project build-ipa --project App.xcodeproj --scheme App --config Release \
+            --archive-xcargs "COMPILER_INDEX_STORE_ENABLE=NO CURRENT_PROJECT_VERSION=$BUILD MARKETING_VERSION=$VERSION"
+    artifacts:
+      - ios/App/build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: false # tải lên TestFlight để thử nội bộ, chưa gửi Apple duyệt
