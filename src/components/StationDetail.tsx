@@ -1,3 +1,4 @@
+import { track } from '../analytics'
 import { isVetcPartner } from '../utils/networks'
 import { SaveStation } from './SaveStation'
 import { useEffect, useState, type ReactNode } from 'react'
@@ -317,7 +318,7 @@ export function StationDetail({
         {landmarkNote && <p className="detail-location__note">Ghi chú vị trí: {landmarkNote}</p>}
         <div className="detail-location__coords">
           <span>GPS: {coordsText}</span>
-          <button type="button" className="detail-location__copy" onClick={handleCopyCoords}>
+          <button type="button" className="detail-location__copy" onClick={() => { track('copy_coords'); void handleCopyCoords() }}>
             {copiedCoords ? (
               <>
                 <Check size={12} strokeWidth={2.5} aria-hidden="true" />
@@ -426,7 +427,7 @@ export function StationDetail({
                 role="tab"
                 aria-selected={nearbyTab === 'cafes'}
                 className={`detail-nearby__tab ${nearbyTab === 'cafes' ? 'detail-nearby__tab--active' : ''}`}
-                onClick={() => setNearbyTab('cafes')}
+                onClick={() => { track('nearby_cafes'); setNearbyTab('cafes') }}
               >
                 Cà phê ({nearbyPlaces(station, cafes, 0.8, 12).length})
               </button>
@@ -435,7 +436,7 @@ export function StationDetail({
                 role="tab"
                 aria-selected={nearbyTab === 'food'}
                 className={`detail-nearby__tab ${nearbyTab === 'food' ? 'detail-nearby__tab--active' : ''}`}
-                onClick={() => setNearbyTab('food')}
+                onClick={() => { track('nearby_food'); setNearbyTab('food') }}
               >
                 Ăn uống ({nearbyPlaces(station, food, 0.8, 12).length})
               </button>

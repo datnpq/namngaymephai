@@ -1,3 +1,4 @@
+import { track } from '../analytics'
 import { useCallback, useEffect, useState } from 'react'
 import { detectInstallPlatform, type InstallPlatform } from '../utils/pwa'
 import { isNative } from '../platform'
@@ -66,15 +67,18 @@ export function usePwaInstall() {
   }, [])
 
   const triggerInstall = useCallback(async () => {
+    track('pwa_install_click')
     if (deferredPrompt) {
       await deferredPrompt.prompt()
       const choice = await deferredPrompt.userChoice
+      track('pwa_prompt_' + choice.outcome)
       if (choice.outcome === 'accepted') {
         setInstalled(true)
       }
       setDeferredPrompt(null)
       return
     }
+    track('pwa_guide')
     setGuideOpen(true)
   }, [deferredPrompt])
 
@@ -94,7 +98,7 @@ export function usePwaInstall() {
     canNativePrompt: deferredPrompt !== null,
     platform,
     guideOpen,
-    openGuide: () => setGuideOpen(true),
+    openGuide: () => { track('pwa_guide'); setGuideOpen(true) },
     closeGuide: () => setGuideOpen(false),
     triggerInstall,
     dismiss

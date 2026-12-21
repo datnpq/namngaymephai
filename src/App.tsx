@@ -116,6 +116,7 @@ export default function App() {
       aria-label={themeLabel}
       title={themeLabel}
       onClick={() => {
+        track('change_theme')
         setTumlum(!tumlum)
         try {
           localStorage.setItem(THEME_KEY, tumlum ? 'classic' : 'tumlum')
@@ -167,7 +168,7 @@ export default function App() {
   const headerActions = (
     <>
       {auth.enabled && (
-        <AccountButton user={auth.user} busy={auth.busy} onSignIn={auth.signIn} onOpenProfile={() => setProfileOpen(true)} />
+        <AccountButton user={auth.user} busy={auth.busy} onSignIn={auth.signIn} onOpenProfile={() => { track('community_open'); setProfileOpen(true) }} />
       )}
       {themeButton}
     </>
@@ -206,18 +207,38 @@ export default function App() {
     } else if (next.vetcPartner && !stationFilter.vetcPartner) {
       next = { ...next, network: 'others', brand: 'all' }
     }
+    if (next.brand !== stationFilter.brand) track('filter_brand', { charging_network: next.brand })
+    if (next.vetcPartner !== stationFilter.vetcPartner) track(next.vetcPartner ? 'filter_vetc' : 'clear_vetc')
+    for (const key of ['vehicle', 'charge', 'venueBrand', 'type', 'province', 'country', 'sort', 'onlySaved', 'onlyWithPower'] as const) {
+      if (next[key] !== stationFilter[key]) track('filter_station', { filter_type: key,
+        filter_value: key === 'province' || key === 'country' ? 'selected' : String(next[key]) })
+    }
     setStationFilter(next)
   }
 
+  function updatePlaceFilter(next: PlaceFilter) {
+    for (const key of ['tag', 'nearStationOnly', 'hasHoursOnly', 'country', 'province'] as const) {
+      if (next[key] !== placeFilter[key]) track('filter_place', { screen_name: mode, filter_type: key,
+        filter_value: key === 'province' || key === 'country' ? 'selected' : String(next[key]) })
+    }
+    setPlaceFilter(next)
+  }
+
+  function changeRadius(km: number) {
+    track('filter_radius', { radius_km: km })
+    setNearMeRadiusKm(km)
+  }
+
   function switchScope(network: StationFilter['network']) {
+    track('filter_' + network)
     setStationFilter(f => ({ ...f, network, vetcPartner: false, brand: 'all' }))
   }
 
   function quickNetwork(value: string) {
-    setStationFilter(f => ({
-      ...f, network: 'others', vetcPartner: value === 'vetc' && !f.vetcPartner,
-      brand: value === 'vetc' || value === f.brand ? 'all' : value
-    }))
+    updateStationFilter({
+      ...stationFilter, network: 'others', vetcPartner: value === 'vetc' && !stationFilter.vetcPartner,
+      brand: value === 'vetc' || value === stationFilter.brand ? 'all' : value
+    })
   }
 
   const [vehicleError, setVehicleError] = useState('')
@@ -225,7 +246,8 @@ export default function App() {
     setVehicleError('')
     setVehicle(id)
     setVehiclePickerOpen(false)
-    switchScope(defaultScope(vehicleById(id)))
+    track(id ? 'select_vehicle' : 'clear_vehicle')
+    setStationFilter(f => ({ ...f, network: defaultScope(vehicleById(id)), vetcPartner: false, brand: 'all' }))
     if (auth.user) void community.saveProfile({ vehicle: id, vehiclePublic: id ? vehiclePublic : false })
       .catch(() => setVehicleError('Chưa đồng bộ được xe. Thay đổi chỉ áp dụng trên máy này.'))
   }
@@ -234,10 +256,14 @@ export default function App() {
   // GA4: màn hình theo chế độ, và nội dung được mở.
   useEffect(() => {
     track('screen_view', { screen_name: mode })
+    track('view_' + mode)
   }, [mode])
   const selectedId = selection?.id ?? null
   useEffect(() => {
-    if (selectedId) track('select_content', { content_type: mode === 'stations' ? 'station' : mode, item_id: selectedId })
+    if (selectedId) {
+      track('select_content', { content_type: mode === 'stations' ? 'station' : mode, item_id: selectedId })
+      track('detail_' + mode)
+    }
   }, [selectedId])
   useEffect(() => {
     if (planning) track('trip_open')
@@ -245,7 +271,7 @@ export default function App() {
   const activeQuery = (mode === 'stations' ? stationFilter.query : placeFilter.query).trim()
   useEffect(() => {
     if (activeQuery.length < 2) return
-    const timer = setTimeout(() => track('search', { search_term: activeQuery.slice(0, 50), screen_name: mode }), 1500)
+    const timer = setTimeout(() => track('search', { query_length: Math.min(activeQuery.length, 50), screen_name: mode }), 1500)
     return () => clearTimeout(timer)
   }, [activeQuery, mode])
 
@@ -623,12 +649,15 @@ export default function App() {
         const res = await fetchBestRoute(target.id, origin, target, { vehicle: target.vehicle })
         if (!res) {
           setRoutePreview(null)
+          track('route_error')
           setRouteError('Không tìm được tuyến đường — hãy dùng nút Chỉ đường bên cạnh.')
         } else {
+          track('route_ready')
           setRoutePreview(res)
         }
       } catch {
         setRoutePreview(null)
+        track('route_error')
         setRouteError('Lỗi tải tuyến đường — thử lại hoặc mở Google Maps.')
       } finally {
         setRouteLoading(false)
@@ -688,6 +717,7 @@ export default function App() {
   }
 
   const handlePickAnchor = (anchor: AnchorPoint) => {
+    track('search_area')
     setAnchorPoint(anchor)
     setSelection(null)
     setNearMe(true)
@@ -727,7 +757,7 @@ export default function App() {
   }
 
   const handleNearMe = () => {
-    track('near_me', { radius_km: nearMeRadiusKm })
+    track(nearMe && geo.location ? 'near_me_off' : 'near_me', { radius_km: nearMeRadiusKm })
     setAnchorPoint(null)
     if (nearMe && geo.location) {
       setNearMe(false)
@@ -738,6 +768,7 @@ export default function App() {
   }
 
   const handleReset = () => {
+    track('reset_filters', { screen_name: mode })
     if (mode === 'stations') setStationFilter(userDefaultFilter)
     else setPlaceFilter(DEFAULT_PLACE_FILTER)
     setAnchorPoint(null)
@@ -897,7 +928,7 @@ export default function App() {
             stations={filteredStations}
             places={mapPlaces}
             showCafesOverlay={showCafesOverlay}
-            onToggleCafesOverlay={() => setShowCafesOverlay((v) => !v)}
+            onToggleCafesOverlay={() => { track('map_cafes', { enabled: !showCafesOverlay }); setShowCafesOverlay(v => !v) }}
             provinceFilter={mode === 'stations' ? stationFilter.province : placeFilter.province}
             routeCoords={routePreview?.coordinates ?? null}
             anchorPoint={anchorPoint}
@@ -934,7 +965,7 @@ export default function App() {
           searchFocus={referenceOrigin}
           anchorPoint={anchorPoint}
           onStationFilterChange={updateStationFilter}
-          onPlaceFilterChange={setPlaceFilter}
+          onPlaceFilterChange={updatePlaceFilter}
           onPickAnchor={handlePickAnchor}
           onClearAnchor={handleClearAnchor}
           onNearMe={handleNearMe}
@@ -942,7 +973,7 @@ export default function App() {
           locating={geo.locating}
           nearMeActive={nearMeEffective && !!referenceOrigin}
           nearMeRadiusKm={nearMeRadiusKm}
-          onRadiusChange={setNearMeRadiusKm}
+          onRadiusChange={changeRadius}
         />
         {!isOnline && (
           <div className="offline-pill" role="status">
@@ -1231,6 +1262,7 @@ export default function App() {
           <div className="browse-actions">
             <button onClick={() => {
               if (showingDetail) handleClearSelection()
+              track(filtersHidden ? 'filters_expand' : 'filters_collapse')
               setCollapsed(!filtersHidden)
             }} aria-expanded={!filtersHidden} aria-controls="browse-filters">
               {filtersHidden ? <ChevronDown size={17} /> : <ChevronUp size={17} />}
@@ -1262,7 +1294,7 @@ export default function App() {
               locating={geo.locating}
               nearMeActive={nearMeEffective && !!referenceOrigin}
               nearMeRadiusKm={nearMeRadiusKm}
-              onRadiusChange={setNearMeRadiusKm}
+              onRadiusChange={changeRadius}
             />
           ) : (
             <PlaceFilterBar
@@ -1275,7 +1307,7 @@ export default function App() {
               searchFocus={referenceOrigin}
               anchorPoint={anchorPoint}
               searchInputRef={searchInputRef}
-              onChange={setPlaceFilter}
+              onChange={updatePlaceFilter}
               onPickAnchor={handlePickAnchor}
               onClearAnchor={handleClearAnchor}
               onNearMe={handleNearMe}
@@ -1283,7 +1315,7 @@ export default function App() {
               locating={geo.locating}
               nearMeActive={nearMeEffective && !!referenceOrigin}
               nearMeRadiusKm={nearMeRadiusKm}
-              onRadiusChange={setNearMeRadiusKm}
+              onRadiusChange={changeRadius}
             />
           )}
 
@@ -1457,7 +1489,7 @@ export default function App() {
           stations={filteredStations}
           places={mapPlaces}
           showCafesOverlay={showCafesOverlay}
-          onToggleCafesOverlay={() => setShowCafesOverlay((v) => !v)}
+          onToggleCafesOverlay={() => { track('map_cafes', { enabled: !showCafesOverlay }); setShowCafesOverlay(v => !v) }}
           provinceFilter={mode === 'stations' ? stationFilter.province : placeFilter.province}
           routeCoords={routePreview?.coordinates ?? null}
           anchorPoint={anchorPoint}

@@ -7,8 +7,7 @@ import './styles/discover.css'
 import './styles/native.css'
 import App from './App'
 import { ErrorBoundary } from './components/ErrorBoundary'
-import { initAnalytics } from './firebase'
-import { flushAnalyticsQueue, trackOutboundClicks } from './analytics'
+import { startMeasurement } from './analytics'
 import { isNative } from './platform'
 
 // native.css dùng lớp này cho phần chỉ app mới cần (dải che thanh trạng thái...), bản web không đổi.
@@ -18,6 +17,7 @@ window.addEventListener('vite:preloadError', () => {
   window.location.reload()
 })
 
+startMeasurement('app')
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ErrorBoundary>
@@ -26,11 +26,7 @@ createRoot(document.getElementById('root')!).render(
   </StrictMode>
 )
 
-trackOutboundClicks()
 // Phần dành cho app iOS/Android: chỉ có trong bản build native, bản web không tải plugin nào.
 if (import.meta.env.MODE === 'native' && isNative) {
   void import('./native/index.ts').then((native) => native.initNative())
 }
-void initAnalytics().then((on) => {
-  if (on) flushAnalyticsQueue()
-})

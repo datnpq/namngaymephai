@@ -220,7 +220,7 @@ export function CommunityProfile(props: CommunityProfileProps) {
 
         <div className="cm-tabs" role="tablist">
           <button role="tab" aria-selected={tab === 'me'} onClick={() => setTab('me')}>Của tôi</button>
-          <button role="tab" aria-selected={tab === 'top'} onClick={() => setTab('top')}>
+          <button role="tab" aria-selected={tab === 'top'} onClick={() => { track('leaderboard_open'); setTab('top') }}>
             <Trophy size={14} aria-hidden="true" /> Bảng xếp hạng
           </button>
         </div>

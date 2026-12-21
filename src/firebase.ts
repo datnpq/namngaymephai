@@ -34,12 +34,14 @@ export function getFirebaseApp(): Promise<FirebaseApp> {
 let analytics: Analytics | null = null
 
 // Chỉ bật Analytics ở bản production và khi trình duyệt hỗ trợ.
-export async function initAnalytics(): Promise<boolean> {
+export async function initAnalytics(page_location: string, page_referrer: string): Promise<boolean> {
   if (!env.PROD || !isFirebaseConfigured || !config.measurementId) return false
   try {
-    const { getAnalytics, isSupported } = await import('firebase/analytics')
+    const { initializeAnalytics, isSupported } = await import('firebase/analytics')
     if (!(await isSupported())) return false
-    analytics = getAnalytics(await getFirebaseApp())
+    analytics = initializeAnalytics(await getFirebaseApp(), {
+      config: { page_location, page_referrer, allow_google_signals: false, allow_ad_personalization_signals: false }
+    })
     return true
   } catch {
     // Analytics bị chặn (adblock, ngoại tuyến) thì bỏ qua.

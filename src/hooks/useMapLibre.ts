@@ -1,3 +1,4 @@
+import { track } from '../analytics'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import maplibregl from 'maplibre-gl'
 import type { GeoJSONSource, MapLayerMouseEvent, StyleSpecification } from 'maplibre-gl'
@@ -733,6 +734,7 @@ export function useMapLibre({
       showUserLocation: true
     })
     map.addControl(geolocate, 'top-right')
+    geolocate.on('trackuserlocationstart', () => track('map_locate'))
     geolocate.on('geolocate', (e) => {
       onUserLocationRef.current({ lat: e.coords.latitude, lng: e.coords.longitude })
     })
@@ -1188,12 +1190,14 @@ export function useMapLibre({
   const changeStyle = (key: MapStyleKey) => {
     if (key === styleKeyRef.current) return
     styleKeyRef.current = key
+    track('map_style', { map_style: key })
     setStyleKey(key)
     mapRef.current?.setStyle(MAP_STYLES[key])
   }
 
   const toggleGlobe = () => {
     const next = !globe
+    track('map_globe', { enabled: next })
     setGlobe(next)
     mapRef.current?.setProjection({ type: next ? 'globe' : 'mercator' })
   }

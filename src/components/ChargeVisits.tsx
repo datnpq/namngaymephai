@@ -1,3 +1,4 @@
+import { track } from '../analytics'
 import { useEffect, useRef, useState } from 'react'
 import { CheckCircle2, X } from 'lucide-react'
 import { stationVisits } from '../community/api'
@@ -48,11 +49,16 @@ export function ChargeVisits({ station, preferred, signedIn, enabled, onSignIn }
     setBusy(true)
     setError('')
     try {
-      setData(await stationVisits(station.id, true, action))
+      const result = await stationVisits(station.id, true, action)
+      track(action === 'remove' ? 'charge_remove' : data?.mine ? 'charge_update' : 'charge_confirm', {
+        charging_network: station.brand
+      })
+      setData(result)
       setDraft(undefined)
       setNotice(action === 'remove' ? 'Đã gỡ xác nhận của bạn.' : 'Cảm ơn bạn đã xác nhận!')
       setMore(false)
     } catch (e) {
+      track('charge_submit_error')
       setError(e instanceof Error ? e.message : 'Chưa lưu được, thử lại nhé.')
     } finally {
       setBusy(false)
@@ -74,6 +80,7 @@ export function ChargeVisits({ station, preferred, signedIn, enabled, onSignIn }
       </>}
     {notice && <span role="status">{notice}</span>}
     {enabled && data && <button className="visit-main" onClick={() => {
+      track(signedIn ? 'charge_form_open' : 'charge_login_prompt')
       if (!signedIn) return onSignIn()
       setError('')
       setRemoving(false)

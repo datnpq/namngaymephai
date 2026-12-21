@@ -83,6 +83,7 @@ export function TripPlanner({ stations, food, location, tumlum, preferredModel, 
   // Người dùng đã tự chọn xe trong Lịch trình (kể cả "Chỉ xem trạm và quán") thì không ghi đè nữa.
   const carTouched = useRef(false)
   function setBattery(next: Battery) {
+    track(next.model ? 'battery_apply' : 'battery_clear')
     carTouched.current = true
     setBatteryState(next)
   }
@@ -132,6 +133,12 @@ export function TripPlanner({ stations, food, location, tumlum, preferredModel, 
     ? planBattery(nearby, food, route.distanceMeters / 1000, battery, network, radius)
     : null, [route, stations, food, nearby, battery, network, radius])
   const automatic = manual ? null : planEV
+  useEffect(() => {
+    if (automatic) track('battery_plan', {
+      plan_result: automatic.arrival === null ? 'incomplete' : automatic.charges.length ? 'charging' : 'direct',
+      stop_count: automatic.charges.length
+    })
+  }, [automatic])
   const itinerary = automatic ? automatic.charges.map(c => c.stop) : selected
   const stops = useMemo(() => {
     const leg = Math.max(2, Math.min(30, (route?.distanceMeters ?? 0) / 5000))
@@ -167,7 +174,8 @@ export function TripPlanner({ stations, food, location, tumlum, preferredModel, 
     setOverview(v => v + 1)
   }
 
-  async function plan(a: AnchorPoint, b: AnchorPoint) {
+  async function plan(a: AnchorPoint, b: AnchorPoint, sample = false) {
+    track(sample ? 'trip_sample' : 'trip_custom')
     if (haversineKm(a, b) < 0.1) return setError('Chọn hai điểm khác nhau.')
     setStart(a)
     setEnd(b)
@@ -186,6 +194,7 @@ export function TripPlanner({ stations, food, location, tumlum, preferredModel, 
       setSelected([])
       resetView()
     } catch {
+      track('trip_error')
       setError('Chưa tìm được đường ô tô. Kiểm tra kết nối hoặc thử địa chỉ khác.')
     } finally {
       clearTimeout(timer)
@@ -209,7 +218,7 @@ export function TripPlanner({ stations, food, location, tumlum, preferredModel, 
         <p>Chọn đường đi để tìm trạm sạc ô tô và quán ăn dọc tuyến.</p>
         <Endpoint label="Đi từ" point={start} pick={setStart} />
         <div className="trip-tools">
-          <button onClick={gps.locate}><LocateFixed size={16} /> {gps.locating ? 'Đang định vị…' : 'Vị trí của tôi'}</button>
+          <button onClick={() => { track('trip_locate'); gps.locate() }}><LocateFixed size={16} /> {gps.locating ? 'Đang định vị…' : 'Vị trí của tôi'}</button>
           <button disabled={!start || !end} onClick={() => { setStart(end); setEnd(start) }}>
             <ArrowUpDown size={15} /> Đảo chiều
           </button>
@@ -227,7 +236,7 @@ export function TripPlanner({ stations, food, location, tumlum, preferredModel, 
         <div className="trip-samples">
           <h2>Thử tuyến từ TP.HCM</h2>
           <div>{samples.map(({ end: destination, Icon }) =>
-            <button key={destination.label} disabled={invalid} onClick={() => plan(cities[0], destination)}
+            <button key={destination.label} disabled={invalid} onClick={() => plan(cities[0], destination, true)}
               aria-label={'TP.HCM → ' + destination.label}>
               <Icon size={21} /> {destination.label}
             </button>
@@ -244,7 +253,7 @@ export function TripPlanner({ stations, food, location, tumlum, preferredModel, 
             <button onClick={() => { setDraft(battery); settings.current?.showModal() }}>
               <Zap size={15} />{battery.model ? (battery.model === 'custom' ? 'Xe khác' : battery.model) + ' · ' + battery.start + '%' : 'Chọn xe và pin'}
             </button>
-            {planEV && <button onClick={() => { setManual(!manual); resetView() }}>{manual ? 'Theo pin' : 'Tự chọn'}</button>}
+            {planEV && <button onClick={() => { track(manual ? 'trip_auto' : 'trip_manual'); setManual(!manual); resetView() }}>{manual ? 'Theo pin' : 'Tự chọn'}</button>}
           </div>
           <dialog ref={settings} className="ev-dialog">
             <BatteryFields value={draft} change={setDraft} />
@@ -258,8 +267,8 @@ export function TripPlanner({ stations, food, location, tumlum, preferredModel, 
           </dialog>
           <div className="trip-tools">
             <Networks brands={brands} value={network} vetc
-              onChange={v => { setPickedNetwork(v); resetView() }} />
-            <select aria-label="Khoảng cách tới tuyến" value={radius} onChange={e => { setRadius(+e.target.value); resetView() }}>
+              onChange={v => { track('trip_filter', { charging_network: v }); setPickedNetwork(v); resetView() }} />
+            <select aria-label="Khoảng cách tới tuyến" value={radius} onChange={e => { track('trip_radius', { radius_km: +e.target.value }); setRadius(+e.target.value); resetView() }}>
               {[0.5,1,3].map(r => <option value={r} key={r}>Cách tuyến ≤ {r < 1 ? '500 m' : r + ' km'}</option>)}
             </select>
           </div>
@@ -316,7 +325,9 @@ export function TripPlanner({ stations, food, location, tumlum, preferredModel, 
                 </a>}
               </> : automatic ? <a className="charge-go" href={directionsUrl(point)} aria-label={'Chỉ đường tới ' + point.name} target="_blank" rel="noreferrer"><Navigation size={18} /></a> : <button className="trip-add" aria-label={(added ? 'Bỏ ' : 'Thêm ') + point.name}
                 aria-pressed={added} disabled={!added && selected.length >= 3}
-                onClick={() => setSelected(added ? selected.filter(s => s !== stop) : [...selected, stop].sort((a,b) => a.km - b.km))}>
+                onClick={() => {
+                  track(added ? 'trip_remove_stop' : 'trip_add_stop', { content_type: station ? 'station' : 'food' })
+                  setSelected(added ? selected.filter(s => s !== stop) : [...selected, stop].sort((a,b) => a.km - b.km)) }}>
                 {added ? <Check size={18} /> : <Plus size={18} />}
               </button>}
             </article></Fragment>
