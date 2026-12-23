@@ -34,12 +34,24 @@ export function MobileSheet({
   const drag = useRef<{ startY: number; startVisible: number; moved: boolean } | null>(null)
   const wasMovedRef = useRef(false)
 
-  const applyVisible = useCallback((visible: number, animate: boolean) => {
+  const frame = useRef(0)
+
+  // Khi đang kéo chỉ đổi chiều cao của chính bảng. Biến --sheet-height nằm trên gốc .m-app,
+  // đổi nó mỗi lần di ngón tay bắt WebKit tính lại kiểu cho cả ứng dụng (giật trên iPhone).
+  // Thả tay mới ghi biến đó một lần để nút bản đồ dời theo.
+  const applyVisible = useCallback((visible: number, animate: boolean, live = false) => {
     const el = sheetRef.current
     if (!el) return
     el.style.transition = animate ? '' : 'none'
+    if (live) {
+      el.style.height = visible + 'px'
+      return
+    }
+    el.style.height = ''
     el.parentElement?.style.setProperty('--sheet-height', visible + 'px')
   }, [])
+
+  useEffect(() => () => cancelAnimationFrame(frame.current), [])
 
   useEffect(() => {
     const el = sheetRef.current
@@ -77,11 +89,13 @@ export function MobileSheet({
       Math.max(drag.current.startVisible + delta, heights.peek * 0.6),
       heights.full
     )
-    applyVisible(visible, false)
+    cancelAnimationFrame(frame.current)
+    frame.current = requestAnimationFrame(() => applyVisible(visible, false, true))
   }
 
   const endDrag = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!drag.current) return
+    cancelAnimationFrame(frame.current)
     const delta = drag.current.startY - e.clientY
     const visible = drag.current.startVisible + delta
     drag.current = null

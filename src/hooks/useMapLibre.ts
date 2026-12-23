@@ -1,7 +1,7 @@
 import { track } from '../analytics'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import maplibregl from 'maplibre-gl'
-import type { GeoJSONSource, MapLayerMouseEvent, StyleSpecification } from 'maplibre-gl'
+import type { FilterSpecification, GeoJSONSource, MapLayerMouseEvent, StyleSpecification } from 'maplibre-gl'
 import type { AppMode, Place, Station, UserLocation } from '../types'
 import { splitStationSources, toGeoJSON } from '../data/stations'
 import { placesToGeoJSON } from '../data/places'
@@ -537,6 +537,14 @@ async function setupLayers(
   applySelectedStyle(map, selectedId)
 }
 
+const UNCLUSTERED_STATION_LAYERS = ['unclustered-point', 'unclustered-icon', 'vf-point', 'vf-icon']
+
+function applySelectedFilter(map: maplibregl.Map, selectedId: string | null) {
+  const base: FilterSpecification = ['!', ['has', 'point_count']]
+  const filter: FilterSpecification = selectedId ? ['all', base, ['!=', ['get', 'id'], selectedId]] : base
+  for (const id of UNCLUSTERED_STATION_LAYERS) if (map.getLayer(id)) map.setFilter(id, filter)
+}
+
 function addSelectedLayers(map: maplibregl.Map, data: StationCollection) {
   map.addSource(SELECTED_SOURCE_ID, { type: 'geojson', data })
   map.addLayer({
@@ -713,6 +721,8 @@ export function useMapLibre({
         container: containerRef.current,
         style: MAP_STYLES.light,
         center: VIETNAM_CENTER,
+        // Màn hình 3x (iPhone Pro Max) vẽ gấp 2,25 lần số điểm ảnh so với 2x mà mắt khó thấy khác.
+        pixelRatio: Math.min(window.devicePixelRatio || 1, 2),
         ...(trip && window.innerWidth <= 900 ? { attributionControl: { compact: true } } : {}),
         zoom: 5.2
       })
@@ -927,13 +937,24 @@ export function useMapLibre({
   const stationsGeo = useMemo(() => toGeoJSON(stations), [stations])
   // Chỉ tách lại nguồn khi trạm được chọn thật sự có trên bản đồ (bỏ qua chọn quán).
   const selectedStationId = selection && stations.some((s) => s.id === selection.id) ? selection.id : null
+  // Hai nguồn gom cụm chỉ nạp lại khi danh sách trạm đổi. Chọn một trạm không gửi lại
+  // hơn 20.000 điểm cho worker gom cụm (trước đây mỗi lần chạm trạm là giật trên iPhone).
+  const baseSources = useMemo(() => splitStationSources(stationsGeo, null), [stationsGeo])
   useEffect(() => {
     const map = mapRef.current
     if (!map || styleGeneration === 0) return
-    const { others, vinfast, selected } = splitStationSources(stationsGeo, selectedStationId)
-    ;(map.getSource(SOURCE_ID) as GeoJSONSource | undefined)?.setData(others)
-    ;(map.getSource(VF_SOURCE_ID) as GeoJSONSource | undefined)?.setData(vinfast)
-    ;(map.getSource(SELECTED_SOURCE_ID) as GeoJSONSource | undefined)?.setData(selected)
+    ;(map.getSource(SOURCE_ID) as GeoJSONSource | undefined)?.setData(baseSources.others)
+    ;(map.getSource(VF_SOURCE_ID) as GeoJSONSource | undefined)?.setData(baseSources.vinfast)
+  }, [baseSources, styleGeneration])
+  // Trạm đang chọn vẽ riêng trên lớp của nó; lớp chấm thường chỉ ẩn đúng trạm đó bằng bộ lọc.
+  useEffect(() => {
+    const map = mapRef.current
+    if (!map || styleGeneration === 0) return
+    const features = selectedStationId
+      ? stationsGeo.features.filter((f) => f.properties?.id === selectedStationId)
+      : []
+    ;(map.getSource(SELECTED_SOURCE_ID) as GeoJSONSource | undefined)?.setData({ ...stationsGeo, features })
+    applySelectedFilter(map, selectedStationId)
   }, [stationsGeo, selectedStationId, styleGeneration])
 
   // Đổi màu trên lớp hiện tại để giữ nguyên vị trí, mức zoom và trạm đã chọn.

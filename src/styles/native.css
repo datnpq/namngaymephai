@@ -57,3 +57,14 @@ html.native.status-dark body:not(:has(.trip))::after { background: rgba(15, 23, 
 dialog.pick-dialog, dialog.release-dialog {
   max-height: min(88dvh, calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
 }
+
+/* Hiệu ứng kính mờ (backdrop-filter) trên nền bản đồ WebGL là việc nặng nhất của WebKit:
+   mỗi khung hình phải làm mờ lại cả vùng bản đồ phía sau. Trong app tắt hết; các nền
+   này đã gần đục (0,86–0,98) nên nhìn gần như không khác. */
+html.native *,
+html.native *::before,
+html.native *::after,
+html.native ::backdrop {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
