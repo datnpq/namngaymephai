@@ -582,3 +582,19 @@ describe('Minh họa trạm', () => {
     assert.equal(stationArtVehicle({}), 'car')
   })
 })
+
+describe('normalizeText', () => {
+  // Cách bỏ dấu cũ (NFD cả chuỗi): bản nhanh phải cho kết quả y hệt.
+  const reference = (v: string) => v.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/g, 'd')
+
+  it('bỏ dấu tiếng Việt giống hệt cách chuẩn hóa cả chuỗi', async () => {
+    const { normalizeText } = await import('../src/utils/text.ts')
+    assert.equal(normalizeText('Đường Hồ Chí Minh, Thủ Đức'), 'duong ho chi minh, thu duc')
+    const samples = [
+      'Trạm Sạc SOLAREV 1 Đường 48', 'Phường Phước Long B', 'Ế ẩm Ỹ ỵ',
+      'a\u0301\u0323 e\u0302\u0301', // dấu rời (đã tách sẵn)
+      'Ǆ ﬁ 한국 Ω \u212B İ 😀x', 'Charge+ EV-One'
+    ]
+    for (const s of samples) assert.equal(normalizeText(s), reference(s), s)
+  })
+})

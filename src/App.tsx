@@ -412,8 +412,12 @@ export default function App() {
     return [...counts.keys()].sort((a, b) => (counts.get(b) ?? 0) - (counts.get(a) ?? 0))
   }, [stations])
 
+  // Chỉ mục tìm kiếm chỉ dựng khi có chữ trong ô tìm: dựng cho ~24.000 trạm tốn vài trăm ms
+  // trên điện thoại, không đáng để chặn lần hiện danh sách đầu tiên.
+  const stationSearchActive = stationFilter.query.trim() !== ''
   const stationSearchIndex = useMemo(() => {
     const map = new Map<string, string>()
+    if (!stationSearchActive) return map
     for (const s of stations ?? []) {
       const power = stationMaxPower(s)
       const rating = power ? [s.current, power + ' kW', power + 'kW', s.acPowerKw && 'AC ' + s.acPowerKw + ' kW'].filter(Boolean).join(' ') : ''
@@ -426,7 +430,7 @@ export default function App() {
       )
     }
     return map
-  }, [stations])
+  }, [stations, stationSearchActive])
 
   const placeSearchIndex = useMemo(() => {
     const map = new Map<string, string>()

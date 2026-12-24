@@ -7,6 +7,10 @@ export interface BrandMeta {
   border: string
 }
 
+// Chỉ có vài chục hãng nhưng brandKey chạy cho từng trạm (~24.000) mỗi lần dựng GeoJSON.
+// Khai báo trước BRAND_TABLE vì bảng dấu hiệu bên dưới gọi brandKey ngay lúc nạp module.
+const brandKeyCache = new Map<string, string>()
+
 const BRAND_TABLE: Record<string, BrandMeta> = {
   solarev: {
     key: 'solarev',
@@ -119,13 +123,18 @@ export const REGISTERED_BRANDS: BrandMeta[] = Object.values(BRAND_TABLE)
 export const REGISTERED_BRAND_KEYS: string[] = Object.keys(BRAND_TABLE)
 
 export function brandKey(brand: string): string {
-  return brand
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/\p{M}/gu, '')
-    .replace(/đ/g, 'd')
-    .replace(/\+/g, 'plus')
-    .replace(/[^a-z0-9]/g, '')
+  let key = brandKeyCache.get(brand)
+  if (key === undefined) {
+    key = brand
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/\p{M}/gu, '')
+      .replace(/đ/g, 'd')
+      .replace(/\+/g, 'plus')
+      .replace(/[^a-z0-9]/g, '')
+    brandKeyCache.set(brand, key)
+  }
+  return key
 }
 
 export function getBrandMeta(brand: string): BrandMeta {
