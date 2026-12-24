@@ -1,0 +1,12 @@
+{
+  "label": "NVCharge",
+  "brand": "NVCharge",
+  "prefix": "nvc",
+  "url": "https://novaenergy.vn/17-12-2026-17-1-2027-uu-dai-sac-xe-dien-cung-nvcharge-nhan-100-000-dong-sac-dem-chi-4-400-dong-kwh/",
+  "observedOn": "2026-12-25",
+  "fillOnly": true,
+  "items": [
+    {"id": "saigon-petro-chxd-1", "sameAs": "rv-102b43f1114105", "name": "NVCharge Saigon Petro CHXD-1", "address": "259 An Dương Vương, phường Chợ Quán, TP.HCM", "province": "TP. Hồ Chí Minh", "lat": 10.7609514082579, "lng": 106.683166548042},
+    {"id": "saigon-petro-chxd-4", "sameAs": "rv-2407c6640aad6d", "name": "NVCharge Saigon Petro CHXD-4", "address": "1 Lâm Văn Bền, phường Tân Thuận, TP.HCM", "province": "TP. Hồ Chí Minh", "lat": 10.7515348427583, "lng": 106.715901203915}
+  ]
+}
