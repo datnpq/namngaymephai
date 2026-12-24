@@ -1523,6 +1523,26 @@ body {
   white-space: nowrap;
 }
 
+/* Tab quán đang tải lần đầu: bản đồ vẫn giữ lớp cũ, chỉ báo nhỏ ở trên. */
+.map-loading-pill {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid var(--hairline, rgba(0, 0, 0, 0.1));
+  color: var(--ink, #1f2937);
+  font-size: 0.74rem;
+  font-weight: 650;
+  box-shadow: var(--shadow-sm);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.m-map .map-loading-pill { top: calc(126px + env(safe-area-inset-top)) }
+
 .m-search {
   display: flex;
   align-items: center;

@@ -18,7 +18,7 @@ import type {
   UserLocation
 } from './types'
 import { fetchStations } from './data/stations'
-import { fetchPlaces } from './data/places'
+import { fetchPlaces, prefetchPlaces } from './data/places'
 import { formatKm, haversineKm } from './utils/distance'
 import { matchesCharge, stationMaxPower } from './utils/pillars'
 import { normalizeText } from './utils/text'
@@ -93,6 +93,19 @@ function parseInitialMode(): AppMode {
 
 const THEME_KEY = 'nnmp.theme'
 
+// Lựa chọn "Gần tôi" và bán kính sống qua lần tải lại trang trong cùng phiên (ví dụ WebView của
+// app bị iOS tải lại khi thiếu bộ nhớ). Không lưu tọa độ: mở lại thì định vị lại.
+const NEAR_ME_KEY = 'nnmp.nearMe'
+function readNearMeSession(): { on: boolean; km: number } {
+  try {
+    const raw = JSON.parse(sessionStorage.getItem(NEAR_ME_KEY) ?? 'null') as { on?: unknown; km?: unknown } | null
+    const km = RADIUS_OPTIONS.find((r) => r === raw?.km) ?? RADIUS_OPTIONS[0]
+    return { on: raw?.on === true, km }
+  } catch {
+    return { on: false, km: RADIUS_OPTIONS[0] }
+  }
+}
+
 export default function App() {
   const [collapsed, setCollapsed] = useState(false)
   const [planning, setPlanning] = useState(() => new URLSearchParams(window.location.search).get('trip') === '1')
@@ -140,8 +153,9 @@ export default function App() {
   }))
   const [placeFilter, setPlaceFilter] = useState<PlaceFilter>(DEFAULT_PLACE_FILTER)
   const [selection, setSelection] = useState<Selection | null>(null)
-  const [nearMe, setNearMe] = useState(false)
-  const [nearMeRadiusKm, setNearMeRadiusKm] = useState<number>(RADIUS_OPTIONS[0])
+  const [initialNearMe] = useState(readNearMeSession)
+  const [nearMe, setNearMe] = useState(initialNearMe.on)
+  const [nearMeRadiusKm, setNearMeRadiusKm] = useState<number>(initialNearMe.km)
   const [anchorPoint, setAnchorPoint] = useState<AnchorPoint | null>(null)
   const [routePreview, setRoutePreview] = useState<RoutePreview | null>(null)
   const [routeLoading, setRouteLoading] = useState(false)
@@ -359,8 +373,18 @@ export default function App() {
     if (params.get('nearme') === '1') {
       setNearMe(true)
       geo.locate()
+    } else if (initialNearMe.on && !geo.location) {
+      geo.locate()
     }
-  }, [stations, mode, geo, data])
+  }, [stations, mode, geo, data, initialNearMe])
+
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(NEAR_ME_KEY, JSON.stringify({ on: nearMe && !anchorPoint, km: nearMeRadiusKm }))
+    } catch {
+      // Không lưu được thì chỉ mất lựa chọn khi tải lại trang.
+    }
+  }, [nearMe, anchorPoint, nearMeRadiusKm])
 
   // Áp dụng ?place=<id> sau khi cafes/food tải xong
   useEffect(() => {
@@ -584,6 +608,21 @@ export default function App() {
     return filteredPlaces
   }, [mode, cafes, filteredPlaces])
 
+  // Mở tab quán lần đầu: file vài MB còn đang tải/parse. Giữ nguyên lớp đang hiện trên bản đồ
+  // (cùng chế độ, quán và tỉnh của nó) tới khi dữ liệu sẵn sàng, thay vì để bản đồ trống.
+  const placesPending = mode !== 'stations' && activePlaces === null
+  const mapProvince = mode === 'stations' ? stationFilter.province : placeFilter.province
+  const liveMapView = useMemo(
+    () => ({ mode, places: mapPlaces, provinceFilter: mapProvince }),
+    [mode, mapPlaces, mapProvince]
+  )
+  const shownMapViewRef = useRef(liveMapView)
+  if (!placesPending) shownMapViewRef.current = liveMapView
+  const mapView = shownMapViewRef.current
+  const mapLoadingPill = placesPending ? (
+    <div className="map-loading-pill" role="status">Đang tải dữ liệu…</div>
+  ) : null
+
   // Bỏ chọn nếu item đang chọn bị bộ lọc ẩn đi
   useEffect(() => {
     if (!selection) return
@@ -767,6 +806,12 @@ export default function App() {
     if (!geo.location) geo.locate()
   }
 
+  const handleNearMeOff = () => {
+    track('near_me_off', { radius_km: nearMeRadiusKm })
+    setAnchorPoint(null)
+    setNearMe(false)
+  }
+
   const handleReset = () => {
     track('reset_filters', { screen_name: mode })
     if (mode === 'stations') setStationFilter(userDefaultFilter)
@@ -823,9 +868,15 @@ export default function App() {
     // Link không mang gì (chỉ mở app): giữ nguyên màn hình đang xem.
     if (!appLink.trip && !appLink.station && !appLink.place && !appLink.nearMe && appLink.mode === mode) return
     setPlanning(appLink.trip)
-    // Bỏ các bộ lọc đang bật để trạm/quán trong link không bị ẩn.
-    setAnchorPoint(null)
-    setNearMe(appLink.nearMe)
+    // Link trỏ tới một trạm/quán: bỏ lọc gần tôi để nó không bị ẩn. Link chỉ đổi tab thì giữ
+    // nguyên lựa chọn gần tôi và bán kính.
+    if (appLink.station || appLink.place) {
+      setAnchorPoint(null)
+      setNearMe(appLink.nearMe)
+    } else if (appLink.nearMe) {
+      setAnchorPoint(null)
+      setNearMe(true)
+    }
     if (appLink.nearMe && !geo.location) geo.locate()
     setMode(appLink.mode)
     if (isMobile) setSheetSnap('half')
@@ -924,12 +975,12 @@ export default function App() {
           <MapView
             tumlum={tumlum}
             variant="mobile"
-            mode={mode}
+            mode={mapView.mode}
             stations={filteredStations}
-            places={mapPlaces}
+            places={mapView.places}
             showCafesOverlay={showCafesOverlay}
             onToggleCafesOverlay={() => { track('map_cafes', { enabled: !showCafesOverlay }); setShowCafesOverlay(v => !v) }}
-            provinceFilter={mode === 'stations' ? stationFilter.province : placeFilter.province}
+            provinceFilter={mapView.provinceFilter}
             routeCoords={routePreview?.coordinates ?? null}
             anchorPoint={anchorPoint}
             selection={selection}
@@ -939,6 +990,7 @@ export default function App() {
             onClearSelection={handleClearSelection}
             onUserLocation={handleUserLocation}
           />
+          {mapLoadingPill}
         </div>
         {temporary && (
           <div className="offline-pill" role="status">
@@ -969,6 +1021,7 @@ export default function App() {
           onPickAnchor={handlePickAnchor}
           onClearAnchor={handleClearAnchor}
           onNearMe={handleNearMe}
+          onNearMeOff={handleNearMeOff}
           onReset={handleReset}
           locating={geo.locating}
           nearMeActive={nearMeEffective && !!referenceOrigin}
@@ -1236,6 +1289,8 @@ export default function App() {
               aria-selected={mode === 'cafes'}
               className={`mode-tab ${mode === 'cafes' ? 'mode-tab--cafes' : ''}`}
               onClick={() => handleModeChange('cafes')}
+              onPointerEnter={() => prefetchPlaces('cafes')}
+              onPointerDown={() => prefetchPlaces('cafes')}
             >
               <Coffee size={14} strokeWidth={2.3} aria-hidden="true" />
               <span>Cà phê</span>
@@ -1246,6 +1301,8 @@ export default function App() {
               aria-selected={mode === 'food'}
               className={`mode-tab ${mode === 'food' ? 'mode-tab--food' : ''}`}
               onClick={() => handleModeChange('food')}
+              onPointerEnter={() => prefetchPlaces('food')}
+              onPointerDown={() => prefetchPlaces('food')}
             >
               <Utensils size={14} strokeWidth={2.3} aria-hidden="true" />
               <span>Ăn uống</span>
@@ -1485,12 +1542,12 @@ export default function App() {
       <main className="map-container">
         <MapView
           tumlum={tumlum}
-          mode={mode}
+          mode={mapView.mode}
           stations={filteredStations}
-          places={mapPlaces}
+          places={mapView.places}
           showCafesOverlay={showCafesOverlay}
           onToggleCafesOverlay={() => { track('map_cafes', { enabled: !showCafesOverlay }); setShowCafesOverlay(v => !v) }}
-          provinceFilter={mode === 'stations' ? stationFilter.province : placeFilter.province}
+          provinceFilter={mapView.provinceFilter}
           routeCoords={routePreview?.coordinates ?? null}
           anchorPoint={anchorPoint}
           selection={selection}
@@ -1500,6 +1557,7 @@ export default function App() {
           onClearSelection={handleClearSelection}
           onUserLocation={handleUserLocation}
         />
+        {mapLoadingPill}
       </main>
       {profileOpen && auth.user && (
         <CommunityProfile
