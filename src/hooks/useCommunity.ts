@@ -16,6 +16,8 @@ export function useCommunity(user: AuthUser | null, active: boolean) {
   const [factsLoaded, setFactsLoaded] = useState(false)
   const [profile, setProfile] = useState<Profile | null>(null)
   const [reports, setReports] = useState<MyReport[]>([])
+  // `reports` đã là danh sách của máy chủ chưa (báo cáo / đổi tên trả về profile nhưng không kèm reports).
+  const [reportsLoaded, setReportsLoaded] = useState(false)
   // Hồ sơ lưu trên máy từ lần trước: chỉ để vẽ ngay khi mở hồ sơ, không dùng cho logic
   // (đồng bộ xe, báo lên cấp…). `profile` ở trên luôn là số của máy chủ.
   const [cached, setCached] = useState<CachedMe<Profile, MyReport> | null>(null)
@@ -29,30 +31,42 @@ export function useCommunity(user: AuthUser | null, active: boolean) {
 
   // Mở app và mở hồ sơ gần như cùng lúc thì chỉ gọi /api/me một lần.
   const inflight = useRef<{ uid: string; promise: Promise<void> } | null>(null)
+  // Chỉ nhận kết quả của request mới nhất, và chỉ khi vẫn đúng người đang đăng nhập:
+  // trả về muộn sau khi đăng xuất thì không được ghi lại bản lưu vừa xóa.
+  const sequence = useRef(0)
+  const currentUid = useRef<string | null>(null)
+  currentUid.current = user?.uid ?? null
   // `force`: sau khi gửi báo cáo phải lấy số mới, không dùng lại request đã bắt đầu từ trước.
   const refreshProfile = useCallback(async (force = false) => {
     if (!user) return
     if (!force && inflight.current?.uid === user.uid) return inflight.current.promise
-    const promise = (async () => {
+    const seq = ++sequence.current
+    const slot: { uid: string; promise: Promise<void> } = { uid: user.uid, promise: Promise.resolve() }
+    slot.promise = (async () => {
       try {
         const me = await fetchMe()
+        if (seq !== sequence.current || currentUid.current !== user.uid) return
         setProfile(me.profile)
         setReports(me.reports)
+        setReportsLoaded(true)
         writeMe(user.uid, me.profile, me.reports)
       } catch {
         // Hồ sơ tải lại được sau, không chặn bản đồ.
       } finally {
-        inflight.current = null
+        if (inflight.current === slot) inflight.current = null
       }
     })()
-    inflight.current = { uid: user.uid, promise }
-    return promise
+    inflight.current = slot
+    return slot.promise
   }, [user])
 
   const uid = user?.uid ?? null
   useEffect(() => {
     setProfile(null)
     setReports([])
+    setReportsLoaded(false)
+    sequence.current++
+    inflight.current = null
     if (!uid) {
       setCached(null)
       // Lúc mở app, user còn null trong khi Firebase khôi phục phiên: chỉ xóa bản lưu khi đã thật sự đăng xuất.
@@ -95,7 +109,7 @@ export function useCommunity(user: AuthUser | null, active: boolean) {
   async function saveProfile(patch: ProfilePatch) {
     const res = await updateProfile(patch)
     setProfile(res.profile)
-    if (user) writeMe(user.uid, res.profile, reports)
+    if (user) writeMe(user.uid, res.profile, displayReports)
     if (res.pointsEarned > 0) {
       setToast({ id: Date.now(), text: `+${res.pointsEarned} điểm · Huy hiệu Chính chủ` })
     }
@@ -105,6 +119,6 @@ export function useCommunity(user: AuthUser | null, active: boolean) {
   const notify = (text: string) => setToast({ id: Date.now(), text })
   const mine = cached && cached.uid === user?.uid ? cached : null
   const displayProfile = profile ?? mine?.profile ?? null
-  const displayReports = profile ? reports : mine?.reports ?? []
+  const displayReports = reportsLoaded ? reports : mine?.reports ?? []
   return { facts, profile, reports, displayProfile, displayReports, toast, notify, report, refreshProfile, setProfile, saveProfile }
 }

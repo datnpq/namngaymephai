@@ -88,8 +88,11 @@ export function updateProfile(patch: ProfilePatch) {
 }
 
 /** Xóa hồ sơ Community trên máy chủ. Chỉ là một bước của việc xóa tài khoản: dùng deleteMyAccount() trong src/accountDeletion.ts. */
-export function deleteMe() {
-  return request<{ deleted: boolean; profileDeleted: boolean; reportsKept: number }>('/api/me', { method: 'DELETE' }, true)
+export async function deleteMe() {
+  const result = await request<{ deleted: boolean; profileDeleted: boolean; reportsKept: number }>('/api/me', { method: 'DELETE' }, true)
+  // Hồ sơ trên máy chủ đã mất: bỏ luôn bản lưu trên máy, kể cả khi các bước sau của việc xóa lỗi.
+  forgetCommunityCache()
+  return result
 }
 
 export function sendReport(report: { stationId: string; pillars: number; maxKw: number; current: Current }) {
