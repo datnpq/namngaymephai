@@ -1,5 +1,5 @@
 import { track } from '../analytics'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import maplibregl from 'maplibre-gl'
 import type { FilterSpecification, GeoJSONSource, MapLayerMouseEvent, StyleSpecification } from 'maplibre-gl'
 import type { AppMode, Place, Station, UserLocation } from '../types'
@@ -934,7 +934,10 @@ export function useMapLibre({
     }
   }, [])
 
-  const stationsGeo = useMemo(() => toGeoJSON(stations), [stations])
+  // Dựng GeoJSON (~24.000 điểm) ở lượt render hoãn: danh sách trạm hiện ra trước,
+  // bản đồ nhận điểm ngay sau đó, thay vì cả hai cùng chờ trong một lượt render dài.
+  const geoStations = useDeferredValue(stations)
+  const stationsGeo = useMemo(() => toGeoJSON(geoStations), [geoStations])
   // Chỉ tách lại nguồn khi trạm được chọn thật sự có trên bản đồ (bỏ qua chọn quán).
   const selectedStationId = selection && stations.some((s) => s.id === selection.id) ? selection.id : null
   // Hai nguồn gom cụm chỉ nạp lại khi danh sách trạm đổi. Chọn một trạm không gửi lại

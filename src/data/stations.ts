@@ -15,17 +15,15 @@ export async function fetchStations(): Promise<StationsData> {
     if (!res.ok) throw new Error(`Không tải được dữ liệu trạm (HTTP ${res.status})`)
     data = (await res.json()) as StationsData
   }
-  return {
-    updatedAt: data.updatedAt,
-    aliases: data.aliases,
-    stations: data.stations.map((s) => ({
-      ...s,
-      country: s.country || 'VN',
-      observedOn: s.observedOn ?? (s.id.startsWith('dl-') ? data.dilabFetchedAt : undefined),
-      mapAddress: s.mapAddress || '',
-      pillars: s.pillars || []
-    }))
+  // Điền mặc định ngay trên các object vừa parse (chưa ai giữ chúng), khỏi chép lại ~24.000 object.
+  const dilabFetchedAt = data.dilabFetchedAt
+  for (const s of data.stations) {
+    if (!s.country) s.country = 'VN'
+    if (s.observedOn == null && dilabFetchedAt && s.id.startsWith('dl-')) s.observedOn = dilabFetchedAt
+    if (!s.mapAddress) s.mapAddress = ''
+    if (!s.pillars) s.pillars = []
   }
+  return { updatedAt: data.updatedAt, aliases: data.aliases, stations: data.stations }
 }
 
 type StationCollection = GeoJSON.FeatureCollection<GeoJSON.Point>
@@ -52,7 +50,20 @@ export function splitStationSources(data: StationCollection, selectedId: string 
   }
 }
 
+// Cùng một mảng trạm thì dùng lại GeoJSON đã dựng: bản đồ cần nó cả lúc nạp kiểu bản đồ
+// (style.load) lẫn khi dữ liệu đổi, và dựng lại cho ~24.000 trạm tốn cả trăm ms trên điện thoại.
+const geoCache = new WeakMap<Station[], StationCollection>()
+
 export function toGeoJSON(stations: Station[]): StationCollection {
+  let geo = geoCache.get(stations)
+  if (!geo) {
+    geo = buildGeoJSON(stations)
+    geoCache.set(stations, geo)
+  }
+  return geo
+}
+
+function buildGeoJSON(stations: Station[]): StationCollection {
   const coordGroups = new Map<string, Station[]>()
   for (const s of stations) {
     const key = `${s.lat.toFixed(6)},${s.lng.toFixed(6)}`

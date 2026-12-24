@@ -26,6 +26,23 @@ export default defineConfig(({ mode }) => {
   },
   plugins: [
     react(),
+    // Web: tải data/stations.json song song với JS ngay khi đọc HTML, thay vì đợi app chạy xong
+    // mới fetch (khớp với fetch('/data/stations.json') trong fetchStations nên không tải hai lần).
+    // App iOS/Android đọc file đóng gói tại chỗ, có khi dùng bản mới đã cất nên không cần.
+    !native && {
+      name: 'preload-stations',
+      transformIndexHtml(html: string, ctx: { path: string }) {
+        if (!ctx.path.startsWith('/app/')) return html
+        return {
+          html,
+          tags: [{
+            tag: 'link',
+            attrs: { rel: 'preload', href: '/data/stations.json', as: 'fetch', crossorigin: 'anonymous' },
+            injectTo: 'head' as const
+          }]
+        }
+      }
+    },
     {
       name: 'landing-stats',
       transformIndexHtml(html) {
