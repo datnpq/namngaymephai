@@ -1,0 +1,27 @@
+{
+  "label": "EVPay",
+  "brand": "EV Pay",
+  "prefix": "evpay",
+  "url": "https://evpay.vn/he-thong-mang-luoi-tram-sac/",
+  "observedOn": "2026-12-24",
+  "fillOnly": true,
+  "items": [
+    {"id":"671c891eb88b0aa46256a524","sameAs":"dl-29171","name":"BNI0001","address":"BYD Bắc Ninh, Đ. Lê Thái Tổ, Võ Cường, Bắc Ninh","lat":21.1665391,"lng":106.0522206},
+    {"id":"6805d30fe08896b2889770a6","sameAs":"rv-aede7bc071acf9","name":"VTA0003","address":"15 Nguyễn Trường Tộ, Phường 3, Vũng Tàu, Bà Rịa - Vũng Tàu","lat":10.3425868,"lng":107.0791683},
+    {"id":"67b596529ee4fc88acd82a5b","sameAs":"rv-d33c6a1cd0b637","name":"VTA0002","address":"57 Trần Hưng Đạo, Phường 1, TP Vũng Tàu","lat":10.3489901,"lng":107.0751816},
+    {"id":"68b15fc125e517294f3e7368","sameAs":"rv-0e94e1a02b79fd","name":"HPG0006","address":"TTTM AEON Mall, 10 Võ Nguyên Giáp, Dư Hàng Kênh, Lê Chân, Hải Phòng","lat":20.8330211,"lng":106.6801204},
+    {"id":"69fc4a5605d517820939281a","sameAs":"rv-db0b3708325846","name":"HNI0015","address":"BYD VG Giải Phóng 510 Ngọc Hồi, Thanh Trì, Hà Nội","lat":20.9392247,"lng":105.8438},
+    {"id":"68b154af25e51780f43cbc49","sameAs":"rv-7e02b64ec07f1f","name":"HPG0001","address":"BYD VG Hải Phòng 8 QL5, Sở Dầu, Hồng Bàng, Hải Phòng 180000","lat":20.8665177,"lng":106.6471276},
+    {"id":"68300fe1345596149cfc8e3f","sameAs":"rv-334978ae99b524","name":"HPG0005","address":"Công ty Phúc Hải. Chân cầu kiền An Dương, Hải Phòng","lat":20.9121299,"lng":106.6146426},
+    {"id":"68e5e9e3c31639e58163bb59","sameAs":"rv-9f8671bc8e1d98","name":"HTI0002","address":"Đường Lê Quý Đôn, Trần Phú, Hà Tĩnh","lat":18.3315121,"lng":105.8912259},
+    {"id":"683010a434559673affc918d","sameAs":"rv-7b4794936bfe6a","name":"HPG0004","address":"Honda Ôtô Hải Phòng - Thuỷ Nguyên Ngã 3, Thủy Nguyên, Hải Phòng","lat":20.9440705,"lng":106.6712925},
+    {"id":"6835b122345596800647f888","sameAs":"rv-bb0965c62f5406","name":"NBI0001","address":"Hotel An Khánh, Khánh Thiện, Yên Khánh, Ninh Bình","lat":20.2171705,"lng":106.0936861},
+    {"id":"6836da94345596600b54f715","sameAs":"rv-763de6abdc2f0f","name":"HNI0005","address":"Hyundai Bắc Việt 386 Nguyễn Văn Linh Phường Phúc Lợi Quận Long Biên Hà Nội","lat":21.029681,"lng":105.9267409},
+    {"id":"6840ee7625fb66fe063f96ec","sameAs":"rv-b781062d90dd73","name":"VPH0002","address":"Hyundai Phúc Yên Tiền Châu, Phúc Yên, Vĩnh Phúc","lat":21.2308205,"lng":105.6983113},
+    {"id":"b859a9fa-9644-11f1-a1cb-5254007229ad","sameAs":"rv-1de381bffe82c5","name":"VPH0001","address":"Km 25 Quốc Lộ 2, Xóm Phổ, Bình Nguyên, Phú Thọ","lat":21.2915854,"lng":105.631564},
+    {"id":"6819b8b2cf67b726322c3848","sameAs":"rv-439a5844179b74","name":"HYE0003","address":"Onsen Ecopark Phụng Công, Văn Giang, Hưng Yên","lat":20.9557323,"lng":105.930785},
+    {"id":"68e4d620c31639be6459a07f","sameAs":"rv-7518ac3a14d4e7","name":"NDI0002","address":"QL21 Hải Vân, Hải Hậu, Nam Định","lat":20.2271963,"lng":106.3231228},
+    {"id":"68468abe25fb660a018aa8e9","sameAs":"rv-7ac326dd61328a","name":"NAN0002","address":"Taxi Vạn Xuân 82 Nguyễn Cảnh Hoan, Lê Lợi, Vinh, Nghệ An","lat":18.691458,"lng":105.672027},
+    {"id":"676bd19b1f0c967fd06882d5","sameAs":"rv-349f5bfc6433d6","name":"HYE0001","address":"Showroom Wuling Hưng Yên 58 Nguyễn Văn Linh, P. An Tảo, Hưng Yên","lat":20.677819,"lng":106.0593108}
+  ]
+}
