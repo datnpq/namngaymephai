@@ -27,3 +27,13 @@ Có 46 điểm gắn hãng xe, gồm 22 BYD, 6 Wuling, 2 mỗi hãng Dongfeng, G
 1. Ưu tiên danh sách VETC được phép đồng bộ có mã trạm, mã trụ, tọa độ, mạng, giờ, quyền vào và ngày hiệu lực. Đối chiếu từng điểm trước khi gắn nhãn quét QR. Không lấy 434 trừ 76 để suy ra số trạm còn thiếu.
 2. Đối chiếu [Ford](https://www.ford.com.vn/showroom/electric/ev-charging-stations/) và [Lynk & Co](https://lynkco.com.vn/vetc-mo-rong-mang-luoi-tram-sac-gia-tang-tien-ich-cho-nguoi-dung-lynk-co) theo từng showroom. Chính sách dành cho chủ xe chưa đủ để kết luận về quyền vào. Không nhập hàng loạt từ [Trạm EV](https://tramev.vn/vi/terms-of-service).
 3. [SCPAY](https://scpay.vn/), [NVCharge](https://play.google.com/store/apps/details?hl=vi&id=com.HaiAnh.NVCharge) và [E Charge VN](https://apps.apple.com/vn/app/e-charge-vn/id6808278485) cần danh mục tọa độ. Chưa đồng nhất SCPAY với SmartCharge. EVION Villa An Phú Đông đang có mã evc-3792 của EverCharge. Chưa đủ bằng chứng để tách EVION thành mạng riêng hoặc ghép vào EV-One.
+
+## Đợt 24/12/2026
+
+Tăng từ 23.814 lên 23.836 điểm, ngoài VinFast từ 758 lên 780. Chỉ dùng trang công khai của chính nhà mạng, không lấy từ ứng dụng tìm trạm khác.
+
+- Thêm trạm: [Bit Charge](https://bitcharge.com.vn/ban-do-tram-sac/) 12, [TMT-EGREEN](https://www.tmt-egreen.com/tim-kiem-tram-sac-gan-nhat) 5, [Hoàng Minh EV](https://hoangminhev.com/#ban-do) 4, [FUTA EV](https://futaev.vn/) 1. TMT mới đọc 50 trạm trang hiện sẵn, trạm cũ vắng mặt ở đó không có nghĩa là đã đóng.
+- Chỉ bổ sung địa chỉ hoặc công suất: EV Pay, SCPAY, NVCharge, PV Power, Fascha.
+- Không dùng vì điều khoản hoặc robots.txt: EBOOST, ESKY Charge, ChargeLink, EVIA, EVsafe, EV-One (trang ứng dụng), Lynk & Co. Cần xin phép trước khi nhập tiếp, và rà lại dữ liệu ESKY, ChargeLink, EVIA đã nhập trước đây.
+- Không có danh sách kèm tọa độ dùng được: EverCharge (chỉ có API nội bộ), Rabbit EVC (trang lỗi 502), Power Max. BYD, Ford, Porsche, Audi chặn truy cập.
+- Các trạm có tên nhưng thiếu tọa độ chưa được nhập, không đoán vị trí.

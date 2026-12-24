@@ -11,6 +11,7 @@ import { loadEverCharge } from './providers/evercharge.mjs'
 import { loadEvOne } from './providers/evone.mjs'
 import { addChargeLink } from './providers/chargelink.mjs'
 import { addOfficialB } from './providers/official-b.mjs'
+import { addOfficialA } from './providers/official-a.mjs'
 import { addDirectory } from './providers/rv.mjs'
 import { addSurvey } from './providers/survey.mjs'
 import { loadDiLab } from './providers/dilab.mjs'
@@ -29,7 +30,7 @@ const extraStations = existsSync(join(rawDir, 'dilab-charging.json'))
 const aliases = {}
 const seen = new Map()
 const directory = addDirectory(rawDir, addSurvey(rawDir, [...primaryStations, ...extraStations]))
-const stations = addOfficialB(rawDir, addChargeLink(rawDir, directory)).filter((station) => {
+const stations = addOfficialA(rawDir, addOfficialB(rawDir, addChargeLink(rawDir, directory))).filter((station) => {
   if (station.province === 'Thừa Thiên Huế') station.province = 'Huế'
   const { id, ...fields } = station
   const fingerprint = JSON.stringify(fields)
