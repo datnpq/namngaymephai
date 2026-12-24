@@ -1,9 +1,12 @@
-import { useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
+import { MapPinPlus } from 'lucide-react'
 import type { Station, UserLocation } from '../types'
 import { haversineKm } from '../utils/distance'
 import { StationCard } from './StationCard'
 
 const PAGE_SIZE = 80
+// Lời mời báo trạm mới nằm sau vài trạm đầu: dễ thấy mà không đẩy kết quả gần nhất xuống.
+const INVITE_AFTER = 3
 
 interface StationListProps {
   stations: Station[]
@@ -16,6 +19,8 @@ interface StationListProps {
   emptyMessage?: string
   emptyActionLabel?: string
   onEmptyAction?: () => void
+  /** Mở form báo trạm mới; không truyền thì không hiện lời mời. */
+  onAddStation?: (entry: 'list' | 'empty') => void
 }
 
 export function StationList({
@@ -28,7 +33,8 @@ export function StationList({
   onSelect,
   emptyMessage,
   emptyActionLabel,
-  onEmptyAction
+  onEmptyAction,
+  onAddStation
 }: StationListProps) {
   const listRef = useRef<HTMLDivElement>(null)
   const [limit, setLimit] = useState(PAGE_SIZE)
@@ -66,6 +72,11 @@ export function StationList({
             {emptyActionLabel}
           </button>
         )}
+        {onAddStation && (
+          <button type="button" className="station-list__action" onClick={() => onAddStation('empty')}>
+            Biết trạm chưa có trên bản đồ? Báo trạm mới
+          </button>
+        )}
       </div>
     )
   }
@@ -75,17 +86,25 @@ export function StationList({
 
   return (
     <div className="station-list" ref={listRef}>
-      {visible.map((station) => (
-        <div key={station.id} data-station-id={station.id}>
-          <StationCard
-            station={station}
-            saved={saved.has(station.id)}
-            onToggleSaved={() => onToggleSaved(station.id)}
-            distanceKm={userLocation ? haversineKm(userLocation, station) : undefined}
-            selected={station.id === selectedId}
-            onClick={() => onSelect(station.id)}
-          />
-        </div>
+      {visible.map((station, i) => (
+        <Fragment key={station.id}>
+          <div data-station-id={station.id}>
+            <StationCard
+              station={station}
+              saved={saved.has(station.id)}
+              onToggleSaved={() => onToggleSaved(station.id)}
+              distanceKm={userLocation ? haversineKm(userLocation, station) : undefined}
+              selected={station.id === selectedId}
+              onClick={() => onSelect(station.id)}
+            />
+          </div>
+          {onAddStation && i === Math.min(INVITE_AFTER, visible.length) - 1 && (
+            <button type="button" className="station-list__invite" onClick={() => onAddStation('list')}>
+              <MapPinPlus size={18} strokeWidth={2.2} aria-hidden="true" />
+              <span>Không thấy trạm bạn biết? <b>Báo trạm mới</b></span>
+            </button>
+          )}
+        </Fragment>
       ))}
       {remaining > 0 && (
         <button

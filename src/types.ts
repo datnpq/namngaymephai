@@ -69,6 +69,10 @@ export interface Station {
   venueBrand?: string
   access?: 'internal' | 'unverified'
   accessNote?: string
+  /** Trạm do thành viên báo và đã được duyệt (mã cm-…) */
+  contributed?: boolean
+  /** Trạm DC có thêm cổng AC nhưng chưa rõ công suất AC */
+  hasAc?: boolean
   /** Số trụ & kW do cộng đồng báo (ghép ở trình duyệt từ /api/facts) */
   community?: CommunityFact
   phone?: string | null

@@ -27,7 +27,7 @@ Vì không theo dõi, app **không** cần hộp thoại App Tracking Transparen
 | --- | --- | --- | --- |
 | Contact Info → **Name** | App Functionality | Có | Tên Google trong Firebase Auth; tên hiển thị trong D1 (dòng 1, 4, 5) |
 | Contact Info → **Email Address** | App Functionality | Có | Firebase Auth giữ email (dòng 1) |
-| Location → **Precise Location** | App Functionality | Không | Toạ độ GPS gửi Goong/Vietmap để tính đường và gợi ý địa chỉ (dòng 9, 10) |
+| Location → **Precise Location** | App Functionality | Có | Điểm ghim khi báo trạm mới có thể là vị trí hiện tại, lưu kèm UID (dòng 6b). Toạ độ GPS gửi Goong/Vietmap để tính đường và gợi ý địa chỉ thì không kèm tài khoản (dòng 9, 10) |
 | Location → **Coarse Location** | Analytics | Không | Google Analytics suy khu vực cỡ thành phố từ IP (dòng 12) |
 | Search History → **Search History** | Analytics, App Functionality | Không | `search_term` trong GA4 (dòng 11); chữ tìm kiếm gửi Goong/Vietmap (dòng 10) |
 | Identifiers → **User ID** | App Functionality | Có | Firebase UID trong Firestore và D1 (dòng 1, 3, 5, 6) |

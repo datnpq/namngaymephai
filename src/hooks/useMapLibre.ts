@@ -13,7 +13,7 @@ import { vietmapStyleUrl } from '../utils/vietmap'
 import { goongStyleUrl } from '../utils/goong'
 import type { AnchorPoint } from '../utils/navigation'
 
-const VIETNAM_CENTER: [number, number] = [108.2772, 14.0583]
+export const VIETNAM_CENTER: [number, number] = [108.2772, 14.0583]
 const SOURCE_ID = 'stations'
 // VinFast chiếm phần lớn số trạm nên gom riêng một nguồn, cụm màu xanh nằm dưới cụm các mạng khác.
 const VF_SOURCE_ID = 'stations-vf'
@@ -52,8 +52,12 @@ const SATELLITE_STYLE: StyleSpecification = {
 const VIETMAP_STYLE = vietmapStyleUrl('tm')
 const GOONG_STYLE = goongStyleUrl('goong_map_web')
 
+export const LIGHT_STYLE_URL = 'https://tiles.openfreemap.org/styles/liberty'
+/** Chỗ bản đồ chính đang xem gần nhất, để form báo trạm mới mở đúng chỗ đó. Chỉ nằm trong bộ nhớ. */
+export const lastViewport: { current: { center: [number, number]; zoom: number } | null } = { current: null }
+
 const MAP_STYLES: Record<MapStyleKey, string | StyleSpecification> = {
-  light: 'https://tiles.openfreemap.org/styles/liberty',
+  light: LIGHT_STYLE_URL,
   dark: 'https://tiles.openfreemap.org/styles/dark',
   satellite: SATELLITE_STYLE,
   vietmap: VIETMAP_STYLE ?? 'https://tiles.openfreemap.org/styles/liberty',
@@ -117,6 +121,7 @@ function stationPopupHtml(station: Station): string {
           <span class="brand-badge__name">${escapeHtml(brand.name)}</span>
         </span>
         ${station.code ? `<span class="popup__code">${escapeHtml(station.code)}</span>` : ''}
+        ${station.contributed ? '<span class="popup__code">Cộng đồng góp</span>' : ''}
       </div>
       <h3 class="popup__name">${escapeHtml(station.name)}</h3>
       ${station.address ? `<p class="popup__address">${escapeHtml(station.address)}</p>` : ''}
@@ -733,6 +738,10 @@ export function useMapLibre({
       return
     }
     mapRef.current = map
+    map.on('moveend', () => {
+      const { lng, lat } = map.getCenter()
+      lastViewport.current = { center: [lng, lat], zoom: map.getZoom() }
+    })
 
     if (!isMobileRef.current) {
       map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right')

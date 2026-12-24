@@ -30,6 +30,7 @@ Xem Events theo Total users để biết số người dùng từng tính năng,
 | Lớp và tiện ích | map_style, map_globe, map_cafes, map_locate, nearby_food, nearby_cafes, copy_coords, change_theme | Không gửi tọa độ. |
 | Lịch trình | trip_open, trip_sample, trip_custom, trip_planned, trip_error, trip_filter, trip_radius, trip_add_stop, trip_remove_stop | Phân biệt yêu cầu và thành công. |
 | Pin | battery_apply, battery_clear, battery_plan, trip_auto, trip_manual | plan_result gồm direct, charging, incomplete. Mỗi lần tính lại có thể phát sinh một sự kiện. |
+| Báo trạm mới | station_submit_open, station_submit_existing, station_submit | entry_type là nơi mở form (list, empty, profile). station_submit chỉ gửi khi máy chủ nhận, outcome là created hoặc confirmed. Không gửi tên trạm, địa chỉ hay ghim. |
 | Cộng đồng | community_open, leaderboard_open, select_vehicle, clear_vehicle, community_report, charge_login_prompt, charge_form_open, charge_confirm, charge_update, charge_remove, charge_submit_error | charge_confirm chỉ gửi sau khi xác nhận mới được máy chủ chấp nhận. Không dùng form_submit làm số lượt xác nhận. |
 | Tài khoản | login, logout, delete_account, save_station, unsave_station, share | Tách lưu và bỏ lưu. |
 | Cài đặt | pwa_install_click, pwa_guide, pwa_prompt_accepted, pwa_prompt_dismissed, pwa_install, pwa_open | Chỉ appinstalled tạo pwa_install. Trình duyệt thiếu sự kiện này có thể chỉ cho biết đã mở dạng standalone. |

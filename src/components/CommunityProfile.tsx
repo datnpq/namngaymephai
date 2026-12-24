@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useState, type CSSProperties, type FormEvent } from 'react'
-import { Award, Car, Crown, LogOut, Pencil, Trash2, TriangleAlert, Trophy, X } from 'lucide-react'
+import { Award, Car, Crown, LogOut, MapPinPlus, Pencil, Trash2, TriangleAlert, Trophy, X } from 'lucide-react'
 import type { AuthUser } from '../firebase'
 import { LEVELS, POINTS, formatCommunityFact } from '../community/rules'
 import { useCountUp } from '../hooks/useCountUp'
-import { cachedLeaderboard, loadLeaderboard, type LeaderboardData, type MyReport, type Profile, type ProfilePatch } from '../community/api'
+import { cachedLeaderboard, fetchMySubmissions, loadLeaderboard, type LeaderboardData, type MyReport, type Profile, type ProfilePatch } from '../community/api'
+import type { MySubmission, SubmissionStatus } from '../community/submissions'
+import { getBrandMeta } from '../utils/brands'
 import type { VehicleOption } from '../community/vehicles'
 import { deleteMyAccount, deletionErrorMessage, type DeletionOutcome, type DeletionStage } from '../accountDeletion'
 import { WEB_ORIGIN } from '../platform'
@@ -16,6 +18,12 @@ const DELETION_STAGE_TEXT: Record<DeletionStage, string> = {
   auth: 'Đang gỡ tài khoản đăng nhập…'
 }
 
+const SUBMISSION_STATUS_TEXT: Record<SubmissionStatus, string> = {
+  pending: 'chờ duyệt',
+  approved: 'đã duyệt, đang trên bản đồ',
+  rejected: 'không được duyệt'
+}
+
 interface CommunityProfileProps {
   user: AuthUser
   profile: Profile | null
@@ -25,6 +33,7 @@ interface CommunityProfileProps {
   onSaveProfile: (patch: ProfilePatch) => Promise<Profile>
   onPickVehicle: () => void
   onOpenStation: (id: string) => void
+  onAddStation: () => void
   onSignOut: () => void
   /** Xóa tài khoản xong (đã đăng xuất sẵn): đóng hồ sơ và báo cho người dùng, kể cả khi còn sót bản ghi rỗng. */
   onDeleted: (outcome: DeletionOutcome) => void
@@ -33,11 +42,13 @@ interface CommunityProfileProps {
 
 // Hồ sơ thành viên Nằm Ngay Mé Phải Community: cấp bậc, huy hiệu, đóng góp và bảng xếp hạng.
 export function CommunityProfile(props: CommunityProfileProps) {
-  const { user, profile, reports, stationName, vehicle, onSaveProfile, onPickVehicle, onOpenStation, onSignOut, onDeleted, onClose } = props
+  const { user, profile, reports, stationName, vehicle, onSaveProfile, onPickVehicle, onOpenStation, onAddStation, onSignOut, onDeleted, onClose } = props
   const [tab, setTab] = useState<'me' | 'top'>('me')
   // Bảng xếp hạng: vẽ ngay bản lần trước (nếu có), tải bản mới ngay khi mở hồ sơ chứ không đợi bấm tab.
   const [board, setBoard] = useState<LeaderboardData | null>(cachedLeaderboard)
   const [leaderError, setLeaderError] = useState<string | null>(null)
+  const [submissions, setSubmissions] = useState<MySubmission[] | null>(null)
+  const [submissionsError, setSubmissionsError] = useState(false)
   const [editing, setEditing] = useState(false)
   const [nickname, setNickname] = useState(profile?.nickname ?? '')
   const [nickError, setNickError] = useState<string | null>(null)
@@ -64,6 +75,14 @@ export function CommunityProfile(props: CommunityProfileProps) {
   }, [])
 
   useEffect(() => refreshBoard(), [refreshBoard])
+
+  useEffect(() => {
+    let alive = true
+    fetchMySubmissions().then((list) => alive && setSubmissions(list), () => alive && setSubmissionsError(true))
+    return () => {
+      alive = false
+    }
+  }, [])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -144,6 +163,7 @@ export function CommunityProfile(props: CommunityProfileProps) {
             <h3>Được giữ lại</h3>
             <ul className="cm-delete-list">
               <li>Số trụ &amp; kW bạn đã góp cho các trạm, ở dạng ẩn danh, không còn gắn với bạn</li>
+              <li>Trạm mới bạn báo đã được duyệt, hoặc đang chờ duyệt mà có người khác cùng báo, cũng ở dạng ẩn danh. Các đề xuất còn lại bị xóa</li>
               <li>Trạm đã lưu và xe đã chọn trên máy này, giống như khi đăng xuất</li>
             </ul>
 
@@ -265,8 +285,36 @@ export function CommunityProfile(props: CommunityProfileProps) {
             <ul className="cm-howto">
               <li>Mở một trạm chưa có số liệu, bấm <b>Báo số trụ & kW</b>: +{POINTS.report} điểm</li>
               <li>Có người báo trùng khớp với bạn: thêm +{POINTS.confirmed} điểm cho cả hai</li>
+              <li>Báo trạm chưa có trên bản đồ, được duyệt: +{POINTS.newStation} điểm. Bạn báo trùng một trạm đang chờ duyệt: +{POINTS.newStationConfirm} điểm khi trạm đó được duyệt</li>
               <li>Cấp bậc: {LEVELS.map((l) => `${l.name} (${l.min})`).join(' → ')}</li>
             </ul>
+
+            <h3>Trạm mới bạn đã báo</h3>
+            <button type="button" className="community-cta cm-add" onClick={onAddStation}>
+              <MapPinPlus size={16} aria-hidden="true" /> Báo trạm mới
+            </button>
+            {submissionsError ? (
+              <p className="cm-empty">Chưa tải được danh sách trạm bạn đã báo, mở lại hồ sơ để thử lại.</p>
+            ) : submissions?.length === 0 ? (
+              <p className="cm-empty">Chưa có trạm nào. Thấy trạm chưa có trên bản đồ thì báo giúp mọi người nhé!</p>
+            ) : submissions && (
+              <ul className="cm-reports">
+                {submissions.map((s) => {
+                  const body = (
+                    <>
+                      <span>{s.name}</span>
+                      <small>{getBrandMeta(s.brand).name} · {SUBMISSION_STATUS_TEXT[s.status]}{s.own ? '' : ' · bạn cùng báo'}</small>
+                    </>
+                  )
+                  const { stationId } = s
+                  return (
+                    <li key={s.key}>
+                      {stationId ? <button type="button" onClick={() => onOpenStation(stationId)}>{body}</button> : <div>{body}</div>}
+                    </li>
+                  )
+                })}
+              </ul>
+            )}
 
             <h3>Đóng góp gần đây ({profile?.reportCount ?? 0})</h3>
             {reports.length === 0 ? (

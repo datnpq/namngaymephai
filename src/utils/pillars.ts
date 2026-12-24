@@ -73,7 +73,7 @@ export function stationStats(station: Station): StationPillarStats {
   let availableConnectors = 0
   let maxPower = station.maxPowerKw ?? 0
   const currentsSet = new Set<'DC' | 'AC'>()
-  if (station.acPowerKw) currentsSet.add('AC')
+  if (station.acPowerKw || station.hasAc) currentsSet.add('AC')
   if (station.current) currentsSet.add(station.current)
 
   for (const p of station.pillars) {
@@ -130,7 +130,7 @@ export function matchesCharge(station: Station, filter: ChargeFilter): boolean {
   if (filter === 'dc60' || filter === 'dc120') {
     return (stationMaxPower(station) ?? 0) >= (filter === 'dc60' ? 60 : 120)
   }
-  if (filter === 'ac' && station.acPowerKw) return true
+  if (filter === 'ac' && (station.acPowerKw || station.hasAc)) return true
   if (filter === 'unknown') return !station.current && !station.pillars.some((p) => p.current)
   const current = filter === 'dc' ? 'DC' : 'AC'
   return station.current === current || station.pillars.some((p) => p.current === current)

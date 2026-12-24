@@ -16,6 +16,9 @@ export const nativePlatform = isNative ? cap?.getPlatform?.() ?? 'native' : 'web
 /** Địa chỉ web thật: app gọi API và tạo link chia sẻ về đây. */
 export const WEB_ORIGIN = 'https://namngaymephai.com'
 
+/** Trang liên hệ, cùng địa chỉ với Điều khoản và Chính sách bảo mật. */
+export const CONTACT_URL = 'https://unikorn.vn/u/datngo2994'
+
 /** Tiền tố cho /api/*: web gọi cùng nguồn, app gọi thẳng site thật. */
 export const API_BASE = isNative ? WEB_ORIGIN : ''
 

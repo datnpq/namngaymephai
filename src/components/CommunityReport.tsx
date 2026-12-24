@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { BadgeCheck, Sparkles, Users } from 'lucide-react'
 import type { Station } from '../types'
 import type { Current } from '../community/rules'
@@ -10,14 +10,17 @@ interface CommunityReportProps {
   station: Station
   signedIn: boolean
   loginEnabled: boolean
+  /** Mở sẵn form (đi từ "Báo trạm mới" sang trạm đã có). */
+  startOpen?: boolean
   onSignIn: () => void
   onReport: (pillars: number, maxKw: number, current: Current) => Promise<unknown>
 }
 
 // Khối "Cộng đồng" trong chi tiết trạm: xem số trụ & kW do mọi người báo, và góp thêm.
-export function CommunityReport({ station, signedIn, loginEnabled, onSignIn, onReport }: CommunityReportProps) {
+export function CommunityReport({ station, signedIn, loginEnabled, startOpen = false, onSignIn, onReport }: CommunityReportProps) {
   const fact = station.community
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(startOpen)
+  const boxRef = useRef<HTMLElement>(null)
   const [pillars, setPillars] = useState(fact?.pillars ?? 1)
   const [maxKw, setMaxKw] = useState<string>(String(fact?.maxKw ?? ''))
   const [current, setCurrent] = useState<Current>(fact?.current ?? 'AC')
@@ -25,12 +28,16 @@ export function CommunityReport({ station, signedIn, loginEnabled, onSignIn, onR
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
-    setOpen(false)
+    setOpen(startOpen)
     setError(null)
     setPillars(station.community?.pillars ?? 1)
     setMaxKw(String(station.community?.maxKw ?? ''))
     setCurrent(station.community?.current ?? 'AC')
-  }, [station.id, station.community])
+  }, [station.id, station.community, startOpen])
+
+  useEffect(() => {
+    if (startOpen) boxRef.current?.scrollIntoView({ block: 'center' })
+  }, [startOpen])
 
   if (!loginEnabled && !fact) return null
 
@@ -49,7 +56,7 @@ export function CommunityReport({ station, signedIn, loginEnabled, onSignIn, onR
   }
 
   return (
-    <section className="community-box" aria-label="Thông tin từ cộng đồng">
+    <section ref={boxRef} className="community-box" aria-label="Thông tin từ cộng đồng">
       <header className="community-box__head">
         <Users size={15} strokeWidth={2.3} aria-hidden="true" />
         <h3>Cộng đồng Nằm Ngay Mé Phải</h3>
