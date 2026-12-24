@@ -1,6 +1,8 @@
 import type { Visit, VisitSummary } from './visits.ts'
 import type { CommunityFact } from '../types'
 import type { Badge, Current } from './rules'
+import type { MySubmission, PublicSubmission, StationSubmission, SubmissionResult } from './submissions'
+import { readPublicSubmissions } from '../data/communityStations.ts'
 // Đuôi .ts để file này import được trong Node (test luồng xóa tài khoản).
 import { getIdToken } from '../firebase.ts'
 import { API_BASE } from '../platform.ts'
@@ -71,6 +73,27 @@ export async function fetchFacts(): Promise<Record<string, CommunityFact>> {
   } catch {
     return {}
   }
+}
+
+/** Trạm cộng đồng góp đã duyệt. Lỗi hoặc quá chậm thì coi như không có, bản đồ vẫn chạy bình thường. */
+export async function fetchCommunityStations(): Promise<PublicSubmission[]> {
+  const abort = new AbortController()
+  const timer = setTimeout(() => abort.abort(), 4000)
+  try {
+    return readPublicSubmissions((await request<{ stations: unknown }>('/api/community-stations', { signal: abort.signal })).stations)
+  } catch {
+    return []
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
+export async function fetchMySubmissions(): Promise<MySubmission[]> {
+  return (await request<{ submissions: MySubmission[] }>('/api/submissions', {}, true)).submissions
+}
+
+export function sendSubmission(submission: StationSubmission) {
+  return request<SubmissionResult>('/api/submissions', { method: 'POST', body: JSON.stringify(submission) }, true)
 }
 
 export function fetchMe() {

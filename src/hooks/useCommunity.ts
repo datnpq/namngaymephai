@@ -2,8 +2,9 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import type { CommunityFact } from '../types'
 import { hadSession, type AuthUser } from '../firebase'
 import type { Current } from '../community/rules'
-import { fetchFacts, fetchMe, forgetCommunityCache, sendReport, updateProfile, type MyReport, type Profile, type ProfilePatch } from '../community/api'
+import { fetchCommunityStations, fetchFacts, fetchMe, forgetCommunityCache, sendReport, updateProfile, type MyReport, type Profile, type ProfilePatch } from '../community/api'
 import { readMe, writeMe, type CachedMe } from '../community/cache'
+import type { PublicSubmission } from '../community/submissions'
 import { track } from '../analytics'
 
 export interface CommunityToast {
@@ -13,6 +14,8 @@ export interface CommunityToast {
 
 export function useCommunity(user: AuthUser | null, active: boolean) {
   const [facts, setFacts] = useState<Record<string, CommunityFact>>({})
+  // null: chưa biết; []: không có hoặc không tải được.
+  const [contributed, setContributed] = useState<PublicSubmission[] | null>(null)
   const [factsLoaded, setFactsLoaded] = useState(false)
   const [profile, setProfile] = useState<Profile | null>(null)
   const [reports, setReports] = useState<MyReport[]>([])
@@ -26,7 +29,11 @@ export function useCommunity(user: AuthUser | null, active: boolean) {
   useEffect(() => {
     if (!active || factsLoaded) return
     setFactsLoaded(true)
-    fetchFacts().then(setFacts)
+    // Đặt cả hai trong một lần vẽ: mỗi lần danh sách trạm đổi, bản đồ phải dựng lại ~24.000 điểm.
+    void Promise.all([fetchFacts(), fetchCommunityStations()]).then(([nextFacts, stations]) => {
+      setFacts(nextFacts)
+      setContributed(stations)
+    })
   }, [active, factsLoaded])
 
   // Mở app và mở hồ sơ gần như cùng lúc thì chỉ gọi /api/me một lần.
@@ -120,5 +127,5 @@ export function useCommunity(user: AuthUser | null, active: boolean) {
   const mine = cached && cached.uid === user?.uid ? cached : null
   const displayProfile = profile ?? mine?.profile ?? null
   const displayReports = reportsLoaded ? reports : mine?.reports ?? []
-  return { facts, profile, reports, displayProfile, displayReports, toast, notify, report, refreshProfile, setProfile, saveProfile }
+  return { facts, contributed, profile, reports, displayProfile, displayReports, toast, notify, report, refreshProfile, setProfile, saveProfile }
 }

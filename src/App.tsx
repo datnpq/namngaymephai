@@ -1,5 +1,5 @@
 import { isVetcPartner } from './utils/networks'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { TripPlanner } from './components/TripPlanner'
 import './styles/trip.css'
 import './styles/community.css'
@@ -32,7 +32,10 @@ import { AccountButton } from './components/AccountButton'
 import { CommunityProfile } from './components/CommunityProfile'
 import { CommunityReport } from './components/CommunityReport'
 import { useCommunity } from './hooks/useCommunity'
-import { forgetCommunityCache } from './community/api'
+import { forgetCommunityCache, sendSubmission } from './community/api'
+import { POINTS } from './community/rules'
+import type { StationSubmission } from './community/submissions'
+import { isCommunityStationId, withCommunityStations } from './data/communityStations'
 import { isNative } from './platform'
 import { readStoredVehicle, useVehicle } from './hooks/useVehicle'
 import { NetworkScope } from './components/NetworkScope'
@@ -60,6 +63,9 @@ import { PlaceDetail } from './components/PlaceDetail'
 import { MobileTopBar } from './components/mobile/MobileTopBar'
 import { MobileSheet, type SheetSnap } from './components/mobile/MobileSheet'
 import { InstallGuideModal } from './components/mobile/InstallBanner'
+
+// Chỉ tải khi mở form, không làm nặng lần mở app đầu.
+const AddStation = lazy(() => import('./components/AddStation').then((m) => ({ default: m.AddStation })))
 
 const DEFAULT_STATION_FILTER: StationFilter = {
   query: '',
@@ -165,6 +171,8 @@ export default function App() {
   const [sheetSnap, setSheetSnap] = useState<SheetSnap>('half')
   const [isOnline, setIsOnline] = useState(() => navigator.onLine)
   const initialUrlHandledRef = useRef(false)
+  // Link tới trạm cộng đồng góp (cm-…): đợi danh sách đó tải xong rồi mới mở.
+  const pendingCommunityIdRef = useRef<string | null>(null)
   const pendingPlaceIdRef = useRef<string | null>(
     new URLSearchParams(window.location.search).get('place')
   )
@@ -195,6 +203,26 @@ export default function App() {
   useEffect(() => {
     if (profileOpen) void refreshCommunityProfile()
   }, [profileOpen, refreshCommunityProfile])
+  const [addOpen, setAddOpen] = useState(false)
+  // Trạm cần mở sẵn form báo số trụ (người dùng nhận ra trạm mình định báo đã có).
+  const [reportFor, setReportFor] = useState<string | null>(null)
+  function openAddStation(entry: 'list' | 'empty' | 'profile') {
+    track('station_submit_open', { entry_type: entry })
+    setProfileOpen(false)
+    setAddOpen(true)
+  }
+  const openStationId = selection?.id ?? null
+  useEffect(() => {
+    setReportFor((id) => (id === openStationId ? id : null))
+  }, [openStationId])
+  async function submitNewStation(submission: StationSubmission) {
+    const { outcome } = await sendSubmission(submission)
+    track('station_submit', { outcome })
+    setAddOpen(false)
+    community.notify(outcome === 'created'
+      ? `Đã gửi, chờ duyệt. Được duyệt là +${POINTS.newStation} điểm!`
+      : `Có người cũng báo trạm này. Được duyệt là bạn +${POINTS.newStationConfirm} điểm!`)
+  }
   const { vehicle, setVehicle } = useVehicle()
   const [vehiclePickerOpen, setVehiclePickerOpen] = useState(false)
   const userDefaultFilter = useMemo<StationFilter>(
@@ -355,12 +383,15 @@ export default function App() {
   }, [isMobile, planning])
 
   // Ghép số trụ & kW do cộng đồng báo vào trạm chưa có dữ liệu trụ chính thức.
+  // Trạm cộng đồng góp tải sau và ghép thêm vào cuối; không có thì vẫn là đúng mảng cũ.
   const stations = useMemo(() => {
     if (!data) return null
     const facts = community.facts
-    if (!Object.keys(facts).length) return data.stations
-    return data.stations.map((s) => (facts[s.id] && !s.pillars.length ? { ...s, community: facts[s.id] } : s))
-  }, [data, community.facts])
+    const official = Object.keys(facts).length
+      ? data.stations.map((s) => (facts[s.id] && !s.pillars.length ? { ...s, community: facts[s.id] } : s))
+      : data.stations
+    return withCommunityStations(official, community.contributed ?? [], facts)
+  }, [data, community.facts, community.contributed])
   const activePlaces = mode === 'cafes' ? cafes : mode === 'food' ? food : null
 
   // Đọc ?station=<id>, ?place=<id>, ?nearme=1 khi tải trang lần đầu
@@ -375,6 +406,8 @@ export default function App() {
       // Link chia sẻ trỏ tới trạm đang bị ẩn theo xe của tôi: mở rộng ra "Tất cả" để vẫn thấy.
       setStationFilter((f) => (inScope(linked.brand, f.network) ? f : { ...f, network: 'all' }))
       setSelection({ id: linked.id, origin: 'list' })
+    } else if (mode === 'stations' && stationId && isCommunityStationId(stationId)) {
+      pendingCommunityIdRef.current = stationId
     }
     if (params.get('nearme') === '1') {
       setNearMe(true)
@@ -383,6 +416,18 @@ export default function App() {
       geo.locate()
     }
   }, [stations, mode, geo, data, initialNearMe])
+
+  useEffect(() => {
+    const id = pendingCommunityIdRef.current
+    if (!id || !stations || community.contributed === null) return
+    pendingCommunityIdRef.current = null
+    // Trong lúc đợi người dùng đã mở trạm khác hoặc chuyển tab thì thôi.
+    if (selection || mode !== 'stations') return
+    const target = stations.find((s) => s.id === id)
+    if (!target) return community.notify('Không mở được trạm này, có thể trạm đã được gỡ')
+    setStationFilter((f) => (inScope(target.brand, f.network) ? f : { ...f, network: 'all' }))
+    setSelection({ id, origin: 'list' })
+  }, [stations, community.contributed, selection, mode])
 
   useEffect(() => {
     try {
@@ -865,6 +910,7 @@ export default function App() {
   useBackHandler(planning, () => setPlanning(false))
   useBackHandler(profileOpen, () => setProfileOpen(false))
   useBackHandler(vehiclePickerOpen, () => setVehiclePickerOpen(false))
+  useBackHandler(addOpen, () => setAddOpen(false))
 
   // Link mở app (https://namngaymephai.com/app/?station=..&place=..&mode=..): áp dụng như khi web đọc URL.
   const [appLink, setAppLink] = useState<AppLink | null>(null)
@@ -874,6 +920,7 @@ export default function App() {
     setAppLink(null)
     setProfileOpen(false)
     setVehiclePickerOpen(false)
+    setAddOpen(false)
     document.querySelector<HTMLDialogElement>('dialog[open]')?.close()
     // Link không mang gì (chỉ mở app): giữ nguyên màn hình đang xem.
     if (!appLink.trip && !appLink.station && !appLink.place && !appLink.nearMe && appLink.mode === mode) return
@@ -900,6 +947,7 @@ export default function App() {
         setSelection({ id: target.id, origin: 'list' })
       } else {
         setSelection(null)
+        if (id && isCommunityStationId(id) && community.contributed === null) pendingCommunityIdRef.current = id
       }
     } else if (appLink.place) {
       pendingPlaceIdRef.current = appLink.place
@@ -909,6 +957,46 @@ export default function App() {
       setSelection(null)
     }
   }, [appLink, stations])
+
+  const communitySlot = selectedStation ? (
+    <CommunityReport
+      station={selectedStation}
+      signedIn={Boolean(auth.user)}
+      loginEnabled={auth.enabled}
+      startOpen={reportFor === selectedStation.id}
+      onSignIn={auth.signIn}
+      onReport={async (pillars, maxKw, current) => {
+        await community.report(selectedStation.id, pillars, maxKw, current)
+        setReportFor(null)
+      }}
+    />
+  ) : null
+  const addStation = addOpen && (
+    <Suspense fallback={null}>
+      <AddStation
+        signedIn={Boolean(auth.user)}
+        signInBusy={auth.busy}
+        signInError={auth.error}
+        onSignIn={auth.signIn}
+        stations={stations}
+        location={geo.location}
+        locating={geo.locating}
+        locationError={geo.error}
+        onLocate={geo.locate}
+        onSubmit={submitNewStation}
+        onOpenExisting={(id) => {
+          track('station_submit_existing')
+          setAddOpen(false)
+          setNearMe(false)
+          setAnchorPoint(null)
+          setReportFor(id)
+          handleOpenStation(id)
+          if (isMobile) setSheetSnap('full')
+        }}
+        onClose={() => setAddOpen(false)}
+      />
+    </Suspense>
+  )
 
   const versionButton = (
     <button type="button" className="release-link" aria-haspopup="dialog" title="Có gì mới?" onClick={showRelease}>
@@ -1080,15 +1168,7 @@ export default function App() {
         >
           {selectedStation ? (
             <StationDetail key={selectedStation.id}
-              visitsSlot={visitsSlot} communitySlot={
-                <CommunityReport
-                  station={selectedStation}
-                  signedIn={Boolean(auth.user)}
-                  loginEnabled={auth.enabled}
-                  onSignIn={auth.signIn}
-                  onReport={(pillars, maxKw, current) => community.report(selectedStation.id, pillars, maxKw, current)}
-                />
-              }
+              visitsSlot={visitsSlot} communitySlot={communitySlot}
               saved={saved.has(selectedStation.id)}
               onToggleSaved={() => toggleSaved(selectedStation.id)}
               station={selectedStation}
@@ -1196,6 +1276,7 @@ export default function App() {
                   selectedId={null}
                   loading={stations === null}
                   onSelect={(id) => handleSelect({ id, origin: 'list' })}
+                  onAddStation={auth.enabled ? openAddStation : undefined}
                   {...emptyStateProps}
                 />
               ) : (
@@ -1220,6 +1301,7 @@ export default function App() {
             vehicle={vehicle}
             onSaveProfile={community.saveProfile}
             onPickVehicle={() => setVehiclePickerOpen(true)}
+            onAddStation={() => openAddStation('profile')}
             onOpenStation={(id) => {
               setProfileOpen(false)
               handleOpenStation(id)
@@ -1237,6 +1319,7 @@ export default function App() {
             onClose={() => setProfileOpen(false)}
           />
         )}
+        {addStation}
         {vehiclePickerOpen && (
           <VehiclePicker
             value={vehicle}
@@ -1428,6 +1511,7 @@ export default function App() {
               selectedId={selection?.id ?? null}
               loading={stations === null}
               onSelect={(id) => setSelection({ id, origin: 'list' })}
+              onAddStation={auth.enabled ? openAddStation : undefined}
               {...emptyStateProps}
             />
           ) : (
@@ -1449,15 +1533,7 @@ export default function App() {
               aria-label={`Chi tiết ${selectedStation.name}`}
             >
               <StationDetail
-                visitsSlot={visitsSlot} communitySlot={
-                  <CommunityReport
-                    station={selectedStation}
-                    signedIn={Boolean(auth.user)}
-                    loginEnabled={auth.enabled}
-                    onSignIn={auth.signIn}
-                    onReport={(pillars, maxKw, current) => community.report(selectedStation.id, pillars, maxKw, current)}
-                  />
-                }
+                visitsSlot={visitsSlot} communitySlot={communitySlot}
                 saved={saved.has(selectedStation.id)}
                 onToggleSaved={() => toggleSaved(selectedStation.id)}
                 station={selectedStation}
@@ -1580,6 +1656,7 @@ export default function App() {
           vehicle={vehicle}
           onSaveProfile={community.saveProfile}
           onPickVehicle={() => setVehiclePickerOpen(true)}
+          onAddStation={() => openAddStation('profile')}
           onOpenStation={(id) => {
             setProfileOpen(false)
             handleOpenStation(id)
@@ -1597,6 +1674,7 @@ export default function App() {
           onClose={() => setProfileOpen(false)}
         />
       )}
+      {addStation}
       {vehiclePickerOpen && (
         <VehiclePicker
           value={vehicle}

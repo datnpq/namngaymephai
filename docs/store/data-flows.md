@@ -14,8 +14,9 @@ Bản web và app iOS/Android chạy cùng một mã (`src/`), nên bảng này 
 | 4 | Firebase ID token (chứa UID, tên, email, URL ảnh đại diện; máy chủ không lưu token) | Mỗi lần gọi `/api/me`, `/api/reports` | Cloudflare Pages Functions. Máy chủ chỉ lấy `sub` và `name` (`server/lib.ts`) | Có | Xác thực | Đi kèm Community |
 | 5 | Hồ sơ Community: UID, tên hiển thị, điểm, các bộ đếm, `day_key`, `created_at` | Lần đầu gọi `/api/me` (`ensureUser`) | Cloudflare D1, bảng `users` | Có | Community, bảng xếp hạng | Tuỳ chọn |
 | 6 | Báo cáo trạm: UID, mã trạm, số trụ, kW tối đa, AC/DC, thời điểm | Gửi báo cáo (`POST /api/reports`) | Cloudflare D1, bảng `reports`; số gộp sang `station_facts` (không có UID) | Có (bảng `reports`) | Bổ sung dữ liệu trạm | Tuỳ chọn |
+| 6b | Trạm mới tự báo: UID, điểm ghim (có thể là vị trí hiện tại nếu người dùng bấm “Dùng vị trí của tôi”), tên trạm, mạng, địa chỉ, số trụ, kW, AC/DC, ghi chú cho người duyệt, thời điểm | Bấm gửi trong “Báo trạm mới” (`POST /api/submissions`) | Cloudflare D1, bảng `station_submissions`, `station_submission_confirmations`. Chỉ công khai sau khi duyệt, không kèm UID và ghi chú | Có, tới khi xoá tài khoản | Bổ sung trạm còn thiếu | Tuỳ chọn |
 | 7 | Xe của tôi: mã dòng xe, cờ hiện công khai | Chọn xe khi đã đăng nhập (`PATCH /api/me`) | Cloudflare D1, bảng `users` | Có | Lọc trạm, thống kê hãng xe | Tuỳ chọn |
-| 8 | Toạ độ GPS chính xác | Bấm “Gần tôi”, “Vị trí của tôi”, xem đường đi, mở bằng `?nearme=1` (`useGeolocation`) | Ở trong bộ nhớ app để tính khoảng cách. **Không** gửi về máy chủ của mình, không lưu vào localStorage | Không | Sắp xếp theo khoảng cách | Tuỳ chọn |
+| 8 | Toạ độ GPS chính xác | Bấm “Gần tôi”, “Vị trí của tôi”, xem đường đi, mở bằng `?nearme=1` (`useGeolocation`) | Ở trong bộ nhớ app để tính khoảng cách. **Không** gửi về máy chủ của mình (trừ điểm ghim người dùng tự gửi, dòng 6b), không lưu vào localStorage | Không | Sắp xếp theo khoảng cách | Tuỳ chọn |
 | 9 | Toạ độ điểm đi (có thể là GPS) và điểm đến | Xem đường đi tới trạm, lập lịch trình (`fetchBestRoute`) | Goong `rsapi.goong.io/v2/direction`, nếu lỗi hoặc thiếu khoá thì Vietmap `maps.vietmap.vn/api` | Không | Tính tuyến | Tuỳ chọn |
 | 10 | Chữ gõ trong ô tìm kiếm (từ 3 ký tự) kèm toạ độ `focus` (GPS hoặc điểm mốc, nếu có) | App gợi ý địa chỉ khi không có trạm khớp, hoặc người dùng bấm tìm địa chỉ (`AddressSuggest.tsx`) | Goong autocomplete, hoặc Vietmap | Không | Gợi ý địa chỉ | Tuỳ chọn |
 | 11 | Sự kiện GA4 (xem danh sách bên dưới) | Bản production, khi Analytics được hỗ trợ (`initAnalytics`) | Google Analytics 4 qua Firebase JS SDK | Không. Mã không gọi `setUserId` hay `setUserProperties` | Thống kê sử dụng | Tự động |
@@ -40,6 +41,9 @@ Bản web và app iOS/Android chạy cùng một mã (`src/`), nên bảng này 
 | `share` | `content_type`, `item_id`, `method` |
 | `save_station`, `unsave_station` | `item_id` |
 | `community_report` | `item_id`, `confirmed`, `points` |
+| `station_submit_open` | `entry_type` (list, empty, profile) |
+| `station_submit_existing` | không có |
+| `station_submit` | `outcome` (created, confirmed) |
 | `login` | `method: 'Google'` |
 | `logout` | không có |
 | `get_directions` | `link_text` (40 ký tự đầu của chữ trên nút) |
@@ -52,6 +56,7 @@ Không có sự kiện nào mang email, UID hay toạ độ người dùng. Lưu
 - Bảng xếp hạng (`GET /api/leaderboard`): tên hiển thị, điểm, cấp bậc, số lần góp của 20 người đứng đầu. Dòng xe chỉ hiện khi `vehicle_public = 1`.
 - Tên hiển thị mặc định là **từ cuối trong tên Google** (`defaultNickname`). Người dùng đổi được. `cleanNickname` chỉ chặn `<`, `>`, `@` và giới hạn 2–24 ký tự, không lọc từ ngữ.
 - `GET /api/facts` và `/api/stations/[id]`: số trụ, kW, AC/DC, đã xác nhận hay chưa. Không có UID hay tên.
+- `GET /api/community-stations`: trạm thành viên báo đã được duyệt (tên, mạng, địa chỉ, toạ độ trạm, thông số). Không có UID, tên người góp hay ghi chú.
 - Thống kê hãng xe: số gộp, theo AGENTS.md chỉ hiện khi có từ 5 thành viên.
 
 ## Những thứ app không có

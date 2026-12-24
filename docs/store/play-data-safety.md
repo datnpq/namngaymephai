@@ -7,7 +7,7 @@ Các câu trả lời dưới đây dành cho bản **có bật đăng nhập** 
 ## Cách Google định nghĩa, và vì sao khai như vậy
 
 - **Thu thập (collect)** là đưa dữ liệu ra khỏi máy người dùng, **kể cả** do SDK, thư viện và WebView mà app kiểm soát gửi đi. App này là một WebView chạy mã của mình, nên mọi thứ mã web gửi đi đều tính.
-- Vì vậy toạ độ gửi cho Goong/Vietmap (dòng 9, 10) **là thu thập**, dù máy chủ của mình không bao giờ nhận. Trang chính sách nói “máy chủ của chúng tôi không nhận toạ độ” vẫn đúng; hai câu không mâu thuẫn.
+- Vì vậy toạ độ gửi cho Goong/Vietmap (dòng 9, 10) **là thu thập**, dù máy chủ của mình không bao giờ nhận. Trang chính sách nói “máy chủ của chúng tôi không nhận toạ độ”, trừ điểm ghim người dùng tự gửi khi báo trạm mới (dòng 6b); hai câu không mâu thuẫn.
 - **Chia sẻ (share)** là chuyển dữ liệu cho bên thứ ba. Không tính là chia sẻ khi bên nhận là *nhà cung cấp dịch vụ* xử lý thay mình, hoặc khi người dùng tự bấm để chuyển. Google (Firebase, Analytics), Cloudflare, Goong và Vietmap được khai theo diện nhà cung cấp dịch vụ; mở Google Maps là do người dùng bấm (dòng 16).
 - **Xử lý tức thời (ephemeral)** chỉ đúng khi dữ liệu nằm trong bộ nhớ và không được giữ lâu hơn một yêu cầu. Mình không chứng minh được điều đó cho Goong, Vietmap hay Google Analytics, nên mọi mục đều trả lời **không** tức thời.
 - Dữ liệu chỉ nằm trên máy (dòng 8 khi chỉ sắp xếp theo khoảng cách, dòng 17) không phải khai.
@@ -32,7 +32,7 @@ Mọi dòng: **Chia sẻ = Không**, **Xử lý tức thời = Không**.
 
 | Nhóm → Loại dữ liệu | Thu thập | Bắt buộc hay tuỳ chọn | Mục đích | Lấy từ đâu |
 | --- | --- | --- | --- | --- |
-| Location → **Precise location** | Có | Tuỳ chọn | App functionality | Toạ độ GPS làm điểm đi khi tính đường, và làm điểm `focus` khi gợi ý địa chỉ, gửi tới Goong/Vietmap (dòng 9, 10) |
+| Location → **Precise location** | Có | Tuỳ chọn | App functionality | Toạ độ GPS làm điểm đi khi tính đường, và làm điểm `focus` khi gợi ý địa chỉ, gửi tới Goong/Vietmap (dòng 9, 10); điểm ghim khi báo trạm mới có thể là vị trí hiện tại, lưu ở máy chủ của mình (dòng 6b) |
 | Location → **Approximate location** | Có | Bắt buộc | Analytics | Google Analytics suy khu vực cỡ thành phố từ IP (dòng 12) |
 | Personal info → **Name** | Có | Tuỳ chọn | App functionality, Account management | Tên Google trong Firebase Auth; tên hiển thị trong D1 (dòng 1, 4, 5) |
 | Personal info → **Email address** | Có | Tuỳ chọn | Account management | Firebase Auth giữ email (dòng 1). Máy chủ của mình không đọc email |

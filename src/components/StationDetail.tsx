@@ -32,6 +32,7 @@ import {
   stationStats
 } from '../utils/pillars'
 import { BrandBadge } from './BrandBadge'
+import { CONTACT_URL } from '../platform'
 
 interface StationDetailProps {
   station: Station
@@ -187,6 +188,7 @@ export function StationDetail({
         <span className="badge badge--neutral">
           {station.access === 'internal' ? 'Nội khu' : station.type === 'Chưa rõ' ? 'Chưa rõ quyền vào' : station.type}
         </span>
+        {station.contributed && <span className="badge badge--community">Cộng đồng góp</span>}
         {station.vehicle === 'car' && <span className="badge badge--neutral">Ô tô điện</span>}
         {station.vehicle === 'bike' && <span className="badge badge--neutral">Xe máy điện</span>}
         {station.vehicle === 'all' && <span className="badge badge--neutral">Ô tô &amp; Xe máy</span>}
@@ -244,6 +246,10 @@ export function StationDetail({
       </div>
       <p className="snapshot-note">
         {station.venueBrand && <><strong>Điểm đặt · {station.venueBrand}</strong> — Gọi trước để hỏi giờ và điều kiện vào sạc.<br /></>}
+        {station.contributed && <>
+          <strong>Trạm do cộng đồng góp</strong>, đã xem qua trước khi hiện nhưng chưa được nhà vận hành xác nhận. Kiểm tra trước khi đi.{' '}
+          Thấy sai hoặc không phù hợp? <a href={CONTACT_URL} target="_blank" rel="noopener noreferrer">Báo trạm sai</a> (mã {station.id}).
+        </>}
         {station.accessNote && <>{station.accessNote}<br /></>}
         {isVetcPartner(station.brand) && <>
           Mạng đối tác VETC. Kiểm tra trụ này trong <a href="https://vetc.com.vn/huong-dan-su-dung-tinh-nang-vetc-tram-sac-tren-ung-dung-vetc-n361.html" target="_blank" rel="noreferrer">ứng dụng VETC</a> trước khi đi.<br />

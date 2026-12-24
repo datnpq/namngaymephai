@@ -89,6 +89,7 @@ export function StationCard({
         <span className="badge badge--neutral">
           {station.access === 'internal' ? 'Nội khu' : station.type === 'Chưa rõ' ? 'Chưa rõ quyền vào' : station.type}
         </span>
+        {station.contributed && <span className="badge badge--community">Cộng đồng góp</span>}
         {station.is24h && <span className="badge badge--neutral">24/7</span>}
         <a
           className="station-card__directions"

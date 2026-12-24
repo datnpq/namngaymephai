@@ -13,7 +13,9 @@ export interface PillarReport {
 export const POINTS = {
   report: 5, // gửi báo cáo số trụ & kW
   confirmed: 10, // thêm khi một người khác báo trùng khớp (cả hai cùng được)
-  vehicle: 10 // một lần, khi khai báo xe của mình
+  vehicle: 10, // một lần, khi khai báo xe của mình
+  newStation: 20, // trạm mới mình báo được duyệt
+  newStationConfirm: 5 // mình cũng báo đúng trạm đó khi nó còn chờ duyệt, và trạm được duyệt
 } as const
 
 export const DAILY_REPORT_LIMIT = 20
