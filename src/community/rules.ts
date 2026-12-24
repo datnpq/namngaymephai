@@ -15,8 +15,14 @@ export const POINTS = {
   confirmed: 10, // thêm khi một người khác báo trùng khớp (cả hai cùng được)
   vehicle: 10, // một lần, khi khai báo xe của mình
   newStation: 20, // trạm mới mình báo được duyệt
+  newStationOther: 50, // như trên, cho trạm ngoài VinFast (đang ưu tiên vì bản đồ còn thiếu)
   newStationConfirm: 5 // mình cũng báo đúng trạm đó khi nó còn chờ duyệt, và trạm được duyệt
 } as const
+
+/** Điểm cho người báo trạm mới, theo mạng sạc (khóa trong BRAND_TABLE). Chốt lúc gửi, cộng khi duyệt. */
+export function newStationReward(brand: string): number {
+  return brand === 'vinfast' ? POINTS.newStation : POINTS.newStationOther
+}
 
 export const DAILY_REPORT_LIMIT = 20
 

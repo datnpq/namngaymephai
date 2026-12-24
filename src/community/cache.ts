@@ -62,12 +62,14 @@ const isObject = (x: unknown): x is Record<string, unknown> => typeof x === 'obj
 
 export interface CachedLeaderboard {
   leaders: { rank: number; nickname: string; points: number; reportCount: number; level: string; vehicle: string | null }[]
+  hunters?: { rank: number; nickname: string; points: number; stations: number; reports: number }[]
   vehicles: { total: number; nonVinFast: number; brands: { brand: string; share: number }[] } | null
 }
 
 export function isLeaderboard(x: unknown): x is CachedLeaderboard {
   if (!isObject(x) || !Array.isArray(x.leaders)) return false
   if (x.vehicles !== null && (!isObject(x.vehicles) || !Array.isArray(x.vehicles.brands))) return false
+  if (x.hunters !== undefined && !(Array.isArray(x.hunters) && x.hunters.every((h) => isObject(h) && typeof h.nickname === 'string' && typeof h.points === 'number'))) return false
   return x.leaders.every((l) => isObject(l) && typeof l.rank === 'number' && typeof l.nickname === 'string' && typeof l.points === 'number')
 }
 

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import maplibregl from 'maplibre-gl'
 import { LocateFixed, MapPin, Sparkles, X } from 'lucide-react'
 import type { Station, UserLocation } from '../types'
-import { POINTS, type Current } from '../community/rules'
+import { newStationReward, POINTS, type Current } from '../community/rules'
 import {
   DAILY_SUBMISSION_LIMIT,
   LIMITS,
@@ -101,7 +101,8 @@ export function AddStation(props: AddStationProps) {
           <p>
             {asking
               ? `Trong vòng ${SAME_PLACE_METERS} m quanh ghim đã có trạm trên bản đồ.`
-              : `Trạm hiện lên bản đồ sau khi được duyệt, lúc đó bạn nhận +${POINTS.newStation} điểm.`}
+              : `Trạm hiện lên bản đồ sau khi được duyệt, lúc đó bạn nhận ${brand
+                ? `+${newStationReward(brand)} điểm` : `+${POINTS.newStationOther} điểm (trạm VinFast: +${POINTS.newStation})`}.`}
           </p>
         </div>
 

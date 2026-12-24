@@ -1,7 +1,7 @@
 import { after, describe, it } from 'node:test'
 import assert from 'node:assert/strict'
 import { createTestDb, type TestDb } from './helpers/d1.ts'
-import { DELETED_UID_PREFIX, deleteAccount, submitReport } from '../server/community.ts'
+import { DELETED_UID_PREFIX, deleteAccount, monthlyHunters, submitReport, vnMonthStart } from '../server/community.ts'
 import { approvedStations, mySubmissions, submitStation } from '../server/submissions.ts'
 import { onRequestGet as getMine, onRequestOptions, onRequestPost } from '../functions/api/submissions.ts'
 import { onRequestGet as getPublic } from '../functions/api/community-stations.ts'
@@ -142,7 +142,7 @@ describe('review', () => {
     await submitStation(db.env, an, place)
     await submitStation(db.env, binh, place)
     await submitStation(db.env, chi, north(5000))
-    const expected = { [an.uid]: POINTS.newStation, [binh.uid]: POINTS.newStationConfirm, [chi.uid]: 0 }
+    const expected = { [an.uid]: POINTS.newStationOther, [binh.uid]: POINTS.newStationConfirm, [chi.uid]: 0 }
     assert.equal(review(db, 'approve'), 1)
     assert.deepEqual(points(db), expected)
     assert.equal(review(db, 'approve'), 0)
@@ -290,7 +290,7 @@ describe('routes', () => {
       JSON.stringify({ ...place, uid: binh.uid, status: 'approved', reward: 9999 }))
     assert.equal(res.status, 201)
     assert.equal(res.headers.get('access-control-allow-origin'), 'capacitor://localhost')
-    assert.deepEqual(db.rows('SELECT uid, status, reward FROM station_submissions'), [{ uid: an.uid, status: 'pending', reward: POINTS.newStation }])
+    assert.deepEqual(db.rows('SELECT uid, status, reward FROM station_submissions'), [{ uid: an.uid, status: 'pending', reward: POINTS.newStationOther }])
     const mine = await (await call(getMine, db, 'GET', { authorization })).json() as { submissions: unknown[] }
     assert.equal(mine.submissions.length, 1)
     assert.equal((await call(onRequestOptions as Handler, db, 'OPTIONS', { origin: 'https://localhost' })).status, 204)
@@ -364,5 +364,35 @@ describe('client merge', () => {
     const list = [official({ id: 'far', lat: place.lat + 0.0012, lng: place.lng }), official({ id: 'b', lat: place.lat + 0.0008, lng: place.lng }),
       official({ id: 'a', lat: place.lat, lng: place.lng + 0.0003 })]
     assert.deepEqual(stationsAround(place, list).map((s) => s.station.id), ['a', 'b'])
+  })
+})
+
+describe('monthly hunters', () => {
+  it('starts the month at midnight Vietnam time', () => {
+    assert.equal(vnMonthStart(Date.parse('2026-12-31T16:59:59Z')), Date.parse('2026-11-30T17:00:00Z'))
+    assert.equal(vnMonthStart(Date.parse('2026-12-31T17:00:00Z')), Date.parse('2026-12-31T17:00:00Z'))
+  })
+
+  it('ranks approved stations and new reports of this month only, without uid', async (t) => {
+    const db = createTestDb()
+    t.after(db.close)
+    await submitStation(db.env, an, place)
+    await submitStation(db.env, binh, place)
+    await submitStation(db.env, chi, north(5000, { brand: 'vinfast' }))
+    await submitReport(db.env, chi, { stationId: 'dl-1', pillars: 2, maxKw: 60, current: 'DC' })
+    assert.deepEqual((await monthlyHunters(db.env)).map((h) => [h.points, h.stations, h.reports]), [[POINTS.report, 0, 1]])
+    review(db, 'approve', 1)
+    review(db, 'approve', 2)
+    const hunters = await monthlyHunters(db.env)
+    assert.deepEqual(hunters.map((h) => [h.rank, h.points, h.stations, h.reports]), [
+      [1, POINTS.newStationOther, 1, 0],
+      [2, POINTS.newStation + POINTS.report, 1, 1],
+      [3, POINTS.newStationConfirm, 0, 0]
+    ])
+    assert.deepEqual(Object.keys(hunters[0]).sort(), ['nickname', 'points', 'rank', 'reports', 'stations'])
+    review(db, 'reject', 1)
+    assert.equal((await monthlyHunters(db.env)).length, 1)
+    // Sang tháng sau: về 0.
+    assert.deepEqual(await monthlyHunters(db.env, vnMonthStart() + 40 * 86400_000), [])
   })
 })

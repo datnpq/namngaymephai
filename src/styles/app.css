@@ -1717,6 +1717,13 @@ body {
   cursor: pointer;
 }
 
+/* Dưới nút định vị của MapLibre (nút thứ hai trong cột). */
+.m-app .m-fab--add {
+  position: absolute;
+  right: 0;
+  top: calc(2 * (var(--map-control-size) + var(--map-control-gap)));
+}
+
 .m-fab:active {
   transform: scale(0.94);
 }

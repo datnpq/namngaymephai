@@ -33,7 +33,7 @@ import { CommunityProfile } from './components/CommunityProfile'
 import { CommunityReport } from './components/CommunityReport'
 import { useCommunity } from './hooks/useCommunity'
 import { forgetCommunityCache, sendSubmission } from './community/api'
-import { POINTS } from './community/rules'
+import { newStationReward, POINTS } from './community/rules'
 import type { StationSubmission } from './community/submissions'
 import { isCommunityStationId, withCommunityStations } from './data/communityStations'
 import { isNative } from './platform'
@@ -206,7 +206,7 @@ export default function App() {
   const [addOpen, setAddOpen] = useState(false)
   // Trạm cần mở sẵn form báo số trụ (người dùng nhận ra trạm mình định báo đã có).
   const [reportFor, setReportFor] = useState<string | null>(null)
-  function openAddStation(entry: 'list' | 'empty' | 'profile') {
+  function openAddStation(entry: 'list' | 'empty' | 'profile' | 'map') {
     track('station_submit_open', { entry_type: entry })
     setProfileOpen(false)
     setAddOpen(true)
@@ -220,7 +220,7 @@ export default function App() {
     track('station_submit', { outcome })
     setAddOpen(false)
     community.notify(outcome === 'created'
-      ? `Đã gửi, chờ duyệt. Được duyệt là +${POINTS.newStation} điểm!`
+      ? `Đã gửi, chờ duyệt. Được duyệt là +${newStationReward(submission.brand)} điểm!`
       : `Có người cũng báo trạm này. Được duyệt là bạn +${POINTS.newStationConfirm} điểm!`)
   }
   const { vehicle, setVehicle } = useVehicle()
@@ -1087,6 +1087,7 @@ export default function App() {
             onSelect={handleSelect}
             onClearSelection={handleClearSelection}
             onUserLocation={handleUserLocation}
+            onAddStation={auth.enabled ? () => openAddStation('map') : undefined}
           />
           {mapLoadingPill}
         </div>
@@ -1644,6 +1645,7 @@ export default function App() {
           onSelect={setSelection}
           onClearSelection={handleClearSelection}
           onUserLocation={handleUserLocation}
+          onAddStation={auth.enabled ? () => openAddStation('map') : undefined}
         />
         {mapLoadingPill}
       </main>

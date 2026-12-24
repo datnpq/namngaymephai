@@ -40,6 +40,15 @@ export interface Leader {
   vehicle: string | null
 }
 
+/** Thợ săn trụ trong tháng này. */
+export interface Hunter {
+  rank: number
+  nickname: string
+  points: number
+  stations: number
+  reports: number
+}
+
 export interface VehicleStats {
   total: number
   nonVinFast: number
@@ -124,6 +133,8 @@ export function sendReport(report: { stationId: string; pillars: number; maxKw: 
 
 export interface LeaderboardData {
   leaders: Leader[]
+  /** Bản lưu cũ trên máy chưa có trường này. */
+  hunters?: Hunter[]
   vehicles: VehicleStats | null
 }
 

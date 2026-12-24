@@ -38,6 +38,12 @@ interface ReportRow {
   updated_at: number
 }
 
+/** 0 giờ ngày 1 của tháng hiện tại theo giờ Việt Nam. */
+export function vnMonthStart(now = Date.now()): number {
+  const vn = new Date(now + 7 * 3600 * 1000)
+  return Date.UTC(vn.getUTCFullYear(), vn.getUTCMonth(), 1) - 7 * 3600 * 1000
+}
+
 export function vnDayKey(now = Date.now()): string {
   return new Date(now + 7 * 3600 * 1000).toISOString().slice(0, 10)
 }
@@ -247,6 +253,28 @@ export async function leaderboard(env: Env) {
     // Chỉ hiện xe khi chính người đó bật "hiện xe trên bảng xếp hạng".
     vehicle: r.vehicle_public ? vehicleById(r.vehicle)?.label ?? null : null
   }))
+}
+
+/**
+ * "Thợ săn trụ" của tháng: điểm từ trạm mới được duyệt trong tháng (đang còn trên bản đồ)
+ * và từ báo cáo số trụ gửi lần đầu trong tháng. Tính từ dữ liệu gốc nên tự về 0 mỗi đầu tháng.
+ */
+export async function monthlyHunters(env: Env, now = Date.now()) {
+  const since = vnMonthStart(now)
+  const { results } = await env.DB.prepare(
+    `SELECT u.nickname, SUM(x.points) AS points, SUM(x.stations) AS stations, SUM(x.reports) AS reports
+     FROM (
+       SELECT uid, reward AS points, 1 AS stations, 0 AS reports FROM station_submissions
+         WHERE status = 'approved' AND reviewed_at >= ?
+       UNION ALL
+       SELECT c.uid, s.confirm_reward, 0, 0 FROM station_submission_confirmations c
+         JOIN station_submissions s ON s.id = c.submission_id WHERE s.status = 'approved' AND s.reviewed_at >= ?
+       UNION ALL
+       SELECT uid, ?, 0, 1 FROM reports WHERE created_at >= ?
+     ) x JOIN users u ON u.uid = x.uid
+     GROUP BY u.uid ORDER BY points DESC, stations DESC, u.created_at LIMIT 10`
+  ).bind(since, since, POINTS.report, since).all<{ nickname: string; points: number; stations: number; reports: number }>()
+  return results.map((r, i) => ({ rank: i + 1, ...r }))
 }
 
 /** Thống kê ẩn danh: hãng xe thành viên đang chạy. */

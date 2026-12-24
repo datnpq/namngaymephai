@@ -1,7 +1,7 @@
 // Truy vấn D1 cho "Báo trạm mới". Điểm do trigger trong migrations/0005 cộng khi duyệt.
 import { HttpError, type Env, type VerifiedUser } from './lib.ts'
 import { ensureUser, vnDayKey } from './community.ts'
-import { POINTS, type Current } from '../src/community/rules.ts'
+import { newStationReward, POINTS, type Current } from '../src/community/rules.ts'
 import {
   COMMUNITY_ID_PREFIX,
   DAILY_SUBMISSION_LIMIT,
@@ -62,7 +62,7 @@ export async function submitStation(env: Env, user: VerifiedUser, input: Station
        SELECT u.uid, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? FROM users u
        WHERE u.uid = ? AND NOT EXISTS (SELECT 1 FROM station_submissions s WHERE ${SAME_PLACE})`
     ).bind(input.name, input.brand, input.address, input.lat, input.lng, input.pillars, input.maxKw, input.current,
-      input.note, POINTS.newStation, POINTS.newStationConfirm, now, user.uid, ...near).run()
+      input.note, newStationReward(input.brand), POINTS.newStationConfirm, now, user.uid, ...near).run()
     if (created.meta.changes) return { outcome: 'created' }
   }
   throw new HttpError(409, 'Vừa có người báo cùng chỗ này, bạn thử gửi lại nhé.')

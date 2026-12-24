@@ -20,10 +20,18 @@ function resolvePillarStatus(unitStatus, errorCode, connectors) {
   return 'unavailable'
 }
 
+// Tọa độ hãng ghi sai và không có nguồn nào để sửa cho đúng: thà không hiện còn hơn chỉ sai đường.
+// 3731: địa chỉ Mạo Khê (Quảng Ninh) nhưng ghim ở Hà Nội.
+const WRONG_LOCATION = new Set([3731])
+
+// Hai bản ghi của cùng một trạm (cùng địa chỉ, tọa độ, chủ trạm); bản cũ đã dừng và không có trụ.
+export const MERGED_DEPOTS = { 'evc-3729': 'evc-3784' }
+
 // EverCharge: depot -> trụ (station_responses) -> cổng (connector_responses)
 export function loadEverCharge(rawDir) {
   return readRawJson(rawDir, 'evercharge.json')
     .data.filter((d) => !d.is_deleted && d.latitude && d.longitude)
+    .filter((d) => !WRONG_LOCATION.has(d.id) && !MERGED_DEPOTS[`evc-${d.id}`])
     .filter((d) => !isTestRecord(d.depot_name, d.address))
     .map((d) => {
       const units = (d.station_responses || []).filter((u) => !u.is_deleted)

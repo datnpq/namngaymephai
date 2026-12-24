@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url'
 import { inCountryBounds, readRawJson } from './lib/normalize.mjs'
 import { loadEvPower } from './providers/evpower.mjs'
 import { loadSolarEv } from './providers/solarev.mjs'
-import { loadEverCharge } from './providers/evercharge.mjs'
+import { loadEverCharge, MERGED_DEPOTS } from './providers/evercharge.mjs'
 import { loadEvOne } from './providers/evone.mjs'
 import { addChargeLink } from './providers/chargelink.mjs'
 import { addOfficialB } from './providers/official-b.mjs'
@@ -27,7 +27,7 @@ const extraStations = existsSync(join(rawDir, 'dilab-charging.json'))
   : loadOsmVietnam(rawDir, primaryStations)
 
 // Chỉ gộp bản ghi giống hệt nhau, giữ liên kết cũ cho các ID đã gộp.
-const aliases = {}
+const aliases = { ...MERGED_DEPOTS }
 const seen = new Map()
 const directory = addDirectory(rawDir, addSurvey(rawDir, [...primaryStations, ...extraStations]))
 const stations = addOfficialA(rawDir, addOfficialB(rawDir, addChargeLink(rawDir, directory))).filter((station) => {
@@ -44,6 +44,7 @@ const stations = addOfficialA(rawDir, addOfficialB(rawDir, addChargeLink(rawDir,
 
 const ids = new Set(stations.map((s) => s.id))
 if (ids.size !== stations.length) throw new Error('duplicate station ids')
+for (const [from, to] of Object.entries(MERGED_DEPOTS)) if (ids.has(from) || !ids.has(to)) throw new Error(`bad merge: ${from}`)
 const invalid = stations.filter((s) => !inCountryBounds(s) || !s.name)
 if (invalid.length) throw new Error(`invalid records: ${invalid.map((s) => s.id).join(', ')}`)
 

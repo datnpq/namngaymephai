@@ -285,7 +285,7 @@ export function CommunityProfile(props: CommunityProfileProps) {
             <ul className="cm-howto">
               <li>Mở một trạm chưa có số liệu, bấm <b>Báo số trụ & kW</b>: +{POINTS.report} điểm</li>
               <li>Có người báo trùng khớp với bạn: thêm +{POINTS.confirmed} điểm cho cả hai</li>
-              <li>Báo trạm chưa có trên bản đồ, được duyệt: +{POINTS.newStation} điểm. Bạn báo trùng một trạm đang chờ duyệt: +{POINTS.newStationConfirm} điểm khi trạm đó được duyệt</li>
+              <li>Báo trạm chưa có trên bản đồ, được duyệt: +{POINTS.newStationOther} điểm (trạm VinFast +{POINTS.newStation}). Bạn báo trùng một trạm đang chờ duyệt: +{POINTS.newStationConfirm} điểm khi trạm đó được duyệt</li>
               <li>Cấp bậc: {LEVELS.map((l) => `${l.name} (${l.min})`).join(' → ')}</li>
             </ul>
 
@@ -362,10 +362,34 @@ export function CommunityProfile(props: CommunityProfileProps) {
                   </li>
                 ))}
               </ol>
-            ) : board.leaders.length === 0 && !board.vehicles ? (
+            ) : board.leaders.length === 0 && !board.hunters?.length && !board.vehicles ? (
               <p className="cm-empty">Bảng xếp hạng còn trống. Người góp đầu tiên sẽ đứng số 1!</p>
             ) : (
               <>
+              {board.hunters && (
+                <section className="cm-month" aria-labelledby="cm-month-title">
+                  <h3 id="cm-month-title">Thợ săn trụ tháng này</h3>
+                  {board.hunters.length === 0 ? (
+                    <p className="cm-empty">Tháng này chưa ai góp. Báo một trạm mới là lên số 1 liền!</p>
+                  ) : (
+                    <ol className="cm-leaders">
+                      {board.hunters.map((h) => (
+                        <li key={h.rank} style={{ '--i': h.rank - 1 } as CSSProperties} className={h.rank <= 3 ? `is-top is-top-${h.rank}` : ''}>
+                          <span className="cm-rank">{h.rank <= 3 ? ['🥇', '🥈', '🥉'][h.rank - 1] : h.rank}</span>
+                          <span className="cm-leader-name">
+                            {h.nickname}
+                            <small>{h.stations} trạm mới · {h.reports} lần báo số trụ</small>
+                          </span>
+                          <strong>{h.points}</strong>
+                        </li>
+                      ))}
+                    </ol>
+                  )}
+                  <button type="button" className="community-cta cm-add" onClick={onAddStation}>
+                    <MapPinPlus size={16} aria-hidden="true" /> Báo trạm mới
+                  </button>
+                </section>
+              )}
               {board.vehicles && (
                 <div className="cm-fleet">
                   <h3>Cộng đồng đang chạy</h3>
@@ -381,6 +405,7 @@ export function CommunityProfile(props: CommunityProfileProps) {
                   </ul>
                 </div>
               )}
+              {board.leaders.length > 0 && <h3>Từ trước đến nay</h3>}
               <ol className="cm-leaders">
                 {board.leaders.map((l) => (
                   <li key={l.rank} style={{ '--i': l.rank - 1 } as CSSProperties} className={l.rank <= 3 ? `is-top is-top-${l.rank}` : ''}>
