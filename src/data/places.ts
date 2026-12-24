@@ -2,7 +2,30 @@ import type { Place, PlacesData, Station } from '../types'
 import { haversineKm } from '../utils/distance.ts'
 import { loadFreshData } from '../native/freshData.ts'
 
-export async function fetchPlaces(kind: 'cafes' | 'food'): Promise<PlacesData> {
+const inFlight = new Map<'cafes' | 'food', Promise<PlacesData>>()
+
+/**
+ * Tải danh sách quán, dùng chung một lần tải cho mỗi loại: tải trước (chạm vào tab, lúc rảnh)
+ * và lúc mở tab không tải và parse file vài MB hai lần. Tải lỗi thì lần gọi sau thử lại.
+ */
+export function fetchPlaces(kind: 'cafes' | 'food'): Promise<PlacesData> {
+  let pending = inFlight.get(kind)
+  if (!pending) {
+    pending = loadPlaces(kind).then((data) => {
+      if (!data.places.length) inFlight.delete(kind)
+      return data
+    })
+    inFlight.set(kind, pending)
+  }
+  return pending
+}
+
+/** Tải trước dữ liệu quán, không báo lỗi. */
+export function prefetchPlaces(kind: 'cafes' | 'food'): void {
+  void fetchPlaces(kind)
+}
+
+async function loadPlaces(kind: 'cafes' | 'food'): Promise<PlacesData> {
   try {
     const fresh = await loadFreshData<PlacesData>(kind)
     if (fresh) return fresh

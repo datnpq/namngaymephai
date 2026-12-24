@@ -20,6 +20,7 @@ import type { AppMode, ChargeFilter, PlaceFilter, SortMode, StationFilter } from
 import { Networks, Vehicles } from '../Picker'
 import type { AnchorPoint } from '../../utils/navigation'
 import { AddressSuggest } from '../AddressSuggest'
+import { prefetchPlaces } from '../../data/places'
 import { CHARGE_FILTER_OPTIONS, COUNTRY_LABELS, RADIUS_OPTIONS, SORT_OPTIONS } from '../FilterBar'
 
 interface MobileTopBarProps {
@@ -42,6 +43,7 @@ interface MobileTopBarProps {
   onPickAnchor: (anchor: AnchorPoint) => void
   onClearAnchor: () => void
   onNearMe: () => void
+  onNearMeOff: () => void
   onReset: () => void
   locating: boolean
   nearMeActive: boolean
@@ -99,6 +101,7 @@ export function MobileTopBar({
   onPickAnchor,
   onClearAnchor,
   onNearMe,
+  onNearMeOff,
   onReset,
   locating,
   nearMeActive,
@@ -172,6 +175,7 @@ export function MobileTopBar({
           aria-selected={mode === 'cafes'}
           className={`m-mode-pill ${mode === 'cafes' ? 'm-mode-pill--cafes' : ''}`}
           onClick={() => onModeChange('cafes')}
+          onPointerDown={() => prefetchPlaces('cafes')}
         >
           <Coffee size={13} strokeWidth={2.4} aria-hidden="true" />
           <span>Cà phê</span>
@@ -182,6 +186,7 @@ export function MobileTopBar({
           aria-selected={mode === 'food'}
           className={`m-mode-pill ${mode === 'food' ? 'm-mode-pill--food' : ''}`}
           onClick={() => onModeChange('food')}
+          onPointerDown={() => prefetchPlaces('food')}
         >
           <Utensils size={13} strokeWidth={2.4} aria-hidden="true" />
           <span>Ăn uống</span>
@@ -217,9 +222,27 @@ export function MobileTopBar({
           </button>
         )}
         <>
-          <button type="button" aria-label="Gần tôi" className="quick-location" aria-pressed={nearMeActive}
-            onClick={onNearMe} disabled={locating}><LocateFixed size={16} />
-            <span>{locating ? '…' : nearMeActive ? nearMeRadiusKm + ' km' : 'Gần tôi'}</span></button>
+          {nearMeActive ? (
+            // Nút đang hiện "5 km" trông như chỗ chọn bán kính: chạm vào thì mở danh sách bán kính,
+            // không tắt lọc ngay (trước đây chạm nhầm là mất lọc, số quán nhảy lên cả nước).
+            <label className="quick-location quick-location--radius" aria-pressed="true">
+              <LocateFixed size={16} />
+              <span>{nearMeRadiusKm} km</span>
+              <select value={String(nearMeRadiusKm)} aria-label="Bán kính gần tôi"
+                onChange={(e) => (e.target.value === 'off' ? onNearMeOff() : onRadiusChange(Number(e.target.value)))}>
+                {RADIUS_OPTIONS.map((km) => (
+                  <option key={km} value={km}>Bán kính {km} km</option>
+                ))}
+                <option value="off">
+                  Xem tất cả {mode === 'stations' ? 'trạm' : mode === 'cafes' ? 'quán cafe' : 'quán ăn'}
+                </option>
+              </select>
+            </label>
+          ) : (
+            <button type="button" aria-label="Gần tôi" className="quick-location" aria-pressed={false}
+              onClick={onNearMe} disabled={locating}><LocateFixed size={16} />
+              <span>{locating ? '…' : 'Gần tôi'}</span></button>
+          )}
             <button
               className={`quick-filter ${count ? 'm-chip--active' : ''}`}
               onClick={() => dialog.current?.showModal()}
