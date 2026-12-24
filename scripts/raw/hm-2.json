@@ -1,0 +1,60 @@
+{
+  "observedOn": "2026-12-24",
+  "label": "Hoàng Minh EV",
+  "url": "https://hoangminhev.com/#ban-do",
+  "note": "Bốn trạm mới so với hm.json. Trang ghi 41 trạm.",
+  "items": [
+    {
+      "id": "hm-loc-hung",
+      "brand": "HM Charging",
+      "name": "HM Lộc Hưng",
+      "address": "Lộc Hưng, Bình Phước",
+      "province": "Bình Phước",
+      "lat": 11.758484,
+      "lng": 106.560089,
+      "status": "Đang hoạt động",
+      "chargers": 1,
+      "maxPowerKw": 24,
+      "current": "DC"
+    },
+    {
+      "id": "hm-thanh-loc-13",
+      "brand": "HM Charging",
+      "name": "HM Thạnh Lộc 13",
+      "address": "Thạnh Lộc, TP.HCM",
+      "province": "TP. Hồ Chí Minh",
+      "lat": 10.869714,
+      "lng": 106.682977,
+      "status": "Đang hoạt động",
+      "chargers": 2,
+      "maxPowerKw": 24,
+      "current": "DC"
+    },
+    {
+      "id": "hm-cho-gao",
+      "brand": "HM Charging",
+      "name": "HM Chợ Gạo",
+      "address": "Đồng Tháp",
+      "province": "Đồng Tháp",
+      "lat": 10.360912,
+      "lng": 106.451266,
+      "status": "Đang hoạt động",
+      "chargers": 2,
+      "maxPowerKw": 24,
+      "current": "DC"
+    },
+    {
+      "id": "hm-ba-vi-02",
+      "brand": "HM Charging",
+      "name": "HM Ba Vì 02",
+      "address": "Hà Nội",
+      "province": "Hà Nội",
+      "lat": 21.141012,
+      "lng": 105.355422,
+      "status": "Đang hoạt động",
+      "chargers": 1,
+      "maxPowerKw": 24,
+      "current": "DC"
+    }
+  ]
+}

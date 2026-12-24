@@ -1,0 +1,14 @@
+{
+  "observedOn": "2026-12-24",
+  "label": "PV Power EV",
+  "url": "https://evcharge.pvpower.vn/he-thong-dai-ly",
+  "note": "Chỉ bổ sung cho trạm đã có. Nguồn không có tọa độ, listedAs là tên ghi trên trang nguồn, đã đối chiếu tay. Không nhập các dòng khác vì trang còn dữ liệu mẫu.",
+  "items": [
+    {
+      "id": "dl-28127",
+      "brand": "PV Power",
+      "listedAs": "Chi nhánh Phân phối sản phẩm lọc dầu Nghi Sơn",
+      "address": "6 Huỳnh Thúc Kháng, phường Giảng Võ, Hà Nội"
+    }
+  ]
+}

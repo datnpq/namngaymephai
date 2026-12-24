@@ -1,0 +1,74 @@
+{
+  "observedOn": "2026-12-24",
+  "label": "SCPAY",
+  "url": "https://scpay.vn/du-an-hoan-thanh/",
+  "note": "Chỉ bổ sung cho trạm đã có. Nguồn không có tọa độ, listedAs là tên ghi trên trang nguồn, đã đối chiếu tay.",
+  "items": [
+    {
+      "id": "rv-ff52030e00b7cc",
+      "brand": "SCPAY",
+      "listedAs": "CEO SONASEA Bãi Trường – Phú Quốc",
+      "address": "Bãi đỗ xe CEO SONASEA, Bãi Trường, Tổ 5, khu phố Đường Bào, Dương Tơ, Đặc khu Phú Quốc"
+    },
+    {
+      "id": "rv-0b1b1f982eb14b",
+      "brand": "SCPAY",
+      "listedAs": "Showroom BYD Cần Thơ",
+      "address": "384 Võ Nguyên Giáp, Cái Răng, Cần Thơ"
+    },
+    {
+      "id": "rv-230ccf239461ba",
+      "brand": "SCPAY",
+      "listedAs": "Showroom BYD Hà Đông – Hà Nội",
+      "address": "936 Quang Trung, phường Yên Nghĩa, Hà Nội"
+    },
+    {
+      "id": "rv-d2cb5647b8f592",
+      "brand": "SCPAY",
+      "listedAs": "Showroom BYD NEG Phú Quốc – An Giang",
+      "address": "Tổ 7, ấp Suối Đá, xã Dương Tơ, Đặc khu Phú Quốc"
+    },
+    {
+      "id": "rv-5104624bd91d3a",
+      "brand": "SCPAY",
+      "listedAs": "Trường Cao đẳng Lê Quý Đôn – Đồng Nai",
+      "address": "538 Quốc lộ 51, phường Long Hưng, Biên Hòa, Đồng Nai"
+    },
+    {
+      "id": "rv-ea1459172f8ee9",
+      "brand": "SCPAY",
+      "listedAs": "Khu du lịch Đại Nam – Bình Dương",
+      "address": "Lê Chi Dân, phường Hiệp An, Thủ Dầu Một, Bình Dương"
+    },
+    {
+      "id": "rv-4796e169b5eee2",
+      "brand": "SCPAY",
+      "listedAs": "Khách sạn Ozon – Cà Mau",
+      "address": "QL1A, Hàm Rồng, Năm Căn, Cà Mau"
+    },
+    {
+      "id": "rv-63d1f1f266fdad",
+      "brand": "SCPAY",
+      "listedAs": "Khách sạn Robin – Đắk Nông",
+      "address": "77 đường 23 Tháng 3, Tổ 1, phường Nam Gia Nghĩa, Đắk Nông"
+    },
+    {
+      "id": "rv-b3d56ff91480b9",
+      "brand": "SCPAY",
+      "listedAs": "LOTTE Mart Quận 7 – Sài Gòn",
+      "address": "469 Nguyễn Hữu Thọ, phường Tân Hưng, TP. Hồ Chí Minh"
+    },
+    {
+      "id": "rv-1e248095ec44a1",
+      "brand": "SCPAY",
+      "listedAs": "Tòa nhà PETROVIETNAM – Sài Gòn",
+      "address": "1 Lê Duẩn, phường Sài Gòn, TP. Hồ Chí Minh"
+    },
+    {
+      "id": "rv-44c7fe5098bc10",
+      "brand": "SCPAY",
+      "listedAs": "Tân Phú Auto – Sài Gòn",
+      "address": "86 Chế Lan Viên, phường Tây Thạnh, TP. Hồ Chí Minh"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "observedOn": "2026-12-24",
+  "label": "Nova Energy",
+  "url": "https://novaenergy.vn/khuyen-mai/",
+  "note": "Chỉ bổ sung cho trạm đã có. Nguồn không có tọa độ, listedAs là tên ghi trên trang nguồn, đã đối chiếu tay.",
+  "items": [
+    {
+      "id": "rv-e5dfbeab6cf2cd",
+      "brand": "NVCharge",
+      "listedAs": "Trạm sạc Phú Quốc, Kiên Giang",
+      "address": "418 Đ. Nguyễn Văn Cừ, An Thới, Phú Quốc, Kiên Giang"
+    },
+    {
+      "id": "rv-a85dc1d3a6d592",
+      "brand": "NVCharge",
+      "listedAs": "Trạm sạc Thống Nhất, Đồng Nai",
+      "address": "Ngã 4 Dầu Giây, thị trấn Dầu Giây, Thống Nhất, Đồng Nai"
+    },
+    {
+      "id": "rv-278e777f7b8192",
+      "brand": "NVCharge",
+      "listedAs": "Trạm sạc TTTM Quyết Thắng",
+      "address": "01 Lê Hồng Phong, Vạn Giã, Vạn Ninh, Khánh Hòa"
+    },
+    {
+      "id": "rv-031d7624be1969",
+      "brand": "NVCharge",
+      "listedAs": "Trạm sạc 55",
+      "address": "55 Đ. Trần Nhật Duật, Tân Định, TP. Hồ Chí Minh"
+    }
+  ]
+}

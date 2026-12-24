@@ -1,0 +1,58 @@
+{
+  "observedOn": "2026-12-24",
+  "label": "TMT-EGREEN",
+  "url": "https://www.tmt-egreen.com/tim-kiem-tram-sac-gan-nhat#oto",
+  "note": "Lấy từ 50 trạm hiện sẵn trên trang công khai. Trang không ghi tỉnh cho 122, 123, 96: tỉnh suy từ tọa độ; 122 và 96 khớp thêm tên và địa chỉ điểm VinFast cùng chỗ. Chưa có công suất.",
+  "items": [
+    {
+      "id": "tmt-122",
+      "brand": "TMT-EGREEN",
+      "name": "Công ty TNHH Tâm Trí Mạnh",
+      "address": "Hải Thịnh, Nghệ An",
+      "province": "Nghệ An",
+      "lat": 19.0075043,
+      "lng": 105.5877857,
+      "status": "Đang hoạt động"
+    },
+    {
+      "id": "tmt-123",
+      "brand": "TMT-EGREEN",
+      "name": "HKD Trạm sạc EV",
+      "address": "Khu phố An Lợi, đường Nguyễn Văn Thành, TP. Hồ Chí Minh",
+      "province": "TP. Hồ Chí Minh",
+      "lat": 11.1170436,
+      "lng": 106.6640063,
+      "status": "Đang hoạt động"
+    },
+    {
+      "id": "tmt-40",
+      "brand": "TMT-EGREEN",
+      "name": "TMT-EGREEN Hoa Lộc",
+      "address": "Thôn Hoa Phú, xã Hoa Lộc, Thanh Hóa",
+      "province": "Thanh Hóa",
+      "lat": 19.9309898,
+      "lng": 105.9101594,
+      "status": "Đang hoạt động"
+    },
+    {
+      "id": "tmt-60",
+      "brand": "TMT-EGREEN",
+      "name": "Công ty TNHH TM DV Vận Tải A.T Group",
+      "address": "Ấp Tam Bung, xã Thống Nhất, Đồng Nai",
+      "province": "Đồng Nai",
+      "lat": 11.0881569,
+      "lng": 107.1944142,
+      "status": "Đang hoạt động"
+    },
+    {
+      "id": "tmt-96",
+      "brand": "TMT-EGREEN",
+      "name": "TMT-EGREEN Di Linh",
+      "address": "1102 Hùng Vương, Thôn 18, Lâm Đồng",
+      "province": "Lâm Đồng",
+      "lat": 11.5939309,
+      "lng": 108.0788952,
+      "status": "Đang hoạt động"
+    }
+  ]
+}

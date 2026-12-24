@@ -253,7 +253,7 @@ export function StationDetail({
             {station.sourceLabel ?? station.brand}
           </a>
         )}
-        {station.addressUrl && <a href={station.addressUrl} target="_blank" rel="noreferrer"> · Địa chỉ đại lý</a>}
+        {station.addressUrl && <a href={station.addressUrl} target="_blank" rel="noreferrer"> · Nguồn địa chỉ</a>}
         {station.specsUrl && <a href={station.specsUrl} target="_blank" rel="noreferrer"> · Thông số</a>}
         {!station.source && station.id.startsWith('dl-') && 'DiLab · VinFast / © OpenStreetMap'}
         {station.observedOn && ` · ${new Date(station.observedOn).toLocaleDateString('vi-VN')}. `}

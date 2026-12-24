@@ -1,0 +1,17 @@
+{
+  "observedOn": "2026-12-24",
+  "label": "FUTA EV Power",
+  "url": "https://futaev.vn/",
+  "items": [
+    {
+      "id": "futa-23",
+      "brand": "FUTA EV",
+      "name": "FUTA EV · Tuy Hòa (liên kết Quyết Thắng)",
+      "address": "KM7, Thị Xã An Phú, An Phú, Phường Tuy Hòa, Tỉnh Đắk Lắk",
+      "province": "Đắk Lắk",
+      "lat": 13.1466845,
+      "lng": 109.2821345,
+      "status": "Đang hoạt động"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "observedOn": "2026-12-24",
+  "label": "Fascha",
+  "url": "https://tramsacfascha.com/mo-rong-tram-sac-tai-showroom-wuling-3717.htm",
+  "note": "Chỉ bổ sung cho trạm đã có. Nguồn không có tọa độ, listedAs là tên ghi trên trang nguồn, đã đối chiếu tay.",
+  "items": [
+    {
+      "id": "df-fascha-wuling-hai-phong",
+      "brand": "Fascha",
+      "listedAs": "Showroom Wuling Hải Phòng",
+      "maxPowerKw": 20
+    },
+    {
+      "id": "df-fascha-wuling-bac-tu-liem",
+      "brand": "Fascha",
+      "listedAs": "Showroom Wuling Bắc Từ Liêm",
+      "maxPowerKw": 60
+    }
+  ]
+}
