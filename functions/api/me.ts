@@ -6,8 +6,9 @@ import { vehicleById } from '../../src/community/vehicles.ts'
 // Hồ sơ của chính người đang đăng nhập.
 export const onRequestGet = route(async ({ request, env }) => {
   const user = await requireUser(request, env)
-  const row = await ensureUser(env, user)
-  return json({ profile: publicProfile(row), reports: await recentReports(env, user.uid) })
+  // Hai truy vấn độc lập: chạy song song để bớt một lượt đi về D1.
+  const [row, reports] = await Promise.all([ensureUser(env, user), recentReports(env, user.uid)])
+  return json({ profile: publicProfile(row), reports })
 })
 
 // Đổi tên hiển thị, xe của mình và việc có hiện xe trên bảng xếp hạng hay không.

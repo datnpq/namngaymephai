@@ -4,6 +4,7 @@ import type { Badge, Current } from './rules'
 // Đuôi .ts để file này import được trong Node (test luồng xóa tài khoản).
 import { getIdToken } from '../firebase.ts'
 import { API_BASE } from '../platform.ts'
+import { LEADERBOARD_KEY, clearCommunityCache, isLeaderboard, readCached, writeCached } from './cache.ts'
 
 export interface Profile {
   nickname: string
@@ -95,8 +96,43 @@ export function sendReport(report: { stationId: string; pillars: number; maxKw: 
   return request<ReportResult>('/api/reports', { method: 'POST', body: JSON.stringify(report) }, true)
 }
 
-export function fetchLeaderboard() {
-  return request<{ leaders: Leader[]; vehicles: VehicleStats | null }>('/api/leaderboard')
+export interface LeaderboardData {
+  leaders: Leader[]
+  vehicles: VehicleStats | null
+}
+
+let leaderboardMemory: LeaderboardData | null = null
+let leaderboardInflight: Promise<LeaderboardData> | null = null
+
+/** Bảng xếp hạng lần trước (trong bộ nhớ hoặc trên máy) để vẽ ngay, chưa cần chờ mạng. */
+export function cachedLeaderboard(): LeaderboardData | null {
+  leaderboardMemory ??= (readCached(LEADERBOARD_KEY, isLeaderboard)?.data as LeaderboardData | undefined) ?? null
+  return leaderboardMemory
+}
+
+/**
+ * Tải bảng xếp hạng mới; nhiều nơi gọi cùng lúc thì dùng chung một request.
+ * `fresh`: bỏ qua bộ đệm HTTP 60 giây (vừa đổi tên thì phải thấy tên mới).
+ */
+export function loadLeaderboard(fresh = false): Promise<LeaderboardData> {
+  if (leaderboardInflight && !fresh) return leaderboardInflight
+  const pending = request<LeaderboardData>('/api/leaderboard', fresh ? { cache: 'reload' } : {}).then((data) => {
+    leaderboardMemory = data
+    writeCached(LEADERBOARD_KEY, data)
+    return data
+  })
+  leaderboardInflight = pending
+  const done = () => {
+    if (leaderboardInflight === pending) leaderboardInflight = null
+  }
+  pending.then(done, done)
+  return pending
+}
+
+/** Đăng xuất / xóa tài khoản: bỏ hồ sơ và bảng xếp hạng đã lưu trên máy. */
+export function forgetCommunityCache() {
+  leaderboardMemory = null
+  clearCommunityCache()
 }
 
 export function stationVisits(id: string, signedIn: boolean, action?: Visit | 'remove') {

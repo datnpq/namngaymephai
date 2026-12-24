@@ -32,6 +32,7 @@ import { AccountButton } from './components/AccountButton'
 import { CommunityProfile } from './components/CommunityProfile'
 import { CommunityReport } from './components/CommunityReport'
 import { useCommunity } from './hooks/useCommunity'
+import { forgetCommunityCache } from './community/api'
 import { isNative } from './platform'
 import { readStoredVehicle, useVehicle } from './hooks/useVehicle'
 import { NetworkScope } from './components/NetworkScope'
@@ -175,6 +176,11 @@ export default function App() {
   )
   const [profileOpen, setProfileOpen] = useState(false)
   const community = useCommunity(auth.user, mode === 'stations')
+  // Mở hồ sơ: vẽ ngay bằng số đã có, đồng thời lấy lại điểm mới nhất (có thể đã được người khác xác nhận).
+  const refreshCommunityProfile = community.refreshProfile
+  useEffect(() => {
+    if (profileOpen) void refreshCommunityProfile()
+  }, [profileOpen, refreshCommunityProfile])
   const { vehicle, setVehicle } = useVehicle()
   const [vehiclePickerOpen, setVehiclePickerOpen] = useState(false)
   const userDefaultFilter = useMemo<StationFilter>(
@@ -1151,8 +1157,8 @@ export default function App() {
         {profileOpen && auth.user && (
           <CommunityProfile
             user={auth.user}
-            profile={community.profile}
-            reports={community.reports}
+            profile={community.displayProfile}
+            reports={community.displayReports}
             stationName={(id) => stations?.find((s) => s.id === id)?.name ?? null}
             vehicle={vehicle}
             onSaveProfile={community.saveProfile}
@@ -1163,10 +1169,12 @@ export default function App() {
             }}
             onSignOut={() => {
               setProfileOpen(false)
+              forgetCommunityCache()
               void auth.signOut()
             }}
             onDeleted={(outcome) => {
               setProfileOpen(false)
+              forgetCommunityCache()
               community.notify(deletionDoneMessage(outcome))
             }}
             onClose={() => setProfileOpen(false)}
@@ -1504,8 +1512,8 @@ export default function App() {
       {profileOpen && auth.user && (
         <CommunityProfile
           user={auth.user}
-          profile={community.profile}
-          reports={community.reports}
+          profile={community.displayProfile}
+          reports={community.displayReports}
           stationName={(id) => stations?.find((s) => s.id === id)?.name ?? null}
           vehicle={vehicle}
           onSaveProfile={community.saveProfile}
@@ -1516,10 +1524,12 @@ export default function App() {
           }}
           onSignOut={() => {
             setProfileOpen(false)
+            forgetCommunityCache()
             void auth.signOut()
           }}
           onDeleted={(outcome) => {
             setProfileOpen(false)
+            forgetCommunityCache()
             community.notify(deletionDoneMessage(outcome))
           }}
           onClose={() => setProfileOpen(false)}

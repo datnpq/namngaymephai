@@ -1,9 +1,9 @@
-import { useEffect, useState, type CSSProperties, type FormEvent } from 'react'
+import { useCallback, useEffect, useState, type CSSProperties, type FormEvent } from 'react'
 import { Award, Car, Crown, LogOut, Pencil, Trash2, TriangleAlert, Trophy, X } from 'lucide-react'
 import type { AuthUser } from '../firebase'
 import { LEVELS, POINTS, formatCommunityFact } from '../community/rules'
 import { useCountUp } from '../hooks/useCountUp'
-import { fetchLeaderboard, type Leader, type MyReport, type Profile, type ProfilePatch, type VehicleStats } from '../community/api'
+import { cachedLeaderboard, loadLeaderboard, type LeaderboardData, type MyReport, type Profile, type ProfilePatch } from '../community/api'
 import type { VehicleOption } from '../community/vehicles'
 import { deleteMyAccount, deletionErrorMessage, type DeletionOutcome, type DeletionStage } from '../accountDeletion'
 import { WEB_ORIGIN } from '../platform'
@@ -35,8 +35,8 @@ interface CommunityProfileProps {
 export function CommunityProfile(props: CommunityProfileProps) {
   const { user, profile, reports, stationName, vehicle, onSaveProfile, onPickVehicle, onOpenStation, onSignOut, onDeleted, onClose } = props
   const [tab, setTab] = useState<'me' | 'top'>('me')
-  const [leaders, setLeaders] = useState<Leader[] | null>(null)
-  const [vehicleStats, setVehicleStats] = useState<VehicleStats | null>(null)
+  // Bảng xếp hạng: vẽ ngay bản lần trước (nếu có), tải bản mới ngay khi mở hồ sơ chứ không đợi bấm tab.
+  const [board, setBoard] = useState<LeaderboardData | null>(cachedLeaderboard)
   const [leaderError, setLeaderError] = useState<string | null>(null)
   const [editing, setEditing] = useState(false)
   const [nickname, setNickname] = useState(profile?.nickname ?? '')
@@ -48,13 +48,22 @@ export function CommunityProfile(props: CommunityProfileProps) {
   const [removalError, setRemovalError] = useState<string | null>(null)
   const removing = removal === 'working'
 
-  useEffect(() => {
-    if (tab !== 'top' || leaders) return
-    fetchLeaderboard().then((res) => {
-      setLeaders(res.leaders)
-      setVehicleStats(res.vehicles)
-    }, (err: Error) => setLeaderError(err.message))
-  }, [tab, leaders])
+  const refreshBoard = useCallback((fresh = false) => {
+    let alive = true
+    loadLeaderboard(fresh).then((data) => {
+      if (!alive) return
+      setBoard(data)
+      setLeaderError(null)
+    }, (err: Error) => {
+      // Đang có bản cũ trên màn hình thì giữ nguyên, không báo lỗi.
+      if (alive) setLeaderError(err.message)
+    })
+    return () => {
+      alive = false
+    }
+  }, [])
+
+  useEffect(() => refreshBoard(), [refreshBoard])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -72,7 +81,7 @@ export function CommunityProfile(props: CommunityProfileProps) {
     try {
       await onSaveProfile({ nickname })
       setEditing(false)
-      setLeaders(null)
+      refreshBoard(true)
     } catch (err) {
       setNickError(err instanceof Error ? err.message : 'Chưa đổi được tên')
     }
@@ -186,7 +195,7 @@ export function CommunityProfile(props: CommunityProfileProps) {
             </form>
           ) : (
             <h2 id="cm-title" className="cm-name">
-              {profile?.nickname ?? 'Thành viên mới'}
+              {profile?.nickname ?? user.name}
               <button
                 type="button"
                 className="cm-edit"
@@ -205,7 +214,7 @@ export function CommunityProfile(props: CommunityProfileProps) {
             {profile?.level ?? 'Lính mới'}
           </p>
           <div className="cm-points">
-            <strong>{shownPoints}</strong> điểm
+            {profile ? <strong>{shownPoints}</strong> : <span className="cm-skel cm-skel--score" aria-hidden="true" />} điểm
           </div>
           <div className="cm-progress" role="progressbar" aria-valuemin={0} aria-valuemax={100}
             aria-valuenow={Math.round((profile?.progress ?? 0) * 100)}>
@@ -293,20 +302,28 @@ export function CommunityProfile(props: CommunityProfileProps) {
           </div>
         ) : (
           <div className="cm-body">
-            {leaderError ? (
+            {!board && leaderError ? (
               <p className="cm-empty">{leaderError}</p>
-            ) : !leaders ? (
-              <p className="cm-empty">Đang tải…</p>
-            ) : leaders.length === 0 && !vehicleStats ? (
+            ) : !board ? (
+              <ol className="cm-leaders cm-leaders--loading" aria-busy="true" aria-label="Đang tải bảng xếp hạng">
+                {[0, 1, 2, 3, 4].map((i) => (
+                  <li key={i} aria-hidden="true">
+                    <span className="cm-skel cm-skel--rank" />
+                    <span className="cm-skel cm-skel--name" />
+                    <span className="cm-skel cm-skel--points" />
+                  </li>
+                ))}
+              </ol>
+            ) : board.leaders.length === 0 && !board.vehicles ? (
               <p className="cm-empty">Bảng xếp hạng còn trống. Người góp đầu tiên sẽ đứng số 1!</p>
             ) : (
               <>
-              {vehicleStats && (
+              {board.vehicles && (
                 <div className="cm-fleet">
                   <h3>Cộng đồng đang chạy</h3>
-                  <p>{vehicleStats.nonVinFast}% thành viên đi xe ngoài VinFast</p>
+                  <p>{board.vehicles.nonVinFast}% thành viên đi xe ngoài VinFast</p>
                   <ul>
-                    {vehicleStats.brands.map((b) => (
+                    {board.vehicles.brands.map((b) => (
                       <li key={b.brand}>
                         <span>{b.brand}</span>
                         <i style={{ width: `${b.share}%` }} />
@@ -317,7 +334,7 @@ export function CommunityProfile(props: CommunityProfileProps) {
                 </div>
               )}
               <ol className="cm-leaders">
-                {leaders.map((l) => (
+                {board.leaders.map((l) => (
                   <li key={l.rank} style={{ '--i': l.rank - 1 } as CSSProperties} className={l.rank <= 3 ? `is-top is-top-${l.rank}` : ''}>
                     <span className="cm-rank">{l.rank <= 3 ? ['🥇', '🥈', '🥉'][l.rank - 1] : l.rank}</span>
                     <span className="cm-leader-name">

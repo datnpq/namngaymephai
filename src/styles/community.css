@@ -141,6 +141,19 @@
 .cm-rank { font-size: 18px; font-weight: 800; text-align: center }
 .cm-leader-name { display: grid; font-weight: 800 }
 .cm-leader-name small { font-weight: 500; font-size: 11.5px; color: #64748b }
+/* Khung chờ khi chưa có bảng xếp hạng nào trên máy */
+.cm-skel { display: block; height: 12px; border-radius: 6px; background: #e2e8f0 }
+.cm-skel--rank { width: 22px; height: 22px; margin: 0 auto; border-radius: 50% }
+.cm-skel--name { width: 62%; height: 14px }
+.cm-skel--points { width: 30px }
+.cm-skel--score { display: inline-block; width: 2.2em; height: 26px; vertical-align: middle; background: rgba(27, 26, 58, 0.12) }
+.cm-leaders--loading li:nth-child(2) .cm-skel--name { width: 48% }
+.cm-leaders--loading li:nth-child(3) .cm-skel--name { width: 70% }
+.cm-leaders--loading li:nth-child(4) .cm-skel--name { width: 40% }
+@media (prefers-reduced-motion: no-preference) {
+  .cm-skel { animation: cm-skel 1.1s ease-in-out infinite alternate }
+}
+@keyframes cm-skel { from { opacity: 1 } to { opacity: 0.45 } }
 
 .cm-toast {
   position: fixed; left: 50%; bottom: 28px; z-index: 1100; transform: translateX(-50%);
