@@ -1,4 +1,4 @@
-// Danh sách trạm do chính nhà mạng công bố trên web: Bit Charge, EVPay.
+// Danh sách trạm do chính nhà mạng công bố trên web: Bit Charge, Charge+, EVPay.
 // Trạm đã có thì giữ nguyên ID, tên, tọa độ; chỉ điền chỗ còn trống.
 import { inCountryBounds, normalizeFold, readRawJson } from '../lib/normalize.mjs'
 import { powerSpecs } from './rv.mjs'
@@ -114,4 +114,4 @@ export function mergeOfficial(existing, sources) {
 }
 
 export const addOfficialA = (rawDir, existing) => mergeOfficial(existing,
-  ['bitcharge.json', 'evpay.json'].map((file) => readRawJson(rawDir, file)))
+  ['bitcharge.json', 'chargeplus.json', 'evpay.json'].map((file) => readRawJson(rawDir, file)))
