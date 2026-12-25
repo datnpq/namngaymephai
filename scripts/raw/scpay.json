@@ -1,0 +1,13 @@
+{
+  "label": "SCPAY",
+  "brand": "SCPAY",
+  "prefix": "scpay",
+  "url": "https://scpay.vn/du-an-hoan-thanh/",
+  "observedOn": "2026-12-25",
+  "note": "Trạm mới: tọa độ giải từ Plus Code 7P2642QH+7HV hãng ghi trong địa chỉ. Dòng có sameAs chỉ bổ sung địa chỉ, giữ tọa độ đang có.",
+  "items": [
+    {"id": "dong-tranh-bai-vong", "name": "Đồng Tranh Bãi Vòng - Phú Quốc", "address": "42QH+7HV Bãi Vòng, Đặc khu Phú Quốc", "province": "An Giang", "lat": 10.138237, "lng": 104.028922},
+    {"id": "iot-ha-long", "sameAs": "rv-c9aac880578a69", "name": "Công ty TNHH IoT - Quảng Ninh", "address": "37 phố Hải Thịnh, phường Hạ Long, tỉnh Quảng Ninh", "province": "Quảng Ninh", "lat": 20.9485268629734, "lng": 107.103409752432},
+    {"id": "nha-khach-gia-nghia", "sameAs": "rv-115968d729cc28", "name": "Nhà khách Gia Nghĩa", "address": "TDP 12, phường Bắc Gia Nghĩa, Lâm Đồng", "province": "Lâm Đồng", "lat": 11.9990375303281, "lng": 107.701151839705}
+  ]
+}

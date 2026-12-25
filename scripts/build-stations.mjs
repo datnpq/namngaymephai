@@ -1,7 +1,7 @@
 // Build public/data/stations.json from provider adapters in scripts/providers/.
 // Usage: node scripts/build-stations.mjs
 
-import { existsSync, writeFileSync } from 'node:fs'
+import { existsSync, writeFileSync, readFileSync, renameSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { inCountryBounds, readRawJson } from './lib/normalize.mjs'
@@ -11,12 +11,14 @@ import { loadEverCharge, MERGED_DEPOTS } from './providers/evercharge.mjs'
 import { loadEvOne } from './providers/evone.mjs'
 import { addChargeLink } from './providers/chargelink.mjs'
 import { addOfficialB } from './providers/official-b.mjs'
-import { addOfficialA } from './providers/official-a.mjs'
+import { addOfficialA, addScpayAndNvcharge } from './providers/official-a.mjs'
 import { addDirectory } from './providers/rv.mjs'
 import { addTramEv } from './providers/tramev-curated.mjs'
 import { addSurvey } from './providers/survey.mjs'
 import { loadDiLab } from './providers/dilab.mjs'
 import { loadOsmVietnam } from './providers/osm_vn.mjs'
+
+import { integrateTramEV } from './providers/tramev.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const rawDir = join(here, 'raw')
@@ -43,7 +45,19 @@ const existing = addOfficialA(rawDir, addOfficialB(rawDir, addChargeLink(rawDir,
   return true
 })
 
-const stations = addTramEv(rawDir, existing)
+let stations = addScpayAndNvcharge(rawDir, addTramEv(rawDir, existing))
+for (const [from,to] of Object.entries({
+  'scpay-dong-tranh-bai-vong': 'tev-00aa7a2fbc4f1b',
+  'dl-19777': 'dl-24674'
+})) {
+  if (!stations.some(s => s.id === from) && stations.some(s => s.id === to)) aliases[from] = to
+}
+// Optional local input. Default builds stay independent of the daily job.
+if (process.env.TRAMEV_SNAPSHOT) {
+  const result = integrateTramEV(stations, JSON.parse(readFileSync(process.env.TRAMEV_SNAPSHOT,'utf8')))
+  stations = result.stations
+  if (process.env.TRAMEV_REPORT) writeFileSync(process.env.TRAMEV_REPORT, JSON.stringify(result.report,null,2))
+}
 const ids = new Set(stations.map((s) => s.id))
 if (ids.size !== stations.length) throw new Error('duplicate station ids')
 for (const [from, to] of Object.entries(MERGED_DEPOTS)) if (ids.has(from) || !ids.has(to)) throw new Error(`bad merge: ${from}`)
@@ -59,7 +73,9 @@ const output = {
   stations
 }
 
-writeFileSync(join(here, '..', 'public', 'data', 'stations.json'), JSON.stringify(output))
+const destination = process.env.TRAMEV_OUTPUT || join(here, '..', 'public', 'data', 'stations.json')
+writeFileSync(destination + '.tmp', JSON.stringify(output))
+renameSync(destination + '.tmp', destination)
 
 const byBrand = Object.fromEntries(
   [...new Set(stations.map((s) => s.brand))]

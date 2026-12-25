@@ -1,0 +1,103 @@
+name: Nằm Ngay Mé Phải · Cloudflare Pages
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: node scripts/setup-cloudflare.test.mjs
+      - run: node scripts/tramev-daily/test.cjs && node scripts/tramev-daily/integration.test.mjs
+      - run: npm test
+      - if: github.event_name == 'pull_request'
+        run: npm run build
+
+  deploy:
+    needs: check
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://namngaymephai.com/
+    concurrency:
+      group: namngaymephai-production
+      cancel-in-progress: false
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Verify Pages credentials are configured
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -z "$CF_TOKEN" ]; then
+            echo "::error::Missing CLOUDFLARE_API_TOKEN. Run node scripts/setup-cloudflare.mjs --apply on the deployment PC."
+            exit 1
+          fi
+      - run: npm ci
+      - name: Build web with public client settings
+        env:
+          VITE_VIETMAP_TILES_KEY: ${{ secrets.VITE_VIETMAP_TILES_KEY }}
+          VITE_VIETMAP_SERVICES_KEY: ${{ secrets.VITE_VIETMAP_SERVICES_KEY }}
+          VITE_GOONG_TILES_KEY: ${{ secrets.VITE_GOONG_TILES_KEY }}
+          VITE_GOONG_API_KEY: ${{ secrets.VITE_GOONG_API_KEY }}
+          VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY }}
+          VITE_FIREBASE_AUTH_DOMAIN: ${{ secrets.VITE_FIREBASE_AUTH_DOMAIN }}
+          VITE_FIREBASE_PROJECT_ID: ${{ secrets.VITE_FIREBASE_PROJECT_ID }}
+          VITE_FIREBASE_STORAGE_BUCKET: ${{ secrets.VITE_FIREBASE_STORAGE_BUCKET }}
+          VITE_FIREBASE_MESSAGING_SENDER_ID: ${{ secrets.VITE_FIREBASE_MESSAGING_SENDER_ID }}
+          VITE_FIREBASE_APP_ID: ${{ secrets.VITE_FIREBASE_APP_ID }}
+          VITE_FIREBASE_MEASUREMENT_ID: ${{ secrets.VITE_FIREBASE_MEASUREMENT_ID }}
+          VITE_ENABLE_LOGIN: ${{ secrets.VITE_ENABLE_LOGIN }}
+        run: |
+          for key in VITE_FIREBASE_API_KEY VITE_FIREBASE_PROJECT_ID VITE_FIREBASE_APP_ID VITE_GOONG_API_KEY VITE_VIETMAP_SERVICES_KEY; do
+            if [ -z "${!key}" ]; then echo "::error::Missing $key"; exit 1; fi
+          done
+          test "$VITE_FIREBASE_PROJECT_ID" = namngaymephai
+          if [ "$VITE_ENABLE_LOGIN" = 1 ]; then test -n "$VITE_FIREBASE_AUTH_DOMAIN"; fi
+          npm run build
+          node -e "const s=require('./dist/data/stations.json'); if(!s.tramev || !s.stations.length || new Set(s.stations.map(x=>x.id)).size!==s.stations.length) process.exit(1)"
+      - name: Confirm main still points at the tested commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+      - name: Deploy Cloudflare Pages
+        env:
+          CLOUDFLARE_ACCOUNT_ID: '97e2a9a8e38a7303432d6b6f24b97020'
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: ./node_modules/.bin/wrangler pages deploy dist --project-name namngaymephai --branch main
+      - name: Verify the live map and data
+        run: |
+          asset=$(grep -oE 'assets/app-[A-Za-z0-9_-]+\.js' dist/app/index.html | head -1)
+          test -n "$asset"
+          for attempt in {1..10}; do
+            query="release=$GITHUB_SHA&attempt=$attempt"
+            if curl -fsS --max-time 25 "https://namngaymephai.com/data/stations.json?$query" -o /tmp/live.json &&
+              cmp -s dist/data/stations.json /tmp/live.json &&
+              curl -fsS --max-time 25 "https://namngaymephai.com/app/?$query" -o /tmp/app.html &&
+              grep -Fq "$asset" /tmp/app.html; then
+              echo "Verified $asset and stations.json for $GITHUB_SHA"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::Published content could not be verified"
+          exit 1
