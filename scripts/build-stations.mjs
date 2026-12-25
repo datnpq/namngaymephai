@@ -1,7 +1,7 @@
 // Build public/data/stations.json from provider adapters in scripts/providers/.
 // Usage: node scripts/build-stations.mjs
 
-import { existsSync, writeFileSync } from 'node:fs'
+import { existsSync, writeFileSync, readFileSync, renameSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { inCountryBounds, readRawJson } from './lib/normalize.mjs'
@@ -17,6 +17,8 @@ import { addSurvey } from './providers/survey.mjs'
 import { loadDiLab } from './providers/dilab.mjs'
 import { loadOsmVietnam } from './providers/osm_vn.mjs'
 
+import { integrateTramEV } from './providers/tramev.mjs'
+
 const here = dirname(fileURLToPath(import.meta.url))
 const rawDir = join(here, 'raw')
 
@@ -30,7 +32,7 @@ const extraStations = existsSync(join(rawDir, 'dilab-charging.json'))
 const aliases = { ...MERGED_DEPOTS }
 const seen = new Map()
 const directory = addDirectory(rawDir, addSurvey(rawDir, [...primaryStations, ...extraStations]))
-const stations = addOfficialA(rawDir, addOfficialB(rawDir, addChargeLink(rawDir, directory))).filter((station) => {
+let stations = addOfficialA(rawDir, addOfficialB(rawDir, addChargeLink(rawDir, directory))).filter((station) => {
   if (station.province === 'Thừa Thiên Huế') station.province = 'Huế'
   const { id, ...fields } = station
   const fingerprint = JSON.stringify(fields)
@@ -41,6 +43,13 @@ const stations = addOfficialA(rawDir, addOfficialB(rawDir, addChargeLink(rawDir,
   seen.set(fingerprint, id)
   return true
 })
+
+// Optional local input. Default builds stay independent of the daily job.
+if (process.env.TRAMEV_SNAPSHOT) {
+  const result = integrateTramEV(stations, JSON.parse(readFileSync(process.env.TRAMEV_SNAPSHOT,'utf8')))
+  stations = result.stations
+  if (process.env.TRAMEV_REPORT) writeFileSync(process.env.TRAMEV_REPORT, JSON.stringify(result.report,null,2))
+}
 
 const ids = new Set(stations.map((s) => s.id))
 if (ids.size !== stations.length) throw new Error('duplicate station ids')
@@ -57,7 +66,9 @@ const output = {
   stations
 }
 
-writeFileSync(join(here, '..', 'public', 'data', 'stations.json'), JSON.stringify(output))
+const destination = process.env.TRAMEV_OUTPUT || join(here, '..', 'public', 'data', 'stations.json')
+writeFileSync(destination + '.tmp', JSON.stringify(output))
+renameSync(destination + '.tmp', destination)
 
 const byBrand = Object.fromEntries(
   [...new Set(stations.map((s) => s.brand))]
