@@ -36,7 +36,8 @@ import { forgetCommunityCache, sendSubmission } from './community/api'
 import { newStationReward, POINTS } from './community/rules'
 import type { StationSubmission } from './community/submissions'
 import { isCommunityStationId, withCommunityStations } from './data/communityStations'
-import { isNative } from './platform'
+import { isNative, nativePlatform } from './platform'
+import { showsAppDirectory } from './utils/chargingApps'
 import { readStoredVehicle, useVehicle } from './hooks/useVehicle'
 import { NetworkScope } from './components/NetworkScope'
 import { VehiclePicker } from './components/VehiclePicker'
@@ -190,21 +191,24 @@ export default function App() {
   const auth = useAuth()
   const { saved, toggleSaved, temporary, syncError } = useSavedStations(auth.user)
   const [appsOpen, setAppsOpen] = useState(false)
+  const openChargingApps = showsAppDirectory(nativePlatform)
+    ? () => { track('charging_apps_open'); setAppsOpen(true) }
+    : undefined
   const headerActions = (
     <>
       {auth.enabled && (
         <AccountButton user={auth.user} busy={auth.busy} onSignIn={auth.signIn} onOpenProfile={() => { track('community_open'); setProfileOpen(true) }} />
       )}
       {themeButton}
-      <button
+      {openChargingApps && <button
         type="button"
         className="apps-open-btn"
         aria-label="Danh mục ứng dụng sạc"
         title="Danh mục ứng dụng sạc xe điện"
-        onClick={() => { track('charging_apps_open'); setAppsOpen(true) }}
+        onClick={openChargingApps}
       >
         <Smartphone size={16} strokeWidth={2.2} aria-hidden="true" />
-      </button>
+      </button>}
     </>
   )
   const [profileOpen, setProfileOpen] = useState(false)
@@ -1217,7 +1221,7 @@ export default function App() {
               onClearRoute={handleClearRoute}
               onBack={backToList}
               onOpenPlace={handleOpenPlace}
-              onOpenChargingApps={() => { track('charging_apps_open'); setAppsOpen(true) }}
+              onOpenChargingApps={openChargingApps}
               onPrev={
                 selectedStationIndex > 0
                   ? () =>
@@ -1590,7 +1594,7 @@ export default function App() {
                 onClearRoute={handleClearRoute}
                 onBack={handleClearSelection}
                 onOpenPlace={handleOpenPlace}
-                onOpenChargingApps={() => { track('charging_apps_open'); setAppsOpen(true) }}
+                onOpenChargingApps={openChargingApps}
                 onPrev={
                   selectedStationIndex > 0
                     ? () =>

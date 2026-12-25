@@ -1,6 +1,6 @@
 // Truy vấn D1 cho "Báo trạm mới". Điểm do trigger trong migrations/0005 cộng khi duyệt.
 import { HttpError, type Env, type VerifiedUser } from './lib.ts'
-import { ensureUser, vnDayKey } from './community.ts'
+import { requireActiveUser, vnDayKey } from './community.ts'
 import { newStationReward, POINTS, type Current } from '../src/community/rules.ts'
 import {
   COMMUNITY_ID_PREFIX,
@@ -26,7 +26,7 @@ function samePlaceParams({ lat, lng, brand }: StationSubmission) {
 }
 
 export async function submitStation(env: Env, user: VerifiedUser, input: StationSubmission): Promise<SubmissionResult> {
-  await ensureUser(env, user)
+  await requireActiveUser(env, user)
   const near = samePlaceParams(input)
   let claimed = false
   // Vòng thứ hai chỉ chạy khi có người chen vào giữa lúc tìm và lúc ghi.

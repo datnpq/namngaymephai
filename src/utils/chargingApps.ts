@@ -306,6 +306,14 @@ export function appsForStation(
 }
 
 /**
+ * Có hiện danh mục "Tất cả app sạc" không. App Store không cho app bày các app khác như một cửa hàng
+ * (guideline 3.2.2), nên trong app iOS chỉ còn app của đúng trạm đang xem.
+ */
+export function showsAppDirectory(platform: string): boolean {
+  return platform !== 'ios'
+}
+
+/**
  * Trả về các nút cửa hàng ứng dụng phù hợp với nền tảng hiện tại:
  * - Trên app iOS: chỉ hiện App Store (đúng quy định App Store).
  * - Trên app Android: chỉ hiện Google Play.

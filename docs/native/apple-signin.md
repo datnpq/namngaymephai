@@ -75,7 +75,7 @@ Chỉ cần tạo **Services ID** + **Sign in with Apple private key** (Apple De
 và điền vào Firebase khi:
 
 - muốn có nút Apple trên **web hoặc Android** (luồng OAuth qua trình duyệt), hoặc
-- làm tính năng **xoá tài khoản** có thu hồi token Apple (xem mục "Còn thiếu" bên dưới).
+- **xoá tài khoản** có thu hồi quyền Apple (code đã có, xem mục "Xoá tài khoản"). **Phải điền trước khi nộp App Store.**
 
 Khi tạo Services ID, Return URL là `https://<FIREBASE_PROJECT_ID>.firebaseapp.com/__/auth/handler`.
 File key `.p8` là bí mật: chỉ dán vào Firebase console, **không** đưa vào repo hay `wrangler.jsonc`.
@@ -107,10 +107,11 @@ Lỗi hay gặp:
 
 ## Còn thiếu / cần cân nhắc
 
-- **Xoá tài khoản trong app** (guideline 5.1.1(v)): App Store yêu cầu app cho tạo tài khoản thì phải cho
-  xoá tài khoản ngay trong app. Với Apple, Firebase còn yêu cầu đăng nhập lại rồi thu hồi token
-  (`revokeToken` bằng `authorizationCode`), và cần điền Services ID + key ở mục 5. Việc này cần thêm
-  API xoá dữ liệu trên D1 nên **chưa làm** trong phần này.
+- **Xoá tài khoản** (guideline 5.1.1(v)): `src/accountDeletion.ts` luôn mở lại màn hình Apple để lấy
+  `authorizationCode` mới, xoá dữ liệu, rồi `src/native/appleRevoke.ts` gọi `accounts:revokeToken` giống
+  Firebase iOS SDK trước khi xoá người dùng. Thu hồi hỏng thì vẫn xoá và app chỉ cách tự gỡ trong Cài đặt.
+  **Chưa thử trên máy thật.** Cần điền Services ID, Team ID, key ID và khoá Apple trong Firebase (mục 5) thì
+  thu hồi mới chạy. Kiểm: xoá xong, app không còn trong Cài đặt → tên bạn → Đăng nhập bằng Apple.
 - **Biệt danh từ tên Apple**: plugin ghép tên theo kiểu "Tên Họ", còn `defaultNickname` lấy chữ cuối
   (hợp với tên Google kiểu "Họ Tên"). Người dùng Apple có chia sẻ tên có thể nhận biệt danh là họ của
   mình (ví dụ "Nguyễn"). Họ tự đổi được trong hồ sơ; muốn đẹp hơn thì chỉnh ở máy chủ.

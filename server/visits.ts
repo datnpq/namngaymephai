@@ -1,5 +1,5 @@
 import { HttpError, type Env, type VerifiedUser } from './lib.ts'
-import { ensureUser } from './community.ts'
+import { requireActiveUser } from './community.ts'
 import type { Visit, VisitSummary } from '../src/community/visits.ts'
 
 export async function readVisits({ DB }: Env, id: string, uid?: string): Promise<VisitSummary> {
@@ -14,7 +14,7 @@ export async function readVisits({ DB }: Env, id: string, uid?: string): Promise
 }
 
 export async function saveVisit(env: Env, user: VerifiedUser, id: string, visit: Visit) {
-  await ensureUser(env, user)
+  await requireActiveUser(env, user)
   const now = Date.now()
   const result = await env.DB.prepare(
     `INSERT INTO charge_visits(uid, station_id, vehicle, payment, access, updated_at)

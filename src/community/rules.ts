@@ -1,5 +1,6 @@
 // Luật của Nằm Ngay Mé Phải Community, dùng chung cho Cloudflare Functions và giao diện.
 // File này không được dùng API trình duyệt hay Workers để còn chạy được trong `npm test`.
+import { isNicknameAllowed } from './nickname.ts'
 
 export type Current = 'AC' | 'DC' | 'AC+DC'
 
@@ -25,6 +26,12 @@ export function newStationReward(brand: string): number {
 }
 
 export const DAILY_REPORT_LIMIT = 20
+
+/** Số người khác nhau cùng báo một tên thì tên đó tự ẩn, chờ duyệt. */
+export const NAME_REPORTS_TO_HIDE = 3
+export const DAILY_NAME_REPORT_LIMIT = 10
+/** Tên hiện thay cho tên đang bị ẩn. */
+export const HIDDEN_NAME = 'Thành viên'
 
 export interface Level {
   name: string
@@ -120,13 +127,13 @@ export function reportsMatch(a: Omit<PillarReport, 'stationId'>, b: Omit<PillarR
 export function defaultNickname(displayName: string | null | undefined, provider?: string | null): string {
   const words = (displayName ?? '').trim().split(/\s+/).filter(Boolean)
   const name = words.length ? (provider === 'apple.com' ? words[0] : words[words.length - 1]) : ''
-  return name && !name.includes('@') ? name.slice(0, 24) : 'Phượt thủ'
+  return name && !name.includes('@') && isNicknameAllowed(name) ? name.slice(0, 24) : 'Phượt thủ'
 }
 
 export function cleanNickname(input: unknown): string | null {
   if (typeof input !== 'string') return null
   const name = input.replace(/\s+/g, ' ').trim()
-  if (name.length < 2 || name.length > 24 || /[<>@]/.test(name)) return null
+  if (name.length < 2 || name.length > 24 || /[<>@]/.test(name) || !isNicknameAllowed(name)) return null
   return name
 }
 

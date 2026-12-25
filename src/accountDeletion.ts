@@ -3,14 +3,16 @@
 // Thứ tự cố định, vì xóa tài khoản Firebase là bước không quay lại được và hai bước xóa dữ liệu
 // đều cần người dùng còn đăng nhập:
 //   1. Xác nhận lại bằng Google nếu lần đăng nhập gần nhất đã lâu (Firebase đòi "đăng nhập gần đây"
-//      mới cho xóa). Làm TRƯỚC khi xóa bất cứ thứ gì: hủy ở bước này thì chưa mất gì.
+//      mới cho xóa). Tài khoản Apple thì luôn hỏi lại: mã để thu hồi quyền chỉ dùng một lần và sống vài phút. Làm TRƯỚC khi xóa bất cứ thứ gì: hủy ở bước này thì chưa mất gì.
 //   2. DELETE /api/me: xóa hồ sơ Community trên D1 (xem deleteAccount trong server/community.ts).
 //   3. Xóa bản lưu trạm trên Firestore users/{uid}. Không xóa được document thì ít nhất ghi rỗng
 //      danh sách trạm và đi tiếp, nhưng kết quả là 'leftover' để app nói thật với người dùng.
 //      Ghi rỗng cũng không được thì dừng ở đây: tài khoản đăng nhập là chìa khóa duy nhất để
 //      chạm tới document đó, gỡ nó trước thì không còn ai xóa nổi dữ liệu nữa.
-//   4. Xóa tài khoản Firebase Auth.
-//   5. Đăng xuất, gỡ cờ nnmp.signedIn.
+//   4. Tài khoản Apple: thu hồi quyền đăng nhập với Apple. Không được thì vẫn xóa tiếp, và nói cho người
+//      dùng biết cách tự gỡ. Phải làm trước bước 5 vì cần token còn hiệu lực.
+//   5. Xóa tài khoản Firebase Auth.
+//   6. Đăng xuất, gỡ cờ nnmp.signedIn.
 // Bước nào hỏng thì dừng ở đó; mọi bước đều gọi lại được nên người dùng chỉ cần bấm xóa lần nữa.
 //
 // Dữ liệu trên máy (trạm đã lưu, xe đã chọn, giao diện) không thuộc tài khoản nên được giữ nguyên,
@@ -18,7 +20,7 @@
 //
 // File này được test trong Node: import cùng thư mục phải có đuôi .ts, SDK Firebase chỉ nạp bằng
 // import() bên trong hàm.
-import { getAuthInstance, getFirebaseApp, signOutUser } from './firebase.ts'
+import { canSignInWithApple, getAuthInstance, getFirebaseApp, signOutUser, type SignInMethod } from './firebase.ts'
 import { isNative } from './platform.ts'
 import { deleteMe } from './community/api.ts'
 
@@ -39,8 +41,11 @@ export class AccountDeletionError extends Error {
 /** 'deleted': document đã biến mất. 'emptied': không xóa được, chỉ ghi rỗng được danh sách trạm. */
 export type CloudSavedOutcome = 'deleted' | 'emptied'
 
-/** 'complete': xóa sạch. 'leftover': tài khoản và dữ liệu đã xóa, còn sót một bản ghi rỗng. */
-export type DeletionOutcome = 'complete' | 'leftover'
+/**
+ * 'complete': xóa sạch. 'leftover': tài khoản và dữ liệu đã xóa, còn sót một bản ghi rỗng.
+ * 'apple-linked': đã xóa sạch phía mình, nhưng app còn nằm trong danh sách "Đăng nhập bằng Apple".
+ */
+export type DeletionOutcome = 'complete' | 'leftover' | 'apple-linked'
 
 export interface DeletionSteps {
   /** Lần đăng nhập gần nhất đã quá lâu, phải hỏi lại Google trước khi xóa. */
@@ -48,6 +53,8 @@ export interface DeletionSteps {
   reauthenticate: () => Promise<void>
   deleteCommunity: () => Promise<void>
   deleteCloudSaved: () => Promise<CloudSavedOutcome>
+  /** Thu hồi quyền với Apple. false nghĩa là chưa thu hồi được. Tài khoản Google trả true. */
+  revokeProvider: () => Promise<boolean>
   deleteAuthUser: () => Promise<void>
   /** Dọn dẹp sau khi xóa xong (đăng xuất, gỡ cờ). Lỗi ở đây được bỏ qua. */
   cleanup: () => Promise<void>
@@ -72,6 +79,8 @@ export async function runAccountDeletion(
   if (steps.needsReauth()) await step('reauth', steps.reauthenticate)
   await step('community', steps.deleteCommunity)
   const saved = await step('saved', steps.deleteCloudSaved)
+  // Quyền xóa tài khoản của người dùng quan trọng hơn: thu hồi hỏng thì vẫn đi tiếp.
+  const revoked = await steps.revokeProvider().catch(() => false)
   try {
     await step('auth', steps.deleteAuthUser)
   } catch (err) {
@@ -85,7 +94,8 @@ export async function runAccountDeletion(
     await step('auth', steps.deleteAuthUser)
   }
   await steps.cleanup().catch(() => {})
-  return saved === 'deleted' ? 'complete' : 'leftover'
+  if (saved !== 'deleted') return 'leftover'
+  return revoked ? 'complete' : 'apple-linked'
 }
 
 /**
@@ -93,6 +103,7 @@ export async function runAccountDeletion(
  * đã gỡ nên không thử lại được nữa. Bản ghi còn sót chỉ chứa danh sách trạm rỗng.
  */
 export function deletionDoneMessage(outcome: DeletionOutcome): string {
+  if (outcome === 'apple-linked') return 'Đã xóa tài khoản. Để gỡ khỏi Apple: Cài đặt → tên bạn → Đăng nhập bằng Apple'
   return outcome === 'complete'
     ? 'Đã xóa tài khoản của bạn'
     : 'Đã xóa tài khoản, chỉ còn sót một bản ghi rỗng chưa gỡ được'
@@ -139,7 +150,8 @@ export function signedInRecently(lastSignInTime: string | undefined | null, now 
 }
 
 /** Câu báo lỗi cho người dùng, nói rõ đã xóa tới đâu. */
-export function deletionErrorMessage(error: unknown): string {
+export function deletionErrorMessage(error: unknown, method: SignInMethod = 'google'): string {
+  const provider = method === 'apple' ? 'Apple' : 'Google'
   const stage = error instanceof AccountDeletionError ? error.stage : null
   const code = error instanceof AccountDeletionError ? error.code : ''
   const message = error instanceof Error ? error.message : ''
@@ -158,9 +170,9 @@ export function deletionErrorMessage(error: unknown): string {
       ? 'Chưa kết nối được máy chủ nên chưa xóa được. Bạn kiểm tra mạng rồi thử lại nhé.'
       : `${message} Chưa xóa được, bạn thử lại sau nhé.`
   }
-  // Bước xác nhận lại bằng Google.
+  // Bước xác nhận lại bằng Google / Apple.
   if (code === 'auth/user-mismatch') {
-    return 'Bạn vừa chọn một tài khoản Google khác. Hãy chọn đúng tài khoản đang đăng nhập ở đây. Chưa có gì bị xóa.'
+    return `Bạn vừa chọn một tài khoản ${provider} khác. Hãy chọn đúng tài khoản đang đăng nhập ở đây. Chưa có gì bị xóa.`
   }
   if (code === 'auth/popup-blocked') {
     return 'Trình duyệt đã chặn cửa sổ xác nhận của Google. Hãy cho phép popup rồi thử lại. Chưa có gì bị xóa.'
@@ -171,9 +183,9 @@ export function deletionErrorMessage(error: unknown): string {
   if (code === 'account/not-signed-in') return 'Phiên đăng nhập đã hết, bạn đăng nhập lại rồi thử nhé. Chưa có gì bị xóa.'
   if (offline) return 'Không có mạng nên chưa xác nhận được tài khoản. Chưa có gì bị xóa.'
   if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request' || /cancel/i.test(message)) {
-    return 'Bạn chưa xác nhận lại bằng Google nên chưa có gì bị xóa.'
+    return `Bạn chưa xác nhận lại bằng ${provider} nên chưa có gì bị xóa.`
   }
-  return 'Chưa xác nhận lại được tài khoản Google nên chưa có gì bị xóa. Bạn thử lại nhé.'
+  return `Chưa xác nhận lại được tài khoản ${provider} nên chưa có gì bị xóa. Bạn thử lại nhé.`
 }
 
 // Firebase đã từng từ chối vì đăng nhập quá lâu: lần bấm sau phải hỏi lại Google ngay từ đầu
@@ -184,14 +196,35 @@ function coded(code: string): Error {
   return Object.assign(new Error(code), { code })
 }
 
-// Hỏi lại Google cho đúng tài khoản đang đăng nhập. reauthenticate* của Firebase không bao giờ
+/**
+ * Hỏi lại bằng cách nào. Trong app iOS, tài khoản có Apple phải đi đường Apple để lấy mã thu hồi quyền,
+ * kể cả khi cũng gắn Google. Nơi khác không mở được màn hình Apple nên chỉ dùng Google.
+ */
+export function reauthMethod(providerIds: string[], appleAvailable: boolean): SignInMethod | null {
+  if (appleAvailable && providerIds.includes('apple.com')) return 'apple'
+  return providerIds.includes('google.com') ? 'google' : null
+}
+
+// Hỏi lại Google / Apple cho đúng tài khoản đang đăng nhập. reauthenticate* của Firebase không bao giờ
 // đổi sang người dùng khác: chọn nhầm tài khoản thì báo auth/user-mismatch.
-async function reauthenticate(uid: string): Promise<void> {
-  const { GoogleAuthProvider, reauthenticateWithCredential, reauthenticateWithPopup } = await import('firebase/auth')
+// Trả về authorization code của Apple (nếu có) để thu hồi quyền ở bước sau.
+async function reauthenticate(uid: string): Promise<string | null> {
+  const { GoogleAuthProvider, OAuthProvider, reauthenticateWithCredential, reauthenticateWithPopup } = await import('firebase/auth')
   const user = (await getAuthInstance()).currentUser
   if (!user || user.uid !== uid) throw coded('account/not-signed-in')
-  if (!user.providerData.some((p) => p.providerId === 'google.com')) throw coded('account/unsupported-provider')
-  if (isNative) {
+  const method = reauthMethod(user.providerData.map((p) => p.providerId), canSignInWithApple)
+  if (!method) throw coded('account/unsupported-provider')
+  let appleCode: string | null = null
+  if (method === 'apple') {
+    const { FirebaseAuthentication } = await import('@capacitor-firebase/authentication')
+    const { credential } = await FirebaseAuthentication.signInWithApple({ skipNativeAuth: true })
+    if (!credential?.idToken || !credential.nonce) throw coded('auth/native-no-token')
+    await reauthenticateWithCredential(
+      user,
+      new OAuthProvider('apple.com').credential({ idToken: credential.idToken, rawNonce: credential.nonce })
+    )
+    appleCode = credential.authorizationCode ?? null
+  } else if (isNative) {
     // App: cùng màn hình Google gốc như signInWithGoogle() trong firebase.ts (skipNativeAuth),
     // nhưng dùng token để xác nhận lại chứ không đăng nhập mới.
     const { FirebaseAuthentication } = await import('@capacitor-firebase/authentication')
@@ -203,6 +236,7 @@ async function reauthenticate(uid: string): Promise<void> {
     await reauthenticateWithPopup(user, new GoogleAuthProvider())
   }
   mustReauth = false
+  return appleCode
 }
 
 async function deleteCloudSaved(uid: string): Promise<CloudSavedOutcome> {
@@ -222,10 +256,15 @@ export async function deleteMyAccount(onStage?: (stage: DeletionStage) => void):
   const user = (await getAuthInstance()).currentUser
   if (!user) throw new AccountDeletionError('reauth', coded('account/not-signed-in'))
   const uid = user.uid
+  const providers = user.providerData.map((p) => p.providerId)
+  const viaApple = reauthMethod(providers, canSignInWithApple) === 'apple'
+  let appleCode: string | null = null
   return runAccountDeletion(
     {
-      needsReauth: () => mustReauth || !signedInRecently(user.metadata.lastSignInTime),
-      reauthenticate: () => reauthenticate(uid),
+      needsReauth: () => viaApple || mustReauth || !signedInRecently(user.metadata.lastSignInTime),
+      reauthenticate: async () => {
+        appleCode = await reauthenticate(uid)
+      },
       deleteCommunity: async () => {
         await deleteMe().catch((err) => {
           // fetch ném TypeError khi mất mạng; lỗi do máy chủ trả về thì đã có câu tiếng Việt.
@@ -233,6 +272,14 @@ export async function deleteMyAccount(onStage?: (stage: DeletionStage) => void):
         })
       },
       deleteCloudSaved: () => deleteCloudSaved(uid),
+      revokeProvider: async () => {
+        if (!providers.includes('apple.com')) return true
+        const current = (await getAuthInstance()).currentUser
+        if (!appleCode || !current) return false
+        const { revokeAppleAccess } = await import('./native/appleRevoke.ts')
+        const apiKey = (await getFirebaseApp()).options.apiKey ?? ''
+        return revokeAppleAccess(apiKey, await current.getIdToken(), appleCode)
+      },
       deleteAuthUser: async () => {
         const { deleteUser } = await import('firebase/auth')
         const current = (await getAuthInstance()).currentUser

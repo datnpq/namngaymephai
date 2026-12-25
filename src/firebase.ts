@@ -67,6 +67,8 @@ export const canSignInWithApple = isNative && nativePlatform === 'ios'
 
 export interface AuthUser {
   uid: string
+  /** Tài khoản có gắn Apple: đổi câu chữ và cách xác nhận lại khi xóa. */
+  method: SignInMethod
   name: string
   photoUrl: string | null
 }
@@ -115,7 +117,7 @@ export async function getAuthInstance(): Promise<Auth> {
 function toAuthUser(user: User): AuthUser {
   const viaApple = user.providerData.some((p) => p.providerId === 'apple.com')
   const fallback = viaApple ? 'Tài khoản Apple' : 'Tài khoản Google'
-  return { uid: user.uid, name: user.displayName?.trim() || fallback, photoUrl: user.photoURL || null }
+  return { uid: user.uid, method: viaApple ? 'apple' : 'google', name: user.displayName?.trim() || fallback, photoUrl: user.photoURL || null }
 }
 
 // Khi đăng nhập Apple lần đầu, tên được ghi vào hồ sơ ngay sau khi đăng nhập xong.

@@ -7,12 +7,14 @@ import { cachedLeaderboard, fetchMySubmissions, loadLeaderboard, type Leaderboar
 import type { MySubmission, SubmissionStatus } from '../community/submissions'
 import { getBrandMeta } from '../utils/brands'
 import type { VehicleOption } from '../community/vehicles'
+import { LeaderName } from './LeaderName'
+import { readHiddenNames, writeHiddenName } from '../community/hiddenNames'
 import { deleteMyAccount, deletionErrorMessage, type DeletionOutcome, type DeletionStage } from '../accountDeletion'
 import { WEB_ORIGIN } from '../platform'
 import { track } from '../analytics'
 
 const DELETION_STAGE_TEXT: Record<DeletionStage, string> = {
-  reauth: 'Đang chờ bạn xác nhận lại với Google…',
+  reauth: 'Đang chờ bạn xác nhận lại tài khoản…',
   community: 'Đang xóa hồ sơ Community…',
   saved: 'Đang xóa trạm đã lưu trên tài khoản…',
   auth: 'Đang gỡ tài khoản đăng nhập…'
@@ -58,6 +60,10 @@ export function CommunityProfile(props: CommunityProfileProps) {
   const [removalStage, setRemovalStage] = useState<DeletionStage | null>(null)
   const [removalError, setRemovalError] = useState<string | null>(null)
   const removing = removal === 'working'
+  const providerName = user.method === 'apple' ? 'Apple' : 'Google'
+  // Tên mình đã báo thì ẩn ngay trên máy này, không đợi duyệt.
+  const [hiddenNames, setHiddenNames] = useState(readHiddenNames)
+  const hideName = (id: string) => setHiddenNames(writeHiddenName(id))
 
   const refreshBoard = useCallback((fresh = false) => {
     let alive = true
@@ -122,7 +128,7 @@ export function CommunityProfile(props: CommunityProfileProps) {
     try {
       outcome = await deleteMyAccount(setRemovalStage)
     } catch (err) {
-      setRemovalError(deletionErrorMessage(err))
+      setRemovalError(deletionErrorMessage(err, user.method))
       setRemovalStage(null)
       setRemoval('confirm')
       return
@@ -157,7 +163,7 @@ export function CommunityProfile(props: CommunityProfileProps) {
               <li>Hồ sơ Community: tên hiển thị, {profile?.points ?? 0} điểm, cấp bậc, huy hiệu và vị trí trên bảng xếp hạng</li>
               <li>Xe đã khai báo trong hồ sơ</li>
               <li>Danh sách trạm đã lưu đang đồng bộ trên tài khoản</li>
-              <li>Tài khoản đăng nhập của bạn ở Nằm Ngay Mé Phải (tài khoản Google của bạn thì không bị đụng tới)</li>
+              <li>Tài khoản đăng nhập của bạn ở Nằm Ngay Mé Phải (tài khoản {providerName} của bạn thì không bị đụng tới)</li>
             </ul>
 
             <h3>Được giữ lại</h3>
@@ -169,7 +175,7 @@ export function CommunityProfile(props: CommunityProfileProps) {
 
             <p className="cm-delete-note">
               Đăng nhập lại sau này sẽ là một tài khoản mới tinh, điểm và cấp bậc cũ không khôi phục được.
-              Để chắc là chính bạn, Google có thể hỏi lại tài khoản trước khi xóa.{' '}
+              Để chắc là chính bạn, {providerName} {user.method === 'apple' ? 'sẽ' : 'có thể'} hỏi lại tài khoản trước khi xóa.{' '}
               <a href={`${WEB_ORIGIN}/xoa-tai-khoan/`} target="_blank" rel="noopener noreferrer">Xem chi tiết</a>
             </p>
 
@@ -228,6 +234,9 @@ export function CommunityProfile(props: CommunityProfileProps) {
                 <Pencil size={13} />
               </button>
             </h2>
+          )}
+          {profile?.nameHidden && (
+            <p className="cm-name-hidden">Tên này đang bị ẩn trên bảng xếp hạng vì có người báo không phù hợp, chờ duyệt lại.</p>
           )}
           <p className="cm-level">
             {levelIndex === LEVELS.length - 1 ? <Crown size={16} aria-hidden="true" /> : <Award size={16} aria-hidden="true" />}
@@ -376,10 +385,9 @@ export function CommunityProfile(props: CommunityProfileProps) {
                       {board.hunters.map((h) => (
                         <li key={h.rank} style={{ '--i': h.rank - 1 } as CSSProperties} className={h.rank <= 3 ? `is-top is-top-${h.rank}` : ''}>
                           <span className="cm-rank">{h.rank <= 3 ? ['🥇', '🥈', '🥉'][h.rank - 1] : h.rank}</span>
-                          <span className="cm-leader-name">
-                            {h.nickname}
+                          <LeaderName id={h.id} nickname={h.nickname} own={Boolean(h.id) && h.id === profile?.publicId} hidden={hiddenNames} onHide={hideName}>
                             <small>{h.stations} trạm mới · {h.reports} lần báo số trụ</small>
-                          </span>
+                          </LeaderName>
                           <strong>{h.points}</strong>
                         </li>
                       ))}
@@ -410,10 +418,9 @@ export function CommunityProfile(props: CommunityProfileProps) {
                 {board.leaders.map((l) => (
                   <li key={l.rank} style={{ '--i': l.rank - 1 } as CSSProperties} className={l.rank <= 3 ? `is-top is-top-${l.rank}` : ''}>
                     <span className="cm-rank">{l.rank <= 3 ? ['🥇', '🥈', '🥉'][l.rank - 1] : l.rank}</span>
-                    <span className="cm-leader-name">
-                      {l.nickname}
-                      <small>{l.level} · {l.reportCount} trạm{l.vehicle ? ` · ${l.vehicle}` : ''}</small>
-                    </span>
+                          <LeaderName id={l.id} nickname={l.nickname} own={Boolean(l.id) && l.id === profile?.publicId} hidden={hiddenNames} onHide={hideName}>
+                            <small>{l.level} · {l.reportCount} trạm{l.vehicle ? ` · ${l.vehicle}` : ''}</small>
+                          </LeaderName>
                     <strong>{l.points}</strong>
                   </li>
                 ))}

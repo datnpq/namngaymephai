@@ -389,7 +389,8 @@ describe('monthly hunters', () => {
       [2, POINTS.newStation + POINTS.report, 1, 1],
       [3, POINTS.newStationConfirm, 0, 0]
     ])
-    assert.deepEqual(Object.keys(hunters[0]).sort(), ['nickname', 'points', 'rank', 'reports', 'stations'])
+    assert.deepEqual(Object.keys(hunters[0]).sort(), ['id', 'nickname', 'points', 'rank', 'reports', 'stations'])
+    assert.doesNotMatch(JSON.stringify(hunters), new RegExp([an, binh, chi].map((u) => u.uid).join('|')))
     review(db, 'reject', 1)
     assert.equal((await monthlyHunters(db.env)).length, 1)
     // Sang tháng sau: về 0.

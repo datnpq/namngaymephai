@@ -67,7 +67,7 @@ export function formatSubmission(row, nearby = []) {
   ].filter(Boolean).join('\n')
 }
 
-function query(sql, remote) {
+export function query(sql, remote) {
   const cli = `${ROOT}node_modules/wrangler/bin/wrangler.js`
   if (!existsSync(cli)) throw new Error('Chưa có wrangler, chạy npm ci trước.')
   const run = spawnSync(

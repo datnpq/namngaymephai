@@ -3,9 +3,12 @@ import type { Env, VerifiedUser } from './lib.ts'
 import { HttpError } from './lib.ts'
 import {
   badgesFor,
+  DAILY_NAME_REPORT_LIMIT,
   DAILY_REPORT_LIMIT,
   defaultNickname,
+  HIDDEN_NAME,
   levelFor,
+  NAME_REPORTS_TO_HIDE,
   POINTS,
   reportsMatch,
   type Current,
@@ -25,6 +28,10 @@ interface UserRow {
   vehicle: string | null
   vehicle_public: number
   vehicle_bonus: number
+  public_id: string | null
+  /** 0 bình thường, 1 đang ẩn, 2 đã duyệt là ổn (xem migrations/0006). */
+  name_state: number
+  blocked: number
 }
 
 interface ReportRow {
@@ -82,10 +89,20 @@ export async function ensureUser(env: Env, user: VerifiedUser): Promise<UserRow>
   return row
 }
 
+/** Như ensureUser, nhưng từ chối tài khoản đang bị khoá. Dùng cho mọi thao tác ghi của thành viên. */
+export async function requireActiveUser(env: Env, user: VerifiedUser): Promise<UserRow> {
+  const row = await ensureUser(env, user)
+  if (row.blocked) throw new HttpError(403, 'Tài khoản này đang bị khoá vì vi phạm điều khoản, không góp được nữa.')
+  return row
+}
+
+/** Hồ sơ trả cho chính chủ. */
 export function publicProfile(row: UserRow) {
   const { level, next, progress } = levelFor(row.points)
   return {
+    publicId: row.public_id,
     nickname: row.nickname,
+    nameHidden: row.name_state === 1,
     points: row.points,
     level: level.name,
     nextLevel: next ? { name: next.name, min: next.min } : null,
@@ -127,7 +144,7 @@ export interface ReportOutcome {
 }
 
 export async function submitReport(env: Env, user: VerifiedUser, report: PillarReport): Promise<ReportOutcome> {
-  const me = await ensureUser(env, user)
+  const me = await requireActiveUser(env, user)
   const today = vnDayKey()
   const usedToday = me.day_key === today ? me.day_count : 0
   if (usedToday >= DAILY_REPORT_LIMIT) {
@@ -240,13 +257,18 @@ export async function allFacts(env: Env) {
   )
 }
 
+/** Tên và mã báo cáo của một dòng trên bảng xếp hạng. Tên đang ẩn thì không còn gì để báo nữa. */
+function shownName(r: { public_id: string | null; nickname: string; name_state: number }) {
+  return r.name_state === 1 ? { id: null, nickname: HIDDEN_NAME } : { id: r.public_id, nickname: r.nickname }
+}
+
 export async function leaderboard(env: Env) {
   const { results } = await env.DB.prepare(
-    'SELECT nickname, points, report_count, vehicle, vehicle_public FROM users WHERE points > 0 ORDER BY points DESC, report_count DESC LIMIT 20'
-  ).all<{ nickname: string; points: number; report_count: number; vehicle: string | null; vehicle_public: number }>()
+    'SELECT public_id, nickname, name_state, points, report_count, vehicle, vehicle_public FROM users WHERE points > 0 AND blocked = 0 ORDER BY points DESC, report_count DESC LIMIT 20'
+  ).all<{ public_id: string | null; nickname: string; name_state: number; points: number; report_count: number; vehicle: string | null; vehicle_public: number }>()
   return results.map((r, i) => ({
     rank: i + 1,
-    nickname: r.nickname,
+    ...shownName(r),
     points: r.points,
     reportCount: r.report_count,
     level: levelFor(r.points).level.name,
@@ -262,7 +284,7 @@ export async function leaderboard(env: Env) {
 export async function monthlyHunters(env: Env, now = Date.now()) {
   const since = vnMonthStart(now)
   const { results } = await env.DB.prepare(
-    `SELECT u.nickname, SUM(x.points) AS points, SUM(x.stations) AS stations, SUM(x.reports) AS reports
+    `SELECT u.public_id, u.nickname, u.name_state, SUM(x.points) AS points, SUM(x.stations) AS stations, SUM(x.reports) AS reports
      FROM (
        SELECT uid, reward AS points, 1 AS stations, 0 AS reports FROM station_submissions
          WHERE status = 'approved' AND reviewed_at >= ?
@@ -271,10 +293,10 @@ export async function monthlyHunters(env: Env, now = Date.now()) {
          JOIN station_submissions s ON s.id = c.submission_id WHERE s.status = 'approved' AND s.reviewed_at >= ?
        UNION ALL
        SELECT uid, ?, 0, 1 FROM reports WHERE created_at >= ?
-     ) x JOIN users u ON u.uid = x.uid
+     ) x JOIN users u ON u.uid = x.uid AND u.blocked = 0
      GROUP BY u.uid ORDER BY points DESC, stations DESC, u.created_at LIMIT 10`
-  ).bind(since, since, POINTS.report, since).all<{ nickname: string; points: number; stations: number; reports: number }>()
-  return results.map((r, i) => ({ rank: i + 1, ...r }))
+  ).bind(since, since, POINTS.report, since).all<{ public_id: string | null; nickname: string; name_state: number; points: number; stations: number; reports: number }>()
+  return results.map((r, i) => ({ rank: i + 1, ...shownName(r), points: r.points, stations: r.stations, reports: r.reports }))
 }
 
 /** Thống kê ẩn danh: hãng xe thành viên đang chạy. */
@@ -293,12 +315,13 @@ export interface ProfilePatch {
 
 /** Cập nhật hồ sơ; khai báo xe lần đầu được thưởng một lần. Trả về số điểm vừa nhận. */
 export async function updateProfile(env: Env, user: VerifiedUser, patch: ProfilePatch): Promise<number> {
-  const me = await ensureUser(env, user)
+  const me = await requireActiveUser(env, user)
   const sets: string[] = []
   const values: (string | number | null)[] = []
   let bonus = 0
   if (patch.nickname !== undefined) {
-    sets.push('nickname = ?')
+    // Tên mới thì phải xét lại từ đầu; tên đang bị ẩn thì đổi tên không tự hiện lại.
+    sets.push('nickname = ?', 'name_state = CASE name_state WHEN 2 THEN 0 ELSE name_state END')
     values.push(patch.nickname)
   }
   if (patch.vehicle !== undefined) {
@@ -317,6 +340,35 @@ export async function updateProfile(env: Env, user: VerifiedUser, patch: Profile
   if (!sets.length) return 0
   await env.DB.prepare(`UPDATE users SET ${sets.join(', ')} WHERE uid = ?`).bind(...values, user.uid).run()
   return bonus
+}
+
+// ---------- Báo cáo tên hiển thị ----------
+
+/** Báo một tên không phù hợp. Đủ NAME_REPORTS_TO_HIDE người khác nhau báo cùng tên đó thì tên tự ẩn. */
+export async function reportName(env: Env, user: VerifiedUser, publicId: unknown, now = Date.now()): Promise<{ hidden: boolean }> {
+  if (typeof publicId !== 'string' || !/^[0-9a-f]{16}$/.test(publicId)) throw new HttpError(400, 'Không rõ bạn muốn báo tên nào')
+  await requireActiveUser(env, user)
+  const target = await env.DB.prepare('SELECT uid, nickname FROM users WHERE public_id = ?')
+    .bind(publicId)
+    .first<{ uid: string; nickname: string }>()
+  if (!target) throw new HttpError(404, 'Thành viên này không còn trên bảng xếp hạng')
+  if (target.uid === user.uid) throw new HttpError(400, 'Đây là tên của bạn, bạn đổi được ngay trong hồ sơ')
+  const used = await env.DB.prepare('SELECT COUNT(*) AS n FROM name_reports WHERE reporter_uid = ? AND target_uid <> ? AND created_at > ?')
+    .bind(user.uid, target.uid, now - 24 * 3600 * 1000)
+    .first<{ n: number }>()
+  if ((used?.n ?? 0) >= DAILY_NAME_REPORT_LIMIT) throw new HttpError(429, 'Hôm nay bạn đã báo nhiều tên rồi, mai báo tiếp nhé.')
+  await env.DB.batch([
+    env.DB.prepare(
+      `INSERT INTO name_reports (target_uid, reporter_uid, nickname, created_at) VALUES (?, ?, ?, ?)
+       ON CONFLICT(target_uid, reporter_uid) DO UPDATE SET nickname = excluded.nickname, created_at = excluded.created_at`
+    ).bind(target.uid, user.uid, target.nickname, now),
+    env.DB.prepare(
+      `UPDATE users SET name_state = 1 WHERE uid = ? AND name_state = 0 AND (
+         SELECT COUNT(*) FROM name_reports r WHERE r.target_uid = users.uid AND r.nickname = users.nickname) >= ?`
+    ).bind(target.uid, NAME_REPORTS_TO_HIDE)
+  ])
+  const after = await env.DB.prepare('SELECT name_state FROM users WHERE uid = ?').bind(target.uid).first<{ name_state: number }>()
+  return { hidden: after?.name_state === 1 }
 }
 
 // ---------- Xóa tài khoản ----------
@@ -341,6 +393,7 @@ export interface DeleteOutcome {
  *   kể cả chúng ta, nối lại được báo cáo với tài khoản Google cũ. Mỗi lần xóa dùng một mã nên
  *   ràng buộc UNIQUE (uid, station_id) vẫn đúng mà không cần migration.
  * - Bảng `station_facts`: không chứa uid, giữ nguyên.
+ * - Bảng `name_reports`: xóa cả báo cáo người đó gửi lẫn báo cáo về tên của họ.
  * - Trạm mới đã báo (`station_submissions`): bản bị từ chối và bản chờ duyệt thì xóa. Bản đã duyệt đang
  *   nằm trên bản đồ, và bản chờ duyệt mà người khác cũng đã xác nhận, được giữ ẩn danh như báo cáo;
  *   ghi chú gửi người duyệt bị xóa. Xác nhận của người đó cho trạm người khác báo bị xóa.
@@ -364,6 +417,7 @@ export async function deleteAccount(env: Env, uid: string): Promise<DeleteOutcom
     // Mỗi báo cáo một mã ngẫu nhiên riêng, để các báo cáo giữ lại không nối được thành dấu vết của một người.
     env.DB.prepare("UPDATE reports SET uid = ? || lower(hex(randomblob(16))) WHERE uid = ?").bind(DELETED_UID_PREFIX, uid),
     env.DB.prepare('DELETE FROM users WHERE uid = ?').bind(uid),
+    env.DB.prepare('DELETE FROM name_reports WHERE target_uid = ? OR reporter_uid = ?').bind(uid, uid),
     env.DB.prepare('DELETE FROM deleted_accounts WHERE deleted_at < ?').bind(now - DELETED_MARK_TTL_MS),
     // Gọi lặp lại (không còn hồ sơ) chỉ cập nhật thời điểm, giữ hạn mức đã ghi.
     me

@@ -15,6 +15,7 @@ import {
 import { preflight } from '../server/lib.ts'
 import { onRequestDelete, onRequestGet } from '../functions/api/me.ts'
 import {
+  reauthMethod,
   AccountDeletionError,
   deletionDoneMessage,
   deletionErrorMessage,
@@ -250,6 +251,7 @@ function fakeSteps(overrides: Partial<DeletionSteps> = {}, needsReauth = true) {
       calls.push('saved')
       return 'deleted' as const
     },
+    revokeProvider: async () => true,
     deleteAuthUser: log('auth'),
     cleanup: log('cleanup'),
     ...overrides
@@ -342,6 +344,35 @@ describe('runAccountDeletion (client flow)', () => {
       assert.doesNotMatch(deletionErrorMessage(err), /chưa có gì bị xóa/i)
       return true
     })
+  })
+
+  it('revokes the provider after the data is gone and before the sign-in is removed', async () => {
+    const { calls, steps } = fakeSteps()
+    steps.revokeProvider = async () => {
+      calls.push('revoke')
+      return true
+    }
+    assert.equal(await runAccountDeletion(steps), 'complete')
+    assert.deepEqual(calls, ['reauth', 'community', 'saved', 'revoke', 'auth', 'cleanup'])
+  })
+
+  it('still deletes the account when Apple cannot be revoked, and says so', async () => {
+    for (const revokeProvider of [async () => false, fails('network')]) {
+      const { calls, steps } = fakeSteps({ revokeProvider: revokeProvider as DeletionSteps['revokeProvider'] })
+      const outcome = await runAccountDeletion(steps)
+      assert.equal(outcome, 'apple-linked')
+      assert.deepEqual(calls, ['reauth', 'community', 'saved', 'auth', 'cleanup'])
+      assert.match(deletionDoneMessage(outcome), /Đăng nhập bằng Apple/)
+    }
+  })
+
+  it('confirms Apple accounts with Apple on iOS and Google accounts with Google', () => {
+    assert.equal(reauthMethod(['apple.com'], true), 'apple')
+    assert.equal(reauthMethod(['google.com', 'apple.com'], true), 'apple')
+    assert.equal(reauthMethod(['google.com', 'apple.com'], false), 'google')
+    assert.equal(reauthMethod(['google.com'], true), 'google')
+    assert.equal(reauthMethod(['apple.com'], false), null)
+    assert.match(deletionErrorMessage(new AccountDeletionError('reauth', { code: 'auth/user-mismatch' }), 'apple'), /tài khoản Apple khác/)
   })
 
   it('still succeeds when the final sign-out cleanup fails', async () => {

@@ -19,7 +19,7 @@ export const onRequestPatch = route(async ({ request, env }) => {
   const patch: ProfilePatch = {}
   if ('nickname' in body) {
     const nickname = cleanNickname(body.nickname)
-    if (!nickname) throw new HttpError(400, 'Tên hiển thị dài 2–24 ký tự, không chứa < > @')
+    if (!nickname) throw new HttpError(400, 'Tên hiển thị dài 2–24 ký tự, không chứa < > @, số điện thoại, đường dẫn, lời tục tĩu hay tên mạo danh')
     patch.nickname = nickname
   }
   if ('vehicle' in body) {

@@ -9,7 +9,11 @@ import { API_BASE } from '../platform.ts'
 import { LEADERBOARD_KEY, clearCommunityCache, isLeaderboard, readCached, writeCached } from './cache.ts'
 
 export interface Profile {
+  /** Mã của mình trên bảng xếp hạng (bản lưu cũ chưa có). */
+  publicId?: string | null
   nickname: string
+  /** Tên đang bị ẩn trên bảng xếp hạng, chờ duyệt. */
+  nameHidden?: boolean
   points: number
   level: string
   nextLevel: { name: string; min: number } | null
@@ -33,6 +37,8 @@ export interface MyReport {
 
 export interface Leader {
   rank: number
+  /** Mã để báo cáo tên; null khi tên đang bị ẩn, không có ở bản lưu cũ. */
+  id?: string | null
   nickname: string
   points: number
   reportCount: number
@@ -43,6 +49,7 @@ export interface Leader {
 /** Thợ săn trụ trong tháng này. */
 export interface Hunter {
   rank: number
+  id?: string | null
   nickname: string
   points: number
   stations: number
@@ -125,6 +132,11 @@ export async function deleteMe() {
   // Hồ sơ trên máy chủ đã mất: bỏ luôn bản lưu trên máy, kể cả khi các bước sau của việc xóa lỗi.
   forgetCommunityCache()
   return result
+}
+
+/** Báo cáo tên hiển thị không phù hợp trên bảng xếp hạng. */
+export function reportName(target: string) {
+  return request<{ hidden: boolean }>('/api/name-reports', { method: 'POST', body: JSON.stringify({ target }) }, true)
 }
 
 export function sendReport(report: { stationId: string; pillars: number; maxKw: number; current: Current }) {
