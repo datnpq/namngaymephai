@@ -1,0 +1,2681 @@
+{
+  "source": "https://www.google.com/maps/d/viewer?mid=1g0aGaoWQjuDEJrJmjRVNVsnKxKMq778",
+  "sourceLabel": "Trạm EV · Nguyen Minh Tho",
+  "observedOn": "2026-12-25",
+  "totalSaved": 297,
+  "stations": [
+    {
+      "country": "VN",
+      "name": "KS Mường Thanh, Đà Lạt",
+      "operator": "EV One",
+      "address": "Tỉnh Lâm Đồng",
+      "ports": "DC:2*60",
+      "latitude": 11.943817782235929,
+      "longitude": 108.43988898099055
+    },
+    {
+      "country": "KH",
+      "name": "MEV Station DC (240+120Kw)",
+      "operator": "UnifyCharge",
+      "address": "ម្ដុំស្ទឹងមានជ័យ ជិតស្ពានដែកចំការដូង ចុះពីផ្លូវទំនប់ 371 ចំងាយ 800m តាមខ្លោងទ្វារវត្គពោធិញ្ញាណ",
+      "ports": "GBT:5*240 DC:1*240",
+      "latitude": 11.5311995,
+      "longitude": 104.8976533
+    },
+    {
+      "country": "KH",
+      "name": "Stueng Chhay DC (120Kw)",
+      "operator": "UnifyCharge",
+      "address": "ចំការថូងប្រេង 100ខ្នង ស្ទឹងឆាយ ខេត្តព្រះសីហនុ",
+      "ports": "GBT:1*120 DC:1*120",
+      "latitude": 10.9079938,
+      "longitude": 103.811964
+    },
+    {
+      "country": "KH",
+      "name": "Tela SR Ring Road DC (60Kw)",
+      "operator": "UnifyCharge",
+      "address": "ចំរើន ដេប៉ូតេលា ផ្លូវក្រវ៉ាត់ក្រុង សង្កាត់ស្វាយដង្គំ ក្រុងសៀមរាប ខេត្តសៀមរាប",
+      "ports": "GBT:2*60",
+      "latitude": 13.3445108,
+      "longitude": 103.8392794
+    },
+    {
+      "country": "KH",
+      "name": "The Sky EV DC (160Kw)",
+      "operator": "UnifyCharge",
+      "address": "The Sky EV",
+      "ports": "GBT:1*160 DC:1*160",
+      "latitude": 12.5376306,
+      "longitude": 103.9104915
+    },
+    {
+      "country": "KH",
+      "name": "Kolbot Restaurant DC (180Kw)",
+      "operator": "UnifyCharge",
+      "address": "ភោជនីយដ្ឋានកុលបុត្រ ខេត្តពោធិសាត់",
+      "ports": "GBT:1*180 DC:1*180",
+      "latitude": 12.5551098,
+      "longitude": 103.9142529
+    },
+    {
+      "country": "KH",
+      "name": "Happy Night DC (160Kw)",
+      "operator": "UnifyCharge",
+      "address": "Happy Night EV (ជាប់ភោជនីយដ្ឋានម្លប់ស្វាយពោធិ៍សាត់)",
+      "ports": "GBT:1*160 DC:1*160",
+      "latitude": 12.5409165,
+      "longitude": 103.9012027
+    },
+    {
+      "country": "KH",
+      "name": "Borey Chey DC (180Kw)",
+      "operator": "UnifyCharge",
+      "address": "Boreychey EV គីឡូម៉ែត្រ347 ស្រុកមង្គលបូរី ខេត្តបន្ទាយមានជ័យ",
+      "ports": "GBT:1*180 DC:1*180",
+      "latitude": 13.5254815,
+      "longitude": 103.0192796
+    },
+    {
+      "country": "KH",
+      "name": "Banteay Neang DC (180+240kw)",
+      "operator": "UnifyCharge",
+      "address": "គីឡូម៉ែត្រ346 ផ្លូវជាតិលេខ5 ភូមិភ្នំ ឃុំបន្ទាយនាង ស្រុកមង្គលបុរី ខេត្តបន្ទាយមានជ័យ",
+      "ports": "GBT:3*240 DC:1*240",
+      "latitude": 13.5167811,
+      "longitude": 103.0172601
+    },
+    {
+      "country": "KH",
+      "name": "Pokis Coffee DC (180Kw)",
+      "operator": "UnifyCharge",
+      "address": "Pokis Coffee Boeung Knar, Pusat",
+      "ports": "GBT:1*180 DC:1*180",
+      "latitude": 12.6347262,
+      "longitude": 103.7283537
+    },
+    {
+      "country": "KH",
+      "name": "Sroy Raksmey DC (120kw)",
+      "operator": "UnifyCharge",
+      "address": "Sroy Raksmey Petrol ស្ទឹងត្រែង",
+      "ports": "GBT:3*120 DC:1*120",
+      "latitude": 13.5247686,
+      "longitude": 105.9705644
+    },
+    {
+      "country": "KH",
+      "name": "NR7 Chhub DC (160Kw)",
+      "operator": "UnifyCharge",
+      "address": "ផ្លូវជាតិលេខ7 ភូមច្រក់ចំបក់ ឃុំជប់ ស្រុកត្បូងឃ្មុំ ខេត្តត្បូងឃ្មុំ",
+      "ports": "GBT:1*160 DC:1*160",
+      "latitude": 11.9183677,
+      "longitude": 105.5942909
+    },
+    {
+      "country": "KH",
+      "name": "MK7 EV, Stueng Treang DC (160Kw)",
+      "operator": "UnifyCharge",
+      "address": "ភូមិរាជានុកូល សង្កាត់ស្ទឹងត្រែង ក្រុងស្ទឹងត្រែង ខេត្តស្ទឹងត្រែង",
+      "ports": "GBT:1*160 DC:1*160",
+      "latitude": 13.51537805,
+      "longitude": 105.9623527
+    },
+    {
+      "country": "KH",
+      "name": "Watt EV Station DC (160Kw)",
+      "operator": "UnifyCharge",
+      "address": "ភូមិរាជានុកូល សង្កាត់ស្ទឹងត្រែង ក្រុងស្ទឹងត្រែង ខេត្តស្ទឹងត្រែង",
+      "ports": "GBT:1*160 DC:1*160",
+      "latitude": 13.506643,
+      "longitude": 105.9674308
+    },
+    {
+      "country": "KH",
+      "name": "Vihear Sour DC (160Kw)",
+      "operator": "UnifyCharge",
+      "address": "ផ្លូវ ជាតិលេខ8 គីឡូម៉ែត្រលេខ39 ឃុំវិហារសួគ៍ ស្រុកខ្សាច់កណ្តាល ខេត្ត កណ្តាល",
+      "ports": "GBT:1*160 DC:1*160",
+      "latitude": 11.6692117,
+      "longitude": 105.0687972
+    },
+    {
+      "country": "VN",
+      "name": "Geely Đà Nẵng",
+      "operator": "Rabbit EVC",
+      "address": "Thành phố Đà Nẵng",
+      "ports": "DC:2*120",
+      "latitude": 15.994245473448338,
+      "longitude": 108.20723927439113
+    },
+    {
+      "country": "LA",
+      "name": "Saysavanh Hotel",
+      "operator": "Loca EV",
+      "address": "Wat Luang Village, Samakxiay",
+      "ports": "GBT:1*120 DC:1*120",
+      "latitude": 14.808679377774046,
+      "longitude": 106.83485406697837
+    },
+    {
+      "country": "LA",
+      "name": "Friendship Mall, Pakse",
+      "operator": "Loca EV",
+      "address": "4R9C+32G, 13, Pakse, Laos",
+      "ports": "GBT:3*240 DC:1*240",
+      "latitude": 15.118180591385796,
+      "longitude": 105.82052266934778
+    },
+    {
+      "country": "VN",
+      "name": "Cat Bi Plaza, Hải Phòng",
+      "operator": "Charge+",
+      "address": "Thành phố Hải Phòng",
+      "ports": "DC:2*120",
+      "latitude": 20.8602133632994,
+      "longitude": 106.697440065002
+    },
+    {
+      "country": "VN",
+      "name": "Crescent Mall, Phú Mỹ Hưng",
+      "operator": "Charge+",
+      "address": "Thành phố Hồ Chí Minh",
+      "ports": "DC:2*180 AC:2*22",
+      "latitude": 10.728281244508,
+      "longitude": 106.719181716141
+    },
+    {
+      "country": "VN",
+      "name": "Ocean Dunes Resort",
+      "operator": "Charge+",
+      "address": "Tỉnh Lâm Đồng",
+      "ports": "DC:2*180 AC:2*22",
+      "latitude": 10.928340285599875,
+      "longitude": 108.11883581326636
+    },
+    {
+      "country": "VN",
+      "name": "BYD Oway Biên Hòa",
+      "operator": "E Charge VN",
+      "address": "Tỉnh Đồng Nai",
+      "ports": "DC:2*120 AC:2*7",
+      "latitude": 10.9481693280339,
+      "longitude": 106.869390303469
+    },
+    {
+      "country": "VN",
+      "name": "BYD - Võ Văn Kiệt",
+      "operator": "E Charge VN",
+      "address": "Thành phố Hồ Chí Minh",
+      "ports": "DC:2*120 AC:2*7",
+      "latitude": 10.7200599254575,
+      "longitude": 106.606348698067
+    },
+    {
+      "country": "VN",
+      "name": "BYD - Gia Lai",
+      "operator": "E Charge VN",
+      "address": "Tỉnh Gia Lai",
+      "ports": "DC:2*120+2*60",
+      "latitude": 13.97588666497194,
+      "longitude": 108.05325201921625
+    },
+    {
+      "country": "VN",
+      "name": "O&J - Phú Mỹ Hưng",
+      "operator": "E Charge VN",
+      "address": "Thành phố Hồ Chí Minh",
+      "ports": "DC:2*60",
+      "latitude": 10.742310028143995,
+      "longitude": 106.72140668386618
+    },
+    {
+      "country": "VN",
+      "name": "MG Bình Dương",
+      "operator": "E Charge VN",
+      "address": "Thành phố Hồ Chí Minh",
+      "ports": "DC:2*40",
+      "latitude": 10.927331438811784,
+      "longitude": 106.71178159997382
+    },
+    {
+      "country": "VN",
+      "name": "Lynk & Co Bình Phước",
+      "operator": "Esky Charge",
+      "address": "Tỉnh Đồng Nai",
+      "ports": "DC:2*120",
+      "latitude": 11.512022965538366,
+      "longitude": 106.89259160767237
+    },
+    {
+      "country": "KH",
+      "name": "SK99 DC (60Kw)",
+      "operator": "Khmer EV",
+      "address": "ឃ្លាំងលក់រយន្ត SK99 បឹងកក់",
+      "ports": "GBT:2*60",
+      "latitude": 11.577517,
+      "longitude": 104.9034351
+    },
+    {
+      "country": "KH",
+      "name": "Black Canyon CCV DC (120Kw)",
+      "operator": "Khmer EV",
+      "address": "Black Canyon ជ្រោយចង្វារ",
+      "ports": "GBT:1*120",
+      "latitude": 11.5905876,
+      "longitude": 104.9285922
+    },
+    {
+      "country": "KH",
+      "name": "C Mart Sen Sok DC (60Kw)",
+      "operator": "Khmer EV",
+      "address": "C Mart ក្រាំងធ្នង់សែនសុខ",
+      "ports": "GBT:1*60 DC:1*60",
+      "latitude": 11.5930797,
+      "longitude": 104.8506425
+    },
+    {
+      "country": "KH",
+      "name": "Beach Spa DC (40Kw)",
+      "operator": "Khmer EV",
+      "address": "ផ្លូវទួលពង្រ (ចំការដូង) មុខ The Beach Spa",
+      "ports": "GBT:2*40",
+      "latitude": 11.52003602,
+      "longitude": 104.8821959
+    },
+    {
+      "country": "KH",
+      "name": "Tela Sre Ambil DC (120Kw)",
+      "operator": "Khmer EV",
+      "address": "ស្ថានីយ Tela ផ្លូវបំបែកស្រែអំបិល ខេត្តកុះកុង",
+      "ports": "GBT:1*120 DC:1*120",
+      "latitude": 11.0461929,
+      "longitude": 103.7962076
+    },
+    {
+      "country": "KH",
+      "name": "Tela Phnom Sor DC (240kw)",
+      "operator": "Khmer EV",
+      "address": "ផ្លូវជាតិលេខ3 តេលាភ្នំសរ ខេត្តកំពត",
+      "ports": "GBT:2*240",
+      "latitude": 10.65928259,
+      "longitude": 104.2018438
+    },
+    {
+      "country": "KH",
+      "name": "Tela Ses Sor DC (160Kw)",
+      "operator": "Khmer EV",
+      "address": "ស្ថានីយ Tela សេះស ក្បែររង្វង់មូលសេះស ខេត្តកែប",
+      "ports": "GBT:1*160 DC:1*160",
+      "latitude": 10.5522316,
+      "longitude": 104.2891112
+    },
+    {
+      "country": "KH",
+      "name": "Bokor View Resident DC (160Kw)",
+      "operator": "Khmer EV",
+      "address": "EV Bokor View Resident",
+      "ports": "GBT:1*160 DC:1*160",
+      "latitude": 10.5682043,
+      "longitude": 104.0288808
+    },
+    {
+      "country": "KH",
+      "name": "Near Bokor Entrance DC (160Kw)",
+      "operator": "Khmer EV",
+      "address": "Tela បឹងទូកក្បែរផ្លូវឡើងបូកគោ ខេត្តកំពត",
+      "ports": "GBT:1*160 DC:1*160",
+      "latitude": 10.5724412,
+      "longitude": 104.1415538
+    },
+    {
+      "country": "KH",
+      "name": "Tela Stong DC (180Kw)",
+      "operator": "Khmer EV",
+      "address": "ស្ថានីយតេលា តារាពិដោ ស្រុកស្ទោង ផ្លូវលេខ 6 កំពង់ធំ",
+      "ports": "GBT:1*180 DC:1*180",
+      "latitude": 12.9275979,
+      "longitude": 104.582066
+    },
+    {
+      "country": "KH",
+      "name": "Lim Long (Prey Khmer) DC 160Kw)",
+      "operator": "Khmer EV",
+      "address": "Lim Long ព្រៃខ្មែរ កំពង់ឆ្នាំង",
+      "ports": "GBT:1*160 DC:1*160",
+      "latitude": 12.1756932,
+      "longitude": 104.6622675
+    },
+    {
+      "country": "KH",
+      "name": "A1 Boutique DC (40Kw)",
+      "operator": "Khmer EV",
+      "address": "A1 Boutique ស្រុកវែលវែង ខេត្តពោធិសាត់",
+      "ports": "GBT:2*40",
+      "latitude": 12.281774,
+      "longitude": 103.0335466
+    },
+    {
+      "country": "KH",
+      "name": "Phnom Touch DC (60Kw)",
+      "operator": "Khmer EV",
+      "address": "ភ្នំតូច មង្គលបុរី",
+      "ports": "GBT:1*60 DC:1*60",
+      "latitude": 13.4023373,
+      "longitude": 103.0184377
+    },
+    {
+      "country": "KH",
+      "name": "MisterBrew Coffee DC (180Kw)",
+      "operator": "Khmer EV",
+      "address": "MisterBrew Coffee ក្រុងសិរីសោភ័ណ ខេត្តបន្ទាយមានជ័យ",
+      "ports": "GBT:2*180",
+      "latitude": 13.5892792,
+      "longitude": 102.9687422
+    },
+    {
+      "country": "KH",
+      "name": "Tela Krakor DC (240 & 60Kw)",
+      "operator": "Khmer EV",
+      "address": "ស្ថានីយតេលាក្រគរ ខេត្តពោធិសាត់",
+      "ports": "GBT:1*240 DC:1*240",
+      "latitude": 12.5168689,
+      "longitude": 104.2662723
+    },
+    {
+      "country": "KH",
+      "name": "Borvil DC (240Kw)",
+      "operator": "Khmer EV",
+      "address": "ស្រុកបវេល ខេត្តបាត់ដំបង",
+      "ports": "GBT:2*240",
+      "latitude": 13.2426737,
+      "longitude": 102.8463169
+    },
+    {
+      "country": "KH",
+      "name": "Somlot DC (240Kw)",
+      "operator": "Khmer EV",
+      "address": "ស្រុកសំឡូត ខេត្តបាត់ដំបង",
+      "ports": "GBT:1*240 DC:1*240",
+      "latitude": 12.6188427,
+      "longitude": 102.8579582
+    },
+    {
+      "country": "KH",
+      "name": "Somlot 1 DC (240Kw)",
+      "operator": "Khmer EV",
+      "address": "ស្រុកសំឡូត (ផ្សាររ៉ែដែក) ខេត្តបាត់ដំបង",
+      "ports": "GBT:2*240",
+      "latitude": 12.7206678,
+      "longitude": 102.8687621
+    },
+    {
+      "country": "KH",
+      "name": "O Ta Vao DC (240Kw)",
+      "operator": "Khmer EV",
+      "address": "អូតាវ៉ៅ (ភ្នំដំបង) ខេត្តបាត់ដំបង",
+      "ports": "GBT:2*240",
+      "latitude": 12.7121362,
+      "longitude": 102.7537813
+    },
+    {
+      "country": "VN",
+      "name": "TS_LK CÔNG TY TNHH TÔN THÉP SÀI GÒN - Vĩnh Long",
+      "operator": "TMT Egreen",
+      "address": "Tỉnh Vĩnh Long",
+      "ports": "DC:4*60",
+      "latitude": 10.252804032747735,
+      "longitude": 106.40113793530064
+    },
+    {
+      "country": "VN",
+      "name": "TS_LK CÔNG TY CỔ PHẦN XÂY DỰNG VÀ THƯƠNG MẠI VIỆT AN PHÁT",
+      "operator": "TMT Egreen",
+      "address": "Thành phố Hải Phòng",
+      "ports": "DC:4*60",
+      "latitude": 20.983269877161465,
+      "longitude": 106.35214783906298
+    },
+    {
+      "country": "VN",
+      "name": "TS_LK HKD NGUYỄN THỊ THIÊN NGÂN",
+      "operator": "TMT Egreen",
+      "address": "Tỉnh Khánh Hòa",
+      "ports": "DC:1*30",
+      "latitude": 11.585026618473918,
+      "longitude": 108.96754907624516
+    },
+    {
+      "country": "VN",
+      "name": "TS_NQ ĐINH NGỌC MINH",
+      "operator": "TMT Egreen",
+      "address": "Tỉnh Tây Ninh",
+      "ports": "DC:2*120",
+      "latitude": 10.56031698784503,
+      "longitude": 106.35921035115723
+    },
+    {
+      "country": "VN",
+      "name": "TS_NQ CÔNG TY TNHH PHÁT TRIỂN THƯƠNG MẠI VẬN TẢI MINH ĐÔ",
+      "operator": "TMT Egreen",
+      "address": "Thành phố Hà Nội",
+      "ports": "DC:6*120+2*20",
+      "latitude": 21.280424548190847,
+      "longitude": 105.76631273096054
+    },
+    {
+      "country": "VN",
+      "name": "TS_NQ HKD ĐINH VĂN LÃM",
+      "operator": "TMT Egreen",
+      "address": "Tỉnh Lâm Đồng",
+      "ports": "DC:2*60",
+      "latitude": 10.885158380539087,
+      "longitude": 106.99247118253096
+    },
+    {
+      "country": "VN",
+      "name": "TS_LK CÔNG TY TNHH SẢN XUẤT THƯƠNG MẠI THÉP VIỆT THÁI - TẠI TÂY NINH",
+      "operator": "TMT Egreen",
+      "address": "Tỉnh Tây Ninh",
+      "ports": "DC:4*60",
+      "latitude": 11.500632525945198,
+      "longitude": 106.01761715791548
+    },
+    {
+      "country": "VN",
+      "name": "TS_LK CÔNG TY TNHH TÂM TRÍ MẠNH",
+      "operator": "TMT Egreen",
+      "address": "Tỉnh Nghệ An",
+      "ports": "DC:2*120+2*60",
+      "latitude": 19.00752278404949,
+      "longitude": 105.58765421597666
+    },
+    {
+      "country": "VN",
+      "name": "TS_LK HKD TRẠM SẠC EV",
+      "operator": "TMT Egreen",
+      "address": "Thành phố Hồ Chí Minh",
+      "ports": "DC:4*60",
+      "latitude": 11.117059883869363,
+      "longitude": 106.66401180554986
+    },
+    {
+      "country": "VN",
+      "name": "TS_LK HKD THIỆN TRÍ",
+      "operator": "TMT Egreen",
+      "address": "Tỉnh An Giang",
+      "ports": "DC:2*60",
+      "latitude": 10.204863691209788,
+      "longitude": 104.90042268159394
+    },
+    {
+      "country": "VN",
+      "name": "EVsafe Bình Trưng, Q2",
+      "operator": "EVsafe",
+      "address": "Thành phố Hồ Chí Minh",
+      "ports": "DC:1*40",
+      "latitude": 10.791967159422923,
+      "longitude": 106.77507652511332
+    },
+    {
+      "country": "VN",
+      "name": "Trạm sạc ô tô đa năng 83 Bùi Thanh Khiết",
+      "operator": "EVsafe",
+      "address": "Thành phố Hồ Chí Minh",
+      "ports": "DC:1*40",
+      "latitude": 10.67879277378332,
+      "longitude": 106.57865777478554
+    },
+    {
+      "country": "VN",
+      "name": "Trạm sạc ô tô đa năng Hifast Auto",
+      "operator": "EVsafe",
+      "address": "Thành phố Hồ Chí Minh",
+      "ports": "DC:1*40",
+      "latitude": 10.847780443088302,
+      "longitude": 106.83372012976031
+    },
+    {
+      "country": "VN",
+      "name": "Trạm sạc ô tô - xe máy CT4 - The Manor Sudico",
+      "operator": "EVsafe",
+      "address": "Thành phố Hà Nội",
+      "ports": "DC:2*120+2*60",
+      "latitude": 21.016866596243776,
+      "longitude": 105.78053443401532
+    },
+    {
+      "country": "VN",
+      "name": "Trạm sạc ULA Cafe 81 Nguyễn Khang",
+      "operator": "EVsafe",
+      "address": "Thành phố Hà Nội",
+      "ports": "DC:1*40",
+      "latitude": 21.017416764256016,
+      "longitude": 105.8023328117934
+    },
+    {
+      "country": "VN",
+      "name": "MM Hiệp Phú, HCM",
+      "operator": "K-Charge",
+      "address": "Thành phố Hồ Chí Minh",
+      "ports": "DC:2*60+2*75",
+      "latitude": 10.863188626744005,
+      "longitude": 106.64769774083801
+    },
+    {
+      "country": "VN",
+      "name": "TS_LK CÔNG TY TNHH CÔNG NGHỆ EURO - Hà Tĩnh",
+      "operator": "TMT Egreen",
+      "address": "Tỉnh Thanh Hóa",
+      "ports": "DC:1*30",
+      "latitude": 18.32270868607643,
+      "longitude": 105.89457463712601
+    },
+    {
+      "country": "VN",
+      "name": "TS_LK HỘ KINH DOANH TRẦN THỊ PHƯỢNG - Khánh Hòa",
+      "operator": "TMT Egreen",
+      "address": "Tỉnh Thanh Hóa",
+      "ports": "DC:1*30",
+      "latitude": 11.665120530058175,
+      "longitude": 108.86645429139475
+    },
+    {
+      "country": "VN",
+      "name": "TS_LKNQ CÔNG TY TNHH MỘT THÀNH VIÊN THƯƠNG MẠI VÀ DỊCH VỤ ĐÀO CHÚC",
+      "operator": "TMT Egreen",
+      "address": "Tỉnh Bắc Ninh",
+      "ports": "DC:4*120",
+      "latitude": 21.19671017845858,
+      "longitude": 106.21713807881271
+    },
+    {
+      "country": "VN",
+      "name": "TS_LKNQ CÔNG TY TNHH MAY XUẤT KHẨU THÁI SƠN - Thanh Hóa",
+      "operator": "TMT Egreen",
+      "address": "Tỉnh Thanh Hóa",
+      "ports": "DC:2*60+1*30",
+      "latitude": 19.914334225999042,
+      "longitude": 105.80678989271259
+    },
+    {
+      "country": "VN",
+      "name": "Futa Trần Đại Nghĩa",
+      "operator": "Futa EV",
+      "address": "Thành phố Hồ Chí Minh",
+      "ports": "DC:20*240",
+      "latitude": 10.728441764541602,
+      "longitude": 106.58733470401327
+    },
+    {
+      "country": "VN",
+      "name": "Sạc chuẩn GBT - 105 Láng Hạ",
+      "operator": "TMT Egreen",
+      "address": "Thành phố Hà Nội",
+      "ports": "GBT:2*60",
+      "latitude": 21.013242619956024,
+      "longitude": 105.81301459717831
+    },
+    {
+      "country": "VN",
+      "name": "TS_LK Trung tâm BDSC ô tô Cầu Diễn",
+      "operator": "TMT Egreen",
+      "address": "Thành phố Hà Nội",
+      "ports": "GBT:2*60",
+      "latitude": 21.04313172377888,
+      "longitude": 105.75870835338331
+    },
+    {
+      "country": "VN",
+      "name": "TS_LK Wuling Bình Định (Cổng sạc GBT)",
+      "operator": "TMT Egreen",
+      "address": "Tỉnh Gia Lai",
+      "ports": "GBT:2*60",
+      "latitude": 13.784939363964645,
+      "longitude": 109.17972296176889
+    },
+    {
+      "country": "KH",
+      "name": "Connextion DC (120Kw)",
+      "operator": "Charge+",
+      "address": "Connextion Koh Pich Island",
+      "ports": "GBT:1*120 DC:1*120",
+      "latitude": 11.5525885,
+      "longitude": 104.9425174
+    },
+    {
+      "country": "KH",
+      "name": "Domrey Park DC (120Kw)",
+      "operator": "Charge+",
+      "address": "Domrey Park 598",
+      "ports": "GBT:1*120 DC:1*120",
+      "latitude": 11.6304709,
+      "longitude": 104.8847566
+    },
+    {
+      "country": "KH",
+      "name": "City Tower DC (30Kw)",
+      "operator": "Charge+",
+      "address": "City Tower",
+      "ports": "GBT:1*30 DC:1*30",
+      "latitude": 11.5615076,
+      "longitude": 104.9012656
+    },
+    {
+      "country": "KH",
+      "name": "Cam Cafe DC (30Kw)",
+      "operator": "Charge+",
+      "address": "ភូមិទំនប់, សង្កាត់ភ្នំពេញថ្មី, ខណ្ឌសែនសុខ, រាជធានីភ្នំពេញ",
+      "ports": "GBT:1*30 DC:1*30",
+      "latitude": 11.5833519,
+      "longitude": 104.8873328
+    },
+    {
+      "country": "KH",
+      "name": "Boeung Snor DC (120Kw)",
+      "operator": "Charge+",
+      "address": "Food Village បឹងស្នោរ",
+      "ports": "GBT:1*120 DC:1*120",
+      "latitude": 11.5358219,
+      "longitude": 104.957339
+    },
+    {
+      "country": "KH",
+      "name": "BDC DC (120Kw)",
+      "operator": "Charge+",
+      "address": "អគារ BDC ខណ្ឌជ្រោយចង្វារ",
+      "ports": "GBT:1*120",
+      "latitude": 11.5961413,
+      "longitude": 104.9255182
+    },
+    {
+      "country": "KH",
+      "name": "Big C Mart DC (30Kw)",
+      "operator": "Charge+",
+      "address": "Big C Mart",
+      "ports": "GBT:1*30 DC:1*30",
+      "latitude": 11.4957756,
+      "longitude": 104.9426122
+    },
+    {
+      "country": "KH",
+      "name": "Sing-Specialist Medical Centre DC (30Kw)",
+      "operator": "Charge+",
+      "address": "មន្ទីរសម្រាកព្យាបាល ស៊ីង-ស្ពេសឹលីស (Sing-Specialists Medical Centre)",
+      "ports": "GBT:1*30 DC:1*30",
+      "latitude": 11.5653941,
+      "longitude": 104.9198144
+    },
+    {
+      "country": "KH",
+      "name": "BYD Citymall DC (60Kw)",
+      "operator": "Charge+",
+      "address": "BYD Showroom",
+      "ports": "GBT:1*60 DC:1*60",
+      "latitude": 11.5582871,
+      "longitude": 104.9088227
+    },
+    {
+      "country": "KH",
+      "name": "MeMe Guest House DC (120Kw)",
+      "operator": "Charge+",
+      "address": "ផ្ទះសំណាក់ MeMe 02 កំពង់សោម",
+      "ports": "GBT:1*120 DC:1*120",
+      "latitude": 10.6218418,
+      "longitude": 103.5402296
+    },
+    {
+      "country": "KH",
+      "name": "Angkor Market DC (40Kw)",
+      "operator": "Charge+",
+      "address": "Angkor Market",
+      "ports": "GBT:1*40 DC:1*40",
+      "latitude": 13.3667557,
+      "longitude": 103.849044
+    },
+    {
+      "country": "KH",
+      "name": "Skylar AC (7Kw)",
+      "operator": "Charge+",
+      "address": "Skylar by Maridian",
+      "ports": "GBT:1*7",
+      "latitude": 11.5359398,
+      "longitude": 104.9267
+    },
+    {
+      "country": "KH",
+      "name": "Mountain Coffee DC (40Kw)",
+      "operator": "CAM EV",
+      "address": "Cars Care 168 & Mountain coffee",
+      "ports": "GBT:2*40",
+      "latitude": 13.7279806,
+      "longitude": 106.9674008
+    },
+    {
+      "country": "KH",
+      "name": "Kratie City DC (60Kw)",
+      "operator": "CAM EV",
+      "address": "រង្វង់មូលព្រាបសរ ខេត្តក្រចេះ",
+      "ports": "GBT:1*60 DC:1*60",
+      "latitude": 12.4956407,
+      "longitude": 106.0171594
+    },
+    {
+      "country": "KH",
+      "name": "True Go AC (22Kw)",
+      "operator": "EV Energy",
+      "address": "True Go Hotel BKK",
+      "ports": "GBT:1*22",
+      "latitude": 11.5459126,
+      "longitude": 104.9225389
+    },
+    {
+      "country": "KH",
+      "name": "SOHO DC (120Kw)",
+      "operator": "EV Energy",
+      "address": "ផ្សារ SOHO",
+      "ports": "GBT:1*120",
+      "latitude": 11.551743,
+      "longitude": 104.9347369
+    },
+    {
+      "country": "KH",
+      "name": "Dong Feng DC (60Kw)",
+      "operator": "EV Energy",
+      "address": "ស្ថានីយ៍សាក DONG FENG មុខវត្តទឹកថ្លា",
+      "ports": "GBT:2*60",
+      "latitude": 11.5625117,
+      "longitude": 104.876103
+    },
+    {
+      "country": "KH",
+      "name": "AIQAR DC (60Kw)",
+      "operator": "EV Energy",
+      "address": "AIQAR (iCAR)",
+      "ports": "GBT:2*60",
+      "latitude": 11.5902712,
+      "longitude": 104.8817948
+    },
+    {
+      "country": "KH",
+      "name": "Nadi Office DC (60Kw)",
+      "operator": "EV Energy",
+      "address": "ព្រែកលៀប 6A - Nadi Office",
+      "ports": "GBT:2*60",
+      "latitude": 11.645702,
+      "longitude": 104.9164432
+    },
+    {
+      "country": "KH",
+      "name": "BKK DC (60Kw)",
+      "operator": "EV Energy",
+      "address": "បឹងកេងកង",
+      "ports": "GBT:2*60",
+      "latitude": 11.551899,
+      "longitude": 104.9234987
+    },
+    {
+      "country": "KH",
+      "name": "Summer Furniture 2004 DC (120Kw)",
+      "operator": "EV Energy",
+      "address": "Summer Furniture 2004 street",
+      "ports": "GBT:1*120",
+      "latitude": 11.5522233,
+      "longitude": 104.8777252
+    },
+    {
+      "country": "KH",
+      "name": "ឃ្លាំង Wownow DC (200Kw)",
+      "operator": "EV Energy",
+      "address": "ឃ្លាំង WOWNOW ផ្លូវ 371 ជិតស្ពានចំការដូង",
+      "ports": "GBT:2*200",
+      "latitude": 11.5252651,
+      "longitude": 104.8913497
+    },
+    {
+      "country": "KH",
+      "name": "No.1 EV Garage DC (60Kw)",
+      "operator": "EV Energy",
+      "address": "No1 EV Garage",
+      "ports": "GBT:2*60",
+      "latitude": 11.5579796,
+      "longitude": 104.9013442
+    },
+    {
+      "country": "KH",
+      "name": "60M Mall DC (120Kw)",
+      "operator": "EV Energy",
+      "address": "60M Mall",
+      "ports": "GBT:1*120",
+      "latitude": 11.5094816,
+      "longitude": 104.9267585
+    },
+    {
+      "country": "KH",
+      "name": "One Tree Station DC (120kw)",
+      "operator": "EV Energy",
+      "address": "One Tree Station, Near Makro Sensok",
+      "ports": "GBT:6*120",
+      "latitude": 11.5919647,
+      "longitude": 104.8820106
+    },
+    {
+      "country": "KH",
+      "name": "WOWNOW HQ DC (120Kw)",
+      "operator": "EV Energy",
+      "address": "WOWNOW Head Office St.310",
+      "ports": "GBT:1*120",
+      "latitude": 11.5511747,
+      "longitude": 104.922288
+    },
+    {
+      "country": "KH",
+      "name": "TL Sky Mall DC (60Kw)",
+      "operator": "EV Energy",
+      "address": "TL Sky Mall (បុរីធូលន ចោមចៅ)",
+      "ports": "GBT:2*60",
+      "latitude": 11.5280422,
+      "longitude": 104.8250905
+    },
+    {
+      "country": "KH",
+      "name": "Aeon1 DC (120Kw)",
+      "operator": "EV Energy",
+      "address": "ក្រោយ Aeon1 (ភោជនីយដ្ឋាន មីងម៉េង)",
+      "ports": "GBT:1*120",
+      "latitude": 11.5490333,
+      "longitude": 104.9361311
+    },
+    {
+      "country": "KH",
+      "name": "Ministry of Defense DC (60kw)",
+      "operator": "EV Energy",
+      "address": "ទល់មុខក្រសួងការពារជាតិ",
+      "ports": "GBT:2*60",
+      "latitude": 11.570805,
+      "longitude": 104.909471
+    },
+    {
+      "country": "KH",
+      "name": "YOUPIN Mall DC (120Kw)",
+      "operator": "EV Energy",
+      "address": "ផ្សារ YOUPIN Mall ទូតចិន",
+      "ports": "GBT:1*120",
+      "latitude": 11.5450559,
+      "longitude": 104.9120634
+    },
+    {
+      "country": "KH",
+      "name": "One More Restaurant DC (120Kw)",
+      "operator": "EV Energy",
+      "address": "One More Restaurant បឹងកក់",
+      "ports": "GBT:1*120",
+      "latitude": 11.5819456,
+      "longitude": 104.9072293
+    },
+    {
+      "country": "KH",
+      "name": "Komsan Square Mall DC (120Kw)",
+      "operator": "EV Energy",
+      "address": "Komsan Square Mall ( Chouk Meas)",
+      "ports": "GBT:1*120",
+      "latitude": 11.5760179,
+      "longitude": 104.853764
+    },
+    {
+      "country": "KH",
+      "name": "Sokimex Odem DC (60Kw)",
+      "operator": "EV Energy",
+      "address": "Sokimex Oderm (NR4)",
+      "ports": "GBT:2*60",
+      "latitude": 11.5305759,
+      "longitude": 104.8072502
+    },
+    {
+      "country": "KH",
+      "name": "Total Energies 598 DC (120Kw)",
+      "operator": "EV Energy",
+      "address": "Total Energies 598 ( ផ្លូវជាសុផារ៉ា)",
+      "ports": "GBT:1*120",
+      "latitude": 11.6278616,
+      "longitude": 104.8866542
+    },
+    {
+      "country": "KH",
+      "name": "Kirirom Entrance DC (60Kw)",
+      "operator": "EV Energy",
+      "address": "ត្រែងត្រយឹងក្បែរផ្លូវឡើងភ្នំគិរីរម្យ",
+      "ports": "GBT:2*60",
+      "latitude": 11.2766816,
+      "longitude": 104.2111161
+    },
+    {
+      "country": "KH",
+      "name": "Sokimex Gas Station DC (60Kw)",
+      "operator": "EV Energy",
+      "address": "Sokimex Krong Kompot",
+      "ports": "GBT:2*60",
+      "latitude": 10.6102999,
+      "longitude": 104.1807585
+    },
+    {
+      "country": "KH",
+      "name": "Riviera Hotel AC (7Kw)",
+      "operator": "EV Energy",
+      "address": "Riviera Hotel and Resort",
+      "ports": "GBT:1*7",
+      "latitude": 10.477125,
+      "longitude": 104.3038146
+    },
+    {
+      "country": "KH",
+      "name": "Food Supermarket DC (60Kw)",
+      "operator": "EV Energy",
+      "address": "Food Supermarket",
+      "ports": "GBT:2*60",
+      "latitude": 10.6219171,
+      "longitude": 103.5388931
+    },
+    {
+      "country": "KH",
+      "name": "Riva Hotel DC (60Kw)",
+      "operator": "EV Energy",
+      "address": "សណ្ឋាគារ Riva hotel (Fast Charge)",
+      "ports": "GBT:2*60",
+      "latitude": 10.6117842,
+      "longitude": 103.5036751
+    },
+    {
+      "country": "KH",
+      "name": "ASIAN Koh Kong City DC (60Kw)",
+      "operator": "EV Energy",
+      "address": "ASIAN Koh Kong",
+      "ports": "GBT:2*60",
+      "latitude": 11.6136078,
+      "longitude": 102.9791942
+    },
+    {
+      "country": "KH",
+      "name": "AIQR DC (60Kw)",
+      "operator": "EV Energy",
+      "address": "AIQR Showroom ជិតផ្សារលើ",
+      "ports": "GBT:2*60",
+      "latitude": 13.3601043,
+      "longitude": 103.877965
+    },
+    {
+      "country": "KH",
+      "name": "Sokimex (Kampong Thom) DC (60Kw)",
+      "operator": "EV Energy",
+      "address": "Sokimex Kompong Svay (Kompong Thom) ផ្លូវបំបែកទៅព្រះវិហារ",
+      "ports": "GBT:2*60",
+      "latitude": 12.753309,
+      "longitude": 104.9059848
+    },
+    {
+      "country": "KH",
+      "name": "Zara Coffee (Pursat) DC (120Kw)",
+      "operator": "EV Energy",
+      "address": "Zara Coffee at Pusat",
+      "ports": "GBT:1*120",
+      "latitude": 12.5334047,
+      "longitude": 103.917955
+    },
+    {
+      "country": "KH",
+      "name": "Zara Coffee DC (60Kw)",
+      "operator": "EV Energy",
+      "address": "Zara Coffee",
+      "ports": "GBT:2*60",
+      "latitude": 13.0925496,
+      "longitude": 103.208415
+    },
+    {
+      "country": "KH",
+      "name": "Poi Pet Resort DC (60Kw)",
+      "operator": "EV Energy",
+      "address": "Poi Pet Resort",
+      "ports": "GBT:2*60",
+      "latitude": 13.6454039,
+      "longitude": 102.5696902
+    },
+    {
+      "country": "KH",
+      "name": "2002 Cafe DC (60Kw)",
+      "operator": "EV Energy",
+      "address": "2002 កាហ្វេ",
+      "ports": "GBT:2*60",
+      "latitude": 11.9925841,
+      "longitude": 105.4518732
+    },
+    {
+      "country": "KH",
+      "name": "Caltex Ang Ta Soam DC (40Kw)",
+      "operator": "EV Energy",
+      "address": "AIQR Showroom ជិតផ្សារលើ",
+      "ports": "GBT:2*40",
+      "latitude": 10.9596977,
+      "longitude": 104.6604095
+    },
+    {
+      "country": "KH",
+      "name": "Sokimex SVR DC (60Kw)",
+      "operator": "EV Energy",
+      "address": "Sokimex Svay Reing (ក្រុងស្វាយរៀង)",
+      "ports": "GBT:2*60",
+      "latitude": 11.0888619,
+      "longitude": 105.7995798
+    },
+    {
+      "country": "VN",
+      "name": "Võ Cường, Bắc Ninh (BYD Bắc Ninh cũ)",
+      "operator": "EV Pay",
+      "address": "Tỉnh Bắc Ninh",
+      "ports": "DC:2*120+2*60 AC:2*7",
+      "latitude": 21.1664721781019,
+      "longitude": 106.052257864038
+    },
+    {
+      "country": "VN",
+      "name": "BITCHARGE - Chí Linh, Hải Phòng",
+      "operator": "B Hub",
+      "address": "Thành phố Hải Phòng",
+      "ports": "DC:2*80",
+      "latitude": 21.112370909412018,
+      "longitude": 106.39185806723879
+    },
+    {
+      "country": "VN",
+      "name": "Khu công nghệ cao Hoà Lạc, Hà Nội",
+      "operator": "NVCharge",
+      "address": "Thành phố Hà Nội",
+      "ports": "DC:4*120 AC:1*22",
+      "latitude": 20.9945267180801,
+      "longitude": 105.549819379267
+    },
+    {
+      "country": "VN",
+      "name": "16 Đào Trí",
+      "operator": "NVCharge",
+      "address": "Thành phố Hồ Chí Minh",
+      "ports": "DC:4*120",
+      "latitude": 10.72184604500987,
+      "longitude": 106.74339448683716
+    },
+    {
+      "country": "VN",
+      "name": "EVIA - Binh Hoa QL13",
+      "operator": "Evia HCX",
+      "address": "Thành phố Hồ Chí Minh",
+      "ports": "DC:2*160",
+      "latitude": 10.91099101983123,
+      "longitude": 106.71320477900747
+    },
+    {
+      "country": "VN",
+      "name": "EVIA - 45 Ông Ích Khiêm",
+      "operator": "Evia HCX",
+      "address": "Thành phố Hồ Chí Minh",
+      "ports": "DC:2*160",
+      "latitude": 10.765833816538526,
+      "longitude": 106.64441221593042
+    },
+    {
+      "country": "VN",
+      "name": "EVIA - Thi Ky Ca Mau",
+      "operator": "Evia HCX",
+      "address": "Tỉnh Cà Mau",
+      "ports": "DC:2*160",
+      "latitude": 9.259867909298338,
+      "longitude": 105.10136521842003
+    },
+    {
+      "country": "VN",
+      "name": "TS_LKNQ HỘ KINH DOANH GARA Ô TÔ TUẤN KHÁNH",
+      "operator": "TMT Egreen",
+      "address": "Thành phố Hà Nội",
+      "ports": "DC:2*60+1*30",
+      "latitude": 21.2033249,
+      "longitude": 105.7030665
+    },
+    {
+      "country": "VN",
+      "name": "VGE Thôn Cao Bành, Phương Thiện, Hà Giang",
+      "operator": "VGE",
+      "address": "Tỉnh Tuyên Quang",
+      "ports": "DC:1*30 AC:1*11",
+      "latitude": 22.792767524067113,
+      "longitude": 104.95066381821262
+    },
+    {
+      "country": "VN",
+      "name": "VGE Nghĩa Hưng, Ninh Bình",
+      "operator": "VGE",
+      "address": "Tỉnh Ninh Bình",
+      "ports": "DC:1*30",
+      "latitude": 20.007882986147806,
+      "longitude": 106.12190932162899
+    },
+    {
+      "country": "VN",
+      "name": "VGE Nhà Xe Duy Quang Thái Bình",
+      "operator": "VGE",
+      "address": "Thành phố Hồ Chí Minh",
+      "ports": "DC:1*30",
+      "latitude": 20.436543254872777,
+      "longitude": 106.28773815548378
+    },
+    {
+      "country": "VN",
+      "name": "VGE Trà Ôn, Vĩnh Long (nhà xe Hoàng Long)",
+      "operator": "VGE",
+      "address": "Tỉnh Vĩnh Long",
+      "ports": "DC:1*30",
+      "latitude": 9.965279031238431,
+      "longitude": 105.92352101825985
+    },
+    {
+      "country": "VN",
+      "name": "VGE Hòa Xuân, Đà Nẵng , mở cửa 6-22h",
+      "operator": "VGE",
+      "address": "Thành phố Đà Nẵng",
+      "ports": "DC:1*30",
+      "latitude": 15.996135592136104,
+      "longitude": 108.2057425070953
+    },
+    {
+      "country": "VN",
+      "name": "VGE Hưng Hà, Hưng Yên (Xuân Tá 68)",
+      "operator": "VGE",
+      "address": "Tỉnh Hưng Yên",
+      "ports": "DC:1*30",
+      "latitude": 20.60774393707425,
+      "longitude": 106.22785749428428
+    },
+    {
+      "country": "VN",
+      "name": "VGE Võ Cường, Bắc Ninh",
+      "operator": "VGE",
+      "address": "Tỉnh Bắc Ninh",
+      "ports": "DC:1*30",
+      "latitude": 21.160687627546082,
+      "longitude": 106.05876075031638
+    },
+    {
+      "country": "VN",
+      "name": "VGE Tân Yên, Sơn La",
+      "operator": "VGE",
+      "address": "Tỉnh Sơn La",
+      "ports": "DC:1*30",
+      "latitude": 20.942814448805443,
+      "longitude": 104.6232145949394
+    },
+    {
+      "country": "VN",
+      "name": "VGE Xuân Phương, Hà Nội",
+      "operator": "VGE",
+      "address": "Thành phố Hà Nội",
+      "ports": "DC:1*30",
+      "latitude": 21.041558697119626,
+      "longitude": 105.74048954122733
+    },
+    {
+      "country": "VN",
+      "name": "TS_NQ Mr Tâm, Cát Lái",
+      "operator": "TMT Egreen",
+      "address": "Thành phố Hồ Chí Minh",
+      "ports": "DC:1*30",
+      "latitude": 10.778607903254109,
+      "longitude": 106.76872393047407
+    },
+    {
+      "country": "VN",
+      "name": "Tin học Bảo Anh, Krong Nô",
+      "operator": "TMT Egreen",
+      "address": "Tỉnh Lâm Đồng",
+      "ports": "DC:1*30",
+      "latitude": 12.468010400179839,
+      "longitude": 107.8631647068144
+    },
+    {
+      "country": "VN",
+      "name": "Co.opMart Cao Lãnh, Đồng Tháp",
+      "operator": "Esky Charge",
+      "address": "Tỉnh Đồng Tháp",
+      "ports": "DC:4*120",
+      "latitude": 10.459442502763242,
+      "longitude": 105.64080377814267
+    },
+    {
+      "country": "VN",
+      "name": "Esky Co.opMart Nguyễn Kiệm",
+      "operator": "Esky Charge",
+      "address": "Thành phố Hồ Chí Minh",
+      "ports": "DC:4*120",
+      "latitude": 10.808649207157014,
+      "longitude": 106.67831662839467
+    },
+    {
+      "country": "VN",
+      "name": "Esky Co.op Mart Phan Thiết",
+      "operator": "Esky Charge",
+      "address": "Thành phố Hồ Chí Minh",
+      "ports": "DC:4*120",
+      "latitude": 10.929853082240518,
+      "longitude": 108.10504284619108
+    },
+    {
+      "country": "VN",
+      "name": "Esky Co.op Mart Bình Dương",
+      "operator": "Esky Charge",
+      "address": "Thành phố Hồ Chí Minh",
+      "ports": "DC:4*120",
+      "latitude": 10.965306082053232,
+      "longitude": 106.66774053368788
+    },
+    {
+      "country": "VN",
+      "name": "Công ty 979 Quảng Trị",
+      "operator": "TMT Egreen",
+      "address": "Tỉnh Quảng Trị",
+      "ports": "DC:4*120+2*60+1*30",
+      "latitude": 16.719955175784598,
+      "longitude": 107.19236722682274
+    },
+    {
+      "country": "VN",
+      "name": "E.THO.0001 TMT CNC - Hoằng Sơn, Thanh Hoá",
+      "operator": "TMT Egreen",
+      "address": "Tỉnh Thanh Hóa",
+      "ports": "DC:8*60",
+      "latitude": 19.9179179,
+      "longitude": 105.8356121
+    },
+    {
+      "country": "VN",
+      "name": "TS_TĐT Wuling Hồ Chí Minh (Cổng sạc GBT + CCS2)",
+      "operator": "TMT Egreen",
+      "address": "Thành phố Hồ Chí Minh",
+      "ports": "DC:6*120+12*60",
+      "latitude": 10.862679823525228,
+      "longitude": 106.65515135626104
+    },
+    {
+      "country": "VN",
+      "name": "TS_LK Mr Hồng",
+      "operator": "TMT Egreen",
+      "address": "Thành phố Hà Nội",
+      "ports": "DC:4*60",
+      "latitude": 21.082157496828934,
+      "longitude": 105.81989533901428
+    },
+    {
+      "country": "VN",
+      "name": "TS_LK CÔNG TY TNHH TM DV VẬN TẢI A.T GROUP, Thống Nhất, Đồng Nai",
+      "operator": "TMT Egreen",
+      "address": "Tỉnh Đồng Nai",
+      "ports": "DC:2*60",
+      "latitude": 11.088000902229314,
+      "longitude": 107.19448647311566
+    },
+    {
+      "country": "VN",
+      "name": "TS_LK CÔNG TY TNHH TMDV HKT, Bình Dương",
+      "operator": "TMT Egreen",
+      "address": "Tỉnh Ninh Bình",
+      "ports": "DC:4*60",
+      "latitude": 11.017901793825615,
+      "longitude": 106.6839747650305
+    },
+    {
+      "country": "VN",
+      "name": "TS_LK HỘ KINH DOANH ĐỖ THỊ PHÒNG, Krông Ana, Đắk Lắk",
+      "operator": "TMT Egreen",
+      "address": "Tỉnh Đắk Lắk",
+      "ports": "DC:1*30",
+      "latitude": 12.485109331021718,
+      "longitude": 108.02934431729139
+    },
+    {
+      "country": "VN",
+      "name": "TS_LK Công ty TNHH Một Thành Viên Vàng Bạc Lê Anh, Phú Thọ",
+      "operator": "TMT Egreen",
+      "address": "Tỉnh Phú Thọ",
+      "ports": "DC:2*30",
+      "latitude": 21.28568084738317,
+      "longitude": 105.53812516648186
+    },
+    {
+      "country": "VN",
+      "name": "TS_LK HỘ KINH DOANH NHÀ HÀNG TIỆC CƯỚI HÙNG VƯƠNG",
+      "operator": "TMT Egreen",
+      "address": "Thành phố Hải Phòng",
+      "ports": "DC:1*30",
+      "latitude": 20.68643719529944,
+      "longitude": 106.4772074650924
+    },
+    {
+      "country": "VN",
+      "name": "TS_LK CÔNG TY CỐ PHẦN ANH VIỆT CÁT TƯỜNG, Cần Thơ",
+      "operator": "TMT Egreen",
+      "address": "Thành phố Cần Thơ",
+      "ports": "DC:2*120+2*60",
+      "latitude": 10.266477679631919,
+      "longitude": 105.51985091097414
+    },
+    {
+      "country": "VN",
+      "name": "TS_LK HỘ KINH DOANH XUÂN ĐẰNG",
+      "operator": "TMT Egreen",
+      "address": "Thành phố Hà Nội",
+      "ports": "DC:2*30",
+      "latitude": 21.062452301325425,
+      "longitude": 105.45546726126813
+    },
+    {
+      "country": "VN",
+      "name": "TS_LK CÔNG TY TNHH ĐIỆN TỰ ĐỘNG HÓA HỮU VỤ",
+      "operator": "TMT Egreen",
+      "address": "Tỉnh Bắc Ninh",
+      "ports": "DC:2*30",
+      "latitude": 21.18900822744975,
+      "longitude": 106.05088643751127
+    },
+    {
+      "country": "VN",
+      "name": "TS_NQ CÔNG TY TNHH THẮNG LAN",
+      "operator": "TMT Egreen",
+      "address": "Tỉnh Ninh Bình",
+      "ports": "DC:4*120",
+      "latitude": 20.639408111735335,
+      "longitude": 105.86370197509187
+    },
+    {
+      "country": "VN",
+      "name": "TS_LK HKD TẠ BÁ ĐÔN, Bà Rịa, HCM",
+      "operator": "TMT Egreen",
+      "address": "Thành phố Hồ Chí Minh",
+      "ports": "DC:2*60+1*30",
+      "latitude": 10.494955364275043,
+      "longitude": 107.17668990747843
+    },
+    {
+      "country": "VN",
+      "name": "TS_LK HKD RIVERSIDE COFFEE & TEA, Đồng Nai",
+      "operator": "TMT Egreen",
+      "address": "Tỉnh Đồng Nai",
+      "ports": "DC:1*30",
+      "latitude": 10.973747653115476,
+      "longitude": 106.79868005956733
+    },
+    {
+      "country": "VN",
+      "name": "TS_NQ CÔNG TY CỔ PHẦN XDTM HIỀN TUYẾT",
+      "operator": "TMT Egreen",
+      "address": "Tỉnh Lạng Sơn",
+      "ports": "DC:2*60",
+      "latitude": 21.821270638243156,
+      "longitude": 106.77196667248266
+    },
+    {
+      "country": "VN",
+      "name": "TS_NQ_CÔNG TY TNHH DỊCH VỤ THƯƠNG MẠI VÀ ĐÀO TẠO NGHỀ THANH THUÝ",
+      "operator": "TMT Egreen",
+      "address": "Thành phố Hồ Chí Minh",
+      "ports": "DC:4*120",
+      "latitude": 11.025140902552511,
+      "longitude": 106.67870999334967
+    },
+    {
+      "country": "VN",
+      "name": "TS_NQ CÔNG TY TNHH TMDV NĂNG LƯƠNG SÔNG LAM",
+      "operator": "TMT Egreen",
+      "address": "Tỉnh Nghệ An",
+      "ports": "DC:2*60",
+      "latitude": 18.71759244190678,
+      "longitude": 105.66479041415306
+    },
+    {
+      "country": "VN",
+      "name": "TS_NQ CÔNG TY NAM HÀ",
+      "operator": "TMT Egreen",
+      "address": "Tỉnh Ninh Bình",
+      "ports": "DC:1*30",
+      "latitude": 20.399426717388604,
+      "longitude": 106.1406667785245
+    },
+    {
+      "country": "VN",
+      "name": "TS_LK HKD LƯỜNG VĂN THANH",
+      "operator": "TMT Egreen",
+      "address": "Tỉnh Thanh Hóa",
+      "ports": "DC:1*30",
+      "latitude": 19.6407679183636,
+      "longitude": 105.77920920359149
+    },
+    {
+      "country": "VN",
+      "name": "TS_LKNQ CÔNG TY CỔ PHẦN VẬT LIỆU XÂY DỰNG DẦU TIẾNG",
+      "operator": "TMT Egreen",
+      "address": "Thành phố Hồ Chí Minh",
+      "ports": "DC:4*120",
+      "latitude": 11.278782858903229,
+      "longitude": 106.35797249759635
+    },
+    {
+      "country": "VN",
+      "name": "TS_NQ Mr Huy",
+      "operator": "TMT Egreen",
+      "address": "Tỉnh Phú Thọ",
+      "ports": "AC:4*22",
+      "latitude": 21.278523057353997,
+      "longitude": 105.62398331611466
+    },
+    {
+      "country": "VN",
+      "name": "TS_NQ C.H.K, Quế Sơn, Quảng Nam",
+      "operator": "TMT Egreen",
+      "address": "Thành phố Đà Nẵng",
+      "ports": "AC:2*22",
+      "latitude": 15.774482615389617,
+      "longitude": 108.32848779643963
+    },
+    {
+      "country": "VN",
+      "name": "Radisson Blu Resort Cam Ranh, Khánh Hòa",
+      "operator": "EBoost Ôtô",
+      "address": "Tỉnh Khánh Hòa",
+      "ports": "AC:2*7",
+      "latitude": 12.0473405403853,
+      "longitude": 109.206385939468
+    },
+    {
+      "country": "VN",
+      "name": "Chung cư An Bình, Tân Phú (Trạm nội khu)",
+      "operator": "EBoost Ôtô",
+      "address": "Thành phố Hồ Chí Minh",
+      "ports": "AC:1*7",
+      "latitude": 10.7853855326861,
+      "longitude": 106.634758200889
+    },
+    {
+      "country": "VN",
+      "name": "Tòa nhà 16 Bùi Vịnh, Cẩm Lệ",
+      "operator": "EBoost Ôtô",
+      "address": "Thành phố Đà Nẵng",
+      "ports": "AC:1*7",
+      "latitude": 16.0210100591768,
+      "longitude": 108.200452027359
+    },
+    {
+      "country": "VN",
+      "name": "KS Chương Dương, Mỹ Tho",
+      "operator": "EV One",
+      "address": "Tỉnh Đồng Tháp",
+      "ports": "AC:2*22",
+      "latitude": 10.3524409813478,
+      "longitude": 106.365445450285
+    },
+    {
+      "country": "VN",
+      "name": "KS Sài Gòn Rạch Giá",
+      "operator": "EV One",
+      "address": "Tỉnh An Giang",
+      "ports": "AC:1*22+1*11",
+      "latitude": 9.9819392798425,
+      "longitude": 105.103165264681
+    },
+    {
+      "country": "VN",
+      "name": "Legend Hill Thái Nguyên",
+      "operator": "EV One",
+      "address": "Tỉnh Thái Nguyên",
+      "ports": "AC:2*22",
+      "latitude": 21.5626347141876,
+      "longitude": 105.798908317333
+    },
+    {
+      "country": "VN",
+      "name": "Victoria Hội An",
+      "operator": "EV One",
+      "address": "Thành phố Đà Nẵng",
+      "ports": "AC:1*22",
+      "latitude": 15.894556365529949,
+      "longitude": 108.37052377940414
+    },
+    {
+      "country": "VN",
+      "name": "Trung Du Vĩnh Phúc",
+      "operator": "EV One",
+      "address": "Tỉnh Phú Thọ",
+      "ports": "AC:2*22",
+      "latitude": 21.2962675565419,
+      "longitude": 105.632210666347
+    },
+    {
+      "country": "VN",
+      "name": "Tru By Hilton Bắc Giang",
+      "operator": "EV One",
+      "address": "Tỉnh Bắc Ninh",
+      "ports": "AC:2*22",
+      "latitude": 21.2763830990598,
+      "longitude": 106.194234791249
+    },
+    {
+      "country": "VN",
+      "name": "Sumi Hotel",
+      "operator": "Trạm điện xanh ô tô",
+      "address": "Thành phố Hồ Chí Minh",
+      "ports": "AC:1*7",
+      "latitude": 10.843823844918791,
+      "longitude": 106.66189147509151
+    },
+    {
+      "country": "VN",
+      "name": "Hanh Le, Binh Tân",
+      "operator": "Trạm điện xanh ô tô",
+      "address": "Thành phố Hồ Chí Minh",
+      "ports": "AC:1*7",
+      "latitude": 10.798567149738547,
+      "longitude": 106.59272837431153
+    },
+    {
+      "country": "VN",
+      "name": "Store Cafe",
+      "operator": "Trạm điện xanh ô tô",
+      "address": "Thành phố Hồ Chí Minh",
+      "ports": "AC:1*7",
+      "latitude": 10.617563458221595,
+      "longitude": 106.57915982583657
+    },
+    {
+      "country": "VN",
+      "name": "Cây xăng Khoa Giang",
+      "operator": "EverCharge",
+      "address": "Tỉnh Bắc Ninh",
+      "ports": "DC:2*80",
+      "latitude": 21.2442094996301,
+      "longitude": 106.122151434865
+    },
+    {
+      "country": "VN",
+      "name": "MM Mega Market Thăng Long",
+      "operator": "Charge+",
+      "address": "Thành phố Hà Nội",
+      "ports": "DC:2*120",
+      "latitude": 21.054929724505943,
+      "longitude": 105.7811740154628
+    },
+    {
+      "country": "VN",
+      "name": "Dừng nghỉ Xuân Khiêm, CT Vũng Áng Hàm Nghi (Nam -> Bắc)",
+      "operator": "Charge+",
+      "address": "Tỉnh Hà Tĩnh",
+      "ports": "DC:2*180",
+      "latitude": 18.20249851450687,
+      "longitude": 106.01539269348237
+    },
+    {
+      "country": "VN",
+      "name": "Dừng nghỉ Xuân Khiêm, CT Vũng Áng Hàm Nghi (Bắc -> Nam)",
+      "operator": "Charge+",
+      "address": "Tỉnh Hà Tĩnh",
+      "ports": "DC:2*120",
+      "latitude": 18.199358736827822,
+      "longitude": 106.01653117795162
+    },
+    {
+      "country": "VN",
+      "name": "Country Club, Xuân Hoà, Phú Thọ",
+      "operator": "Charge+",
+      "address": "Tỉnh Phú Thọ",
+      "ports": "DC:2*60",
+      "latitude": 21.339425579087557,
+      "longitude": 105.7527047987546
+    },
+    {
+      "country": "VN",
+      "name": "Trung tâm hội nghị FLC Sầm Sơn",
+      "operator": "Charge+",
+      "address": "Tỉnh Thanh Hóa",
+      "ports": "DC:2*120",
+      "latitude": 19.76528862182902,
+      "longitude": 105.9187123829077
+    },
+    {
+      "country": "VN",
+      "name": "14 Duong 32, Thủ Đức",
+      "operator": "Solar EV",
+      "address": "Thành phố Hồ Chí Minh",
+      "ports": "DC:2*60",
+      "latitude": 10.8079111852566,
+      "longitude": 106.779534275234
+    },
+    {
+      "country": "VN",
+      "name": "Phước An Logictic, Bình Phước",
+      "operator": "Solar EV",
+      "address": "Tỉnh Đồng Nai",
+      "ports": "DC:2*60",
+      "latitude": 11.5441362399742,
+      "longitude": 106.906958698603
+    },
+    {
+      "country": "VN",
+      "name": "Hiền Hương - Ma Lâm",
+      "operator": "Solar EV",
+      "address": "Tỉnh Lâm Đồng",
+      "ports": "DC:2*150",
+      "latitude": 11.086993551180957,
+      "longitude": 108.13236630860345
+    },
+    {
+      "country": "VN",
+      "name": "Trà Thanh Long Bình Thuận",
+      "operator": "Solar EV",
+      "address": "Tỉnh Lâm Đồng",
+      "ports": "DC:2*90+2*60",
+      "latitude": 10.966088234330279,
+      "longitude": 108.12777563617759
+    },
+    {
+      "country": "VN",
+      "name": "Taxi Hùng Vương Hải Phòng",
+      "operator": "Solar EV",
+      "address": "Thành phố Hải Phòng",
+      "ports": "DC:6*60",
+      "latitude": 20.941331797146265,
+      "longitude": 106.66746075934016
+    },
+    {
+      "country": "VN",
+      "name": "Cam Lộ, Hồng Bàng, Hải Phòng",
+      "operator": "Solar EV",
+      "address": "Thành phố Hải Phòng",
+      "ports": "DC:4*60",
+      "latitude": 20.875438543005966,
+      "longitude": 106.64036550562815
+    },
+    {
+      "country": "VN",
+      "name": "Isuzu Việt Hải Nha Trang",
+      "operator": "Solar EV",
+      "address": "Tỉnh Khánh Hòa",
+      "ports": "DC:2*60",
+      "latitude": 12.257297042963094,
+      "longitude": 109.14535720712492
+    },
+    {
+      "country": "VN",
+      "name": "Bàu Trắng Phan Thiết",
+      "operator": "Solar EV",
+      "address": "Tỉnh Lâm Đồng",
+      "ports": "DC:2*60",
+      "latitude": 11.0523399193633,
+      "longitude": 108.3946950339669
+    },
+    {
+      "country": "VN",
+      "name": "Việt Hàn, Hiệp Bình",
+      "operator": "Solar EV",
+      "address": "Thành phố Hồ Chí Minh",
+      "ports": "DC:2*60",
+      "latitude": 10.838033158120545,
+      "longitude": 106.7165196670027
+    },
+    {
+      "country": "VN",
+      "name": "CT Bắc Nam Hầm Cù Mông",
+      "operator": "Solar EV",
+      "address": "Tỉnh Đắk Lắk",
+      "ports": "DC:4*60",
+      "latitude": 13.664923222562742,
+      "longitude": 109.1796089012641
+    },
+    {
+      "country": "VN",
+      "name": "VNPay Hà Nội",
+      "operator": "Solar EV",
+      "address": "Thành phố Hà Nội",
+      "ports": "DC:2*60",
+      "latitude": 21.021425601005234,
+      "longitude": 105.80410663128612
+    },
+    {
+      "country": "VN",
+      "name": "SolarEV Tay Ninh",
+      "operator": "Solar EV",
+      "address": "Tỉnh Tây Ninh",
+      "ports": "DC:2*60",
+      "latitude": 11.313000831270916,
+      "longitude": 106.16218950621992
+    },
+    {
+      "country": "VN",
+      "name": "Futa An Phú Đông",
+      "operator": "Futa EV",
+      "address": "Thành phố Hồ Chí Minh",
+      "ports": "DC:40*240",
+      "latitude": 10.859818163769118,
+      "longitude": 106.71225813038988
+    },
+    {
+      "country": "VN",
+      "name": "Futa An Khang Việt",
+      "operator": "Futa EV",
+      "address": "Thành phố Hồ Chí Minh",
+      "ports": "DC:24*240",
+      "latitude": 10.858510666294032,
+      "longitude": 106.78661514741091
+    },
+    {
+      "country": "VN",
+      "name": "Quảng Ngãi Station",
+      "operator": "Futa EV",
+      "address": "Tỉnh Lâm Đồng",
+      "ports": "DC:2*240",
+      "latitude": 15.10741535548766,
+      "longitude": 108.81878118215941
+    },
+    {
+      "country": "VN",
+      "name": "Anh Hưng - Xuyên Mộc, BRVT",
+      "operator": "E Charge VN",
+      "address": "Thành phố Hồ Chí Minh",
+      "ports": "DC:1*30 AC:1*7",
+      "latitude": 10.540207221235322,
+      "longitude": 107.41495896300653
+    },
+    {
+      "country": "VN",
+      "name": "PMH Network at Pak Pak (P2) (6h-22h)",
+      "operator": "E Charge VN",
+      "address": "Thành phố Hồ Chí Minh",
+      "ports": "DC:2*120+2*60 AC:3*7",
+      "latitude": 10.720989224768863,
+      "longitude": 106.71693984074813
+    },
+    {
+      "country": "VN",
+      "name": "EVP - AEON Mall Hạ Long",
+      "operator": "E Charge VN",
+      "address": "Tỉnh Quảng Ninh",
+      "ports": "DC:4*60",
+      "latitude": 20.970605765101933,
+      "longitude": 107.04140014527646
+    },
+    {
+      "country": "VN",
+      "name": "PiNGo Phú Định",
+      "operator": "E Charge VN",
+      "address": "Thành phố Hồ Chí Minh",
+      "ports": "DC:4*60",
+      "latitude": 10.723039149246807,
+      "longitude": 106.62500234776437
+    },
+    {
+      "country": "VN",
+      "name": "MG Đồng Nai",
+      "operator": "E Charge VN",
+      "address": "Tỉnh Đồng Nai",
+      "ports": "DC:2*40",
+      "latitude": 10.893986159567907,
+      "longitude": 106.87106933081563
+    },
+    {
+      "country": "VN",
+      "name": "MG Kinh Dương Vương",
+      "operator": "E Charge VN",
+      "address": "Tỉnh Đồng Nai",
+      "ports": "DC:4*40",
+      "latitude": 10.750655191066059,
+      "longitude": 106.62957583687373
+    },
+    {
+      "country": "VN",
+      "name": "MG Láng Hạ",
+      "operator": "E Charge VN",
+      "address": "Tỉnh Đồng Nai",
+      "ports": "DC:1*30",
+      "latitude": 21.014368385892602,
+      "longitude": 105.8124042691158
+    },
+    {
+      "country": "VN",
+      "name": "EPGA Ecopark-Hưng Yên",
+      "operator": "EV Pay",
+      "address": "Tỉnh Hưng Yên",
+      "ports": "DC:1*30",
+      "latitude": 20.9534698667732,
+      "longitude": 105.937672604379
+    },
+    {
+      "country": "VN",
+      "name": "Mitsubishi Hải Phòng",
+      "operator": "EV Pay",
+      "address": "Thành phố Hải Phòng",
+      "ports": "DC:2*47",
+      "latitude": 20.8364861161919,
+      "longitude": 106.716615609384
+    },
+    {
+      "country": "VN",
+      "name": "AutoCare, Hai Bà Trưng, Hà Nội",
+      "operator": "Charge+",
+      "address": "Thành phố Hà Nội",
+      "ports": "AC:1*11",
+      "latitude": 21.0066621432507,
+      "longitude": 105.861433374084
+    },
+    {
+      "country": "VN",
+      "name": "BITCHARGE - The Vissai Ninh Bình",
+      "operator": "B Hub",
+      "address": "Tỉnh Ninh Bình",
+      "ports": "DC:2*60 AC:2*7",
+      "latitude": 20.2591939232078,
+      "longitude": 105.970342417402
+    },
+    {
+      "country": "VN",
+      "name": "SGN59-60, An Lạc, HCM",
+      "operator": "Rabbit EVC",
+      "address": "Thành phố Hồ Chí Minh",
+      "ports": "DC:2*60",
+      "latitude": 10.748894013820193,
+      "longitude": 106.61450797773784
+    },
+    {
+      "country": "VN",
+      "name": "95 Chùa Bộc, Đống Đa, Hà Nội",
+      "operator": "S.Touch",
+      "address": "Thành phố Hà Nội",
+      "ports": "DC:2*60",
+      "latitude": 21.0064578268521,
+      "longitude": 105.828370971653
+    },
+    {
+      "country": "VN",
+      "name": "Five Star Auto, Bình Tân, HCM",
+      "operator": "Rabbit EVC",
+      "address": "Thành phố Hồ Chí Minh",
+      "ports": "DC:2*60 AC:1*22",
+      "latitude": 10.74996225304,
+      "longitude": 106.614872596676
+    },
+    {
+      "country": "VN",
+      "name": "Khách sạn Le Blanc Heritage, Yên Bái",
+      "operator": "Rabbit EVC",
+      "address": "Tỉnh Lào Cai",
+      "ports": "DC:1*30 AC:1*22",
+      "latitude": 21.707237229168978,
+      "longitude": 104.88370155312354
+    },
+    {
+      "country": "VN",
+      "name": "SJK Đà Nẵng",
+      "operator": "Rabbit EVC",
+      "address": "Thành phố Hà Nội",
+      "ports": "DC:2*60",
+      "latitude": 15.933451231580742,
+      "longitude": 108.2103874287489
+    },
+    {
+      "country": "VN",
+      "name": "CÔNG VIÊN TRUNG TÂM-SWANBAY ĐẠI PHƯỚC 2",
+      "operator": "EBoost Ôtô",
+      "address": "Tỉnh Đồng Nai",
+      "ports": "DC:2*60 AC:2*7",
+      "latitude": 10.736030928583725,
+      "longitude": 106.83081234262058
+    },
+    {
+      "country": "KH",
+      "name": "Somlot 2 DC (240Kw)",
+      "operator": "Khmer EV",
+      "address": "តាសាញត្បូង ស្រុកសំឡូត (ស្ពានវែង) ខេត្តបាត់ដំបង",
+      "ports": "GBT:2*240",
+      "latitude": 12.5777201,
+      "longitude": 102.8162637
+    },
+    {
+      "country": "KH",
+      "name": "Wat Ta Sot DC (240kw)",
+      "operator": "Khmer EV",
+      "address": "ស្ថានីយមុខវត្តតាសុត កំពង់ឆ្នាំង",
+      "ports": "GBT:1*240 DC:1*240",
+      "latitude": 12.2414298,
+      "longitude": 104.5535895
+    },
+    {
+      "country": "KH",
+      "name": "Caltex Kampong Cham DC (60Kw)",
+      "operator": "Khmer EV",
+      "address": "ស្ថានីយ Caltex ទន្លេអ៊ុ ខេត្តកំពង់ចាម",
+      "ports": "GBT:1*60 DC:1*60",
+      "latitude": 11.9993443,
+      "longitude": 105.4530483
+    },
+    {
+      "country": "KH",
+      "name": "The Max Coffee DC (60Kw)",
+      "operator": "Khmer EV",
+      "address": "Max Cafe អង្គតាសោម ខេត្តតាកែវ",
+      "ports": "GBT:2*60",
+      "latitude": 11.0044516,
+      "longitude": 104.6701976
+    },
+    {
+      "country": "KH",
+      "name": "Svay Antor DC (40Kw)",
+      "operator": "Khmer EV",
+      "address": "ស្វាយអន្ទរ ព្រៃវែង",
+      "ports": "GBT:2*40",
+      "latitude": 11.5995248,
+      "longitude": 105.4175175
+    },
+    {
+      "country": "VN",
+      "name": "BITCHARGE - BYD Thanh Hóa",
+      "operator": "B Hub",
+      "address": "Tỉnh Thanh Hóa",
+      "ports": "DC:2*120+2*60",
+      "latitude": 19.7953205431963,
+      "longitude": 105.806229695615
+    },
+    {
+      "country": "VN",
+      "name": "DongFeng Thái Bình",
+      "operator": "Fascha",
+      "address": "Tỉnh Thái Nguyên",
+      "ports": "DC:1*30",
+      "latitude": 20.436017452010333,
+      "longitude": 106.29213746075503
+    },
+    {
+      "country": "VN",
+      "name": "Volvo Car Nguyễn Văn Hưởng",
+      "operator": "SmartCharge",
+      "address": "Thành phố Hồ Chí Minh",
+      "ports": "DC:2*60 AC:1*22",
+      "latitude": 10.815032648941353,
+      "longitude": 106.7266067366246
+    },
+    {
+      "country": "VN",
+      "name": "Cần Thơ Ford - Chi Nhánh Phú Quốc",
+      "operator": "SmartCharge",
+      "address": "Tỉnh An Giang",
+      "ports": "DC:2*120",
+      "latitude": 10.200344675210408,
+      "longitude": 103.99170845997087
+    },
+    {
+      "country": "VN",
+      "name": "Trạm Sạc Nam Hải Vân",
+      "operator": "SmartCharge",
+      "address": "Thành phố Đà Nẵng",
+      "ports": "DC:2*120",
+      "latitude": 16.1318355708916,
+      "longitude": 108.10699778498498
+    },
+    {
+      "country": "VN",
+      "name": "Trạm sạc Carpla Tân Phú",
+      "operator": "SmartCharge",
+      "address": "Thành phố Hồ Chí Minh",
+      "ports": "DC:2*150+2*120",
+      "latitude": 10.774225260550457,
+      "longitude": 106.63294049762868
+    },
+    {
+      "country": "VN",
+      "name": "Trạm sạc Bess Charge - Geely Lạng Sơn",
+      "operator": "SmartCharge",
+      "address": "Tỉnh Lạng Sơn",
+      "ports": "DC:2*60",
+      "latitude": 21.868285066602365,
+      "longitude": 106.76276576074149
+    },
+    {
+      "country": "VN",
+      "name": "Trạm sạc Bess Charge - Geely Hạ Long",
+      "operator": "SmartCharge",
+      "address": "Tỉnh Quảng Ninh",
+      "ports": "DC:2*60",
+      "latitude": 20.95535459914061,
+      "longitude": 106.9807875848111
+    },
+    {
+      "country": "VN",
+      "name": "MG Phú Thọ",
+      "operator": "Fascha",
+      "address": "Tỉnh Phú Thọ",
+      "ports": "DC:1*60",
+      "latitude": 21.307075385897626,
+      "longitude": 105.42814216677175
+    },
+    {
+      "country": "VN",
+      "name": "BYD Tiền Giang TGI0001",
+      "operator": "ScPay",
+      "address": "Tỉnh Đồng Tháp",
+      "ports": "DC:2*120 AC:1*7",
+      "latitude": 10.3882968537694,
+      "longitude": 106.319884356419
+    },
+    {
+      "country": "VN",
+      "name": "BYD EV Phú Thọ",
+      "operator": "ScPay",
+      "address": "Tỉnh Phú Thọ",
+      "ports": "DC:2*47",
+      "latitude": 21.3043182427797,
+      "longitude": 105.42879933679353
+    },
+    {
+      "country": "VN",
+      "name": "BYD HA Ninh Bình",
+      "operator": "ScPay",
+      "address": "Tỉnh Ninh Bình",
+      "ports": "DC:2*120",
+      "latitude": 20.237478158802524,
+      "longitude": 106.00023389264814
+    },
+    {
+      "country": "KH",
+      "name": "EDC Krang Thnung DC (160&240)",
+      "operator": "EV168",
+      "address": "ភ្នំពេញ (កែងអគ្គីសនី កម្ពុជាក្រាំងធ្នង់)",
+      "ports": "GBT:1*240 DC:1*240",
+      "latitude": 11.5869782,
+      "longitude": 104.8407015
+    },
+    {
+      "country": "KH",
+      "name": "CE Kep DC (240Kw)",
+      "operator": "EV168",
+      "address": "Ce រង្វង់មូលសេះ ស ក្រុងកែប",
+      "ports": "GBT:1*240 DC:1*240",
+      "latitude": 10.5511738,
+      "longitude": 104.2898411
+    },
+    {
+      "country": "KH",
+      "name": "Sokimex DC (360kw)",
+      "operator": "EV168",
+      "address": "SOKIMEX (កែងរ៉ា ក្រុងព្រះសីហនុ)",
+      "ports": "GBT:1*360 DC:1*360",
+      "latitude": 10.6418538,
+      "longitude": 103.5180659
+    },
+    {
+      "country": "KH",
+      "name": "CE Energy SR DC (160 & 240kw)",
+      "operator": "EV168",
+      "address": "ការ៉ាស់សាំងCEជាប់ភូមិវប្បធម៌",
+      "ports": "GBT:3*240 DC:1*240",
+      "latitude": 13.3757305,
+      "longitude": 103.8348466
+    },
+    {
+      "country": "KH",
+      "name": "CE Energy KPT DC (160 & 240kw)",
+      "operator": "EV168",
+      "address": "ការ៉ាស់សាំងCE អាចារ្យលាក់(កំពង់ធំ)",
+      "ports": "GBT:3*240 DC:1*240",
+      "latitude": 12.7372959,
+      "longitude": 104.8983738
+    },
+    {
+      "country": "KH",
+      "name": "BTB Ring Road DC (160&240)",
+      "operator": "EV168",
+      "address": "ខេត្តបាត់ដំបង (ផ្លូវវាងក្រុងបាត់ដំបង)",
+      "ports": "GBT:3*240 DC:1*240",
+      "latitude": 13.0549086,
+      "longitude": 103.2664775
+    },
+    {
+      "country": "KH",
+      "name": "CE Energy (Skun) DC",
+      "operator": "EV168",
+      "address": "Ce ស្គន់ ស្រុកជើងព្រៃ កំពង់ចាម",
+      "ports": null,
+      "latitude": 12.0485944,
+      "longitude": 105.0275837
+    },
+    {
+      "country": "VN",
+      "name": "Lotus Garden, Tân Phú (Trạm nội khu)",
+      "operator": "EBoost Ôtô",
+      "address": "Thành phố Hồ Chí Minh",
+      "ports": "AC:1*7",
+      "latitude": 10.7729250472974,
+      "longitude": 106.63549734283
+    },
+    {
+      "country": "VN",
+      "name": "Á Châu Hotel, Cần Thơ",
+      "operator": "EBoost Ôtô",
+      "address": "Thành phố Cần Thơ",
+      "ports": "AC:1*7",
+      "latitude": 10.0310088022096,
+      "longitude": 105.785045850122
+    },
+    {
+      "country": "VN",
+      "name": "Madella Hotel, Cần Thơ",
+      "operator": "EBoost Ôtô",
+      "address": "Thành phố Cần Thơ",
+      "ports": "AC:1*7",
+      "latitude": 10.0345510130539,
+      "longitude": 105.786547578671
+    },
+    {
+      "country": "VN",
+      "name": "Gara Song Đan, Long Khánh",
+      "operator": "EBoost Ôtô",
+      "address": "Tỉnh Đồng Nai",
+      "ports": "AC:1*22+1*7",
+      "latitude": 10.9399862921763,
+      "longitude": 107.270555083918
+    },
+    {
+      "country": "VN",
+      "name": "Vạn Lộc Hotel, Ninh Kiều",
+      "operator": "EBoost Ôtô",
+      "address": "Thành phố Cần Thơ",
+      "ports": "AC:1*7",
+      "latitude": 10.0296607069249,
+      "longitude": 105.784443360272
+    },
+    {
+      "country": "VN",
+      "name": "Nam Thanh, Bình Chánh",
+      "operator": "EBoost Ôtô",
+      "address": "Thành phố Hồ Chí Minh",
+      "ports": "AC:1*7",
+      "latitude": 10.7212045388279,
+      "longitude": 106.658623170939
+    },
+    {
+      "country": "VN",
+      "name": "Topaz Elite-Phoenix1, Q8",
+      "operator": "EBoost Ôtô",
+      "address": "Thành phố Hồ Chí Minh",
+      "ports": "AC:1*7",
+      "latitude": 10.7409240035402,
+      "longitude": 106.678595622675
+    },
+    {
+      "country": "VN",
+      "name": "Tropic Garden, Thủ Đức",
+      "operator": "EBoost Ôtô",
+      "address": "Thành phố Hồ Chí Minh",
+      "ports": "AC:1*7",
+      "latitude": 10.813524884667,
+      "longitude": 106.728557422875
+    },
+    {
+      "country": "VN",
+      "name": "Eco Xuân, Thuận An (Trạm nội khu)",
+      "operator": "EBoost Ôtô",
+      "address": "Thành phố Hồ Chí Minh",
+      "ports": "AC:1*7",
+      "latitude": 10.908722494809,
+      "longitude": 106.711833490845
+    },
+    {
+      "country": "VN",
+      "name": "Khang Điền Hotel, Thủ Dầu Một",
+      "operator": "EBoost Ôtô",
+      "address": "Thành phố Hồ Chí Minh",
+      "ports": "AC:1*7",
+      "latitude": 10.9971541974276,
+      "longitude": 106.661824317713
+    },
+    {
+      "country": "VN",
+      "name": "Titan, KCN Yên Phong 2 (Trạm nội bộ)",
+      "operator": "EBoost Ôtô",
+      "address": "Tỉnh Bắc Ninh",
+      "ports": "AC:1*22",
+      "latitude": 21.2205986085178,
+      "longitude": 105.957897125553
+    },
+    {
+      "country": "VN",
+      "name": "Chavi Garden Amusement Park, Bến Lức",
+      "operator": "EBoost Ôtô",
+      "address": "Tỉnh Tây Ninh",
+      "ports": "AC:1*7",
+      "latitude": 10.7375357104191,
+      "longitude": 106.361279446841
+    },
+    {
+      "country": "VN",
+      "name": "The Mango Trail farmstay, Cao Lãnh",
+      "operator": "EBoost Ôtô",
+      "address": "Tỉnh Đồng Tháp",
+      "ports": "AC:1*7",
+      "latitude": 10.4241316329655,
+      "longitude": 105.69146407414
+    },
+    {
+      "country": "VN",
+      "name": "Cao Đẳng Điện Lực, Q12",
+      "operator": "Solar EV",
+      "address": "Thành phố Hồ Chí Minh",
+      "ports": "AC:1*7",
+      "latitude": 10.8797718894994,
+      "longitude": 106.679580488898
+    },
+    {
+      "country": "VN",
+      "name": "EV ONE - TRUONG THINH HCMC",
+      "operator": "EV One",
+      "address": "Tỉnh Khánh Hòa",
+      "ports": "DC:2*60",
+      "latitude": 10.815725689593107,
+      "longitude": 106.77801833177287
+    },
+    {
+      "country": "VN",
+      "name": "Oriental Square, Hà Nội",
+      "operator": "Charge+",
+      "address": "Thành phố Hà Nội",
+      "ports": "DC:2*60 AC:2*22",
+      "latitude": 21.05621634741124,
+      "longitude": 105.79191445751131
+    },
+    {
+      "country": "VN",
+      "name": "Geely - Lynk & Co Phú Quốc",
+      "operator": "SmartCharge",
+      "address": "Tỉnh An Giang",
+      "ports": "DC:2*120",
+      "latitude": 10.164677256207355,
+      "longitude": 103.97726880614645
+    },
+    {
+      "country": "VN",
+      "name": "Fascha -Nguyễn Hữu Tuệ (Cổng sạc GBT)",
+      "operator": "Fascha",
+      "address": "Thành phố Hải Phòng",
+      "ports": "GBT:1*20",
+      "latitude": 20.856399063861705,
+      "longitude": 106.69606365515955
+    },
+    {
+      "country": "KH",
+      "name": "LMG Car Care DC (60Kw)",
+      "operator": "CAM EV",
+      "address": "ស្ថានីយសាករថយន្ត LMG Car Care វាលស្បូវ ច្បារអំពៅ ភ្នំពេញ",
+      "ports": "GBT:1*60 DC:1*60",
+      "latitude": 11.5349836,
+      "longitude": 104.9747172
+    },
+    {
+      "country": "KH",
+      "name": "Car4You DC (120Kw)",
+      "operator": "CAM EV",
+      "address": "មុខក្រុមហ៊ុនលក់រយន្ត CAR4YOU លើផ្លូវហាណូយ ទល់មុខវត្តឃ្មួញ",
+      "ports": "GBT:1*120 DC:1*120",
+      "latitude": 11.6094897,
+      "longitude": 104.8701403
+    },
+    {
+      "country": "KH",
+      "name": "C Mart 598 DC (120Kw)",
+      "operator": "CAM EV",
+      "address": "C Mart 598",
+      "ports": "GBT:1*120 DC:1*120",
+      "latitude": 11.5799241,
+      "longitude": 104.8874182
+    },
+    {
+      "country": "KH",
+      "name": "Easy Home Grand DC (180Kw)",
+      "operator": "CAM EV",
+      "address": "មុខផ្សារ EASY HOME ជាប់ Chipmong Grand Phnom Penh",
+      "ports": "GBT:4*180",
+      "latitude": 11.6251208,
+      "longitude": 104.8569219
+    },
+    {
+      "country": "KH",
+      "name": "Kampot City DC (160Kw)",
+      "operator": "CAM EV",
+      "address": "ភូមិ តាអង្គ សង្កាត់ ត្រើយកោះ ក្រុងកំពត ខេត្តកំពត",
+      "ports": "GBT:1*160 DC:1*160",
+      "latitude": 10.5950926,
+      "longitude": 104.1769656
+    },
+    {
+      "country": "KH",
+      "name": "SovanDollar DC (60Kw)",
+      "operator": "CAM EV",
+      "address": "មុខផ្ទះសំណាក់ កូឡាសុវណ្ណដុល្លា",
+      "ports": "GBT:1*60 DC:1*60",
+      "latitude": 10.6391408,
+      "longitude": 103.5156492
+    },
+    {
+      "country": "KH",
+      "name": "Kampot Outskirt DC (240Kw)",
+      "operator": "CAM EV",
+      "address": "ផ្លូវជាតិលេខ3 ជិតស្ពានព្រះពន្លា ក្រុងកំពត ខេត្តកំពត",
+      "ports": "GBT:1*240 DC:1*240",
+      "latitude": 10.6302561,
+      "longitude": 104.1836745
+    },
+    {
+      "country": "KH",
+      "name": "SHV City DC (240 & 180 Kw)",
+      "operator": "CAM EV",
+      "address": "ផ្លូវឯករាជ្យ ក្បែរស្តុបផ្សារពាណិជ្ជកម្ម",
+      "ports": "GBT:1*240 DC:1*240",
+      "latitude": 10.6241841,
+      "longitude": 103.52235
+    },
+    {
+      "country": "KH",
+      "name": "FURI Plaza DC (240&180Kw)",
+      "operator": "CAM EV",
+      "address": "Diamond Plaza (Furi",
+      "ports": "GBT:1*240 DC:1*240",
+      "latitude": 10.6298411,
+      "longitude": 103.5057748
+    },
+    {
+      "country": "KH",
+      "name": "De Zee Hotel DC (120Kw)",
+      "operator": "CAM EV",
+      "address": "មុខសណ្ឋាគារ សមុទ្រ De Zee Hotel",
+      "ports": "GBT:1*120 DC:1*120",
+      "latitude": 11.6054674,
+      "longitude": 102.9881236
+    },
+    {
+      "country": "KH",
+      "name": "KPT City DC (120Kw)",
+      "operator": "CAM EV",
+      "address": "ភូមិ អាចារ្យលាក់ សង្កាត់ អាចារ្យលាក់ ក្រុងស្ទឹងសែន ខេត្តកំពង់ធំ",
+      "ports": "GBT:1*120 DC:1*120",
+      "latitude": 12.7314213,
+      "longitude": 104.8940308
+    },
+    {
+      "country": "KH",
+      "name": "Tela Kaom Meas DC (180&60Kw)",
+      "operator": "CAM EV",
+      "address": "ស្ថានីយតេលា និងកាហ្វេ ក្អមមាស",
+      "ports": "GBT:1*180+1*60 DC:1*180+1*60",
+      "latitude": 12.5462606,
+      "longitude": 105.0844809
+    },
+    {
+      "country": "KH",
+      "name": "Huy Leng Market DC (60Kw)",
+      "operator": "CAM EV",
+      "address": "មុខផ្សារ ហ៊ុយឡេង សៀមរាប",
+      "ports": "GBT:1*60 DC:1*60",
+      "latitude": 13.3599764,
+      "longitude": 103.8495636
+    },
+    {
+      "country": "KH",
+      "name": "Front FM104.5 DC (40Kw)",
+      "operator": "CAM EV",
+      "address": "មុខស្ថានីយវិទ្យុ FM104.5MHz , ភូមិគោកបេង សង្កាត់ កំពង់ប្រណាក ក្រុងព្រះវិហារ ខេត្តព្រះវិហារ",
+      "ports": "GBT:2*40",
+      "latitude": 13.795128,
+      "longitude": 104.9908146
+    },
+    {
+      "country": "KH",
+      "name": "Pursat DC (60Kw)",
+      "operator": "CAM EV",
+      "address": "ក្បែរមណ្ឌលសុខភាព ព្រៃញី ខេត្តពោធិសាត់",
+      "ports": "GBT:1*60 DC:1*60",
+      "latitude": 12.5357594,
+      "longitude": 103.9280826
+    },
+    {
+      "country": "KH",
+      "name": "BMC City DC (60Kw)",
+      "operator": "CAM EV",
+      "address": "ក្រុងសិរិសោភ័ណ បន្ទាយមានជ័យ",
+      "ports": "GBT:1*60 DC:1*60",
+      "latitude": 13.5928068,
+      "longitude": 102.9670725
+    },
+    {
+      "country": "KH",
+      "name": "Coffee 95 DC (160Kw)",
+      "operator": "CAM EV",
+      "address": "ស្ថានីយសាករថយន្ត Coffee 95 ក្រុងប៉ៃលិន",
+      "ports": "GBT:1*160 DC:1*160",
+      "latitude": 12.8594465,
+      "longitude": 102.6090893
+    },
+    {
+      "country": "KH",
+      "name": "BTB City DC (60Kw)",
+      "operator": "CAM EV",
+      "address": "ភូមិ រំចេក៣ សង្កាត់ រតនះ ក្រុងបាត់ដំបង ខេត្តបាត់ដំបង",
+      "ports": "GBT:1*60 DC:1*60",
+      "latitude": 13.1033877,
+      "longitude": 103.2093767
+    },
+    {
+      "country": "KH",
+      "name": "Total Energies Krakor DC (240 & 60 Kw)",
+      "operator": "CAM EV",
+      "address": "ផ្លូវជាតិលេខ5 ក្រោយ Total ស្រុកក្រគរ ខេត្តពោធិសាត់",
+      "ports": "GBT:2*240+1*60 DC:1*60",
+      "latitude": 12.5289475,
+      "longitude": 104.1891017
+    },
+    {
+      "country": "KH",
+      "name": "Sala Lek 5 DC (240Kw)",
+      "operator": "CAM EV",
+      "address": "ស្ថានីយ Lim Long សាលាលេខ 5 កំពង់ឆ្នាំង",
+      "ports": "GBT:2*240",
+      "latitude": 11.9397285,
+      "longitude": 104.714262
+    },
+    {
+      "country": "KH",
+      "name": "Sek Meas DC (160Kw)",
+      "operator": "CAM EV",
+      "address": "ស្គន់",
+      "ports": "GBT:1*160 DC:1*160",
+      "latitude": 12.0542332,
+      "longitude": 105.0626825
+    },
+    {
+      "country": "KH",
+      "name": "Munen Coffee DC (60Kw)",
+      "operator": "CAM EV",
+      "address": "Munen Coffee & SR Quick",
+      "ports": "GBT:1*60 DC:1*60",
+      "latitude": 11.5741769,
+      "longitude": 104.8585772
+    },
+    {
+      "country": "KH",
+      "name": "St 2004 DC (60Kw)",
+      "operator": "CAM EV",
+      "address": "St2004 ក្បែរវត្តអង្គតាមិញ ភ្នំពេញ",
+      "ports": "GBT:1*60 DC:1*60",
+      "latitude": 11.5491229,
+      "longitude": 104.8615435
+    },
+    {
+      "country": "VN",
+      "name": "60 kW (Đăng Khôi Auto, Thuận An, Bình Dương)",
+      "operator": "ChargeLink",
+      "address": "Thành phố Hồ Chí Minh",
+      "ports": "DC:2*60",
+      "latitude": 10.961020889287187,
+      "longitude": 106.74982652646715
+    },
+    {
+      "country": "VN",
+      "name": "60 kW (Thủ Dầu 1)",
+      "operator": "ChargeLink",
+      "address": "Thành phố Hồ Chí Minh",
+      "ports": "DC:2*60",
+      "latitude": 10.959827083689172,
+      "longitude": 106.67203663821442
+    },
+    {
+      "country": "VN",
+      "name": "Aeon Mall Hà Đông",
+      "operator": "eFast Charge",
+      "address": "Thành phố Hà Nội",
+      "ports": "DC:2*120",
+      "latitude": 20.989107863401042,
+      "longitude": 105.75111123885652
+    },
+    {
+      "country": "VN",
+      "name": "Costamigo, Phan Thiết",
+      "operator": "Esky Charge",
+      "address": "Tỉnh Lâm Đồng",
+      "ports": "DC:4*360 AC:4*22",
+      "latitude": 10.775398791976944,
+      "longitude": 108.02126401138004
+    },
+    {
+      "country": "VN",
+      "name": "Tea Resort Prenn, Đà Lạt",
+      "operator": "Esky Charge",
+      "address": "Tỉnh Lâm Đồng",
+      "ports": "DC:4*360 AC:4*22",
+      "latitude": 11.873699784634908,
+      "longitude": 108.46862463103912
+    },
+    {
+      "country": "VN",
+      "name": "Khách sạn Dalat Palace 1",
+      "operator": "Esky Charge",
+      "address": "Tỉnh Lâm Đồng",
+      "ports": "DC:2*120+2*60 AC:2*22",
+      "latitude": 11.937390091764414,
+      "longitude": 108.44017863104457
+    },
+    {
+      "country": "VN",
+      "name": "CTH0003, BDS Ngọc Minh Quang, Tân An, Cần Thơ",
+      "operator": "ScPay",
+      "address": "Thành phố Cần Thơ",
+      "ports": "DC:2*50",
+      "latitude": 10.04482031113269,
+      "longitude": 105.75271862430031
+    },
+    {
+      "country": "VN",
+      "name": "Chợ Lũng, Hải An, Hải Phòng",
+      "operator": "ScPay",
+      "address": "Thành phố Hải Phòng",
+      "ports": "DC:1*30",
+      "latitude": 20.844720118688205,
+      "longitude": 106.71567382125842
+    },
+    {
+      "country": "VN",
+      "name": "KGI0005, POWERME ĐỒNG TRANH BÃI VÒNG",
+      "operator": "ScPay",
+      "address": "Tỉnh An Giang",
+      "ports": "DC:2*120",
+      "latitude": 10.138374633273962,
+      "longitude": 104.02891856372361
+    },
+    {
+      "country": "VN",
+      "name": "Dũng Hà 54",
+      "operator": "Trạm điện xanh ô tô",
+      "address": "Thành phố Hồ Chí Minh",
+      "ports": "DC:1*80+1*40",
+      "latitude": 10.864065012918527,
+      "longitude": 106.64572891773496
+    },
+    {
+      "country": "VN",
+      "name": "Lục Gia, Hoàng Liệt",
+      "operator": "Trạm điện xanh ô tô",
+      "address": "Thành phố Hà Nội",
+      "ports": "DC:1*20",
+      "latitude": 20.967647339234034,
+      "longitude": 105.82558059546523
+    },
+    {
+      "country": "VN",
+      "name": "Trạm sạc Hạ Lang Cao Bằng",
+      "operator": "Trạm điện xanh ô tô",
+      "address": "Tỉnh Cao Bằng",
+      "ports": "DC:1*20",
+      "latitude": 22.687120056410937,
+      "longitude": 106.67052374259987
+    },
+    {
+      "country": "VN",
+      "name": "Trạm sạc EVG - Bến xe Đà Bắc - Phú Thọ",
+      "operator": "EVG",
+      "address": "Tỉnh Phú Thọ",
+      "ports": "DC:1*30",
+      "latitude": 20.87880002344825,
+      "longitude": 105.24986386813401
+    },
+    {
+      "country": "VN",
+      "name": "Ford Cần Thơ",
+      "operator": "Etek Charge",
+      "address": "Thành phố Cần Thơ",
+      "ports": "DC:2*60",
+      "latitude": 10.00524060235613,
+      "longitude": 105.79736459802638
+    },
+    {
+      "country": "VN",
+      "name": "Ford Bình Dương",
+      "operator": "Etek Charge",
+      "address": "Thành phố Hồ Chí Minh",
+      "ports": "DC:2*60",
+      "latitude": 11.049800001157871,
+      "longitude": 106.68095417146783
+    },
+    {
+      "country": "VN",
+      "name": "Ford Bình Định",
+      "operator": "Etek Charge",
+      "address": "Thành phố Hồ Chí Minh",
+      "ports": "DC:2*60",
+      "latitude": 13.791696940645684,
+      "longitude": 109.20418541493927
+    },
+    {
+      "country": "VN",
+      "name": "Ford Dĩ An",
+      "operator": "Etek Charge",
+      "address": "Thành phố Hồ Chí Minh",
+      "ports": "DC:2*60",
+      "latitude": 10.906014380088742,
+      "longitude": 106.74102287902105
+    },
+    {
+      "country": "VN",
+      "name": "Ford Nha Trang",
+      "operator": "Etek Charge",
+      "address": "Tỉnh Khánh Hòa",
+      "ports": "DC:2*60",
+      "latitude": 12.243063179253891,
+      "longitude": 109.18244779764507
+    }
+  ]
+}
