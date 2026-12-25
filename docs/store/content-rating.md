@@ -61,16 +61,10 @@ Nếu bản phát hành chưa bật đăng nhập, trả lời User-Generated Co
 
 | Apple đòi | Hiện có | Thiếu |
 | --- | --- | --- |
-| Cách lọc nội dung phản cảm trước khi đăng | `cleanNickname` chặn `<`, `>`, `@`, giới hạn 2–24 ký tự. Xe chọn từ danh sách cố định. Số liệu trạm là số | Lọc từ ngữ tục tĩu trong tên hiển thị |
-| Cách báo cáo nội dung xúc phạm, và phản hồi kịp thời | Trang điều khoản bảo gửi email | Nút báo cáo trong app; email thật thay cho `[[CONTACT_EMAIL]]` |
-| Chặn người dùng lạm dụng | Không có | Cách để chủ dự án ẩn hoặc khoá một tài khoản khỏi bảng xếp hạng |
-| Thông tin liên hệ công khai | Chỗ trống trong hai trang pháp lý | Email thật |
-
-Phạm vi nội dung ở đây rất hẹp (một tên dài tối đa 24 ký tự), nên người duyệt có thể cho qua, nhưng không có gì bảo đảm. Ba cách xử lý, từ nhẹ tới nặng:
-
-1. Nộp bản iOS đầu tiên với đăng nhập tắt. Không còn nội dung do người dùng tạo, không cần Sign in with Apple, không cần xoá tài khoản trong app.
-2. Giữ đăng nhập nhưng ẩn bảng xếp hạng công khai trên bản iOS.
-3. Thêm lọc từ ngữ cho tên hiển thị, nút báo cáo cạnh mỗi tên, và cờ ẩn người dùng ở phía máy chủ.
+| Cách lọc nội dung phản cảm trước khi đăng | `src/community/nickname.ts` lọc từ tục, mạo danh, liên kết, số điện thoại trong tên hiển thị. Trạm mới phải duyệt mới hiện | |
+| Cách báo cáo nội dung xúc phạm, và phản hồi kịp thời | Nút lá cờ cạnh tên trên bảng xếp hạng; đủ 3 người báo thì tự ẩn | Xem `node scripts/review-names.mjs --remote` đều đặn, vì chưa có thông báo tự động |
+| Chặn người dùng lạm dụng | Người báo thấy tên ẩn ngay; `review-names.mjs block` khoá tài khoản | Người bị khoá xoá tài khoản rồi đăng ký lại vẫn vào được |
+| Thông tin liên hệ công khai | Trang tác giả trên Unikorn | Email thật |
 
 Chính sách nội dung do người dùng tạo của Google Play cũng có yêu cầu tương tự (điều khoản sử dụng, cách báo cáo, cách chặn). Chưa đối chiếu trang đó; xem trước khi nộp.
 

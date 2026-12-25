@@ -57,7 +57,7 @@ Phone Number, Physical Address, Health & Fitness, Financial Info, Sensitive Info
 
 ## Việc liên quan trong dự án Xcode
 
-Chưa có thư mục `ios/`. Khi tạo:
+Thư mục `ios/` đã có. Kiểm lại:
 
 - Thêm vào `Info.plist` khoá `NSLocationWhenInUseUsageDescription`. App gọi `navigator.geolocation` trong web view, thiếu khoá này thì iOS không hỏi quyền và “Gần tôi” không chạy. Gợi ý câu chữ:
 

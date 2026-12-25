@@ -13,7 +13,7 @@ Giới hạn: tên 30 ký tự, phụ đề 30, promotional text 170, mô tả 4
 | Privacy Policy URL | https://namngaymephai.com/chinh-sach-bao-mat/ |
 | Support URL | https://namngaymephai.com/ (trang phải có thông tin liên hệ thật; hiện trang chủ chưa có email, xem `release-checklist.md`) |
 | Marketing URL | https://namngaymephai.com/ |
-| Copyright | `2026 [[OPERATOR_LEGAL_NAME]]` |
+| Copyright | `2026 REALITECH COMPANY LIMITED` |
 
 ## Lưu ý về câu chữ
 
@@ -197,7 +197,9 @@ Sign-in is optional and only used to sync saved stations and to contribute charg
 
 Location is requested only when the user taps “Gần tôi” (Near me) or asks for a route. It is used in the foreground only.
 
-Account deletion: [describe the in-app path here once it ships, e.g. Account menu → Xoá tài khoản].
+Account deletion: sign in, tap the avatar at the top, scroll to the end of the "Của tôi" tab and tap "Xóa tài khoản". [Only after testing on a real iPhone with the Apple key set in Firebase: For Apple accounts the app also revokes the Sign in with Apple token.]
+
+User-generated content: public user text is limited to display names on the leaderboard and details of member-submitted stations. Names are filtered, the flag next to a name reports and hides it, and names reported by several members are hidden for everyone. Submitted stations are reviewed before they appear.
 
 Station data comes from charging network operators, OpenStreetMap and community reports. The app is not affiliated with any charging network.
 ```

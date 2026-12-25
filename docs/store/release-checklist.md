@@ -27,7 +27,7 @@ Nộp bản đầu với đăng nhập tắt thì bỏ được cả bảng trê
   - https://namngaymephai.com/chinh-sach-bao-mat/
   - https://namngaymephai.com/dieu-khoan/
 - [ ] **[Chặn nếu bật đăng nhập]** Trang https://namngaymephai.com/xoa-tai-khoan/ mở được (nhánh khác làm). Hai trang pháp lý đã liên kết tới đó; trước khi nhánh kia được gộp, các liên kết này trả 404.
-- [ ] **[Chặn nếu bật đăng nhập]** Xoá tài khoản làm được ngay trong app, không chỉ là một liên kết ra web.
+- [x] **[Chặn nếu bật đăng nhập]** Xoá tài khoản làm được ngay trong app, không chỉ là một liên kết ra web.
 - [ ] **[Chặn]** Sau khi luồng xoá tài khoản xong, sửa mục 7 của trang chính sách cho khớp: xoá những gì, trong bao lâu, số liệu đã gộp vào `station_facts` có giữ lại không.
 - [ ] **[Chặn]** Có email hỗ trợ thật, hiện công khai. Apple đòi Support URL dẫn tới trang có thông tin liên hệ; trang chủ hiện chưa có.
 - [ ] **[Nên]** Nhờ người có chuyên môn pháp lý đọc hai trang pháp lý (do AI soạn từ mã nguồn).
@@ -71,8 +71,8 @@ Nộp bản đầu với đăng nhập tắt thì bỏ được cả bảng trê
 ### Điều kiện
 
 - [ ] Máy Mac, **Xcode 26 trở lên** (Apple đòi build bằng SDK iOS 26 từ 28/4/2026), tài khoản Apple Developer Program.
-- [ ] `npx cap add ios` (cần Node 24 trở lên). Repo chưa có thư mục `ios/`.
-- [ ] Đăng ký Bundle ID `com.namngaymephai.app`.
+- [x] Thư mục `ios/` đã có, build bằng Codemagic.
+- [x] Đăng ký Bundle ID `com.namngaymephai.app`.
 
 ### Dự án Xcode
 

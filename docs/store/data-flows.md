@@ -15,6 +15,7 @@ Bản web và app iOS/Android chạy cùng một mã (`src/`), nên bảng này 
 | 5 | Hồ sơ Community: UID, tên hiển thị, điểm, các bộ đếm, `day_key`, `created_at` | Lần đầu gọi `/api/me` (`ensureUser`) | Cloudflare D1, bảng `users` | Có | Community, bảng xếp hạng | Tuỳ chọn |
 | 6 | Báo cáo trạm: UID, mã trạm, số trụ, kW tối đa, AC/DC, thời điểm | Gửi báo cáo (`POST /api/reports`) | Cloudflare D1, bảng `reports`; số gộp sang `station_facts` (không có UID) | Có (bảng `reports`) | Bổ sung dữ liệu trạm | Tuỳ chọn |
 | 6b | Trạm mới tự báo: UID, điểm ghim (có thể là vị trí hiện tại nếu người dùng bấm “Dùng vị trí của tôi”), tên trạm, mạng, địa chỉ, số trụ, kW, AC/DC, ghi chú cho người duyệt, thời điểm | Bấm gửi trong “Báo trạm mới” (`POST /api/submissions`) | Cloudflare D1, bảng `station_submissions`, `station_submission_confirmations`. Chỉ công khai sau khi duyệt, không kèm UID và ghi chú | Có, tới khi xoá tài khoản | Bổ sung trạm còn thiếu | Tuỳ chọn |
+| 6c | Báo cáo tên hiển thị: UID người báo, UID người bị báo, tên lúc đó, thời điểm | Bấm lá cờ cạnh tên (`POST /api/name-reports`) | Cloudflare D1, bảng `name_reports`. Không công khai; xoá khi một trong hai tài khoản bị xoá | Có | Kiểm duyệt | Tuỳ chọn |
 | 7 | Xe của tôi: mã dòng xe, cờ hiện công khai | Chọn xe khi đã đăng nhập (`PATCH /api/me`) | Cloudflare D1, bảng `users` | Có | Lọc trạm, thống kê hãng xe | Tuỳ chọn |
 | 8 | Toạ độ GPS chính xác | Bấm “Gần tôi”, “Vị trí của tôi”, xem đường đi, mở bằng `?nearme=1` (`useGeolocation`) | Ở trong bộ nhớ app để tính khoảng cách. **Không** gửi về máy chủ của mình (trừ điểm ghim người dùng tự gửi, dòng 6b), không lưu vào localStorage | Không | Sắp xếp theo khoảng cách | Tuỳ chọn |
 | 9 | Toạ độ điểm đi (có thể là GPS) và điểm đến | Xem đường đi tới trạm, lập lịch trình (`fetchBestRoute`) | Goong `rsapi.goong.io/v2/direction`, nếu lỗi hoặc thiếu khoá thì Vietmap `maps.vietmap.vn/api` | Không | Tính tuyến | Tuỳ chọn |
@@ -44,6 +45,7 @@ Bản web và app iOS/Android chạy cùng một mã (`src/`), nên bảng này 
 | `station_submit_open` | `entry_type` (list, empty, profile) |
 | `station_submit_existing` | không có |
 | `station_submit` | `outcome` (created, confirmed) |
+| `name_report` | không có |
 | `login` | `method: 'Google'` |
 | `logout` | không có |
 | `get_directions` | `link_text` (40 ký tự đầu của chữ trên nút) |
@@ -54,7 +56,7 @@ Không có sự kiện nào mang email, UID hay toạ độ người dùng. Lưu
 ## Thông tin công khai
 
 - Bảng xếp hạng (`GET /api/leaderboard`): tên hiển thị, điểm, cấp bậc, số lần góp của 20 người đứng đầu. Dòng xe chỉ hiện khi `vehicle_public = 1`.
-- Tên hiển thị mặc định là **từ cuối trong tên Google** (`defaultNickname`). Người dùng đổi được. `cleanNickname` chỉ chặn `<`, `>`, `@` và giới hạn 2–24 ký tự, không lọc từ ngữ.
+- Tên hiển thị mặc định là **từ cuối trong tên Google** (`defaultNickname`). Người dùng đổi được. `cleanNickname` giới hạn 2–24 ký tự và lọc từ tục, mạo danh, liên kết, số điện thoại. Mỗi dòng kèm một mã ngẫu nhiên (`public_id`) để báo cáo tên, không suy ra được UID.
 - `GET /api/facts` và `/api/stations/[id]`: số trụ, kW, AC/DC, đã xác nhận hay chưa. Không có UID hay tên.
 - `GET /api/community-stations`: trạm thành viên báo đã được duyệt (tên, mạng, địa chỉ, toạ độ trạm, thông số). Không có UID, tên người góp hay ghi chú.
 - Thống kê hãng xe: số gộp, theo AGENTS.md chỉ hiện khi có từ 5 thành viên.
@@ -73,5 +75,5 @@ Không có sự kiện nào mang email, UID hay toạ độ người dùng. Lưu
 2. **GA4 có chạy trong WebView của app không?** Mã cho phép (`isSupported()`), nên khai là có. Kiểm bằng DebugView của Firebase trên bản build thật.
 3. **Thời hạn lưu của GA4**: xem trong Admin → Data retention của property rồi quyết định có ghi con số vào chính sách hay không.
 4. **Manifest gộp của bản release có quyền `com.google.android.gms.permission.AD_ID` không?** Theo danh sách thư viện thì không, nhưng phải xem file `android/app/build/outputs/logs/manifest-merger-release-report.txt` sau khi build.
-5. **Luồng xoá tài khoản** (`/xoa-tai-khoan/` và API xoá) do nhánh khác làm. Nhánh này chưa có endpoint xoá. Khi luồng đó xong, đối chiếu lại mục 7 của trang chính sách: xoá những gì, trong bao lâu, số liệu đã gộp vào `station_facts` có giữ lại không.
-6. **Nếu thêm Sign in with Apple** (xem `release-checklist.md`), thêm một dòng vào bảng trên và sửa trang chính sách, vốn đang chỉ nói tới đăng nhập Google.
+5. **Luồng xoá tài khoản** đã có trong app (`src/accountDeletion.ts`, `DELETE /api/me`) và khớp với `/xoa-tai-khoan/`.
+6. **Sign in with Apple đã có trong app iOS** (xem `release-checklist.md`), thêm một dòng vào bảng trên và sửa trang chính sách, vốn đang chỉ nói tới đăng nhập Google.
