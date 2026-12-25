@@ -230,7 +230,7 @@ async function main(){
       if((rows.length+failed.length)%50===0) log('Saved '+rows.length+', rejected '+failed.length);
     };
     log('Started '+id);
-    const browser=await chromium.launch({channel:'chrome',headless:true});
+    const browser=await chromium.launch({channel:'chrome',headless:true}).catch(e=>{log(e.message);throw e});
     try {
       for(const [layer,country] of layers) {
         const start=rows.length;
@@ -240,11 +240,27 @@ async function main(){
       }
     } finally {await browser.close()}
     if(failed.length) errors.push('Unverified markers: '+failed.length);
+    if(sample && rows.length!==2*layers.length) errors.push('Expected two successful markers per layer');
     const reasons=sample?errors:guard(previous,rows,errors);
     const result={id,source,sample,reasons,totalSaved:rows.length,stations:rows,failed};
     const json=JSON.stringify(result,null,2);
     fs.writeFileSync(file('.json'),json);
     if(!sample && !reasons.length){
+      const {integrateTramEV}=await import('../providers/tramev.mjs');
+      // Never use yesterday's merged stations as the baseline.
+      const basePath=path.join(__dirname,'../../public/data/stations.json');
+      const base=JSON.parse(fs.readFileSync(basePath,'utf8'));
+      if(!base.stations?.length) throw Error('Missing base stations');
+      const merged=integrateTramEV(base.stations,result);
+      const {report}=merged;
+      const prepared={...base,baseUpdatedAt:base.updatedAt,updatedAt:new Date().toISOString(),
+        tramevSnapshot:id,stations:merged.stations};
+      fs.writeFileSync(file('.review.json'),JSON.stringify(report));
+      const output=path.join(dir,'stations.json');
+      fs.writeFileSync(output+'.tmp',JSON.stringify(prepared));
+      fs.renameSync(output+'.tmp',output);
+      log('Prepared '+prepared.stations.length+' stations. New '+report.added.length+
+        ', enriched '+report.enriched.length+', review '+report.review.length);
       const changes=diff(previous,rows);
       fs.writeFileSync(file('.changes.json'),JSON.stringify(changes,null,2));
       fs.writeFileSync(latest+'.tmp',json);
@@ -252,6 +268,9 @@ async function main(){
       log('Updated latest.json. Added '+changes.added.length+', changed '+changes.changed.length+', unseen '+changes.unseen.length);
     } else log('Kept latest.json. '+(sample?'Test only. ':'')+reasons.join(' | '));
     if(reasons.length) process.exitCode=1;
+  } catch(e) {
+    fs.appendFileSync(path.join(dir,'errors.log'),new Date().toISOString()+' '+e.stack+'\n');
+    throw e;
   } finally {fs.unlinkSync(lock)}
 }
 module.exports={layers,parse,verify,diff,guard,checkbox,openPin};
