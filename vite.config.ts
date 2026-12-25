@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs'
+import { integrateTramEV } from './scripts/providers/tramev.mjs'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
@@ -48,7 +49,9 @@ export default defineConfig(({ mode }) => {
       transformIndexHtml(html) {
         if (!html.includes('__STATION_COUNT__')) return html
         const data = (name: string) => JSON.parse(readFileSync('public/data/' + name + '.json', 'utf8'))
-        const stations: { brand: string }[] = data('stations').stations
+        const baseline: { brand: string }[] = data('stations').stations
+        const release = JSON.parse(readFileSync('scripts/raw/tramev-release.json', 'utf8'))
+        const { stations } = integrateTramEV(baseline, release)
         const networks = new Set(stations.map(s => s.brand).filter(b => b && b !== 'Khác'))
         const format = (n: number) => n.toLocaleString('vi-VN')
         return html.replace('__STATION_COUNT__', format(stations.length))
