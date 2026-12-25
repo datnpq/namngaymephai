@@ -51,5 +51,12 @@ jobs:
         run: |
           test -n "$CLOUDFLARE_API_TOKEN" && test -n "$FIREBASE" && test -n "$GOONG" && test -n "$VIETMAP" || { echo 'Production configuration missing. Keep existing deployment.'; exit 1; }
           npx --no-install wrangler pages deploy dist --project-name namngaymephai --branch main
-          curl --retry 4 --retry-delay 5 -fsS "https://namngaymephai.com/data/stations.json?release=$GITHUB_SHA" -o /tmp/live.json
-          cmp dist/data/stations.json /tmp/live.json
+          for attempt in {1..10}; do
+            if curl -fsS --max-time 25 "https://namngaymephai.com/data/stations.json?release=$GITHUB_SHA&attempt=$attempt" -o /tmp/live.json && cmp -s dist/data/stations.json /tmp/live.json; then
+              echo "Verified production station data for $GITHUB_SHA"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo 'Production data does not match built stations.json'
+          exit 1
