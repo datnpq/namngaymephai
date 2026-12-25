@@ -1,7 +1,9 @@
 name: Trạm EV release
 on:
+  pull_request:
+    paths: ['scripts/tramev-daily/**', 'scripts/providers/tramev.*', 'scripts/raw/tramev-release.json', '.github/workflows/tramev-release.yml']
   push:
-    branches: [tools/tramev-daily, main]
+    branches: [main]
     paths: ['.github/workflows/tramev-release.yml', 'scripts/raw/tramev-release.json']
   workflow_dispatch:
 permissions:
@@ -49,5 +51,5 @@ jobs:
         run: |
           test -n "$CLOUDFLARE_API_TOKEN" && test -n "$FIREBASE" && test -n "$GOONG" && test -n "$VIETMAP" || { echo 'Production configuration missing. Keep existing deployment.'; exit 1; }
           npx --no-install wrangler pages deploy dist --project-name namngaymephai --branch main
-          curl -fsS "https://namngaymephai.com/data/stations.json?release=$GITHUB_SHA" -o /tmp/live.json
+          curl --retry 4 --retry-delay 5 -fsS "https://namngaymephai.com/data/stations.json?release=$GITHUB_SHA" -o /tmp/live.json
           cmp dist/data/stations.json /tmp/live.json
