@@ -13,6 +13,7 @@ import { addChargeLink } from './providers/chargelink.mjs'
 import { addOfficialB } from './providers/official-b.mjs'
 import { addOfficialA } from './providers/official-a.mjs'
 import { addDirectory } from './providers/rv.mjs'
+import { addTramEv } from './providers/tramev-curated.mjs'
 import { addSurvey } from './providers/survey.mjs'
 import { loadDiLab } from './providers/dilab.mjs'
 import { loadOsmVietnam } from './providers/osm_vn.mjs'
@@ -30,7 +31,7 @@ const extraStations = existsSync(join(rawDir, 'dilab-charging.json'))
 const aliases = { ...MERGED_DEPOTS }
 const seen = new Map()
 const directory = addDirectory(rawDir, addSurvey(rawDir, [...primaryStations, ...extraStations]))
-const stations = addOfficialA(rawDir, addOfficialB(rawDir, addChargeLink(rawDir, directory))).filter((station) => {
+const existing = addOfficialA(rawDir, addOfficialB(rawDir, addChargeLink(rawDir, directory))).filter((station) => {
   if (station.province === 'Thừa Thiên Huế') station.province = 'Huế'
   const { id, ...fields } = station
   const fingerprint = JSON.stringify(fields)
@@ -42,6 +43,7 @@ const stations = addOfficialA(rawDir, addOfficialB(rawDir, addChargeLink(rawDir,
   return true
 })
 
+const stations = addTramEv(rawDir, existing)
 const ids = new Set(stations.map((s) => s.id))
 if (ids.size !== stations.length) throw new Error('duplicate station ids')
 for (const [from, to] of Object.entries(MERGED_DEPOTS)) if (ids.has(from) || !ids.has(to)) throw new Error(`bad merge: ${from}`)

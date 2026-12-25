@@ -39,6 +39,7 @@ import {
 } from '../src/utils/goong.ts'
 import { decodePolyline } from '../src/utils/polyline.ts'
 import { formatRouteSummary } from '../src/utils/navigation.ts'
+import { appsForStation, appStoreLinks, CHARGING_APPS } from '../src/utils/chargingApps.ts'
 import type { Pillar, Place, PlacesData, Station, StationsData } from '../src/types.ts'
 
 const makePillar = (overrides: Partial<Pillar> = {}): Pillar => ({
@@ -413,6 +414,59 @@ describe('polyline and navigation helpers', () => {
     assert.equal(formatRouteSummary(4831, 861), '4.8 km · ~14 phút')
     assert.equal(formatRouteSummary(450, 40), '450 m · ~1 phút')
     assert.equal(formatRouteSummary(125400, 5400), '125 km · ~1g 30p')
+  })
+})
+
+describe('charging apps directory', () => {
+  it('has unique ids, valid official store URLs, and maps station brands + VETC roaming correctly', () => {
+    const ids = new Set(CHARGING_APPS.map((a) => a.id))
+    assert.equal(ids.size, CHARGING_APPS.length)
+    assert.ok(CHARGING_APPS.length >= 20)
+
+    for (const app of CHARGING_APPS) {
+      assert.ok(app.iosUrl || app.androidUrl, `${app.id} missing any store URL`)
+      if (app.iosUrl) {
+        assert.ok(app.iosUrl.startsWith('https://apps.apple.com/'), `${app.id} invalid iOS URL`)
+      }
+      if (app.androidUrl) {
+        assert.ok(
+          app.androidUrl.startsWith('https://play.google.com/store/apps/details?id='),
+          `${app.id} invalid Android URL`
+        )
+      }
+    }
+
+    assert.equal(appsForStation('E Charge VN', 'car')[0]?.id, 'evpower')
+    assert.equal(appsForStation('VGE', 'car')[0]?.id, 'vge')
+
+    const eboostApps = appsForStation('EBOOST', 'car')
+    assert.deepEqual(
+      eboostApps.map((a) => a.id),
+      ['eboost', 'vetc']
+    )
+
+    const vfCar = appsForStation('VinFast', 'car')
+    assert.deepEqual(
+      vfCar.map((a) => a.id),
+      ['vinfast']
+    )
+
+    const vfBike = appsForStation('VinFast', 'bike')
+    assert.equal(vfBike[0]?.id, 'vinfast-escooter')
+
+    const vetcApp = CHARGING_APPS.find((a) => a.id === 'vetc')!
+    assert.deepEqual(
+      appStoreLinks(vetcApp, 'ios').map((l) => l.store),
+      ['ios']
+    )
+    assert.deepEqual(
+      appStoreLinks(vetcApp, 'android').map((l) => l.store),
+      ['android']
+    )
+    assert.deepEqual(
+      appStoreLinks(vetcApp, 'web', 'Android 14').map((l) => l.store),
+      ['android', 'ios']
+    )
   })
 })
 

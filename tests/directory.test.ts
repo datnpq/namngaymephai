@@ -39,7 +39,7 @@ test('Trạm đa dòng điện tìm được bằng cả AC và DC, điểm kh�
 
 test('ChargeLink giữ ID cũ, hai trạm Cát Lái và công suất riêng từng trụ', () => {
   const stations: Station[] = JSON.parse(readFileSync(new URL('../public/data/stations.json', import.meta.url), 'utf8')).stations
-  const points = stations.filter(s => s.brand === 'ChargeLink')
+  const points = stations.filter(s => s.brand === 'ChargeLink' && !s.id.startsWith('tev-'))
   assert.ok(points.length >= 15)
   assert.ok(points.every(s => s.source?.startsWith('https://app.chargelink.vn/tram-sac/') && s.type === 'Công cộng'))
   assert.equal(points.find(s => s.id === 'rv-0a493166945e3d')?.name, '15 Trương Văn Bang')

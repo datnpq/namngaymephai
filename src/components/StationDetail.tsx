@@ -10,12 +10,14 @@ import {
   ChevronRight,
   Coffee,
   Copy,
+  ExternalLink,
   MapPin,
   Navigation,
   Phone,
   PlugZap,
   Route,
   Share2,
+  Smartphone,
   Store,
   Utensils,
   X
@@ -26,13 +28,15 @@ import { directionsUrl, nearbyPlaceSearchUrl } from '../utils/directions'
 import { formatKm } from '../utils/distance'
 import { formatRouteSummary, type RoutePreview } from '../utils/navigation'
 import { shareStation } from '../utils/share'
+import { appsForStation, appStoreLinks } from '../utils/chargingApps'
+import { getBrandMeta } from '../utils/brands'
 import {
   formatConnectorType,
   pillarLabel,
   stationStats
 } from '../utils/pillars'
 import { BrandBadge } from './BrandBadge'
-import { CONTACT_URL } from '../platform'
+import { CONTACT_URL, nativePlatform } from '../platform'
 
 interface StationDetailProps {
   station: Station
@@ -50,6 +54,7 @@ interface StationDetailProps {
   onClearRoute?: () => void
   onBack: () => void
   onOpenPlace?: (mode: Exclude<AppMode, 'stations'>, placeId: string) => void
+  onOpenChargingApps?: () => void
   onPrev?: () => void
   onNext?: () => void
   positionLabel?: string
@@ -87,6 +92,7 @@ export function StationDetail({
   onClearRoute,
   onBack,
   onOpenPlace,
+  onOpenChargingApps,
   onPrev,
   onNext,
   positionLabel,
@@ -145,6 +151,8 @@ export function StationDetail({
         : station.powerLabel || (station.chargers ? `${station.chargers} điểm sạc` : 'Nguồn chưa công bố trụ')
 
   const stationUpdatedLabel = formatDateTime(station.updatedAt) ?? formatDateTime(datasetUpdatedAt)
+  const stationApps = appsForStation(station.brand, station.vehicle)
+  const ua = typeof navigator !== 'undefined' ? navigator.userAgent : ''
 
   return (
     <div className="m-detail">
@@ -245,6 +253,11 @@ export function StationDetail({
         </button>
       </div>
       <p className="snapshot-note">
+        {station.tramEvPorts && <>
+          <strong>Cổng sạc tham khảo</strong> · {station.tramEvPorts}
+          {station.tramEvUrl && <> · <a href={station.tramEvUrl} target="_blank" rel="noreferrer">Trạm EV</a></>}
+          <br />
+        </>}
         {station.venueBrand && <><strong>Điểm đặt · {station.venueBrand}</strong> — Gọi trước để hỏi giờ và điều kiện vào sạc.<br /></>}
         {station.contributed && <>
           <strong>Trạm do cộng đồng góp</strong>, đã xem qua trước khi hiện nhưng chưa được nhà vận hành xác nhận. Kiểm tra trước khi đi.{' '}
@@ -266,6 +279,56 @@ export function StationDetail({
         {station.rvSpecs && <a href="https://renewablevietnam.com/evcharging/ev/" target="_blank" rel="noreferrer">Công suất tham khảo · Renewable Vietnam. </a>}
         {!station.access && !station.venueBrand && 'Kiểm tra quyền vào và thông số trước khi đi.'}
       </p>
+
+      {stationApps.length > 0 && (
+        <div className="detail-apps">
+          <div className="detail-apps__head">
+            <span className="detail-apps__title">
+              <Smartphone size={14} strokeWidth={2.3} aria-hidden="true" />
+              Ứng dụng sạc tại trạm
+            </span>
+            {onOpenChargingApps && (
+              <button
+                type="button"
+                className="detail-apps__all"
+                onClick={onOpenChargingApps}
+              >
+                Tất cả app sạc →
+              </button>
+            )}
+          </div>
+          <div className="detail-apps__list">
+            {stationApps.map((app) => {
+              const meta = getBrandMeta(app.brand)
+              const links = appStoreLinks(app, nativePlatform, ua)
+              return (
+                <div className="detail-apps__row" key={app.id}>
+                  <img className="detail-apps__logo" src={meta.logo} alt="" aria-hidden="true" />
+                  <div className="detail-apps__name">
+                    <strong>{app.name}</strong>
+                    {app.roaming && <span>Sạc liên mạng VETC</span>}
+                  </div>
+                  <div className="detail-apps__links">
+                    {links.map((l) => (
+                      <a
+                        key={l.store}
+                        className="apps-store-btn"
+                        href={l.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => track('click_outbound', { item_id: app.id })}
+                      >
+                        <span>{l.label}</span>
+                        <ExternalLink size={11} strokeWidth={2.3} aria-hidden="true" />
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        </div>
+      )}
 
       {station.image && !imgFailed && (
         <div className="m-detail__photo">

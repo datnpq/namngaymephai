@@ -61,6 +61,8 @@ export interface Station {
   current?: 'AC' | 'DC'
   acPowerKw?: number
   rvSpecs?: boolean
+  tramEvPorts?: string
+  tramEvUrl?: string
   observedOn?: string
   source?: string
   sourceLabel?: string

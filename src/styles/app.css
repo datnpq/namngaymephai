@@ -2855,6 +2855,282 @@ body {
   animation: spin 0.9s linear infinite;
 }
 
+/* ---------- Ứng dụng sạc tại trạm & danh mục app sạc ---------- */
+
+.apps-open-btn {
+  display: grid;
+  place-items: center;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  color: var(--ink);
+  background: var(--fill);
+  border: 1px solid var(--hairline);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.apps-open-btn:hover {
+  color: var(--accent-strong);
+}
+
+[data-theme="tumlum"] .apps-open-btn {
+  background: #fff;
+  color: var(--ink);
+  border: var(--outline);
+}
+
+.detail-apps {
+  margin: 0 0 14px;
+  padding: 11px 12px;
+  border-radius: var(--radius);
+  background: var(--canvas);
+  border: 1px solid var(--hairline);
+}
+
+.detail-apps__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+
+.detail-apps__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--ink-secondary);
+}
+
+.detail-apps__title svg {
+  color: var(--accent);
+}
+
+.detail-apps__all {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--accent-strong);
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.detail-apps__all:hover {
+  text-decoration: underline;
+}
+
+.detail-apps__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.detail-apps__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+}
+
+.detail-apps__logo {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  object-fit: contain;
+  background: #fff;
+  padding: 2px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06);
+  flex-shrink: 0;
+}
+
+.detail-apps__name {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.detail-apps__name strong {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.detail-apps__name span {
+  font-size: 0.69rem;
+  color: var(--ink-secondary);
+}
+
+.detail-apps__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.apps-store-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  border: 1px solid rgba(13, 148, 136, 0.25);
+  color: var(--accent-strong);
+  font-size: 0.72rem;
+  font-weight: 650;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.16s var(--ease);
+}
+
+.apps-store-btn:hover {
+  background: rgba(13, 148, 136, 0.18);
+}
+
+.apps-modal {
+  display: flex;
+  flex-direction: column;
+  max-height: min(86dvh, 720px);
+}
+
+.apps-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 20px 10px;
+}
+
+.apps-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.apps-tab {
+  padding: 5px 11px;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  background: var(--canvas);
+  color: var(--ink-secondary);
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.apps-tab--active {
+  background: var(--accent);
+  border-color: transparent;
+  color: #fff;
+}
+
+.apps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 2px 20px 20px;
+  overflow-y: auto;
+}
+
+.apps-empty {
+  margin: 18px 0;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--ink-secondary);
+}
+
+.apps-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  background: var(--canvas);
+  border: 1px solid var(--hairline);
+}
+
+.apps-row__logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  object-fit: contain;
+  background: #fff;
+  padding: 2px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.apps-row__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.apps-row__head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.apps-row__head strong {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.apps-row__brand {
+  font-size: 0.73rem;
+  color: var(--ink-secondary);
+}
+
+.apps-row__note {
+  margin: 3px 0 8px;
+  font-size: 0.76rem;
+  line-height: 1.4;
+  color: var(--ink-secondary);
+}
+
+.apps-row__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.apps-filter-btn {
+  padding: 5px 10px;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.apps-filter-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .station-card,
   .panel__detail-drawer,

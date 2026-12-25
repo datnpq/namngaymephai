@@ -7,7 +7,7 @@ import './styles/mobile.css'
 import './styles/desktop.css'
 import { release, showRelease } from './release'
 import './styles/motion.css'
-import { ChevronUp, ChevronDown, Route, Coffee, Download, Palette, RotateCcw, Utensils, WifiOff, Zap } from 'lucide-react'
+import { ChevronUp, ChevronDown, Route, Coffee, Download, Palette, RotateCcw, Smartphone, Utensils, WifiOff, Zap } from 'lucide-react'
 import type {
   AppMode,
   Place,
@@ -40,6 +40,7 @@ import { isNative } from './platform'
 import { readStoredVehicle, useVehicle } from './hooks/useVehicle'
 import { NetworkScope } from './components/NetworkScope'
 import { VehiclePicker } from './components/VehiclePicker'
+import { ChargingAppsModal } from './components/ChargingAppsModal'
 import { defaultScope, inScope, isVinFastNetwork, vehicleById } from './community/vehicles'
 import { track } from './analytics'
 import { deletionDoneMessage } from './accountDeletion'
@@ -188,12 +189,22 @@ export default function App() {
   const pwa = usePwaInstall()
   const auth = useAuth()
   const { saved, toggleSaved, temporary, syncError } = useSavedStations(auth.user)
+  const [appsOpen, setAppsOpen] = useState(false)
   const headerActions = (
     <>
       {auth.enabled && (
         <AccountButton user={auth.user} busy={auth.busy} onSignIn={auth.signIn} onOpenProfile={() => { track('community_open'); setProfileOpen(true) }} />
       )}
       {themeButton}
+      <button
+        type="button"
+        className="apps-open-btn"
+        aria-label="Danh mục ứng dụng sạc"
+        title="Danh mục ứng dụng sạc xe điện"
+        onClick={() => { track('charging_apps_open'); setAppsOpen(true) }}
+      >
+        <Smartphone size={16} strokeWidth={2.2} aria-hidden="true" />
+      </button>
     </>
   )
   const [profileOpen, setProfileOpen] = useState(false)
@@ -911,6 +922,19 @@ export default function App() {
   useBackHandler(profileOpen, () => setProfileOpen(false))
   useBackHandler(vehiclePickerOpen, () => setVehiclePickerOpen(false))
   useBackHandler(addOpen, () => setAddOpen(false))
+  useBackHandler(appsOpen, () => setAppsOpen(false))
+
+  const handleFilterBrandFromApps = (brand: string) => {
+    setMode('stations')
+    setSelection(null)
+    setStationFilter((f) => ({
+      ...f,
+      network: inScope(brand, f.network) ? f.network : 'all',
+      brand,
+      vetcPartner: false
+    }))
+    if (isMobile) setSheetSnap('half')
+  }
 
   // Link mở app (https://namngaymephai.com/app/?station=..&place=..&mode=..): áp dụng như khi web đọc URL.
   const [appLink, setAppLink] = useState<AppLink | null>(null)
@@ -921,6 +945,7 @@ export default function App() {
     setProfileOpen(false)
     setVehiclePickerOpen(false)
     setAddOpen(false)
+    setAppsOpen(false)
     document.querySelector<HTMLDialogElement>('dialog[open]')?.close()
     // Link không mang gì (chỉ mở app): giữ nguyên màn hình đang xem.
     if (!appLink.trip && !appLink.station && !appLink.place && !appLink.nearMe && appLink.mode === mode) return
@@ -1192,6 +1217,7 @@ export default function App() {
               onClearRoute={handleClearRoute}
               onBack={backToList}
               onOpenPlace={handleOpenPlace}
+              onOpenChargingApps={() => { track('charging_apps_open'); setAppsOpen(true) }}
               onPrev={
                 selectedStationIndex > 0
                   ? () =>
@@ -1331,6 +1357,13 @@ export default function App() {
             onSave={saveVehicle}
             onSignIn={auth.signIn}
             onClose={() => setVehiclePickerOpen(false)}
+          />
+        )}
+        {appsOpen && (
+          <ChargingAppsModal
+            brandCounts={brandCounts}
+            onFilterBrand={handleFilterBrandFromApps}
+            onClose={() => setAppsOpen(false)}
           />
         )}
         {community.toast && (
@@ -1557,6 +1590,7 @@ export default function App() {
                 onClearRoute={handleClearRoute}
                 onBack={handleClearSelection}
                 onOpenPlace={handleOpenPlace}
+                onOpenChargingApps={() => { track('charging_apps_open'); setAppsOpen(true) }}
                 onPrev={
                   selectedStationIndex > 0
                     ? () =>
@@ -1687,6 +1721,13 @@ export default function App() {
           onSave={saveVehicle}
           onSignIn={auth.signIn}
           onClose={() => setVehiclePickerOpen(false)}
+        />
+      )}
+      {appsOpen && (
+        <ChargingAppsModal
+          brandCounts={brandCounts}
+          onFilterBrand={handleFilterBrandFromApps}
+          onClose={() => setAppsOpen(false)}
         />
       )}
       {community.toast && (

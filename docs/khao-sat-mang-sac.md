@@ -1,5 +1,15 @@
 # Khảo sát mạng sạc Việt Nam · 14/12/2026
 
+## Bổ sung ngày 25/12/2026 · Trạm EV
+
+[Bản đồ Trạm EV](https://www.google.com/maps/d/viewer?mid=1g0aGaoWQjuDEJrJmjRVNVsnKxKMq778) có 304 ghim Type 2, 16 ghim GB/T và 592 ghim CCS2 tại Việt Nam. Đây là bản đồ cộng đồng, chưa xác nhận giấy phép dữ liệu mở. Chỉ đối chiếu thông tin thực tế, không lấy hình ảnh, thông tin liên hệ hay mô tả. Hai lớp Campuchia và Lào nằm ngoài tập trạm Việt Nam đang kiểm thử.
+
+- Đợt này thêm 134 điểm, bổ sung cấu hình cổng cho 234 điểm. Giữ nguồn chính thức, không gán trạng thái hoạt động hoặc quyền sạc công cộng. Các điểm gần nhau khác mạng có thể cùng một bãi.
+- `scripts/raw/tramev.json` lưu các dòng đã chọn theo thứ tự tên, vĩ độ, kinh độ, nhãn vận hành, tỉnh, cấu hình cổng và ID cũ nếu chỉ bổ sung. Đã gộp AC và DC ở cùng điểm Lộc Phát, bỏ các ghim hỗ trợ cá nhân, trùng tên khác cách viết hoặc còn nghi vấn. Đối chiếu tỉnh theo tên và tọa độ cho 9 điểm, gồm Ford Bình Định (Gia Lai) và MG Láng Hạ (Hà Nội).
+- Chạy `node scripts/build-stations.mjs`. Khi cập nhật, giữ nguyên tên và tọa độ trong khóa ID của điểm đã phát hành hoặc thêm bí danh nếu cần sửa. Không suy ra số trụ từ số cổng. Nhãn “Tiền mặt” đưa vào nhóm chưa rõ mạng. Biểu tượng chữ là ký hiệu do ứng dụng tạo.
+
+## Đợt đầu · 14/12/2026
+
 Bản thử nghiệm tăng từ 23.220 lên 23.476 điểm. Trong đó 420 điểm có nhãn khác VinFast, bao gồm cả các điểm chưa rõ mạng. Đây là số bản ghi sau khi đối chiếu, có thể còn nhiều mạng cùng một bãi xe.
 
 ## Nguồn đã nhập

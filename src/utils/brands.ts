@@ -79,6 +79,15 @@ const BRAND_TABLE: Record<string, BrandMeta> = {
 }
 
 const marks: Record<string, string> = {
+  smartcharge: 'smartcharge.svg',
+  tramdienxanhoto: 'tramdienxanhoto.svg',
+  echargevn: 'echargevn.svg',
+  stouch: 'stouch.svg',
+  isac: 'isac.svg',
+  efastcharge: 'efastcharge.svg',
+  vge: 'vge.svg',
+  evsafe: 'evsafe.svg',
+  kcharge: 'kcharge.svg',
   "bestune": "bestune.png",
   "bitcharge": "bitcharge.png",
   "byd": "byd.png",
@@ -111,6 +120,8 @@ const marks: Record<string, string> = {
 }
 
 for (const name of [
+  'SmartCharge', 'Trạm điện xanh ô tô', 'E Charge VN', 'S.Touch', 'iSAC',
+  'eFast Charge', 'VGE', 'EVsafe', 'K-Charge',
   'Bit Charge', 'EBOOST', 'ESKY Charge', 'EVIA', 'EV Pay', 'EV Power',
   'Fascha', 'FUTA EV', 'HM Charging', 'Rabbit EVC', 'TMT-EGREEN',
   'ChargeLink', 'ETEK Charge', 'EVG', 'SCPAY', 'NVCharge'
