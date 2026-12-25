@@ -28,7 +28,10 @@ export async function revokeAppleAccess(apiKey: string, idToken: string, authori
       connectTimeout: 10_000,
       readTimeout: 10_000
     })
-    return res.status >= 200 && res.status < 300
+    if (res.status >= 200 && res.status < 300) return true
+    // Chỉ ghi mã lỗi để tìm nguyên nhân trên máy thật, không bao giờ ghi token.
+    console.warn('Apple revoke failed', res.status, (res.data as { error?: { message?: string } } | null)?.error?.message ?? '')
+    return false
   } catch {
     return false
   }
