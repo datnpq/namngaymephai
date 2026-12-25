@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ExternalLink, Search, Smartphone, X } from 'lucide-react'
 import { CHARGING_APPS, appStoreLinks } from '../utils/chargingApps'
-import { getBrandMeta } from '../utils/brands'
+import { getBrandMeta, VETC_LOGO } from '../utils/brands'
 import { isVetcPartner } from '../utils/networks'
 import { normalizeText } from '../utils/text'
 import { nativePlatform } from '../platform'
@@ -106,7 +106,7 @@ export function ChargingAppsModal({
               className={`apps-tab ${tab === 'vetc' ? 'apps-tab--active' : ''}`}
               onClick={() => setTab('vetc')}
             >
-              Đối tác VETC
+              <img className="vetc-logo" src={VETC_LOGO} alt="" /> Đối tác VETC
             </button>
             <button
               type="button"
@@ -146,7 +146,7 @@ export function ChargingAppsModal({
                         <span className="badge badge--active">Liên mạng</span>
                       )}
                       {!app.roaming && isVetcPartner(app.brand) && (
-                        <span className="badge badge--neutral">VETC</span>
+                        <span className="badge badge--neutral"><img className="vetc-logo" src={VETC_LOGO} alt="" /> VETC</span>
                       )}
                     </div>
                     {app.note && <p className="apps-row__note">{app.note}</p>}

@@ -20,7 +20,7 @@ function Icon({ mark }: { mark?: string }) {
   if (mark === 'Omoda & Jaecoo') return <span className="double-mark">
     <img src="/icons/marks/omoda.png" alt="" /><img src="/icons/marks/jaecoo.png" alt="" />
   </span>
-  return <img src={getBrandMeta(mark).logo} alt="" className={mark === 'vetc' ? 'vetc-mark' : ''} />
+  return <img src={getBrandMeta(mark).logo} alt="" />
 }
 
 interface Props {

@@ -3023,6 +3023,9 @@ body {
 }
 
 .apps-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   padding: 5px 11px;
   border: 1px solid var(--hairline);
   border-radius: 999px;

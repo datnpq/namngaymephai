@@ -29,7 +29,7 @@ import { formatKm } from '../utils/distance'
 import { formatRouteSummary, type RoutePreview } from '../utils/navigation'
 import { shareStation } from '../utils/share'
 import { appsForStation, appStoreLinks } from '../utils/chargingApps'
-import { getBrandMeta } from '../utils/brands'
+import { getBrandMeta, VETC_LOGO } from '../utils/brands'
 import {
   formatConnectorType,
   pillarLabel,
@@ -265,7 +265,7 @@ export function StationDetail({
         </>}
         {station.accessNote && <>{station.accessNote}<br /></>}
         {isVetcPartner(station.brand) && <>
-          Mạng đối tác VETC. Kiểm tra trụ này trong <a href="https://vetc.com.vn/huong-dan-su-dung-tinh-nang-vetc-tram-sac-tren-ung-dung-vetc-n361.html" target="_blank" rel="noreferrer">ứng dụng VETC</a> trước khi đi.<br />
+          <img className="vetc-logo" src={VETC_LOGO} alt="" /> Mạng đối tác VETC. Kiểm tra trụ này trong <a href="https://vetc.com.vn/huong-dan-su-dung-tinh-nang-vetc-tram-sac-tren-ung-dung-vetc-n361.html" target="_blank" rel="noreferrer">ứng dụng VETC</a> trước khi đi.<br />
         </>}
         {station.source && (
           <a href={station.source} target="_blank" rel="noreferrer">

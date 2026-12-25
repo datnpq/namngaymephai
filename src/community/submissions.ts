@@ -1,6 +1,6 @@
 // Luật của "Báo trạm mới", dùng chung cho Cloudflare Functions, giao diện và script duyệt.
 // File này không được dùng API trình duyệt hay Workers để còn chạy được trong `npm test`.
-import { REGISTERED_BRANDS } from '../utils/brands.ts'
+import { FOREIGN_BRAND_KEYS, REGISTERED_BRANDS } from '../utils/brands.ts'
 import type { Current } from './rules.ts'
 
 export type SubmissionStatus = 'pending' | 'approved' | 'rejected'
@@ -51,6 +51,7 @@ export const LIMITS = { name: [3, 80], address: [5, 160], note: 200 } as const
 export const VN_BOUNDS = { latMin: 8, latMax: 24, lngMin: 102, lngMax: 110 }
 
 export const SUBMISSION_BRANDS = REGISTERED_BRANDS
+  .filter(({ key }) => !FOREIGN_BRAND_KEYS.has(key))
   .map(({ key, name }) => ({ key, name: key === 'khac' ? 'Khác / không rõ' : name }))
   .sort((a, b) => Number(a.key === 'khac') - Number(b.key === 'khac') || a.name.localeCompare(b.name, 'vi'))
 const BRAND_KEYS = new Set(SUBMISSION_BRANDS.map((b) => b.key))

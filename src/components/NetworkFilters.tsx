@@ -1,5 +1,6 @@
 import type { StationFilter } from '../types'
 import { Picker } from './Picker'
+import { VETC_LOGO } from '../utils/brands'
 
 interface Props {
   filter: StationFilter
@@ -19,7 +20,7 @@ export function NetworkFilters({ filter, venueBrands, onChange }: Props) {
           className={`toggle-pill toggle-pill--inline ${filter.vetcPartner ? 'toggle-pill--active' : ''}`}
           aria-pressed={filter.vetcPartner}
           onClick={() => onChange({ ...filter, vetcPartner: !filter.vetcPartner })}
-        >Đối tác VETC</button>
+        ><img className="vetc-logo" src={VETC_LOGO} alt="" /> Đối tác VETC</button>
       </div>
       {filter.vetcPartner && <p className="snapshot-note">Lọc theo mạng đối tác. Kiểm tra từng trụ trong ứng dụng VETC trước khi đi.</p>}
     </>

@@ -1,4 +1,5 @@
-import { BadgeCheck, Car } from 'lucide-react'
+import { Car } from 'lucide-react'
+import { VETC_LOGO } from '../utils/brands'
 import type { NetworkScope as Scope, VehicleOption } from '../community/vehicles'
 
 interface NetworkScopeProps {
@@ -53,7 +54,7 @@ export function NetworkScope(props: NetworkScopeProps) {
           type="button" aria-pressed={vetcOnly} onClick={() => onQuick('vetc')}
           title="Mạng đối tác VETC. Kiểm tra từng điểm trên ứng dụng VETC."
         >
-          <BadgeCheck size={14} aria-hidden="true" /> VETC {vetcCount}
+          <img className="vetc-logo" src={VETC_LOGO} alt="" /> VETC {vetcCount}
         </button>
         {['TMT-EGREEN', 'SolarEV', 'ESKY Charge', 'ChargeLink'].map(name => (
           <button key={name} type="button" aria-pressed={brand === name}

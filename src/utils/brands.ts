@@ -78,16 +78,18 @@ const BRAND_TABLE: Record<string, BrandMeta> = {
   }
 }
 
+// Icon lấy từ trang App Store chính thức của từng ứng dụng. Bốn hãng chưa có logo chính thức
+// (SmartCharge, Trạm điện xanh ô tô, S.Touch, ETEK Charge) tạm dùng chữ viết tắt.
 const marks: Record<string, string> = {
   smartcharge: 'smartcharge.svg',
   tramdienxanhoto: 'tramdienxanhoto.svg',
-  echargevn: 'echargevn.svg',
+  echargevn: 'echargevn.png',
   stouch: 'stouch.svg',
-  isac: 'isac.svg',
-  efastcharge: 'efastcharge.svg',
-  vge: 'vge.svg',
-  evsafe: 'evsafe.svg',
-  kcharge: 'kcharge.svg',
+  isac: 'isac.png',
+  efastcharge: 'efastcharge.png',
+  vge: 'vge.png',
+  evsafe: 'evsafe.png',
+  kcharge: 'kcharge.png',
   "bestune": "bestune.png",
   "bitcharge": "bitcharge.png",
   "byd": "byd.png",
@@ -96,7 +98,7 @@ const marks: Record<string, string> = {
   "eskycharge": "eskycharge.png",
   "evia": "evia.png",
   "evpay": "evpay.png",
-  "evpower": "evpower.ico",
+  "evpower": "evpower.png",
   "fascha": "fascha.png",
   "futaev": "futaev.png",
   "geely": "geely.png",
@@ -111,26 +113,40 @@ const marks: Record<string, string> = {
   "tmtegreen": "tmtegreen.png",
   "vetc": "vetc.png",
   "volvo": "volvo.png",
-  "chargelink": "chargelink.svg",
+  "chargelink": "chargelink.png",
   "etekcharge": "etekcharge.svg",
-  "evg": "evg.svg",
-  "scpay": "scpay.svg",
-  "nvcharge": "nvcharge.svg",
-  "wuling": "wuling.png"
+  "evg": "evg.png",
+  "scpay": "scpay.png",
+  "nvcharge": "nvcharge.png",
+  "wuling": "wuling.png",
+  "ford": "ford.svg",
+  "mg": "mg.svg",
+  "unifycharge": "unifycharge.png",
+  "locaev": "locaev.png",
+  "khmerev": "khmerev.png",
+  "camev": "camev.png",
+  "evenergy": "evenergy.png",
+  "ev168": "ev168.png"
 }
+
+/** Mạng sạc ở Lào, Campuchia: có logo trên bản đồ nhưng không nằm trong danh sách "Báo trạm mới". */
+const FOREIGN_BRANDS = ['UnifyCharge', 'Loca EV', 'Khmer EV', 'CAM EV', 'EV Energy', 'EV168']
 
 for (const name of [
   'SmartCharge', 'Trạm điện xanh ô tô', 'E Charge VN', 'S.Touch', 'iSAC',
   'eFast Charge', 'VGE', 'EVsafe', 'K-Charge',
   'Bit Charge', 'EBOOST', 'ESKY Charge', 'EVIA', 'EV Pay', 'EV Power',
   'Fascha', 'FUTA EV', 'HM Charging', 'Rabbit EVC', 'TMT-EGREEN',
-  'ChargeLink', 'ETEK Charge', 'EVG', 'SCPAY', 'NVCharge'
+  'ChargeLink', 'ETEK Charge', 'EVG', 'SCPAY', 'NVCharge',
+  ...FOREIGN_BRANDS
 ]) {
   const key = brandKey(name)
   BRAND_TABLE[key] = { ...BRAND_TABLE.khac, key, name, logo: '/icons/marks/' + marks[key] }
 }
 
 export const REGISTERED_BRANDS: BrandMeta[] = Object.values(BRAND_TABLE)
+export const FOREIGN_BRAND_KEYS: ReadonlySet<string> = new Set(FOREIGN_BRANDS.map(brandKey))
+export const VETC_LOGO = '/icons/marks/' + marks.vetc
 export const REGISTERED_BRAND_KEYS: string[] = Object.keys(BRAND_TABLE)
 
 export function brandKey(brand: string): string {

@@ -1,5 +1,6 @@
 import { SpotArt } from './SpotArt'
 import { isVetcPartner } from '../utils/networks'
+import { VETC_LOGO } from '../utils/brands'
 import { SaveStation } from './SaveStation'
 import { Navigation, PlugZap } from 'lucide-react'
 import type { Station } from '../types'
@@ -58,7 +59,9 @@ export function StationCard({
       )}
       {(station.venueBrand || isVetcPartner(station.brand)) && (
         <p className="station-card__owner">
-          {[station.venueBrand && 'Điểm đặt · ' + station.venueBrand, isVetcPartner(station.brand) && 'Mạng đối tác VETC'].filter(Boolean).join(' · ')}
+          {station.venueBrand && 'Điểm đặt · ' + station.venueBrand}
+          {station.venueBrand && isVetcPartner(station.brand) && ' · '}
+          {isVetcPartner(station.brand) && <><img className="vetc-logo" src={VETC_LOGO} alt="" /> Mạng đối tác VETC</>}
         </p>
       )}
       {showOwner && <p className="station-card__owner">Vận hành: {station.owner}</p>}
