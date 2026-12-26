@@ -67,7 +67,7 @@ export function CommunityReport({ station, signedIn, loginEnabled, startOpen = f
         <p className="community-box__fact">
           <strong>{tr(formatCommunityFact(fact))}</strong>
           <span className={`community-chip ${fact.confirmed ? 'community-chip--ok' : ''}`}>
-            {fact.confirmed ? <><BadgeCheck size={12} aria-hidden="true" /> {tr("Đã xác nhận")}</> : 'Chưa xác nhận'}
+            {fact.confirmed ? <><BadgeCheck size={12} aria-hidden="true" /> {tr("Đã xác nhận")}</> : tr('Chưa xác nhận')}
           </span>
         </p>
       ) : (
@@ -81,7 +81,7 @@ export function CommunityReport({ station, signedIn, loginEnabled, startOpen = f
       ) : !open ? (
         <button type="button" className="community-cta" onClick={() => setOpen(true)}>
           <Sparkles size={15} aria-hidden="true" />
-          {tr(fact ? 'Xác nhận hoặc sửa' : 'Báo số trụ & kW')} · +{POINTS.report} {tr("điểm")}
+          {tr(fact ? 'Xác nhận hoặc sửa' : 'Báo số trụ & kW')}{!fact && <> · +{POINTS.report} {tr("điểm")}</>}
         </button>
       ) : (
         <form className="community-form" onSubmit={submit}>

@@ -207,10 +207,10 @@ export default function App() {
   const openChargingApps = showsAppDirectory(nativePlatform)
     ? () => { track('charging_apps_open'); setAppsOpen(true) }
     : undefined
-  const headerActions = (
+  const headerActions = (closeFilters?: () => void) => (
     <>
       {auth.enabled && (
-        <AccountButton user={auth.user} busy={auth.busy} onSignIn={auth.signIn} onOpenProfile={() => { track('community_open'); setProfileOpen(true) }} />
+        <AccountButton user={auth.user} busy={auth.busy} onSignIn={() => { closeFilters?.(); auth.signIn() }} onOpenProfile={() => { closeFilters?.(); track('community_open'); setProfileOpen(true) }} />
       )}
       {themeButton}
       {openChargingApps && <button
@@ -218,7 +218,7 @@ export default function App() {
         className="apps-open-btn"
         aria-label={tr("Danh mục ứng dụng sạc")}
         title={tr("Danh mục ứng dụng sạc xe điện")}
-        onClick={openChargingApps}
+        onClick={() => { closeFilters?.(); openChargingApps() }}
       >
         <Smartphone size={16} strokeWidth={2.2} aria-hidden="true" />
       </button>}
@@ -1194,7 +1194,7 @@ export default function App() {
         )}
         <MobileTopBar
           onTrip={() => setPlanning(true)}
-          themeButton={headerActions}
+          renderHeaderActions={headerActions}
           mode={mode}
           onModeChange={handleModeChange}
           stationFilter={stationFilter}
@@ -1460,7 +1460,7 @@ export default function App() {
               <span>{tr("Nằm Ngay")} <span className="wordmark-end">{tr("Mé Phải")}</span></span>
             </h1>
             <LanguageButton />
-            {headerActions}
+            {headerActions()}
             {!isNative && <a className="panel__home-link" href={language === 'en' ? '/?lang=en' : '/'} title={tr("Trang giới thiệu Nằm Ngay Mé Phải")} aria-label={tr("Trang chủ")}>
               <House size={17} aria-hidden="true" />
             </a>}

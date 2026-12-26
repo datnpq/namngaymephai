@@ -383,6 +383,7 @@ textarea.as-input { resize: vertical }
   display: grid; padding: 9px 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px;
 }
 .cm-add { width: 100%; margin: 0 0 10px }
+.cm-month .cm-add { margin-top: 10px }
 
 /* Báo cáo tên trên bảng xếp hạng */
 .cm-leader-line { display: flex; align-items: center; gap: 2px; min-width: 0; overflow-wrap: anywhere }

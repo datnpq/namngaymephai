@@ -153,7 +153,7 @@ export function AddStation(props: AddStationProps) {
                 <span>{tr("Mạng sạc")}</span>
                 <select className="as-input" value={brand} onChange={(e) => setBrand(e.target.value)}>
                   <option value="" disabled>{tr("Chọn mạng sạc")}</option>
-                  {SUBMISSION_BRANDS.map((b) => <option key={b.key} value={b.key}>{b.name}</option>)}
+                  {SUBMISSION_BRANDS.map((b) => <option key={b.key} value={b.key}>{tr(b.name)}</option>)}
                 </select>
               </label>
               <label className="community-form__row">

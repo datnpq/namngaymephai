@@ -285,7 +285,7 @@ export function CommunityProfile(props: CommunityProfileProps) {
               {(profile?.badges ?? []).map((b, i) => (
                 <li key={b.id} className={b.earned ? 'is-earned' : ''} title={tr(b.description)} style={{ '--i': i } as CSSProperties}>
                   <span className="cm-badge-icon" aria-hidden="true">{b.earned ? '🏅' : '🔒'}</span>
-                  <strong>{b.name}</strong>
+                  <strong>{tr(b.name)}</strong>
                   <small>{tr(b.description)}</small>
                 </li>
               ))}
@@ -388,7 +388,7 @@ export function CommunityProfile(props: CommunityProfileProps) {
                         <li key={h.rank} style={{ '--i': h.rank - 1 } as CSSProperties} className={h.rank <= 3 ? `is-top is-top-${h.rank}` : ''}>
                           <span className="cm-rank">{h.rank <= 3 ? ['🥇', '🥈', '🥉'][h.rank - 1] : h.rank}</span>
                           <LeaderName id={h.id} nickname={h.nickname} own={Boolean(h.id) && h.id === profile?.publicId} hidden={hiddenNames} onHide={hideName}>
-                            <small>{h.stations} {tr("trạm mới ·")} {h.reports} {tr("lần báo số trụ")}</small>
+                            <small>{tr(h.stations + ' trạm mới')} · {tr(h.reports + ' lần báo số trụ')}</small>
                           </LeaderName>
                           <strong>{h.points}</strong>
                         </li>
@@ -407,7 +407,7 @@ export function CommunityProfile(props: CommunityProfileProps) {
                   <ul>
                     {board.vehicles.brands.map((b) => (
                       <li key={b.brand}>
-                        <span>{b.brand}</span>
+                        <span>{tr(b.brand)}</span>
                         <i style={{ width: `${b.share}%` }} />
                         <b>{b.share}%</b>
                       </li>

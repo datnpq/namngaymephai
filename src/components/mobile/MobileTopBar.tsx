@@ -25,7 +25,7 @@ import { CHARGE_FILTER_OPTIONS, COUNTRY_LABELS, RADIUS_OPTIONS, SORT_OPTIONS } f
 
 interface MobileTopBarProps {
   onTrip: () => void
-  themeButton: ReactNode
+  renderHeaderActions: (closeFilters: () => void) => ReactNode
   mode: AppMode
   onModeChange: (mode: AppMode) => void
   stationFilter: StationFilter
@@ -83,7 +83,7 @@ function ChipSelect({
 
 export function MobileTopBar({
   onTrip,
-  themeButton,
+  renderHeaderActions,
   mode,
   onModeChange,
   stationFilter,
@@ -252,7 +252,7 @@ export function MobileTopBar({
             <dialog ref={dialog} className="station-filters" aria-labelledby="filters-heading">
               <header>
                 <h2 id="filters-heading">{tr("Bộ lọc trạm sạc")}</h2>
-                {themeButton}
+                {renderHeaderActions(() => dialog.current?.close())}
                 <button onClick={() => dialog.current?.close()} aria-label={tr("Đóng bộ lọc")}>
                   <X />
                 </button>
@@ -400,7 +400,7 @@ export function MobileTopBar({
           <dialog ref={dialog} className="station-filters" aria-labelledby="place-filters-heading">
             <header>
               <h2 id="place-filters-heading">{tr('Lọc') + ' · ' + tr(placeUnits[mode])}</h2>
-              {themeButton}
+              {renderHeaderActions(() => dialog.current?.close())}
               <button onClick={() => dialog.current?.close()} aria-label={tr("Đóng bộ lọc")}><X /></button>
             </header>
             <div className="station-filters__body">

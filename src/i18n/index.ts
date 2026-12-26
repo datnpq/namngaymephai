@@ -57,6 +57,10 @@ export function tr(value: unknown): unknown {
     const match = english.get(text.trim().replace(/\s+/g, ' '))
     return match === undefined ? text : text.replace(text.trim(), () => match)
   }
+  const unknownModel = ' (chưa rõ mẫu)'
+  if (value.endsWith(unknownModel)) {
+    return exact(value.slice(0, -unknownModel.length)) + exact(unknownModel)
+  }
   const translated = exact(value)
   if (translated !== value) return translated
 
@@ -69,7 +73,7 @@ export function tr(value: unknown): unknown {
     ? parts.split(' · ').map(part => english.get(part) ?? interpolate(part)).join(' · ')
     : parts
   return result.replace(/(\d)g\b/g, '$1h').replace(/(\d)p\b/g, '$1m')
-    .replace(/(^|[^\d.,])1 (charging stops|charging points|stations|chargers|reports|ports|stops|contributors|cafés|places to eat|outdoor spots|swap stations|fuel stations|nearby sites|optional food stops|food suggestions|connectors)\b/g,
+    .replace(/(^|[^\d.,])1 (charging stops|charging points|stations|chargers|reports|ports|stops|contributors|cafés|places to eat|outdoor spots|swap stations|fuel stations|nearby sites|optional food stops|food suggestions|connectors|new stations|charger reports)\b/g,
       (_, before: string, plural: string) => before + '1 ' + (plural === 'places to eat' ? 'place to eat' : plural.slice(0,-1)))
 }
 

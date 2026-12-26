@@ -1,6 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { resolveLanguage, setLanguage, tr, locale, placeName } from '../src/i18n/index.ts'
+import { visitVehicles, payments, accessLabels } from '../src/community/visits.ts'
 import { stationShareUrl, placeShareUrl } from '../src/utils/share.ts'
 
 test('Explicit language takes precedence over preference, Vietnamese by default', () => {
@@ -52,4 +53,20 @@ test('English UI handles compound station labels and generated campsite names', 
   assert.equal(placeName({...site,name:'Điểm Hẹn'}),'Điểm Hẹn')
   setLanguage('vi')
   assert.equal(placeName(site),site.name)
+})
+
+test('English community labels cover vehicle choices, badges and leaderboard counts', t => {
+  t.after(() => setLanguage('vi'))
+  setLanguage('en')
+  const choices = [...visitVehicles.map(v => v.label), ...payments, ...Object.values(accessLabels)]
+  for (const label of choices) assert.doesNotMatch(tr(label), /[ạ-ỹđĐà-ü]/u, label)
+  assert.equal(tr('BYD dòng khác (chưa rõ mẫu)'), 'Other BYD (model unknown)')
+  assert.equal(tr('Chưa xác nhận'), 'Awaiting confirmation')
+  assert.deepEqual(['Chính chủ', 'Thợ săn trụ', 'Người mở đường', 'Mắt thần', 'Dân Camping'].map(s => tr(s)),
+    ['My EV', 'Charger hunter', 'Pathfinder', 'Eagle eye', 'Camper'])
+  assert.equal(tr('1 trạm mới'), '1 new station')
+  assert.equal(tr('1 lần báo số trụ'), '1 charger report')
+  assert.equal(tr('11 lần báo số trụ'), '11 charger reports')
+  setLanguage('vi')
+  for (const label of choices) assert.equal(tr(label), label)
 })
