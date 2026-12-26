@@ -7,7 +7,7 @@ import { AddressSuggest } from './AddressSuggest'
 import { COUNTRY_LABELS, RADIUS_OPTIONS } from './FilterBar'
 
 interface PlaceFilterBarProps {
-  kind: 'cafes' | 'food' | 'fuel' | 'swap'
+  kind: 'cafes' | 'food' | 'fuel' | 'swap' | 'camping'
   filter: PlaceFilter
   countries: string[]
   provinces: string[]
@@ -89,7 +89,7 @@ export function PlaceFilterBar({
           type="text"
           className="search-field__input"
           placeholder={
-            kind === 'fuel' ? 'Tìm cây xăng, hãng, nhiên liệu…' : kind === 'swap' ? 'Tìm VinFast, Selex, địa chỉ…' : kind === 'cafes'
+            kind === 'fuel' ? 'Tìm cây xăng, hãng, nhiên liệu…' : kind === 'camping' ? 'Tìm bãi, tiện ích, tỉnh…' : kind === 'swap' ? 'Tìm VinFast, Selex, địa chỉ…' : kind === 'cafes'
               ? 'Tìm tên quán cafe, đường, quận, chuỗi… (/)'
               : 'Tìm quán ăn, món ăn, đường, quận… (/)'
           }
@@ -131,7 +131,7 @@ export function PlaceFilterBar({
         </div>
       )}
 
-      <PlaceTags tags={tags} value={filter.tag} onChange={tag => onChange({ ...filter, tag })} />
+      <PlaceTags multi={kind === 'camping'} tags={tags} value={filter.tag} onChange={tag => onChange({ ...filter, tag })} />
 
       <div className="filter-bar__row">
         {countries.length > 1 && (
@@ -173,7 +173,7 @@ export function PlaceFilterBar({
           <Zap size={13} strokeWidth={2.3} aria-hidden="true" />
           Gần trạm sạc
         </button>
-        {kind !== 'swap' && <button
+        {kind !== 'swap' && kind !== 'camping' && <button
           type="button"
           className={`toggle-pill toggle-pill--inline ${filter.hasHoursOnly ? 'toggle-pill--active' : ''}`}
           aria-pressed={filter.hasHoursOnly}

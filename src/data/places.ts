@@ -73,6 +73,10 @@ export function nearestStationForPlace(
   place: Place,
   stations: Station[]
 ): { station: Station; distanceKm: number } | null {
+  if (place.kind === 'camping') {
+    const station = stations.find(s => s.id === place.charger?.id)
+    return station ? {station, distanceKm:haversineKm(place,station)} : null
+  }
   if (place.nearStationId) {
     const direct = stations.find((s) => s.id === place.nearStationId)
     if (direct) {

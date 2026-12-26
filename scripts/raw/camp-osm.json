@@ -1,0 +1,2924 @@
+{
+  "updatedAt": "2026-12-26T03:30:20Z",
+  "items": [
+    {
+      "id": "node/1152317072",
+      "lat": 11.9325228,
+      "lng": 108.4555852,
+      "province": "Lâm Đồng",
+      "tags": {
+        "name": "Minh Tâm",
+        "name:en": "Minh Tam",
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/1538334381",
+      "lat": 16.1190646,
+      "lng": 108.2719924,
+      "province": "Đà Nẵng",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/1538337551",
+      "lat": 16.1350449,
+      "lng": 108.2453842,
+      "province": "Đà Nẵng",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/1724630613",
+      "lat": 20.7938833,
+      "lng": 107.0186377,
+      "province": "Hải Phòng",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/1798919904",
+      "lat": 10.3939911,
+      "lng": 105.4243013,
+      "province": "An Giang",
+      "tags": {
+        "name": "Bến xe Bình Khánh",
+        "tourism": "caravan_site"
+      }
+    },
+    {
+      "id": "node/2027784959",
+      "lat": 22.3282564,
+      "lng": 103.7817934,
+      "province": "Lào Cai",
+      "tags": {
+        "backcountry": "yes",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/3704170312",
+      "lat": 10.9163061,
+      "lng": 106.991087,
+      "province": "Đồng Nai",
+      "tags": {
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/4133421822",
+      "lat": 21.4341773,
+      "lng": 104.3343257,
+      "province": "Lào Cai",
+      "tags": {
+        "access": "yes",
+        "fee": "no",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/4161689589",
+      "lat": 10.7062321,
+      "lng": 107.8402537,
+      "province": "Lâm Đồng",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/4212676677",
+      "lat": 11.92686,
+      "lng": 108.4470509,
+      "province": "Lâm Đồng",
+      "tags": {
+        "addr:city": "Đà Lạt",
+        "addr:street": "3/4",
+        "name": "YOLO Camping House",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "id": "node/4220587102",
+      "lat": 10.8034332,
+      "lng": 106.6891676,
+      "province": "Hồ Chí Minh",
+      "tags": {
+        "name": "ກວດສອບເຂດ 4 ໄຊງ່ອນ ຫວຽດນາມ",
+        "tourism": "caravan_site"
+      }
+    },
+    {
+      "id": "node/4283615789",
+      "lat": 13.9608291,
+      "lng": 109.2476477,
+      "province": "Gia Lai",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/4292768790",
+      "lat": 12.7115092,
+      "lng": 109.2956674,
+      "province": "Khánh Hòa",
+      "tags": {
+        "name": "Bịp Sơn.",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/4349370489",
+      "lat": 15.5924837,
+      "lng": 108.5504663,
+      "province": "Đà Nẵng",
+      "tags": {
+        "name": "làng bích hoạ",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/4391694491",
+      "lat": 13.9606654,
+      "lng": 109.2478319,
+      "province": "Gia Lai",
+      "tags": {
+        "name": "Trung Luong Khu Da Ngo Ai",
+        "name:vi": "Trung Luong Khu Da Ngo Ai",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/4424475389",
+      "lat": 12.8535313,
+      "lng": 108.2606553,
+      "province": "Đắk Lắk",
+      "tags": {
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/4431737090",
+      "lat": 10.4224041,
+      "lng": 106.6879664,
+      "province": "Đồng Tháp",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/4463097995",
+      "lat": 22.2979064,
+      "lng": 103.9022699,
+      "province": "Lào Cai",
+      "tags": {
+        "name": "Giang ta chai homestay",
+        "name:en": "Homestay Giang ta chai",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/4477394196",
+      "lat": 12.0206505,
+      "lng": 108.3842224,
+      "province": "Lâm Đồng",
+      "tags": {
+        "name": "cây thông cô đơn",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/4483745589",
+      "lat": 10.6320831,
+      "lng": 107.7260129,
+      "province": "Lâm Đồng",
+      "tags": {
+        "internet_access": "wlan",
+        "name": "Coco Beach Camp",
+        "name:en": "Coco Beach Camp",
+        "name:vi": "Coco Beach Camp",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/4485719289",
+      "lat": 10.1617955,
+      "lng": 106.441467,
+      "province": "Vĩnh Long",
+      "tags": {
+        "name": "Que ngoai",
+        "name:vi": "Que ngoai",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/4524427989",
+      "lat": 15.07728,
+      "lng": 108.45858,
+      "province": "Quảng Ngãi",
+      "tags": {
+        "name": "Hồ thủy điện nước trong",
+        "name:en": "Nuoc Trong Reservoir",
+        "name:vi": "Hồ thủy điện Nước Trong",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/4530220890",
+      "lat": 15.1199933,
+      "lng": 108.7792655,
+      "province": "Quảng Ngãi",
+      "tags": {
+        "addr:street": "Nguyễn Chí Thanh",
+        "name": "Nhà Nga",
+        "name:vi": "Nhà Nga",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/4544329856",
+      "lat": 21.0600744,
+      "lng": 105.8407609,
+      "province": "Hà Nội",
+      "tags": {
+        "addr:city": "Hà Nội",
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/4547849413",
+      "lat": 20.795744,
+      "lng": 107.0132558,
+      "province": "Hải Phòng",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/4597356690",
+      "lat": 10.3226267,
+      "lng": 106.3488151,
+      "province": "Vĩnh Long",
+      "tags": {
+        "internet_access": "wlan",
+        "name:en": "G Adventure Homestay",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/4625678091",
+      "lat": 21.0868949,
+      "lng": 105.8021366,
+      "province": "Hà Nội",
+      "tags": {
+        "addr:city": "Hà Nội",
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/4628808089",
+      "lat": 18.6683916,
+      "lng": 105.6878259,
+      "province": "Nghệ An",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/4645219790",
+      "lat": 8.7335891,
+      "lng": 106.6230595,
+      "province": "Hồ Chí Minh",
+      "tags": {
+        "internet_access": "wlan",
+        "name:en": "CAMPING",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/4670797190",
+      "lat": 10.8471129,
+      "lng": 106.6347947,
+      "province": "Hồ Chí Minh",
+      "tags": {
+        "tourism": "caravan_site"
+      }
+    },
+    {
+      "id": "node/4686435892",
+      "lat": 10.7060444,
+      "lng": 107.9809228,
+      "province": "Lâm Đồng",
+      "tags": {
+        "name": "Lu Glamping",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/4686436990",
+      "lat": 10.4986839,
+      "lng": 107.4715289,
+      "province": "Hồ Chí Minh",
+      "tags": {
+        "name": "Huong Phong Camping",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/4699020397",
+      "lat": 11.5851341,
+      "lng": 109.0567818,
+      "province": "Khánh Hòa",
+      "tags": {
+        "backcountry": "yes",
+        "drinking_water": "no",
+        "name": "Ninh Chu Bay Beach Club",
+        "name:en": "Ninh Chu Bay Beach Club",
+        "power_supply": "no",
+        "shower": "no",
+        "toilets": "no",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/4700330192",
+      "lat": 11.8551964,
+      "lng": 109.1794075,
+      "province": "Khánh Hòa",
+      "tags": {
+        "name": "Anh Tu Camping",
+        "name:en": "Anh Tu Camping",
+        "name:vi": "Anh Tu Camping",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/4725337891",
+      "lat": 15.7837678,
+      "lng": 108.1760653,
+      "province": "Đà Nẵng",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/4742555329",
+      "lat": 10.7290011,
+      "lng": 106.6765719,
+      "province": "Hồ Chí Minh",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/4743310324",
+      "lat": 10.9554565,
+      "lng": 108.3071196,
+      "province": "Lâm Đồng",
+      "tags": {
+        "name": "Bong lai tien canh",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/4749975424",
+      "lat": 18.7849927,
+      "lng": 105.7422421,
+      "province": "Nghệ An",
+      "tags": {
+        "name": "Beachcamping free",
+        "name:en": "Beachcamping free",
+        "name:vi": "Beachcamping free",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/4752090221",
+      "lat": 11.2360551,
+      "lng": 107.7848163,
+      "province": "Lâm Đồng",
+      "tags": {
+        "access": "yes",
+        "caravans": "no",
+        "fee": "no",
+        "name": "Hồ Tiên",
+        "tents": "yes",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/4752607922",
+      "lat": 23.2379313,
+      "lng": 105.3794674,
+      "province": "Tuyên Quang",
+      "tags": {
+        "name": "Tả Lủng camping",
+        "name:en": "Tả lủng camping",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/4796131322",
+      "lat": 11.3844434,
+      "lng": 108.3609322,
+      "province": "Lâm Đồng",
+      "tags": {
+        "name:en": "Restroom",
+        "tourism": "caravan_site"
+      }
+    },
+    {
+      "id": "node/4878456424",
+      "lat": 12.2758389,
+      "lng": 109.2021852,
+      "province": "Khánh Hòa",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/4920509759",
+      "lat": 21.0528351,
+      "lng": 105.4792333,
+      "province": "Hà Nội",
+      "tags": {
+        "fee": "yes",
+        "internet_access": "no",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/4923097021",
+      "lat": 20.8655618,
+      "lng": 106.532555,
+      "province": "Hải Phòng",
+      "tags": {
+        "name": "Chỗ chôn ông nội",
+        "name:vi": "Chỗ chôn ông nội",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/4933256227",
+      "lat": 12.4290898,
+      "lng": 108.1817014,
+      "province": "Đắk Lắk",
+      "tags": {
+        "name:en": "Lak Tented Camp",
+        "tourism": "caravan_site"
+      }
+    },
+    {
+      "id": "node/4954497125",
+      "lat": 11.8601072,
+      "lng": 109.1821191,
+      "province": "Khánh Hòa",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/4975104321",
+      "lat": 11.9485391,
+      "lng": 108.4496318,
+      "province": "Lâm Đồng",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/5030398221",
+      "lat": 16.1058044,
+      "lng": 108.2916629,
+      "province": "Đà Nẵng",
+      "tags": {
+        "addr:street": "Hoàng Sa",
+        "name": "Bảy Ban",
+        "name:vi": "Bảy Ban",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/5057615423",
+      "lat": 10.9543391,
+      "lng": 108.3066434,
+      "province": "Lâm Đồng",
+      "tags": {
+        "name": "hòn rơm",
+        "name:vi": "hòn rơm",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/5068022421",
+      "lat": 10.9275357,
+      "lng": 108.0701862,
+      "province": "Lâm Đồng",
+      "tags": {
+        "addr:street": "Quốc lộ 1A",
+        "name": "câu cá tiến hưng",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/5072875622",
+      "lat": 11.9483616,
+      "lng": 108.44976,
+      "province": "Lâm Đồng",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/5072875721",
+      "lat": 11.6669932,
+      "lng": 108.4006471,
+      "province": "Lâm Đồng",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/5081084121",
+      "lat": 10.9465707,
+      "lng": 108.0436424,
+      "province": "Lâm Đồng",
+      "tags": {
+        "name": "cường máy",
+        "name:vi": "cường máy",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/5091435021",
+      "lat": 10.5866589,
+      "lng": 107.1793147,
+      "province": "Hồ Chí Minh",
+      "tags": {
+        "name": "đồi cừu suối nghệ",
+        "name:vi": "đồi cừu suối nghệ",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/5188469121",
+      "lat": 11.9548481,
+      "lng": 108.3861577,
+      "province": "Lâm Đồng",
+      "tags": {
+        "name": "Aoi Cottage Garden",
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/5233871121",
+      "lat": 9.2866235,
+      "lng": 105.6685711,
+      "province": "Cà Mau",
+      "tags": {
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/5246631623",
+      "lat": 20.7502335,
+      "lng": 106.9978676,
+      "province": "Hải Phòng",
+      "tags": {
+        "name": "Woodstock Beachcamp",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/5271416921",
+      "lat": 16.1951499,
+      "lng": 107.8576691,
+      "province": "Huế",
+      "tags": {
+        "name:en": "nice balcony to camp on. watch out for leeches",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/5282054127",
+      "lat": 16.0694019,
+      "lng": 108.2251041,
+      "province": "Đà Nẵng",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/5411634521",
+      "lat": 10.8073383,
+      "lng": 106.664049,
+      "province": "Hồ Chí Minh",
+      "tags": {
+        "addr:street": "Hẻm 33 Trường Sơn",
+        "internet_access": "wlan",
+        "name": "Thiết Bị Cắm Trại Và Ngoài Trời FANFAN",
+        "opening_hours": "Mo-Su 09:00-21:00",
+        "shop": "outdoor"
+      }
+    },
+    {
+      "id": "node/5425693221",
+      "lat": 11.8833624,
+      "lng": 108.418019,
+      "province": "Lâm Đồng",
+      "tags": {
+        "name": "Bờ hồ",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/5434709928",
+      "lat": 10.1874581,
+      "lng": 106.0017514,
+      "province": "Vĩnh Long",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/5437549721",
+      "lat": 10.4672356,
+      "lng": 107.3636121,
+      "province": "Hồ Chí Minh",
+      "tags": {
+        "internet_access": "wlan",
+        "name:en": "110 K p. Pax to pitch up ur tent",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/5442392621",
+      "lat": 10.7871933,
+      "lng": 108.0229374,
+      "province": "Lâm Đồng",
+      "tags": {
+        "internet_access": "wlan",
+        "name": "Saint Mary Beach Resort and Camping",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/5529977721",
+      "lat": 17.001379,
+      "lng": 107.117369,
+      "province": "Quảng Trị",
+      "tags": {
+        "name": "Fantastic Wild Camp Spot On The Beach",
+        "name:en": "camp on beach or forest, lots of areas",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/5536992125",
+      "lat": 11.3931747,
+      "lng": 106.812476,
+      "province": "Đồng Nai",
+      "tags": {
+        "addr:street": "Duong Bo Dap Suoi Giai",
+        "internet_access": "wlan",
+        "name": "Hồ Suối Giai Bình Phước",
+        "name:en": "Zai Lake",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/5541467724",
+      "lat": 21.7719132,
+      "lng": 104.9195059,
+      "province": "Lào Cai",
+      "tags": {
+        "name:en": "Wild Camp",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/5549359221",
+      "lat": 14.8293533,
+      "lng": 108.9998613,
+      "province": "Quảng Ngãi",
+      "tags": {
+        "name:en": "Great wild camp spot",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/5601545104",
+      "lat": 13.8089571,
+      "lng": 109.2861106,
+      "province": "Gia Lai",
+      "tags": {
+        "addr:city": "Nhon Hoi economic zone",
+        "name": "Seagull restaurant",
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/5630627924",
+      "lat": 21.5732566,
+      "lng": 105.8785324,
+      "province": "Thái Nguyên",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/5668392446",
+      "lat": 20.7805073,
+      "lng": 106.9806373,
+      "province": "Hải Phòng",
+      "tags": {
+        "name:en": "Camp for money",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/5684857022",
+      "lat": 17.4906042,
+      "lng": 106.2874564,
+      "province": "Quảng Trị",
+      "tags": {
+        "name": "Bức tường Việt Nam",
+        "name:en": "The Great Wall Of Vietnam In Son Doong Cave",
+        "name:vi": "Bức Tường Việt Nam",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/5813952653",
+      "lat": 11.511517,
+      "lng": 108.5628028,
+      "province": "Lâm Đồng",
+      "tags": {
+        "access": "yes",
+        "caravans": "no",
+        "fee": "no",
+        "name": "Bãi cắm trại Phan Dũng",
+        "tents": "no",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/5848023885",
+      "lat": 16.0088694,
+      "lng": 107.6104735,
+      "province": "Đà Nẵng",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/6036849511",
+      "lat": 10.9728601,
+      "lng": 108.3405297,
+      "province": "Lâm Đồng",
+      "tags": {
+        "name": "Longson Muine Beach Campground Resort",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "id": "node/6067571485",
+      "lat": 10.3742138,
+      "lng": 103.9389964,
+      "province": "An Giang",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/6103506486",
+      "lat": 11.6063421,
+      "lng": 109.1463395,
+      "province": "Khánh Hòa",
+      "tags": {
+        "name": "Vietnam Surf Camping",
+        "name:en": "Vietnam Surf Camping",
+        "name:vi": "Vietnam Surf Camping",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/6105859085",
+      "lat": 11.0253353,
+      "lng": 108.36386,
+      "province": "Lâm Đồng",
+      "tags": {
+        "name": "Camping with a view",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/6124773485",
+      "lat": 10.5322922,
+      "lng": 107.5364244,
+      "province": "Hồ Chí Minh",
+      "tags": {
+        "name": "Biển Hồ Hô Tram Camping",
+        "name:en": "Hot Tram Camping",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/6127322085",
+      "lat": 10.4377674,
+      "lng": 107.3092182,
+      "province": "Hồ Chí Minh",
+      "tags": {
+        "name": "Wild Camping Spot",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/6231557087",
+      "lat": 14.4473603,
+      "lng": 107.7257552,
+      "province": "Quảng Ngãi",
+      "tags": {
+        "name:en": "Wild camping site",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/6277486087",
+      "lat": 11.1782736,
+      "lng": 107.7813263,
+      "province": "Lâm Đồng",
+      "tags": {
+        "name:en": "Good Camping Spot",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/6277486089",
+      "lat": 12.5983048,
+      "lng": 108.0424978,
+      "province": "Đắk Lắk",
+      "tags": {
+        "name:en": "Lakeside Camping Location",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/6277492786",
+      "lat": 11.6149687,
+      "lng": 107.5293654,
+      "province": "Lâm Đồng",
+      "tags": {
+        "name:en": "Good Camping Spot",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/6283737286",
+      "lat": 12.0186262,
+      "lng": 108.4932874,
+      "province": "Lâm Đồng",
+      "tags": {
+        "name": "полянка в сосняке",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/6283737385",
+      "lat": 11.6743346,
+      "lng": 108.3056576,
+      "province": "Lâm Đồng",
+      "tags": {
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/6287752485",
+      "lat": 21.0164241,
+      "lng": 104.3148981,
+      "province": "Sơn La",
+      "tags": {
+        "name:en": "Wild camping ground",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/6288811986",
+      "lat": 10.9450777,
+      "lng": 108.2845643,
+      "province": "Lâm Đồng",
+      "tags": {
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/6290109485",
+      "lat": 20.478831,
+      "lng": 105.1259526,
+      "province": "Thanh Hóa",
+      "tags": {
+        "name": "Wild camping ground",
+        "tourism": "camp_pitch"
+      }
+    },
+    {
+      "id": "node/6290954585",
+      "lat": 10.9454514,
+      "lng": 108.2855505,
+      "province": "Lâm Đồng",
+      "tags": {
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/6292764585",
+      "lat": 17.8643876,
+      "lng": 105.8717068,
+      "province": "Quảng Trị",
+      "tags": {
+        "name:en": "wild camping",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/6298706586",
+      "lat": 17.0444059,
+      "lng": 107.1152881,
+      "province": "Quảng Trị",
+      "tags": {
+        "name:en": "Wild camp",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/6305530518",
+      "lat": 20.2925055,
+      "lng": 104.6714635,
+      "province": "Thanh Hóa",
+      "tags": {
+        "drinking_water": "no",
+        "toilets": "no",
+        "tourism": "camp_pitch"
+      }
+    },
+    {
+      "id": "node/6305621885",
+      "lat": 16.1172029,
+      "lng": 108.2741469,
+      "province": "Đà Nẵng",
+      "tags": {
+        "name:en": "Sunrise free camping",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/6305630093",
+      "lat": 20.3676473,
+      "lng": 105.5187107,
+      "province": "Phú Thọ",
+      "tags": {
+        "backcountry": "yes",
+        "drinking_water": "no",
+        "toilets": "no",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/6310685203",
+      "lat": 11.8963895,
+      "lng": 108.4251207,
+      "province": "Lâm Đồng",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/6373432186",
+      "lat": 20.7507504,
+      "lng": 107.0792206,
+      "province": "Hải Phòng",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/6382179485",
+      "lat": 20.3058902,
+      "lng": 105.0449868,
+      "province": "Thanh Hóa",
+      "tags": {
+        "name:en": "warm welcome by family in storm",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/6399956386",
+      "lat": 19.1834863,
+      "lng": 104.5799269,
+      "province": "Nghệ An",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/6402138454",
+      "lat": 15.7635863,
+      "lng": 108.1248501,
+      "province": "Đà Nẵng",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/6402545285",
+      "lat": 10.4240344,
+      "lng": 104.9999364,
+      "province": "An Giang",
+      "tags": {
+        "name": "hồ latina",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/6402576685",
+      "lat": 10.4606621,
+      "lng": 105.0015596,
+      "province": "An Giang",
+      "tags": {
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/6405474885",
+      "lat": 17.5270577,
+      "lng": 106.6022505,
+      "province": "Quảng Trị",
+      "tags": {
+        "name:en": "Free camping",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/6410944785",
+      "lat": 16.0516883,
+      "lng": 108.2089317,
+      "province": "Đà Nẵng",
+      "tags": {
+        "addr:street": "Đường Nguyễn Hữu Thọ",
+        "internet_access": "wlan",
+        "name": "Đi Outdoor",
+        "name:en": "Di Outdoor",
+        "opening_hours": "Mo-Su 09:00-22:00",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/6438796185",
+      "lat": 10.2938841,
+      "lng": 103.88828,
+      "province": "An Giang",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/6490814985",
+      "lat": 12.2002799,
+      "lng": 109.3037197,
+      "province": "Khánh Hòa",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/6531727485",
+      "lat": 10.9371273,
+      "lng": 108.1821035,
+      "province": "Lâm Đồng",
+      "tags": {
+        "addr:street": "Nguyễn Thông",
+        "name": "Biển Sealinks",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/6680685885",
+      "lat": 16.2786518,
+      "lng": 108.0555098,
+      "province": "Huế",
+      "tags": {
+        "name:en": "Wild camping at abandoned resort",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/6680685985",
+      "lat": 18.6369876,
+      "lng": 105.809011,
+      "province": "Hà Tĩnh",
+      "tags": {
+        "name:en": "Wild Camping",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/6698271429",
+      "lat": 16.13777,
+      "lng": 108.0582407,
+      "province": "Đà Nẵng",
+      "tags": {
+        "name": "Yên Retreat",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/6717827587",
+      "lat": 12.5411875,
+      "lng": 107.8903511,
+      "province": "Đắk Lắk",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/6836659203",
+      "lat": 10.9027881,
+      "lng": 107.161452,
+      "province": "Đồng Nai",
+      "tags": {
+        "name": "Vườn Chú Ánh",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/6923692485",
+      "lat": 22.3780703,
+      "lng": 104.3381499,
+      "province": "Lào Cai",
+      "tags": {
+        "name": "Beach camp and swim spot (accessible for bicycle)",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/6959209185",
+      "lat": 15.0602475,
+      "lng": 108.9076741,
+      "province": "Quảng Ngãi",
+      "tags": {
+        "name": "Nice camping spot. Quite beach and forest",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/7035182985",
+      "lat": 22.3322253,
+      "lng": 103.8012567,
+      "province": "Lào Cai",
+      "tags": {
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/7060532185",
+      "lat": 11.4197869,
+      "lng": 107.4273645,
+      "province": "Đồng Nai",
+      "tags": {
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/7068589087",
+      "lat": 10.4874934,
+      "lng": 106.6230963,
+      "province": "Tây Ninh",
+      "tags": {
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/7143770886",
+      "lat": 18.1115156,
+      "lng": 105.7448684,
+      "province": "Hà Tĩnh",
+      "tags": {
+        "addr:street": "Đường Hồ Chí Minh",
+        "name": "Stealth Camping at a Beautiful Lake",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/7148397685",
+      "lat": 16.9967679,
+      "lng": 107.1199656,
+      "province": "Quảng Trị",
+      "tags": {
+        "addr:street": "DT576b",
+        "name": "Best Spot for Wild Camping",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/7152893285",
+      "lat": 16.6037846,
+      "lng": 107.570084,
+      "province": "Huế",
+      "tags": {
+        "name": "Wild Camping on a nice beach",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/7164075785",
+      "lat": 10.953842,
+      "lng": 108.2381694,
+      "province": "Lâm Đồng",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/7171992286",
+      "lat": 23.2816174,
+      "lng": 105.3621513,
+      "province": "Tuyên Quang",
+      "tags": {
+        "name:en": "2-3 tents",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/7178480685",
+      "lat": 15.427937,
+      "lng": 109.0856753,
+      "province": "Quảng Ngãi",
+      "tags": {
+        "name": "Ly Son Bungalow Hostel",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/7211445987",
+      "lat": 12.4056474,
+      "lng": 109.2416535,
+      "province": "Khánh Hòa",
+      "tags": {
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/7260061385",
+      "lat": 11.9395413,
+      "lng": 106.7818477,
+      "province": "Đồng Nai",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/7281606986",
+      "lat": 10.6439998,
+      "lng": 106.4719179,
+      "province": "Tây Ninh",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/7282714986",
+      "lat": 10.643382,
+      "lng": 106.4350843,
+      "province": "Tây Ninh",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/7282714987",
+      "lat": 10.6411367,
+      "lng": 106.4733972,
+      "province": "Tây Ninh",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/7282716285",
+      "lat": 10.6430715,
+      "lng": 106.4360374,
+      "province": "Tây Ninh",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/7297877085",
+      "lat": 17.5068346,
+      "lng": 106.2648045,
+      "province": "Quảng Trị",
+      "tags": {
+        "name:en": "1-2 tents (not so) secret beach no parking beware of flood",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/7309307285",
+      "lat": 22.5073581,
+      "lng": 103.6185988,
+      "province": "Lào Cai",
+      "tags": {
+        "access": "yes",
+        "fee": "no",
+        "name:en": "Wild Camping Spot",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/7309324585",
+      "lat": 22.5145814,
+      "lng": 103.6272641,
+      "province": "Lào Cai",
+      "tags": {
+        "access": "yes",
+        "backcountry": "yes",
+        "caravans": "no",
+        "fee": "no",
+        "name:en": "Wild Camping Spot",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/7639000088",
+      "lat": 17.7802999,
+      "lng": 106.0889957,
+      "province": "Quảng Trị",
+      "tags": {
+        "name": "ĐIỂM CẮM TRẠI",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "id": "node/7979272785",
+      "lat": 10.2965723,
+      "lng": 105.5093594,
+      "province": "Cần Thơ",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/7994157185",
+      "lat": 21.5492941,
+      "lng": 104.306877,
+      "province": "Lào Cai",
+      "tags": {
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/7996350985",
+      "lat": 21.5602634,
+      "lng": 104.3109596,
+      "province": "Lào Cai",
+      "tags": {
+        "name:en": "Camping ground for about 100 people",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/8403647017",
+      "lat": 21.8461802,
+      "lng": 107.0040597,
+      "province": "Lạng Sơn",
+      "tags": {
+        "name": "M1215",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/8491110117",
+      "lat": 10.5977312,
+      "lng": 107.3227324,
+      "province": "Hồ Chí Minh",
+      "tags": {
+        "name": "cắm trại",
+        "name:en": "camping",
+        "tourism": "viewpoint"
+      }
+    },
+    {
+      "id": "node/8588452317",
+      "lat": 17.7616819,
+      "lng": 106.1189865,
+      "province": "Quảng Trị",
+      "tags": {
+        "name:en": "D3 of tu lan 4day",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/8588452417",
+      "lat": 17.7606428,
+      "lng": 106.1077697,
+      "province": "Quảng Trị",
+      "tags": {
+        "name:en": "wind cave tu lab D4",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/8592840630",
+      "lat": 12.2577663,
+      "lng": 108.775176,
+      "province": "Khánh Hòa",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/8785201817",
+      "lat": 22.6075413,
+      "lng": 104.7527478,
+      "province": "Tuyên Quang",
+      "tags": {
+        "name": "camping site",
+        "tourism": "information"
+      }
+    },
+    {
+      "id": "node/9459519910",
+      "lat": 21.3041482,
+      "lng": 105.7992629,
+      "province": "Hà Nội",
+      "tags": {
+        "fee": "yes",
+        "name": "Thông Thả Camping",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/9459519911",
+      "lat": 21.3044071,
+      "lng": 105.8039112,
+      "province": "Hà Nội",
+      "tags": {
+        "access": "customers",
+        "fee": "yes",
+        "name": "Chu Thien Camping",
+        "name:en": "Chu Thien Camping",
+        "name:vi": "Du lịch Hồ Hàm Lợn Chú Thiện",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/9459519912",
+      "lat": 21.3060269,
+      "lng": 105.7990617,
+      "province": "Hà Nội",
+      "tags": {
+        "access": "customers",
+        "fee": "yes",
+        "name": "Boar Glamping",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/9462204920",
+      "lat": 12.376399,
+      "lng": 109.3015583,
+      "province": "Khánh Hòa",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/9462204976",
+      "lat": 12.4117813,
+      "lng": 109.3127941,
+      "province": "Khánh Hòa",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/9661181017",
+      "lat": 8.7464746,
+      "lng": 106.634522,
+      "province": "Hồ Chí Minh",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/9942272724",
+      "lat": 20.2284949,
+      "lng": 105.9347624,
+      "province": "Ninh Bình",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/10132299239",
+      "lat": 11.510689,
+      "lng": 107.8086028,
+      "province": "Lâm Đồng",
+      "tags": {
+        "addr:city": "Bảo Lâm",
+        "addr:street": "Hoài Thanh",
+        "fee": "no",
+        "name": "Lam Nguyên House",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/10239352350",
+      "lat": 17.7687192,
+      "lng": 106.075242,
+      "province": "Quảng Trị",
+      "tags": {
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/10292484880",
+      "lat": 21.3240863,
+      "lng": 105.7814851,
+      "province": "Hà Nội",
+      "tags": {
+        "access": "yes",
+        "backcountry": "yes",
+        "fee": "no",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/10585518228",
+      "lat": 10.5004173,
+      "lng": 107.4899769,
+      "province": "Hồ Chí Minh",
+      "tags": {
+        "name": "Trại lều chill",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/10648722925",
+      "lat": 10.7313795,
+      "lng": 106.6975573,
+      "province": "Hồ Chí Minh",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/10648722926",
+      "lat": 10.7313706,
+      "lng": 106.6976954,
+      "province": "Hồ Chí Minh",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/10648722927",
+      "lat": 10.7312882,
+      "lng": 106.6977369,
+      "province": "Hồ Chí Minh",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/10648722928",
+      "lat": 10.731196,
+      "lng": 106.6976142,
+      "province": "Hồ Chí Minh",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/10648722929",
+      "lat": 10.7312518,
+      "lng": 106.6974987,
+      "province": "Hồ Chí Minh",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/10665395847",
+      "lat": 10.7314459,
+      "lng": 106.6976178,
+      "province": "Hồ Chí Minh",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/10729691005",
+      "lat": 11.1054645,
+      "lng": 107.0589016,
+      "province": "Đồng Nai",
+      "tags": {
+        "name": "Lều trại",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/10775566605",
+      "lat": 22.4497176,
+      "lng": 105.8065183,
+      "province": "Thái Nguyên",
+      "tags": {
+        "name:en": "Spot for the tent for the night",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/10839094347",
+      "lat": 21.0869773,
+      "lng": 105.8206363,
+      "province": "Hà Nội",
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Nhật Tân Glamping"
+      }
+    },
+    {
+      "id": "node/10839117352",
+      "lat": 21.0878006,
+      "lng": 105.8210713,
+      "province": "Hà Nội",
+      "tags": {
+        "addr:city": "Tây Hồ",
+        "addr:street": "Ngõ 464 Âu Cơ",
+        "name": "Cắm trại chân cầu NT",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/10843754924",
+      "lat": 21.3045836,
+      "lng": 105.8045929,
+      "province": "Hà Nội",
+      "tags": {
+        "name": "Trang Thieu Camping",
+        "name:en": "Trang Thieu Camping",
+        "name:vi": "Trang Thiều Camping",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/11015702307",
+      "lat": 12.1672529,
+      "lng": 109.167362,
+      "province": "Khánh Hòa",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/11055982505",
+      "lat": 10.8491269,
+      "lng": 108.0424732,
+      "province": "Lâm Đồng",
+      "tags": {
+        "name": "Novadream",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/11061707000",
+      "lat": 21.0486521,
+      "lng": 105.3999881,
+      "province": "Hà Nội",
+      "tags": {
+        "name": "Khu Cắm trại Sơn Tinh Camp",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/11101004808",
+      "lat": 11.2654337,
+      "lng": 107.186881,
+      "province": "Đồng Nai",
+      "tags": {
+        "access": "yes",
+        "name": "Lòng Hồ Trị An",
+        "name:en": "Public Campsite",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/11210316930",
+      "lat": 20.9622211,
+      "lng": 105.759636,
+      "province": "Hà Nội",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/11268402169",
+      "lat": 10.5946111,
+      "lng": 107.3403674,
+      "province": "Hồ Chí Minh",
+      "tags": {
+        "internet_access": "wlan",
+        "name:en": "Thành Công Camping and Fishing",
+        "opening_hours": "24/7",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/11368262343",
+      "lat": 21.0574511,
+      "lng": 106.8542668,
+      "province": "Quảng Ninh",
+      "tags": {
+        "addr:city": "Quảng Ninh",
+        "addr:district": "Thành Phố Uông Bí",
+        "addr:street": "Khu 6 - Bắc Sơn",
+        "amenity": "restaurant",
+        "name": "THÔNG XANH Glamping",
+        "opening_hours": "24/7"
+      }
+    },
+    {
+      "id": "node/11482888696",
+      "lat": 20.9591585,
+      "lng": 105.9748055,
+      "province": "Hưng Yên",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/11495802371",
+      "lat": 11.6324863,
+      "lng": 107.8195203,
+      "province": "Lâm Đồng",
+      "tags": {
+        "name:en": "Mountain Lake FermStay",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/11583131369",
+      "lat": 10.4227761,
+      "lng": 107.2572562,
+      "province": "Hồ Chí Minh",
+      "tags": {
+        "internet_access": "wlan",
+        "name:en": "The Oasis Glamping",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/11648624469",
+      "lat": 11.5295247,
+      "lng": 108.1178306,
+      "province": "Lâm Đồng",
+      "tags": {
+        "name": "Khu du lịch cắm trại Kala",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/11676771939",
+      "lat": 12.8061427,
+      "lng": 108.5157424,
+      "province": "Đắk Lắk",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/11685342785",
+      "lat": 13.6872406,
+      "lng": 107.6270433,
+      "province": "Gia Lai",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/11697431975",
+      "lat": 21.3068976,
+      "lng": 105.7997442,
+      "province": "Hà Nội",
+      "tags": {
+        "access": "customers",
+        "fee": "yes",
+        "name": "Lieu Mung Camping",
+        "name:en": "Lieu Mung Camping",
+        "name:vi": "Liệu Mừng Camping",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/11757351669",
+      "lat": 22.9020094,
+      "lng": 104.9644502,
+      "province": "Tuyên Quang",
+      "tags": {
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/11841319478",
+      "lat": 17.4518316,
+      "lng": 106.1987656,
+      "province": "Quảng Trị",
+      "tags": {
+        "name": "Lunch 3D2N",
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/11841319598",
+      "lat": 17.4371311,
+      "lng": 106.2084517,
+      "province": "Quảng Trị",
+      "tags": {
+        "name": "Lunch 3D2N + 2D1N",
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/12152990558",
+      "lat": 12.9406946,
+      "lng": 108.7192321,
+      "province": "Đắk Lắk",
+      "tags": {
+        "name": "Wild camping spot",
+        "tourism": "camp_pitch"
+      }
+    },
+    {
+      "id": "node/12162699933",
+      "lat": 14.8515972,
+      "lng": 108.9864249,
+      "province": "Quảng Ngãi",
+      "tags": {
+        "name": "Wild camp spot",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/12214133433",
+      "lat": 20.9903679,
+      "lng": 107.2283938,
+      "province": "Quảng Ninh",
+      "tags": {
+        "name": "Abandoned building",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/12234513199",
+      "lat": 10.7648436,
+      "lng": 106.9443454,
+      "province": "Đồng Nai",
+      "tags": {
+        "name": "Nướng thịt",
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/12520060201",
+      "lat": 12.1341712,
+      "lng": 108.7427946,
+      "province": "Khánh Hòa",
+      "tags": {
+        "name": "Bãi hạ trại đồi cỏ ngày 1",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/12520060202",
+      "lat": 12.1564802,
+      "lng": 108.7250514,
+      "province": "Khánh Hòa",
+      "tags": {
+        "name:en": "Điểm ăn trưa ngày 1",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/12520060301",
+      "lat": 12.1768351,
+      "lng": 108.7067087,
+      "province": "Lâm Đồng",
+      "tags": {
+        "name": "Điểm xuất phát vào rừng Bidoup",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/12520060302",
+      "lat": 12.1335939,
+      "lng": 108.7430749,
+      "province": "Khánh Hòa",
+      "tags": {
+        "name": "Xuất phát ngày 2",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/12520060303",
+      "lat": 12.0921427,
+      "lng": 108.7942611,
+      "province": "Khánh Hòa",
+      "tags": {
+        "name": "Quán nước- ăn trưa ngày 2",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/12520060401",
+      "lat": 12.1564638,
+      "lng": 108.7250442,
+      "province": "Khánh Hòa",
+      "tags": {
+        "name": "Điểm ăn trưa ngày 1",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/12520060704",
+      "lat": 12.1770159,
+      "lng": 108.7063229,
+      "province": "Lâm Đồng",
+      "tags": {
+        "name:en": "lối vào rừng Bidoup",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/12520060705",
+      "lat": 12.1334942,
+      "lng": 108.7431334,
+      "province": "Khánh Hòa",
+      "tags": {
+        "name:en": "Điểm xuất phát ngày 2",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/12520068501",
+      "lat": 12.1341975,
+      "lng": 108.7427571,
+      "province": "Khánh Hòa",
+      "tags": {
+        "name:en": "Bãi camp đồi cỏ ngày 1",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/12520069601",
+      "lat": 12.0921575,
+      "lng": 108.7942807,
+      "province": "Khánh Hòa",
+      "tags": {
+        "name:en": "Điểm ăn trưa ngày 2",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/12615298506",
+      "lat": 11.4237051,
+      "lng": 107.4290178,
+      "province": "Đồng Nai",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/12672794655",
+      "lat": 21.0782583,
+      "lng": 105.8370925,
+      "province": "Hà Nội",
+      "tags": {
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/12691097562",
+      "lat": 11.6047453,
+      "lng": 109.1463221,
+      "province": "Khánh Hòa",
+      "tags": {
+        "name": "Surf camping Vietnam"
+      }
+    },
+    {
+      "id": "node/12745149127",
+      "lat": 11.8447241,
+      "lng": 108.4252947,
+      "province": "Lâm Đồng",
+      "tags": {
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/12745149143",
+      "lat": 11.8681969,
+      "lng": 108.418429,
+      "province": "Lâm Đồng",
+      "tags": {
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/12745149156",
+      "lat": 11.8688576,
+      "lng": 108.4179193,
+      "province": "Lâm Đồng",
+      "tags": {
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/12749208501",
+      "lat": 21.2804179,
+      "lng": 105.8038973,
+      "province": "Hà Nội",
+      "tags": {
+        "addr:street": "Dốc Dây Diều",
+        "internet_access": "wlan",
+        "name": "Sunny Camping Sóc Sơn",
+        "opening_hours": "Mo-Su 08:30-22:30",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/12797078544",
+      "lat": 12.0124929,
+      "lng": 108.3783129,
+      "province": "Lâm Đồng",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/12823775528",
+      "lat": 22.335584,
+      "lng": 103.8345203,
+      "province": "Lào Cai",
+      "tags": {
+        "access": "customers",
+        "addr:city": "Phan Si Păng - Sa Pa",
+        "addr:district": "Sapa",
+        "addr:street": "Nguyễn Chí Thanh",
+        "drinking_water": "yes",
+        "fee": "yes",
+        "name": "Glamper Sapa Campground",
+        "power_supply": "yes",
+        "shower": "yes",
+        "tents": "yes",
+        "toilets": "yes",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/13017062901",
+      "lat": 20.9234702,
+      "lng": 105.4405847,
+      "province": "Phú Thọ",
+      "tags": {
+        "name": "Bãi camping miễn phí gần thác Thăng Thiên",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/13039029070",
+      "lat": 17.4894656,
+      "lng": 106.2848028,
+      "province": "Quảng Trị",
+      "tags": {
+        "backcountry": "yes",
+        "name": "Oxalis Hang Va Camp",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/13124223901",
+      "lat": 22.4465653,
+      "lng": 106.0236671,
+      "province": "Thái Nguyên",
+      "tags": {
+        "internet_access": "wlan",
+        "name": "Na Na Lakeside Farmstay",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/13132927501",
+      "lat": 22.7767988,
+      "lng": 106.3163367,
+      "province": "Cao Bằng",
+      "tags": {
+        "name:en": "Eco Camping",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/13264828901",
+      "lat": 20.9960845,
+      "lng": 107.2878131,
+      "province": "Quảng Ninh",
+      "tags": {
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/13264947201",
+      "lat": 20.995962,
+      "lng": 107.2773722,
+      "province": "Quảng Ninh",
+      "tags": {
+        "name": "Beach",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/13350706907",
+      "lat": 20.9509804,
+      "lng": 105.9822482,
+      "province": "Hưng Yên",
+      "tags": {
+        "name": "Camping Royal Wave Park",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/13357161201",
+      "lat": 10.3696464,
+      "lng": 103.8831595,
+      "province": "An Giang",
+      "tags": {
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/13413287902",
+      "lat": 12.6513882,
+      "lng": 109.4581414,
+      "province": "Khánh Hòa",
+      "tags": {
+        "name": "Bãi Rạng",
+        "name:en": "Bãi Rạng",
+        "name:vi": "Bãi Rạng",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/13417882401",
+      "lat": 22.3250192,
+      "lng": 103.8455147,
+      "province": "Lào Cai",
+      "tags": {
+        "name": "Phansi",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/13423667055",
+      "lat": 10.8399729,
+      "lng": 106.8357683,
+      "province": "Hồ Chí Minh",
+      "tags": {
+        "name": "Bờ kênh",
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/13441440476",
+      "lat": 11.4188627,
+      "lng": 107.5881095,
+      "province": "Lâm Đồng",
+      "tags": {
+        "fee": "100.000 VND p.P.",
+        "name": "Thanh Vân Camp Site",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/13442497101",
+      "lat": 12.6711869,
+      "lng": 109.4081112,
+      "province": "Khánh Hòa",
+      "tags": {
+        "name:en": "Bắt đầu",
+        "name:vi": "Điểm xuất phát",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/13449373529",
+      "lat": 10.9576865,
+      "lng": 108.3281203,
+      "province": "Lâm Đồng",
+      "tags": {
+        "backcountry": "no",
+        "drinking_water": "no",
+        "fee": "80.000 VND p.P.",
+        "internet_access": "yes",
+        "name": "Mui Ne Glamping",
+        "power_supply": "yes",
+        "shower": "yes",
+        "toilets": "yes",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/13465330101",
+      "lat": 20.1732083,
+      "lng": 105.6548022,
+      "province": "Thanh Hóa",
+      "tags": {
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/13495680301",
+      "lat": 16.2086842,
+      "lng": 108.0731611,
+      "province": "Huế",
+      "tags": {
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/13534299281",
+      "lat": 14.769106,
+      "lng": 108.9861987,
+      "province": "Quảng Ngãi",
+      "tags": {
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/13597177401",
+      "lat": 20.9556317,
+      "lng": 105.8519364,
+      "province": "Hà Nội",
+      "tags": {
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/13608903276",
+      "lat": 16.176422,
+      "lng": 107.6966345,
+      "province": "Huế",
+      "tags": {
+        "addr:city": "hue",
+        "addr:district": "khe tre",
+        "addr:street": "thôn k4",
+        "amenity": "restaurant",
+        "name": "Bâng Glamping"
+      }
+    },
+    {
+      "id": "node/13625293303",
+      "lat": 12.0032039,
+      "lng": 108.3703239,
+      "province": "Lâm Đồng",
+      "tags": {
+        "name": "Thiên Trang Quán",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/13684124125",
+      "lat": 21.2983515,
+      "lng": 105.7988818,
+      "province": "Hà Nội",
+      "tags": {
+        "name": "Son Trang Camping",
+        "name:en": "Son Trang Camping",
+        "name:vi": "Sơn Trang Camping",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/13712844301",
+      "lat": 22.6534735,
+      "lng": 106.2506517,
+      "province": "Cao Bằng",
+      "tags": {
+        "addr:street": "Đường tránh phường Thục Phán - Tân Giang",
+        "name": "MiCasa - Cao Bằng Camping",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "id": "node/13906481902",
+      "lat": 11.945257,
+      "lng": 108.4687006,
+      "province": "Lâm Đồng",
+      "tags": {
+        "name:en": "Campart & Café",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/13971793901",
+      "lat": 11.0632631,
+      "lng": 108.4319073,
+      "province": "Lâm Đồng",
+      "tags": {
+        "addr:street": "Đường ven biển Hòa Thắng - Hòa Phú",
+        "name:en": "U&ME Sand Hills",
+        "name:vi": "Đồi cát U&ME",
+        "tourism": "caravan_site"
+      }
+    },
+    {
+      "id": "node/13984973561",
+      "lat": 10.8042035,
+      "lng": 106.8749998,
+      "province": "Hồ Chí Minh",
+      "tags": {
+        "addr:city": "TP. Hồ Chí Minh",
+        "addr:street": "Đường 5",
+        "name": "Asia Island Glamping",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/14057814836",
+      "lat": 16.5061208,
+      "lng": 107.5747126,
+      "province": "Huế",
+      "tags": {
+        "addr:street": "Đường Nguyễn Thị Vy",
+        "amenity": "restaurant",
+        "name": "Cồn Nhỏ Cafe, Restaurant - BBQ & Glamping",
+        "opening_hours": "Mo-Su 07:00-22:00"
+      }
+    },
+    {
+      "id": "node/14074599201",
+      "lat": 16.102427,
+      "lng": 108.2844035,
+      "province": "Đà Nẵng",
+      "tags": {
+        "caravans": "yes",
+        "drinking_water": "yes",
+        "fee": "yes",
+        "name": "Cá Chuồn Space",
+        "opening_hours": "08:00-18:30",
+        "tents": "yes",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/14221140505",
+      "lat": 11.7524195,
+      "lng": 109.2255865,
+      "province": "Khánh Hòa",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/14221140560",
+      "lat": 11.7496334,
+      "lng": 109.221616,
+      "province": "Khánh Hòa",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/14221140563",
+      "lat": 11.7512998,
+      "lng": 109.2234287,
+      "province": "Khánh Hòa",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/14221140572",
+      "lat": 11.7514672,
+      "lng": 109.2238473,
+      "province": "Khánh Hòa",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/14221140594",
+      "lat": 11.7497338,
+      "lng": 109.2219716,
+      "province": "Khánh Hòa",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/14221140618",
+      "lat": 11.7504603,
+      "lng": 109.2222662,
+      "province": "Khánh Hòa",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/14237466001",
+      "lat": 20.2291764,
+      "lng": 105.935642,
+      "province": "Ninh Bình",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "node/14337524408",
+      "lat": 22.3311764,
+      "lng": 103.8452586,
+      "province": "Lào Cai",
+      "tags": {
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/14337524409",
+      "lat": 22.3402704,
+      "lng": 103.8635358,
+      "province": "Lào Cai",
+      "tags": {
+        "name": "Clamping",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/14357079278",
+      "lat": 12.2972627,
+      "lng": 109.2015982,
+      "province": "Khánh Hòa",
+      "tags": {
+        "tourism": "camp_pitch"
+      }
+    },
+    {
+      "id": "node/14414981433",
+      "lat": 12.0304703,
+      "lng": 108.4147424,
+      "province": "Lâm Đồng",
+      "tags": {
+        "name": "Flat ground",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "node/14494944621",
+      "lat": 11.2959887,
+      "lng": 107.8043017,
+      "province": "Lâm Đồng",
+      "tags": {
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "way/262810216",
+      "lat": 10.922743,
+      "lng": 108.1124458,
+      "province": "Lâm Đồng",
+      "tags": {
+        "tourism": "caravan_site"
+      }
+    },
+    {
+      "id": "way/475578925",
+      "lat": 12.4281736,
+      "lng": 108.1811164,
+      "province": "Đắk Lắk",
+      "tags": {
+        "addr:district": "Lak",
+        "internet_access": "wlan",
+        "name:en": "LAK Tented Camp",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "way/1119531975",
+      "lat": 17.7713354,
+      "lng": 106.0793001,
+      "province": "Quảng Trị",
+      "tags": {
+        "access": "customers",
+        "name": "Oxalis Ton Hoa Campsite",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "way/1119534571",
+      "lat": 17.771101,
+      "lng": 106.0860235,
+      "province": "Quảng Trị",
+      "tags": {
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "way/1157711586",
+      "lat": 20.8190164,
+      "lng": 105.5407591,
+      "province": "Phú Thọ",
+      "tags": {
+        "backcountry": "yes",
+        "name": "Camping Hill 833",
+        "name:en": "Camping Hill 833",
+        "name:vi": "Camping Đồi Bù 833",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "way/1157845519",
+      "lat": 22.4990193,
+      "lng": 103.6000344,
+      "province": "Lào Cai",
+      "tags": {
+        "backcountry": "yes",
+        "fee": "no",
+        "name": "Wild Camping Spot",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "way/1158498542",
+      "lat": 20.2210033,
+      "lng": 105.8852003,
+      "province": "Ninh Bình",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "way/1169786515",
+      "lat": 21.3155393,
+      "lng": 105.8075561,
+      "province": "Hà Nội",
+      "tags": {
+        "access": "customers",
+        "name": "Chom Nui Camping",
+        "name:en": "Chom Nui Camping",
+        "name:vi": "Khu cắm trại Chòm Núi",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "way/1169786523",
+      "lat": 21.3196764,
+      "lng": 105.8088008,
+      "province": "Hà Nội",
+      "tags": {
+        "access": "yes",
+        "name": "Hoa Son Valley Camping",
+        "name:en": "Hoa Son Valley Camping",
+        "name:vi": "Thung Lũng Hoa Sơn",
+        "tents": "yes",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "way/1183378762",
+      "lat": 12.1966528,
+      "lng": 109.1857823,
+      "province": "Khánh Hòa",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "way/1191257249",
+      "lat": 21.0332687,
+      "lng": 105.4667032,
+      "province": "Hà Nội",
+      "tags": {
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "way/1193320945",
+      "lat": 21.0378552,
+      "lng": 105.4767165,
+      "province": "Hà Nội",
+      "tags": {
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "way/1208213136",
+      "lat": 21.0156872,
+      "lng": 105.8798339,
+      "province": "Hà Nội",
+      "tags": {
+        "name": "Long Bien Longan Garden",
+        "name:en": "Long Bien Longan Garden",
+        "name:vi": "Vườn Nhãn Long Biên",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "way/1225867911",
+      "lat": 21.0584136,
+      "lng": 106.85157,
+      "province": "Quảng Ninh",
+      "tags": {
+        "addr:city": "Quảng Ninh",
+        "addr:district": "Thành Phố Uông Bí",
+        "addr:street": "Khu 6 - Bắc Sơn",
+        "name": "THÔNG XANH Glamping"
+      }
+    },
+    {
+      "id": "way/1226943911",
+      "lat": 21.0057421,
+      "lng": 105.8859705,
+      "province": "Hà Nội",
+      "tags": {
+        "access": "permissive",
+        "name": "Red River Camping",
+        "name:en": "Red River Camping",
+        "name:vi": "Bãi Cắm Trại Sông Hồng",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "way/1229576422",
+      "lat": 20.9577628,
+      "lng": 105.928387,
+      "province": "Hưng Yên",
+      "tags": {
+        "access": "yes",
+        "fee": "no",
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "way/1229576424",
+      "lat": 20.9569762,
+      "lng": 105.932113,
+      "province": "Hưng Yên",
+      "tags": {
+        "access": "yes",
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "way/1255686655",
+      "lat": 16.1008761,
+      "lng": 108.268827,
+      "province": "Đà Nẵng",
+      "tags": {
+        "access": "yes",
+        "fee": "no",
+        "name": "Bãi Cháy",
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "way/1275048491",
+      "lat": 16.1885758,
+      "lng": 107.8522923,
+      "province": "Huế",
+      "tags": {
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "way/1275050154",
+      "lat": 16.184216,
+      "lng": 107.8490755,
+      "province": "Huế",
+      "tags": {
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "way/1349704187",
+      "lat": 21.3045944,
+      "lng": 105.8045925,
+      "province": "Hà Nội",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "way/1349704189",
+      "lat": 21.2978967,
+      "lng": 105.785722,
+      "province": "Hà Nội",
+      "tags": {
+        "access": "yes",
+        "name": "Gandalf's Circle",
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "way/1391378365",
+      "lat": 11.8927404,
+      "lng": 108.5684394,
+      "province": "Lâm Đồng",
+      "tags": {
+        "access": "yes",
+        "fee": "yes",
+        "name": "Cloud View Glamping",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "way/1391378373",
+      "lat": 11.8932503,
+      "lng": 108.5667209,
+      "province": "Lâm Đồng",
+      "tags": {
+        "caravans": "no",
+        "fee": "yes",
+        "name": "Cloud9 Glamping",
+        "tents": "yes",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "way/1425733816",
+      "lat": 15.4965922,
+      "lng": 108.4657899,
+      "province": "Đà Nẵng",
+      "tags": {
+        "name": "Công ty cổ phần đầu tư du lịch hưng cường",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "way/1455700141",
+      "lat": 20.9508379,
+      "lng": 105.9824413,
+      "province": "Hưng Yên",
+      "tags": {
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "way/1460204458",
+      "lat": 20.9603028,
+      "lng": 105.9747745,
+      "province": "Hưng Yên",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "way/1460204459",
+      "lat": 20.9602273,
+      "lng": 105.9749837,
+      "province": "Hưng Yên",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "way/1460204460",
+      "lat": 20.960323,
+      "lng": 105.976254,
+      "province": "Hưng Yên",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "way/1465114042",
+      "lat": 21.0205206,
+      "lng": 105.8773673,
+      "province": "Hà Nội",
+      "tags": {
+        "name": "Thảo Nguyên Hoa Long Biên",
+        "tourism": "caravan_site"
+      }
+    },
+    {
+      "id": "way/1465241544",
+      "lat": 20.944929,
+      "lng": 105.9754524,
+      "province": "Hưng Yên",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "way/1470895964",
+      "lat": 20.9448572,
+      "lng": 105.9755004,
+      "province": "Hưng Yên",
+      "tags": {
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "id": "way/1471947507",
+      "lat": 21.0702658,
+      "lng": 105.8572084,
+      "province": "Hà Nội",
+      "tags": {
+        "name": "Mix Campsite",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "way/1474965697",
+      "lat": 21.0159654,
+      "lng": 105.8737221,
+      "province": "Hà Nội",
+      "tags": {
+        "name": "Windie Garden",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "way/1474965698",
+      "lat": 21.0156318,
+      "lng": 105.8739593,
+      "province": "Hà Nội",
+      "tags": {
+        "name": "Ara Garden",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "way/1571311870",
+      "lat": 21.0270202,
+      "lng": 105.8697906,
+      "province": "Hà Nội",
+      "tags": {
+        "name": "Glamping Nắng Sông Hồng",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "way/1573858605",
+      "lat": 20.7861683,
+      "lng": 106.9764109,
+      "province": "Hải Phòng",
+      "tags": {
+        "drinking_water": "no",
+        "internet_access": "no",
+        "power_supply": "no",
+        "shower": "no",
+        "tents": "yes",
+        "toilets": "no",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "way/1579820594",
+      "lat": 11.6115362,
+      "lng": 107.5171461,
+      "province": "Lâm Đồng",
+      "tags": {
+        "name": "Danhar Glamping",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "way/1579876596",
+      "lat": 11.6290968,
+      "lng": 107.5393766,
+      "province": "Lâm Đồng",
+      "tags": {
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "way/1579879020",
+      "lat": 11.613096,
+      "lng": 107.5208073,
+      "province": "Lâm Đồng",
+      "tags": {
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "id": "way/1597390340",
+      "lat": 21.0233115,
+      "lng": 105.4043624,
+      "province": "Hà Nội",
+      "tags": {
+        "fee": "yes",
+        "name": "Suối Mơ Ba Vì",
+        "tourism": "camp_site"
+      }
+    }
+  ]
+}

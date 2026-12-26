@@ -142,7 +142,7 @@ function stationPopupHtml(station: Station): string {
 
 function placePopupHtml(place: Place): string {
   const isCafe = place.kind === 'cafe'
-  const badgeText = place.kind === 'fuel' ? '⛽ Cây xăng' : place.kind === 'swap' ? '🔋 Đổi pin' : isCafe ? '☕ Cà phê' : place.kind === 'fast_food' ? '🍔 Ăn nhanh' : '🍜 Quán ăn'
+  const badgeText = place.kind === 'camping' ? '⛺ Dã ngoại' : place.kind === 'fuel' ? '⛽ Cây xăng' : place.kind === 'swap' ? '🔋 Đổi pin' : isCafe ? '☕ Cà phê' : place.kind === 'fast_food' ? '🍔 Ăn nhanh' : '🍜 Quán ăn'
   const badgeClass = isCafe ? 'badge--cafe' : 'badge--food'
   const tagsHtml = (place.tags ?? [])
     .slice(0, 3)
@@ -290,8 +290,8 @@ function applyModeVisibility(map: maplibregl.Map, mode: AppMode, showCafesOverla
     }
   }
 
-  const placeColor = mode === 'fuel' ? '#c2410c' : mode === 'swap' ? '#047857' : mode === 'food' ? '#b3282d' : '#92400e'
-  const placeClusterMid = mode === 'fuel' ? '#9a3412' : mode === 'swap' ? '#065f46' : mode === 'food' ? '#991b1b' : '#78350f'
+  const placeColor = mode === 'camping' ? '#11634e' : mode === 'fuel' ? '#c2410c' : mode === 'swap' ? '#047857' : mode === 'food' ? '#b3282d' : '#92400e'
+  const placeClusterMid = mode === 'camping' ? '#104438' : mode === 'fuel' ? '#9a3412' : mode === 'swap' ? '#065f46' : mode === 'food' ? '#991b1b' : '#78350f'
   if (map.getLayer('place-clusters')) {
     map.setPaintProperty('place-clusters', 'circle-color', [
       'step',
@@ -302,7 +302,7 @@ function applyModeVisibility(map: maplibregl.Map, mode: AppMode, showCafesOverla
     ])
   }
   if (map.getLayer('place-points')) {
-    map.setPaintProperty('place-points', 'circle-color', placeColor)
+    map.setPaintProperty('place-points', 'circle-color', ['case', ['==', ['get', 'kind'], 'camping'], '#11634e', placeColor])
   }
 }
 
@@ -1003,9 +1003,9 @@ export function useMapLibre({
     map.setPaintProperty('place-clusters', 'circle-stroke-color', tumlum ? '#1b1a3a' : '#fef3c7')
     map.setPaintProperty('place-cluster-count', 'text-color', tumlum ? '#1b1a3a' : '#ffffff')
     if (tumlum) {
-      const color = mode === 'fuel' ? '#ffae59' : mode === 'swap' ? '#63e2bf' : mode === 'food' ? '#19b98a' : '#ff81a5'
+      const color = mode === 'camping' ? '#76df99' : mode === 'fuel' ? '#ffae59' : mode === 'swap' ? '#63e2bf' : mode === 'food' ? '#19b98a' : '#ff81a5'
       map.setPaintProperty('place-clusters', 'circle-color', color)
-      map.setPaintProperty('place-points', 'circle-color', color)
+      map.setPaintProperty('place-points', 'circle-color', ['case', ['==', ['get', 'kind'], 'camping'], '#76df99', color])
     }
   }, [mode, showCafesOverlay, styleGeneration, tumlum, stations])
 

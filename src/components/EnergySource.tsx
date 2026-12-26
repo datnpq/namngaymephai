@@ -1,6 +1,11 @@
 import type { PlaceKind } from '../types'
 
 export function EnergySource({ kind, place }: { kind?: PlaceKind; place?: import('../types').Place }) {
+  if (kind === 'camping') return <p className="energy-source">
+    {place ? <a href={place.sourcePath} target="_blank" rel="noreferrer">Xem nguồn {place.source === 'OSM' ? '© OpenStreetMap' : 'GlampTrip'} ↗</a>
+      : <><a href="https://glamptrip.vn/" target="_blank" rel="noreferrer">GlampTrip</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors</a></>}
+    {' · Hỏi đơn vị quản lý trước khi đến. Có chỗ đậu xe không đồng nghĩa được ngủ lại.'}
+  </p>
   if (kind === 'swap') return <p className="energy-source">
     {place?.brand !== 'VinFast' && <a href="https://selex.vn/" target="_blank" rel="noopener noreferrer">Selex Motors</a>}
     {!place && ' · '}

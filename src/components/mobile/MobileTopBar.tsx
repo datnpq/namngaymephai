@@ -171,7 +171,7 @@ export function MobileTopBar({
             mode === 'stations'
               ? 'Tìm trạm, mã…'
               : mode === 'fuel' ? 'Tìm cây xăng, hãng, nhiên liệu…'
-              : mode === 'swap' ? 'Tìm VinFast, Selex, địa chỉ…'
+              : mode === 'camping' ? 'Tìm bãi, tiện ích, tỉnh…' : mode === 'swap' ? 'Tìm VinFast, Selex, địa chỉ…'
               : mode === 'cafes'
                 ? 'Tìm cà phê, địa chỉ…'
                 : 'Tìm quán, món…'
@@ -400,7 +400,7 @@ export function MobileTopBar({
               <button onClick={() => dialog.current?.close()} aria-label="Đóng bộ lọc"><X /></button>
             </header>
             <div className="station-filters__body">
-              <PlaceTags tags={placeTags} value={placeFilter.tag}
+              <PlaceTags multi={mode === 'camping'} tags={placeTags} value={placeFilter.tag}
                 onChange={tag => onPlaceFilterChange({ ...placeFilter, tag })} />
               {nearMeActive && <ChipSelect label={nearMeRadiusKm + ' km'} active
                 value={String(nearMeRadiusKm)} onChange={v => onRadiusChange(Number(v))} ariaLabel="Bán kính gần tôi">
@@ -425,7 +425,7 @@ export function MobileTopBar({
                 </option>
               ))}
             </ChipSelect>
-            {mode !== 'swap' && <button
+            {mode !== 'swap' && mode !== 'camping' && <button
               type="button"
               className={`m-chip m-chip--btn ${placeFilter.hasHoursOnly ? 'm-chip--active' : ''}`}
               aria-pressed={placeFilter.hasHoursOnly}

@@ -59,6 +59,9 @@ import { FilterBar, RADIUS_OPTIONS } from './components/FilterBar'
 import { PlaceFilterBar } from './components/PlaceFilterBar'
 import { StatsBar } from './components/StatsBar'
 import { StationList } from './components/StationList'
+import { CampPanel } from './components/CampPanel'
+import { supported, type CampFacts } from './community/camping'
+import { request as communityRequest } from './community/api'
 import { PlaceList } from './components/PlaceList'
 import { ChargeVisits } from './components/ChargeVisits'
 import { StationDetail } from './components/StationDetail'
@@ -97,7 +100,7 @@ const DEFAULT_PLACE_FILTER: PlaceFilter = {
 
 function parseInitialMode(): AppMode {
   const m = new URLSearchParams(window.location.search).get('mode')
-  if (m === 'cafes' || m === 'food' || m === 'fuel' || m === 'swap') return m
+  if (m === 'cafes' || m === 'food' || m === 'fuel' || m === 'swap' || m === 'camping') return m
   return 'stations'
 }
 
@@ -154,7 +157,7 @@ export default function App() {
   const [mode, setMode] = useState<AppMode>(parseInitialMode)
   const [data, setData] = useState<StationsData | null>(null)
   const [cafes, setCafes] = useState<Place[] | null>(null)
-  const [energy, setEnergy] = useState<Partial<Record<'fuel' | 'swap', Place[]>>>({})
+  const [energy, setEnergy] = useState<Partial<Record<'fuel' | 'swap' | 'camping', Place[]>>>({})
   const [food, setFood] = useState<Place[] | null>(null)
   const [showCafesOverlay, setShowCafesOverlay] = useState(false)
   const [loadError, setLoadError] = useState<string | null>(null)
@@ -352,7 +355,7 @@ export default function App() {
   }, [loadStations])
 
   useEffect(() => {
-    if ((mode === 'fuel' || mode === 'swap') && !energy[mode]) {
+    if ((mode === 'fuel' || mode === 'swap' || mode === 'camping') && !energy[mode]) {
       fetchPlaces(mode).then(({ places }) => setEnergy(prev => ({ ...prev, [mode]: places })))
     }
   }, [mode, energy])
@@ -415,7 +418,30 @@ export default function App() {
       : data.stations
     return withCommunityStations(official, community.contributed ?? [], facts)
   }, [data, community.facts, community.contributed])
-  const activePlaces = mode === 'cafes' ? cafes : mode === 'food' ? food : mode === 'stations' ? null : energy[mode] ?? null
+  const [campFacts, setCampFacts] = useState<CampFacts>({})
+  const needCamp = mode === 'camping' || planning
+  useEffect(() => {
+    if (!needCamp) return
+    let active = true
+    communityRequest<{facts: CampFacts}>('/api/camping').then(r => {
+      if (active) setCampFacts(r.facts)
+    }).catch(() => {})
+    return () => { active = false }
+  }, [needCamp])
+  useEffect(() => {
+    if (planning && !energy.camping) fetchPlaces('camping').then(r => setEnergy(prev=>({...prev,camping:r.places})))
+  }, [planning,energy.camping])
+  const camps = useMemo(() => energy.camping?.map(p => {
+    const facts = campFacts[p.id]
+    if (!facts) return p
+    const tags = [...(p.tags ?? []), 'Có góp ý']
+    if (supported(facts,'sleeping') && !facts.votes.parking.no && !facts.votes.parking.ask) tags.push('Ngủ trong xe')
+    if (!p.noTent && supported(facts,'tent')) tags.push('Lều qua đêm')
+    if (supported(facts,'parking')) tags.push('Đỗ qua đêm')
+    if (supported(facts,'road')) tags.push('Xe gầm thấp')
+    return {...p, tags, campFacts:facts}
+  }) ?? null, [energy.camping,campFacts])
+  const activePlaces = mode === 'camping' ? camps : mode === 'cafes' ? cafes : mode === 'food' ? food : mode === 'stations' ? null : energy[mode] ?? null
 
   // Đọc ?station=<id>, ?place=<id>, ?nearme=1 khi tải trang lần đầu
   useEffect(() => {
@@ -664,7 +690,7 @@ export default function App() {
     return activePlaces.filter((p) => {
       if (placeFilter.country !== 'all' && p.country !== placeFilter.country) return false
       if (placeFilter.province !== 'all' && p.province !== placeFilter.province) return false
-      if (placeFilter.tag !== 'all' && !(p.tags ?? []).includes(placeFilter.tag)) return false
+      if (placeFilter.tag !== 'all' && !placeFilter.tag.split('|').every(t => p.tags?.includes(t))) return false
       if (placeFilter.nearStationOnly && !p.nearStationId) return false
       if (placeFilter.hasHoursOnly && !p.openHours) return false
       if (query && !(placeSearchIndex.get(p.id) ?? '').includes(query)) return false
@@ -731,6 +757,16 @@ export default function App() {
     [mode, selection, filteredPlaces]
   )
   const selectedPlace = selectedPlaceIndex >= 0 ? filteredPlaces[selectedPlaceIndex] : null
+
+  const campSlot = selectedPlace?.kind === 'camping' ? <CampPanel
+    key={selectedPlace.id + ':' + (auth.user?.uid ?? '')} place={selectedPlace} signedIn={!!auth.user}
+    signIn={auth.enabled ? auth.signIn : undefined}
+    update={summary => setCampFacts(prev => {
+      const next = {...prev}
+      if (summary) next[selectedPlace.id] = summary
+      else delete next[selectedPlace.id]
+      return next
+    })} /> : null
 
   const nearestFallback = useMemo(() => {
     const activeBase = mode === 'stations' ? baseStations : basePlaces
@@ -1060,7 +1096,7 @@ export default function App() {
         : `${activeCount.toLocaleString('vi-VN')} ${unitLabel} trong bán kính ${nearMeRadiusKm} km`
       : `${activeCount.toLocaleString('vi-VN')} ${unitLabel}`
 
-  const emptyStateProps = (mode === 'fuel' || mode === 'swap') && activePlaces?.length === 0
+  const emptyStateProps = (mode === 'fuel' || mode === 'swap' || mode === 'camping') && activePlaces?.length === 0
     ? {
         emptyMessage: 'Chưa tải được dữ liệu ' + placeUnits[mode] + '. Kiểm tra kết nối rồi thử lại.',
         emptyActionLabel: 'Tải lại',
@@ -1102,7 +1138,7 @@ export default function App() {
   }
 
   if (planning) return (
-    <TripPlanner tumlum={tumlum} stations={stations} food={food} location={geo.location}
+    <TripPlanner camps={camps} tumlum={tumlum} stations={stations} food={food} location={geo.location}
       preferredModel={vehicle?.tripModel}
       miniEV={vehicle?.id === 'wuling-mini'}
       initialNetwork={stationFilter.brand !== 'all' ? stationFilter.brand : stationFilter.vetcPartner ? 'vetc'
@@ -1259,7 +1295,7 @@ export default function App() {
             />
           ) : selectedPlace ? (
             <PlaceDetail key={selectedPlace.id}
-              place={selectedPlace}
+              place={selectedPlace} campSlot={campSlot}
               stations={stations ?? []}
               distanceKm={referenceOrigin ? haversineKm(referenceOrigin, selectedPlace) : undefined}
               canPreviewRoute={isRoutingConfigured() && isOnline}
@@ -1605,7 +1641,7 @@ export default function App() {
               aria-label={`Chi tiết ${selectedPlace.name}`}
             >
               <PlaceDetail
-                place={selectedPlace}
+                place={selectedPlace} campSlot={campSlot}
                 stations={stations ?? []}
                 distanceKm={referenceOrigin ? haversineKm(referenceOrigin, selectedPlace) : undefined}
                 canPreviewRoute={isRoutingConfigured() && isOnline}

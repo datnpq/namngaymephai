@@ -1,7 +1,7 @@
 // Xử lý link cho app iOS/Android. File này không đụng tới trình duyệt nên test chạy được trong Node.
 
 export interface AppLink {
-  mode: 'stations' | 'cafes' | 'food' | 'fuel' | 'swap'
+  mode: 'stations' | 'cafes' | 'food' | 'fuel' | 'swap' | 'camping'
   station: string | null
   place: string | null
   trip: boolean
@@ -22,7 +22,7 @@ export function parseAppLink(raw: string): AppLink | null {
   if (url.pathname !== '/app' && !url.pathname.startsWith('/app/')) return null
   const q = url.searchParams
   const m = q.get('mode')
-  const mode = m === 'cafes' || m === 'food' || m === 'fuel' || m === 'swap' ? m : 'stations'
+  const mode = m === 'cafes' || m === 'food' || m === 'fuel' || m === 'swap' || m === 'camping' ? m : 'stations'
   return {
     mode,
     station: mode === 'stations' ? q.get('station') || null : null,

@@ -69,7 +69,7 @@ export interface ReportResult {
   profile: Profile
 }
 
-async function request<T>(path: string, init: RequestInit = {}, auth = false): Promise<T> {
+export async function request<T>(path: string, init: RequestInit = {}, auth = false): Promise<T> {
   const headers = new Headers(init.headers)
   if (init.body) headers.set('content-type', 'application/json')
   if (auth) {

@@ -7,7 +7,7 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
-  BatteryPlus, Fuel, Coffee,
+  Tent, BatteryPlus, Fuel, Coffee,
   Copy,
   MapPin,
   Navigation,
@@ -26,6 +26,7 @@ import { sharePlace } from '../utils/share'
 import { BrandBadge } from './BrandBadge'
 
 interface PlaceDetailProps {
+  campSlot?: import('react').ReactNode
   place: Place
   stations: Station[]
   distanceKm?: number
@@ -44,6 +45,7 @@ interface PlaceDetailProps {
 
 export function PlaceDetail({
   place,
+  campSlot,
   stations,
   distanceKm,
   canPreviewRoute = false,
@@ -67,9 +69,10 @@ export function PlaceDetail({
   }, [place.id])
 
   const isCafe = place.kind === 'cafe'
-  const energy = place.kind === 'fuel' || place.kind === 'swap'
-  const Icon = place.kind === 'fuel' ? Fuel : place.kind === 'swap' ? BatteryPlus : isCafe ? Coffee : Utensils
-  const kindLabel = place.kind === 'fuel' ? 'Cây xăng' : place.kind === 'swap' ? 'Đổi pin' : isCafe ? 'Cà phê' : place.kind === 'fast_food' ? 'Ăn nhanh' : 'Quán ăn'
+  const camping = place.kind === 'camping'
+  const energy = camping || place.kind === 'fuel' || place.kind === 'swap'
+  const Icon = camping ? Tent : place.kind === 'fuel' ? Fuel : place.kind === 'swap' ? BatteryPlus : isCafe ? Coffee : Utensils
+  const kindLabel = camping ? place.tags?.[0] : place.kind === 'fuel' ? 'Cây xăng' : place.kind === 'swap' ? 'Đổi pin' : isCafe ? 'Cà phê' : place.kind === 'fast_food' ? 'Ăn nhanh' : 'Quán ăn'
   const nearestStation = nearestStationForPlace(place, stations)
   const coordsText = `${place.lat.toFixed(6)}, ${place.lng.toFixed(6)}`
 
@@ -138,7 +141,8 @@ export function PlaceDetail({
       <h2 className="m-detail__name">{place.name}</h2>
 
       <EnergySource kind={place.kind} place={place} />
-      <div className="detail-specs">
+      {campSlot}
+      {!camping && <div className="detail-specs">
         <div className="detail-spec">
           <span className="detail-spec__label">Giờ mở cửa</span>
           <strong className="detail-spec__value detail-spec__value--sm">
@@ -155,7 +159,7 @@ export function PlaceDetail({
           </strong>
           <span className="detail-spec__sub">{energy ? 'Việt Nam' : place.province || 'OpenStreetMap'}</span>
         </div>
-      </div>
+      </div>}
 
       {place.kind !== 'swap' && (place.tags ?? []).length > 0 && (
         <div className="m-detail__breakdown">

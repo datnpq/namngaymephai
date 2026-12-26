@@ -160,6 +160,7 @@ export function CommunityProfile(props: CommunityProfileProps) {
 
             <h3>Sẽ bị xóa hẳn</h3>
             <ul className="cm-delete-list is-gone">
+              <li>Các xác nhận camping của bạn</li>
               <li>Hồ sơ Community: tên hiển thị, {profile?.points ?? 0} điểm, cấp bậc, huy hiệu và vị trí trên bảng xếp hạng</li>
               <li>Xe đã khai báo trong hồ sơ</li>
               <li>Danh sách trạm đã lưu đang đồng bộ trên tài khoản</li>
@@ -295,6 +296,7 @@ export function CommunityProfile(props: CommunityProfileProps) {
               <li>Mở một trạm chưa có số liệu, bấm <b>Báo số trụ & kW</b>: +{POINTS.report} điểm</li>
               <li>Có người báo trùng khớp với bạn: thêm +{POINTS.confirmed} điểm cho cả hai</li>
               <li>Báo trạm chưa có trên bản đồ, được duyệt: +{POINTS.newStationOther} điểm (trạm VinFast +{POINTS.newStation}). Bạn báo trùng một trạm đang chờ duyệt: +{POINTS.newStationConfirm} điểm khi trạm đó được duyệt</li>
+              <li>Góp thông tin bãi camping lần đầu được 5 điểm và huy hiệu Dân Camping.</li>
               <li>Cấp bậc: {LEVELS.map((l) => `${l.name} (${l.min})`).join(' → ')}</li>
             </ul>
 

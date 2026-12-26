@@ -1,4 +1,4 @@
-export type AppMode = 'stations' | 'cafes' | 'food' | 'fuel' | 'swap'
+export type AppMode = 'stations' | 'cafes' | 'food' | 'fuel' | 'swap' | 'camping'
 
 export type StationStatus = 'Đang hoạt động' | 'Tạm dừng' | 'Chưa rõ'
 export type StationType = 'Công cộng' | 'Cá nhân' | 'Chưa rõ'
@@ -90,13 +90,17 @@ export interface StationsData {
   stations: Station[]
 }
 
-export type PlaceKind = 'cafe' | 'restaurant' | 'fast_food' | 'fuel' | 'swap'
+export type PlaceKind = 'cafe' | 'restaurant' | 'fast_food' | 'fuel' | 'swap' | 'camping'
 
 export interface Place {
   id: string
   country: string
   kind: PlaceKind
   sourcePath?: string
+  source?: 'GlampTrip' | 'OSM'
+  noTent?: boolean
+  charger?: { id: string; name: string; km: number }
+  campFacts?: import('./community/camping.ts').CampSummary
   name: string
   brand?: string | null
   address: string

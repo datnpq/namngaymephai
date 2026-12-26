@@ -10,7 +10,7 @@ export interface Stop {
 }
 
 // Chia ô để chỉ chiếu các địa điểm gần mỗi đoạn đường. Tọa độ tuyến theo [kinh độ, vĩ độ].
-export function alongRoute(coords: [number, number][], points: (Station | Place)[], distanceKm: number) {
+export function alongRoute(coords: [number, number][], points: (Station | Place)[], distanceKm: number, maxOffset = 3) {
   const cells = new Map<number, (Station | Place)[]>()
   const cell = (v: number) => Math.floor(v * 20)
   const key = (x: number, y: number) => x * 10000 + y
@@ -33,7 +33,7 @@ export function alongRoute(coords: [number, number][], points: (Station | Place)
     const squared = dx * dx + dy * dy
     if (!squared) continue
     const segment = haversineKm({ lng: a, lat: b }, { lng: c, lat: d })
-    const pad = 3 / scale
+    const pad = maxOffset / scale
     for (let x = cell(Math.min(a,c) - pad); x <= cell(Math.max(a,c) + pad); x++) {
       for (let y = cell(Math.min(b,d) - pad); y <= cell(Math.max(b,d) + pad); y++) {
         for (const point of cells.get(key(x, y)) ?? []) {
@@ -41,7 +41,7 @@ export function alongRoute(coords: [number, number][], points: (Station | Place)
           const py = (point.lat - b) * 111.195
           const t = Math.max(0, Math.min(1, (px * dx + py * dy) / squared))
           const offset = Math.sqrt((px - t * dx) ** 2 + (py - t * dy) ** 2)
-          if (offset <= 3 && offset < (closest.get(point)?.offset ?? Infinity)) {
+          if (offset <= maxOffset && offset < (closest.get(point)?.offset ?? Infinity)) {
             closest.set(point, { point, offset, km: length + segment * t })
           }
         }

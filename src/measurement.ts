@@ -68,6 +68,6 @@ export function entryType(url: URL) {
   if (p.get('trip') === '1') return 'trip'
   if (p.get('nearme') === '1') return 'nearby'
   if (p.has('place') || p.has('station')) return 'shared'
-  if (['cafes', 'food', 'fuel', 'swap'].includes(p.get('mode') ?? '')) return p.get('mode')!
+  if (['cafes', 'food', 'fuel', 'swap', 'camping'].includes(p.get('mode') ?? '')) return p.get('mode')!
   return 'stations'
 }

@@ -1,4 +1,4 @@
-.panel .mode-tabs { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px }
+.panel .mode-tabs { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px }
 .panel .mode-tabs .mode-tab, .m-app .m-topbar .m-mode-bar .m-mode-pill {
   flex-direction: column;
   gap: 2px;
@@ -9,7 +9,7 @@
   line-height: 1.2;
   height: 46px;
 }
-.panel .mode-tabs .mode-tab { font-size: .74rem }
+.panel .mode-tabs .mode-tab { font-size: .69rem }
 .m-app .m-topbar .m-mode-bar .m-mode-pill { font-size: clamp(9px, 2.76vw, 12px) }
 .m-app .m-topbar .m-mode-bar .m-mode-pill svg { display: block }
 .m-app .m-topbar .m-mode-bar { gap: clamp(2px, .9vw, 6px); margin-inline: 8px }

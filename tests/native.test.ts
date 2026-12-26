@@ -88,7 +88,7 @@ test('tem đóng gói: script build ghi ra đúng dạng mà app đọc', () => 
   assert.deepEqual(entry, { updatedAt: OLD, length: text.length })
   assert.equal(stampOf('<!doctype html>'), null)
   assert.equal(STAMP_FILE, 'stamp.json')
-  assert.deepEqual(STAMP_NAMES, ['stations', 'cafes', 'food', 'fuel', 'swap'])
+  assert.deepEqual(STAMP_NAMES, ['stations', 'cafes', 'food', 'fuel', 'swap', 'camping'])
   const stamp = JSON.parse(JSON.stringify({ stations: entry }))
   assert.deepEqual(stampEntry(stamp, 'stations'), entry)
   assert.equal(stampEntry(stamp, 'cafes'), null)

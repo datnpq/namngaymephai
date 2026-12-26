@@ -1,0 +1,56 @@
+.camp-panel,.camp-trip {
+  border: 1px solid var(--hairline);
+  border-radius: 16px;
+  background: var(--fill);
+  color: var(--ink);
+  padding: 12px;
+  font-size: .84rem;
+  line-height: 1.45;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+[data-theme=tumlum] :is(.camp-panel,.camp-trip) {
+  background: #e1fae9; border: var(--outline); box-shadow: 2px 3px 0 var(--ink);
+}
+.camp-panel h3 { font-size: 1rem; margin: 0 }
+.camp-panel p,.camp-trip p { margin: 6px 0; font-size: .8rem }
+.camp-panel p:empty { display:none }
+.camp-panel fieldset { min-width:0; margin:0; padding:0; border:none }
+.camp-panel legend { font-weight:700 }
+.camp-panel label,.camp-row,.camp-trip label,.camp-actions {
+  display:flex; justify-content:space-between; align-items:center; gap:6px;
+  padding: 6px 0; border-top: 1px solid var(--hairline)
+}
+.camp-actions { flex-wrap:wrap }
+.camp-actions a { color:var(--accent); font-weight:700; padding-block:8px }
+.camp-row b { text-align:right }
+.camp-panel button,.camp-panel select {
+  font:inherit; font-weight:650; color:var(--ink); min-height:42px;
+  background:white; border:1px solid currentColor; border-radius:10px; padding:5px 10px;
+}
+.camp-panel button { margin:4px 5px 0 0; cursor:pointer }
+.camp-panel button:first-of-type { color:white; background:var(--accent) }
+.camp-panel button:disabled { opacity:.5 }
+.camp-warning { font-size:.8rem; font-weight:600; margin:6px 0; color:var(--ink-secondary) }
+.trip .camp-toggle,.camp-check { display:flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:44px; font-weight:750 }
+.camp-check input { width:18px; height:18px; accent-color:var(--accent) }
+.camp-picks { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px; margin-top:10px }
+.camp-picks select { min-width:0; max-width:100% }
+.camp-options { max-height:min(42dvh,360px); overflow:auto; scrollbar-width:thin }
+.camp-options > div { margin:5px 3px 10px; padding:8px; background:white; border:1px solid var(--hairline); border-radius:12px }
+.camp-options .camp-focus { outline:2px solid var(--accent) }
+.trip .trip-panel .camp-locate { display:grid; width:100%; white-space:normal; text-align:left; gap:4px; border:none; box-shadow:none; padding:6px; justify-content:stretch; overflow-wrap:anywhere }
+.camp-locate small { font-weight:500; font-size:.78rem }
+.camp-actions button { min-height:40px }
+.mode-tab--camping,.m-mode-pill--camping { background:var(--accent); color:white }
+[data-theme=tumlum] :is(.mode-tab,.m-mode-pill):nth-child(6) { --pop:var(--mango) }
+.m-app .m-topbar .m-mode-bar .m-mode-pill { font-size:clamp(9px,2.42vw,12px) }
+.m-app .m-topbar .m-mode-bar .m-mode-pill.trip-launch { flex:1.23 }
+@media (min-width:540px) and (max-width:1024px) and (max-height:500px) {
+  .m-app .m-topbar .m-mode-bar .m-mode-pill { font-size:clamp(9px,1.34vw,12px) }
+}
+@media (max-width:355px), (min-width:540px) and (max-width:640px) and (max-height:500px) {
+  .m-app .m-topbar .m-mode-bar .m-mode-pill { letter-spacing:-.25px }
+  .m-app .m-topbar .m-mode-bar .m-mode-pill:first-child { flex:.75 }
+  .m-app .m-topbar .m-mode-bar .m-mode-pill:nth-child(4) { flex:.75 }
+}

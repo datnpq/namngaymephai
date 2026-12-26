@@ -8,7 +8,7 @@ export function stationShareUrl(stationId: string): string {
 }
 
 export function placeShareUrl(place: Pick<Place, 'id' | 'kind'>): string {
-  const mode = place.kind === 'fuel' || place.kind === 'swap' ? place.kind : place.kind === 'cafe' ? 'cafes' : 'food'
+  const mode = place.kind === 'fuel' || place.kind === 'swap' || place.kind === 'camping' ? place.kind : place.kind === 'cafe' ? 'cafes' : 'food'
   return `${publicAppUrl()}?mode=${mode}&place=${encodeURIComponent(place.id)}`
 }
 

@@ -1,3 +1,7 @@
+import { campStatus } from '../community/camping'
+import { Tent } from 'lucide-react'
+import { campCandidates, planNight, type CampNight } from '../utils/camping'
+import { placeShareUrl } from '../utils/share'
 import { matchesCharge } from '../utils/pillars'
 import { Networks } from './Picker'
 import { track } from '../analytics'
@@ -68,6 +72,7 @@ function Endpoint({ label, point, pick }: {
 
 interface Props {
   stations: Station[] | null
+  camps: Place[] | null
   food: Place[] | null
   location: UserLocation | null
   tumlum: boolean
@@ -78,7 +83,7 @@ interface Props {
   onClose: () => void
 }
 
-export function TripPlanner({ stations, food, location, tumlum, preferredModel, initialNetwork, miniEV, onClose }: Props) {
+export function TripPlanner({ stations, camps, food, location, tumlum, preferredModel, initialNetwork, miniEV, onClose }: Props) {
   const [battery, setBatteryState] = useState<Battery>(() => presetBattery(preferredModel))
   // Người dùng đã tự chọn xe trong Lịch trình (kể cả "Chỉ xem trạm và quán") thì không ghi đè nữa.
   const carTouched = useRef(false)
@@ -95,6 +100,11 @@ export function TripPlanner({ stations, food, location, tumlum, preferredModel, 
   }, [preferredModel])
   const [draft, setDraft] = useState(battery)
   const settings = useRef<HTMLDialogElement>(null)
+  const [showCamp,setShowCamp] = useState(false)
+  const [campType,setCampType] = useState('all')
+  const [campRadius,setCampRadius] = useState(10)
+  const [night,setNight] = useState<(CampNight & {original: RoutePreview}) | null>(null)
+  const [drain,setDrain] = useState(10)
   const [manual, setManual] = useState(false)
   const invalid = !!battery.model && !validBattery(battery)
   const gps = useGeolocation()
@@ -112,7 +122,7 @@ export function TripPlanner({ stations, food, location, tumlum, preferredModel, 
   const [selected, setSelected] = useState<Stop[]>([])
   const [selection, setSelection] = useState<Selection | null>(null)
   // App: Back lùi từng lớp (bỏ chọn điểm dừng, rồi về màn nhập tuyến) trước khi đóng cả Lịch trình.
-  useBackHandler(!!route, () => { setRoute(null); setSelected([]); resetView() })
+  useBackHandler(!!route, () => { request.current?.abort(); setNight(null); setRoute(null); setSelected([]); resetView() })
   useBackHandler(selection !== null, () => setSelection(null))
   const [overview, setOverview] = useState(0)
   const request = useRef<AbortController | null>(null)
@@ -129,9 +139,15 @@ export function TripPlanner({ stations, food, location, tumlum, preferredModel, 
     ...nearby.flatMap(({ point }) => 'owner' in point ? [point.brand] : []),
     ...(['all', 'others', 'vetc'].includes(network) ? [] : [network])
   ])].sort(), [nearby, network])
-  const planEV = useMemo(() => route && battery.model && stations && food
+  const options = useMemo(() => route && camps && showCamp && !night
+    ? campCandidates(route,camps,campRadius,campType) : [],[route,camps,showCamp,night,campRadius,campType])
+  const campStop = useMemo(() => night ? {point:night.site,km:night.before.distanceMeters/1000,offset:0} : null,[night])
+  const overnight = useMemo(() => night && battery.model && stations && food
+    ? planNight(night,acOnly ? stations.filter(s => matchesCharge(s,'ac')) : stations,food,battery,network,radius,drain)
+    : null,[night,stations,food,acOnly,battery,network,radius,drain])
+  const planEV = useMemo(() => overnight ?? (route && battery.model && stations && food
     ? planBattery(nearby, food, route.distanceMeters / 1000, battery, network, radius)
-    : null, [route, stations, food, nearby, battery, network, radius])
+    : null), [overnight, route, stations, food, nearby, battery, network, radius])
   const automatic = manual ? null : planEV
   useEffect(() => {
     if (automatic) track('battery_plan', {
@@ -139,7 +155,8 @@ export function TripPlanner({ stations, food, location, tumlum, preferredModel, 
       stop_count: automatic.charges.length
     })
   }, [automatic])
-  const itinerary = automatic ? automatic.charges.map(c => c.stop) : selected
+  const itinerary = [...(automatic ? automatic.charges.map(c => c.stop) : selected), ...(campStop ? [campStop] : [])]
+    .sort((a,b)=>a.km-b.km)
   const stops = useMemo(() => {
     const leg = Math.max(2, Math.min(30, (route?.distanceMeters ?? 0) / 5000))
     const total = (route?.distanceMeters ?? 0) / 1000
@@ -156,9 +173,10 @@ export function TripPlanner({ stations, food, location, tumlum, preferredModel, 
   }, [automatic, selected, stops])
   const chargers = useMemo(() => visible.flatMap(s => 'owner' in s.point ? [s.point] : []), [visible])
   const meals = useMemo(() => visible.flatMap(s => 'owner' in s.point ? [] : [s.point]), [visible])
+  const mapPlaces = useMemo(() => [...meals,...(campStop ? [campStop] : options).map(s=>s.point as Place)], [meals,campStop,options])
   const coords = useMemo(() => route?.coordinates.slice(), [route, overview])
   const { containerRef, mapError } = useMapLibre({
-    trip: true, tumlum, mode: 'stations', stations: chargers, places: meals, routeCoords: coords,
+    trip: true, tumlum, mode: 'stations', stations: chargers, places: mapPlaces, routeCoords: coords,
     selection, userLocation: null, nearMe: false, isMobile: false, showCafesOverlay: true,
     onClearSelection: () => setSelection(null), onUserLocation: () => {},
     onSelect: s => {
@@ -172,6 +190,30 @@ export function TripPlanner({ stations, food, location, tumlum, preferredModel, 
     list.current?.scrollTo(0, 0)
     list.current?.closest('.trip-panel')?.scrollTo(0, 0)
     setOverview(v => v + 1)
+  }
+
+  async function viaCamp(site: Place) {
+    if (!route || !start || !end || busy) return
+    const ctrl = new AbortController()
+    request.current = ctrl
+    const timer = window.setTimeout(()=>ctrl.abort(),25000)
+    setBusy(true)
+    setError('')
+    try {
+      const via = {lat:site.lat,lng:site.lng,label:site.name}
+      const [before, after] = await Promise.all([[start,via],[via,end]].map(([a,b]) =>
+        fetchBestRoute('trip',a,b,{vehicle:'car',signal:ctrl.signal})))
+      if (!before?.distanceMeters || !after?.distanceMeters || ctrl.signal.aborted) throw Error()
+      setNight({site,before,after,original:route})
+      setRoute({...before, coordinates:[...before.coordinates,...after.coordinates],
+        distanceMeters:before.distanceMeters+after.distanceMeters,durationSeconds:before.durationSeconds+after.durationSeconds})
+      setManual(false)
+      setSelected([])
+      resetView()
+      track('camp_trip_add')
+    } catch {
+      setError('Chưa tính được đường qua bãi. Tuyến cũ được giữ lại.')
+    } finally { clearTimeout(timer); setBusy(false) }
   }
 
   async function plan(a: AnchorPoint, b: AnchorPoint, sample = false) {
@@ -188,6 +230,7 @@ export function TripPlanner({ stations, food, location, tumlum, preferredModel, 
       const result = await fetchBestRoute('trip', a, b, { vehicle: 'car', signal: ctrl.signal })
       if (!result || !result.distanceMeters) throw new Error()
       setManual(false)
+      setNight(null)
       setRoute(result)
       track('trip_planned', { distance_km: Math.round(result.distanceMeters / 1000) })
       setPickedNetwork(null)
@@ -211,11 +254,11 @@ export function TripPlanner({ stations, food, location, tumlum, preferredModel, 
     <section className="trip-panel">
       <header>
         <button className="trip-back" onClick={onClose}><ArrowLeft size={17} /> Bản đồ</button>
-        {trip && <button onClick={() => { setRoute(null); setSelected([]); resetView() }}>Đổi tuyến</button>}
+        {trip && <button onClick={() => { request.current?.abort(); setNight(null); setRoute(null); setSelected([]); resetView() }}>Đổi tuyến</button>}
       </header>
       {!route || !start || !end ? <fieldset disabled={busy || gps.locating}>
         <h1><Route /> Lên lịch trình</h1>
-        <p>Chọn đường đi để tìm trạm sạc ô tô và quán ăn dọc tuyến.</p>
+        <p>Tìm trạm sạc ô tô, quán ăn và bãi camping dọc tuyến.</p>
         <Endpoint label="Đi từ" point={start} pick={setStart} />
         <div className="trip-tools">
           <button onClick={() => { track('trip_locate'); gps.locate() }}><LocateFixed size={16} /> {gps.locating ? 'Đang định vị…' : 'Vị trí của tôi'}</button>
@@ -226,6 +269,9 @@ export function TripPlanner({ stations, food, location, tumlum, preferredModel, 
         <Endpoint label="Đến" point={end} pick={setEnd} />
         {(error || gps.error) && <p role="alert">{error || gps.error}</p>}
         <BatteryFields value={battery} change={setBattery} />
+        <label className="camp-check"><input type="checkbox" checked={showCamp} onChange={e=>setShowCamp(e.target.checked)} />
+          <Tent size={18} /> Tìm bãi camping dọc tuyến
+        </label>
         {miniEV && <label className="trip-ac">
           <input type="checkbox" checked={acOnly} onChange={e => setAcOnly(e.target.checked)} />
           Mini EV · Chỉ gợi ý điểm có AC
@@ -274,11 +320,70 @@ export function TripPlanner({ stations, food, location, tumlum, preferredModel, 
           </div>
         </div>
         <div className="trip-stops" ref={list}>
+          <section className="camp-trip">
+            {!night && <button className="camp-toggle" aria-expanded={showCamp} onClick={()=>{
+              setShowCamp(!showCamp); track('camp_trip_toggle',{enabled:!showCamp})
+            }}><Tent size={17} /> {showCamp ? 'Thu gọn camping' : 'Tìm bãi camping dọc tuyến'}</button>}
+            {showCamp && !night && <>
+              <div className="camp-picks">
+                <select aria-label="Kiểu camping" value={campType} onChange={e=>setCampType(e.target.value)}>
+                  <option value="all">Mọi loại bãi</option>
+                  <option value="tent">Tham khảo dựng lều</option>
+                  <option value="car">Tham khảo ngủ xe</option>
+                  {['Glamping','Bãi RV','Dã ngoại tự nhiên','Chỗ đậu xe','Nhà vệ sinh','Ngủ trong xe','Lều qua đêm'].map(t=>
+                    <option key={t} value={t}>{['Ngủ trong xe','Lều qua đêm'].includes(t) ? '2+ xác nhận · ' : ''}{t}</option>)}
+                </select>
+                <select aria-label="Khoảng cách bãi tới tuyến" value={campRadius} onChange={e=>setCampRadius(+e.target.value)}>
+                  {[3,10,20].map(km=><option value={km} key={km}>≤ {km} km</option>)}
+                </select>
+              </div>
+              <p role="status">{busy ? 'Đang tính lại đường qua bãi…' : !camps ? 'Đang tải bãi…' : !camps.length ? 'Không tải được dữ liệu camping.' :
+                options.length ? options.length + ' điểm tham khảo, tính theo đường thẳng. Hỏi chủ bãi về lối vào và quyền qua đêm.' :
+                'Chưa tìm thấy bãi phù hợp. Thử tăng khoảng cách hoặc đổi loại bãi.'}</p>
+              {error && <p role="alert">{error}</p>}
+              {selected.length>0 && <p>Thêm bãi sẽ tính lại tuyến và bỏ các điểm dừng tự chọn.</p>}
+              <div className="camp-options">
+                {options.map(s=>{
+                  const c = s.point as Place
+                  return <div key={c.id} id={'trip-'+c.id} className={selection?.id===c.id ? 'camp-focus' : ''}>
+                    <button className="camp-locate" onClick={()=>setSelection({id:c.id,origin:'list'})}>
+                      <small>Km {Math.round(s.km)} · Cách tuyến {formatKm(s.offset)}</small>
+                      <strong>{c.name}</strong>
+                      <small>Lều: {c.noTent ? 'Không' : campStatus(c.campFacts,'tent')} · Ngủ xe: {campStatus(c.campFacts,'sleeping')}</small>
+                      {c.campFacts && <small>Đỗ qua đêm: {campStatus(c.campFacts,'parking')}</small>}
+                      <small>{c.tags?.[0]} · {c.province} · {c.charger ? 'Trạm sạc cách '+formatKm(c.charger.km) : 'Chưa rõ trạm gần nhất'}</small>
+                    </button>
+                    <div className="camp-actions"><a href={placeShareUrl(c)} target="_blank" rel="noreferrer">Xem điều kiện ↗</a>
+                      <button disabled={busy} onClick={()=>viaCamp(c)}>Đi qua bãi</button></div>
+                  </div>
+                })}
+              </div>
+            </>}
+            {night && <div id={'trip-'+night.site.id}>
+              <b>⛺ Nghỉ tại {night.site.name} · Km {Math.round(night.before.distanceMeters/1000)}</b>
+              <p>Đường ô tô có thể chỉ tới lối vào. Xác nhận với chủ bãi trước khi đi.</p>
+              {automatic && overnight && <>
+                <label>Pin dùng qua đêm (tự ước tính)
+                  <select value={drain} onChange={e=>setDrain(+e.target.value)}>
+                    {[0,5,10,15,20,25,30,40,50].map(n=><option key={n} value={n}>{n}%</option>)}
+                  </select>
+                </label>
+                <p role="status">{overnight.atCamp===null ? 'Chưa tìm được phương án đủ pin tới bãi.' :
+                  'Đến bãi ' + overnight.atCamp + '% → Sáng hôm sau ' + overnight.morning + '%. Không tính sạc tại bãi.'}</p>
+                {overnight.morning!==null && overnight.morning<=battery.reserve &&
+                  <strong>Pin sáng hôm sau không vượt mức dự phòng. Cần sạc thêm trước khi nghỉ hoặc đổi bãi.</strong>}
+              </>}
+              <div className="camp-actions"><a target="_blank" rel="noreferrer" href={placeShareUrl(night.site)}>Xem bãi ↗</a>
+                <a target="_blank" rel="noreferrer" href={directionsUrl(night.site)}>Chỉ đường</a>
+                <button onClick={()=>{setRoute(night.original);setNight(null);setSelected([]);resetView()}}>Bỏ bãi</button>
+              </div>
+            </div>}
+          </section>
           {automatic && <div className="energy-summary" role="status">
             {automatic.arrival === null ? <strong>{battery.start <= battery.reserve ?
               'Cần sạc trước khi xuất phát.' :
               'Chưa đủ trạm để tới đích. Dự kiến chạm mức dự phòng ở km ' + Math.floor(automatic.limit) + '. Thử mở rộng phạm vi hoặc đổi mạng.'}</strong> :
-              <strong>{automatic.charges.length ? 'Sạc đến ' + battery.target + '% mỗi lần · Giữ lại ' + battery.reserve + '%' : 'Dự kiến đủ pin đi thẳng, không cần sạc.'}</strong>}
+              <strong>{automatic.charges.length ? 'Sạc đến ' + battery.target + '% mỗi lần · Giữ lại ' + battery.reserve + '%' : 'Dự kiến đủ pin cho hành trình, không cần sạc.'}</strong>}
             {automatic.arrival === null && radius < 3 && battery.start > battery.reserve &&
               <button className="radius-retry" onClick={() => { setRadius(3); resetView() }}>
                 Tìm lại trong 3 km
@@ -304,7 +409,7 @@ export function TripPlanner({ stations, food, location, tumlum, preferredModel, 
             const station = 'owner' in point
             const power = station ? stationMaxPower(point) : null
             const added = selected.includes(stop)
-            return <Fragment key={point.id}>
+            return <Fragment key={point.id + '-' + index}>
               {automatic && index === chargers.length && <h2 className="food-title">Quán ăn dọc tuyến</h2>}
               <article id={'trip-' + point.id} className={(selection?.id === point.id ? 'focused ' : '') + (charge ? 'charge-stop' : '')}>
               <button className="trip-stop" onClick={() => setSelection({ id: point.id, origin: 'list' })}>
@@ -324,7 +429,7 @@ export function TripPlanner({ stations, food, location, tumlum, preferredModel, 
                   <Utensils size={15} /> Tìm quán quanh trạm trên Google Maps ↗
                 </a>}
               </> : automatic ? <a className="charge-go" href={directionsUrl(point)} aria-label={'Chỉ đường tới ' + point.name} target="_blank" rel="noreferrer"><Navigation size={18} /></a> : <button className="trip-add" aria-label={(added ? 'Bỏ ' : 'Thêm ') + point.name}
-                aria-pressed={added} disabled={!added && selected.length >= 3}
+                aria-pressed={added} disabled={!added && itinerary.length >= 3}
                 onClick={() => {
                   track(added ? 'trip_remove_stop' : 'trip_add_stop', { content_type: station ? 'station' : 'food' })
                   setSelected(added ? selected.filter(s => s !== stop) : [...selected, stop].sort((a,b) => a.km - b.km)) }}>
@@ -337,7 +442,7 @@ export function TripPlanner({ stations, food, location, tumlum, preferredModel, 
           {automatic && (automatic.arrival === null || itinerary.length > 3) ?
             <strong>{automatic.arrival === null ? 'Chưa có lộ trình đủ pin' : 'Mở từng chặng bằng mũi tên ở mỗi trạm'}</strong> :
             <a className="trip-primary" target="_blank" rel="noreferrer" href={tripUrl(start,end,itinerary)}>
-              <Navigation size={17} /> Google Maps · {itinerary.length}{automatic ? ' trạm sạc' : '/3 điểm dừng'}
+              <Navigation size={17} /> Google Maps · {itinerary.length}{automatic ? night ? ' điểm dừng' : ' trạm sạc' : '/3 điểm dừng'}
             </a>}
         </footer>
       </>}

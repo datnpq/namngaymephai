@@ -31,10 +31,10 @@ export function StatsBar({ mode, stations, places }: StatsBarProps) {
     const withHours = places.filter((p) => p.openHours).length
     const provinces = new Set(places.map((p) => p.province).filter(Boolean)).size
     items = [
-      { value: places.length, label: mode === 'fuel' ? 'Cây xăng' : mode === 'swap' ? 'Đổi pin' : mode === 'cafes' ? 'Quán cafe' : 'Quán ăn' },
+      { value: places.length, label: mode === 'camping' ? 'Dã ngoại' : mode === 'fuel' ? 'Cây xăng' : mode === 'swap' ? 'Đổi pin' : mode === 'cafes' ? 'Quán cafe' : 'Quán ăn' },
       { value: nearStation, label: 'Gần trạm sạc' },
       { value: provinces, label: 'Tỉnh / TP' },
-      ...(mode === 'swap' ? [] : [{ value: withHours, label: 'Có giờ mở' }])
+      ...(mode === 'camping' ? [{value: places.filter(p => p.campFacts).length, label:'Có góp ý'}] : mode === 'swap' ? [] : [{ value: withHours, label: 'Có giờ mở' }])
     ]
   }
 

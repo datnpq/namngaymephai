@@ -28,6 +28,7 @@ interface UserRow {
   vehicle: string | null
   vehicle_public: number
   vehicle_bonus: number
+  camp_bonus?: number
   public_id: string | null
   /** 0 bình thường, 1 đang ẩn, 2 đã duyệt là ổn (xem migrations/0006). */
   name_state: number
@@ -112,12 +113,12 @@ export function publicProfile(row: UserRow) {
     vehicle: vehicleById(row.vehicle)?.id ?? null,
     vehiclePublic: Boolean(row.vehicle_public),
     vehicleBonus: Boolean(row.vehicle_bonus),
-    badges: badgesFor({
+    badges: [...badgesFor({
       reportCount: row.report_count,
       confirmedCount: row.confirmed_count,
       firstCount: row.first_count,
       hasVehicle: Boolean(vehicleById(row.vehicle))
-    })
+    }), { id:'dan-camping', name:'Dân Camping', description:'Góp thông tin một bãi', earned:!!row.camp_bonus }]
   }
 }
 

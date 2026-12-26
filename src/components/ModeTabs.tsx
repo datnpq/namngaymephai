@@ -1,12 +1,13 @@
-import { BatteryPlus, Coffee, Fuel, Utensils, Zap } from 'lucide-react'
+import { Tent, BatteryPlus, Coffee, Fuel, Utensils, Zap } from 'lucide-react'
 import { prefetchPlaces } from '../data/places'
 import type { AppMode } from '../types'
 
-export const placeUnits = { cafes: 'quán cà phê', food: 'quán ăn', fuel: 'cây xăng', swap: 'trạm đổi pin' }
+export const placeUnits = { cafes: 'quán cà phê', food: 'quán ăn', fuel: 'cây xăng', swap: 'trạm đổi pin', camping: 'điểm dã ngoại' }
 const tabs = [
   ['stations', 'Trạm sạc', 'Sạc', Zap],
   ['swap', 'Đổi pin', 'Đổi pin', BatteryPlus],
   ['fuel', 'Cây xăng', 'Xăng', Fuel],
+  ['camping', 'Camping', 'Trại', Tent],
   ['cafes', 'Cà phê', 'Cà phê', Coffee],
   ['food', 'Ăn uống', 'Ăn uống', Utensils]
 ] as const
