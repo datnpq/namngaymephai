@@ -7,7 +7,7 @@ import './styles/mobile.css'
 import './styles/desktop.css'
 import { release, showRelease } from './release'
 import './styles/motion.css'
-import { ChevronUp, ChevronDown, Route, Coffee, Download, Palette, RotateCcw, Smartphone, Utensils, WifiOff, Zap } from 'lucide-react'
+import { ChevronUp, ChevronDown, Route, Download, Palette, RotateCcw, Smartphone, WifiOff, Zap } from 'lucide-react'
 import type {
   AppMode,
   Place,
@@ -18,7 +18,8 @@ import type {
   UserLocation
 } from './types'
 import { fetchStations } from './data/stations'
-import { fetchPlaces, prefetchPlaces } from './data/places'
+import { ModeTabs, placeUnits } from './components/ModeTabs'
+import { fetchPlaces } from './data/places'
 import { formatKm, haversineKm } from './utils/distance'
 import { matchesCharge, stationMaxPower } from './utils/pillars'
 import { normalizeText } from './utils/text'
@@ -96,7 +97,7 @@ const DEFAULT_PLACE_FILTER: PlaceFilter = {
 
 function parseInitialMode(): AppMode {
   const m = new URLSearchParams(window.location.search).get('mode')
-  if (m === 'cafes' || m === 'food') return m
+  if (m === 'cafes' || m === 'food' || m === 'fuel' || m === 'swap') return m
   return 'stations'
 }
 
@@ -153,6 +154,7 @@ export default function App() {
   const [mode, setMode] = useState<AppMode>(parseInitialMode)
   const [data, setData] = useState<StationsData | null>(null)
   const [cafes, setCafes] = useState<Place[] | null>(null)
+  const [energy, setEnergy] = useState<Partial<Record<'fuel' | 'swap', Place[]>>>({})
   const [food, setFood] = useState<Place[] | null>(null)
   const [showCafesOverlay, setShowCafesOverlay] = useState(false)
   const [loadError, setLoadError] = useState<string | null>(null)
@@ -349,10 +351,16 @@ export default function App() {
     loadStations()
   }, [loadStations])
 
+  useEffect(() => {
+    if ((mode === 'fuel' || mode === 'swap') && !energy[mode]) {
+      fetchPlaces(mode).then(({ places }) => setEnergy(prev => ({ ...prev, [mode]: places })))
+    }
+  }, [mode, energy])
+
   // Tải lazy dữ liệu Cà phê / Ăn uống khi mở tab hoặc khi xem chi tiết trạm
   useEffect(() => {
-    const needCafes = mode === 'cafes' || showCafesOverlay || (mode === 'stations' && selection !== null)
-    const needFood = planning || mode === 'food' || (mode === 'stations' && selection !== null)
+    const needCafes = mode === 'cafes' || showCafesOverlay
+    const needFood = planning || mode === 'food'
     if (needCafes && cafes === null) {
       fetchPlaces('cafes').then((res) => setCafes(res.places))
     }
@@ -407,7 +415,7 @@ export default function App() {
       : data.stations
     return withCommunityStations(official, community.contributed ?? [], facts)
   }, [data, community.facts, community.contributed])
-  const activePlaces = mode === 'cafes' ? cafes : mode === 'food' ? food : null
+  const activePlaces = mode === 'cafes' ? cafes : mode === 'food' ? food : mode === 'stations' ? null : energy[mode] ?? null
 
   // Đọc ?station=<id>, ?place=<id>, ?nearme=1 khi tải trang lần đầu
   useEffect(() => {
@@ -528,7 +536,7 @@ export default function App() {
       map.set(
         p.id,
         normalizeText(
-          `${p.name} ${p.brand ?? ''} ${p.address} ${p.district ?? ''} ${p.province ?? ''} ${(p.tags ?? []).join(' ')}`
+          `${p.name} ${p.brand ?? ''} ${p.kind === 'swap' && p.brand === 'VinFast' ? 'V-Green VGreen' : ''} ${p.address} ${p.district ?? ''} ${p.province ?? ''} ${(p.tags ?? []).join(' ')}`
         )
       )
     }
@@ -842,12 +850,15 @@ export default function App() {
 
   const handleModeChange = (nextMode: AppMode) => {
     if (nextMode === mode) return
+    setPlaceFilter(DEFAULT_PLACE_FILTER)
     setMode(nextMode)
     setSelection(null)
     if (isMobile) setSheetSnap('half')
   }
 
   const handleOpenPlace = (targetMode: Exclude<AppMode, 'stations'>, placeId: string) => {
+    setNearMe(false)
+    setAnchorPoint(null)
     pendingPlaceIdRef.current = placeId
     setMode(targetMode)
     setPlaceFilter(DEFAULT_PLACE_FILTER)
@@ -1038,7 +1049,7 @@ export default function App() {
   )
 
   const activeCount = mode === 'stations' ? filteredStations.length : filteredPlaces.length
-  const unitLabel = mode === 'stations' ? 'trạm' : mode === 'cafes' ? 'quán cafe' : 'quán ăn'
+  const unitLabel = mode === 'stations' ? 'trạm' : placeUnits[mode]
   const isLoadingList = mode === 'stations' ? stations === null : activePlaces === null
 
   const countLabel = isLoadingList
@@ -1049,7 +1060,13 @@ export default function App() {
         : `${activeCount.toLocaleString('vi-VN')} ${unitLabel} trong bán kính ${nearMeRadiusKm} km`
       : `${activeCount.toLocaleString('vi-VN')} ${unitLabel}`
 
-  const emptyStateProps = nearestFallback
+  const emptyStateProps = (mode === 'fuel' || mode === 'swap') && activePlaces?.length === 0
+    ? {
+        emptyMessage: 'Chưa tải được dữ liệu ' + placeUnits[mode] + '. Kiểm tra kết nối rồi thử lại.',
+        emptyActionLabel: 'Tải lại',
+        onEmptyAction: () => setEnergy(prev => ({ ...prev, [mode]: undefined }))
+      }
+    : nearestFallback
     ? {
         emptyMessage: `Không có ${unitLabel} nào trong bán kính ${nearMeRadiusKm} km (gần nhất cách ${formatKm(nearestFallback.closestKm)}).`,
         emptyActionLabel: nearestFallback.nextRadius
@@ -1181,7 +1198,7 @@ export default function App() {
           header={
             <div className="m-sheet__title">
               {activeTitle ? (
-                <strong>{mode === 'stations' ? 'Chi tiết trạm' : 'Chi tiết quán'}</strong>
+                <strong>{mode === 'stations' ? 'Chi tiết trạm' : 'Chi tiết ' + placeUnits[mode]}</strong>
               ) : (
                 <>
                   <strong>{countLabel}</strong>{versionButton}
@@ -1202,8 +1219,6 @@ export default function App() {
               saved={saved.has(selectedStation.id)}
               onToggleSaved={() => toggleSaved(selectedStation.id)}
               station={selectedStation}
-              cafes={cafes ?? []}
-              food={food ?? []}
               distanceKm={referenceOrigin ? haversineKm(referenceOrigin, selectedStation) : undefined}
               datasetUpdatedAt={data?.updatedAt}
               canPreviewRoute={isRoutingConfigured() && isOnline}
@@ -1406,40 +1421,7 @@ export default function App() {
           </div>
 
           <div className="mode-tabs" role="tablist" aria-label="Chọn loại địa điểm">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={mode === 'stations'}
-              className={`mode-tab ${mode === 'stations' ? 'mode-tab--stations' : ''}`}
-              onClick={() => handleModeChange('stations')}
-            >
-              <Zap size={14} strokeWidth={2.3} aria-hidden="true" />
-              <span>Trạm sạc</span>
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={mode === 'cafes'}
-              className={`mode-tab ${mode === 'cafes' ? 'mode-tab--cafes' : ''}`}
-              onClick={() => handleModeChange('cafes')}
-              onPointerEnter={() => prefetchPlaces('cafes')}
-              onPointerDown={() => prefetchPlaces('cafes')}
-            >
-              <Coffee size={14} strokeWidth={2.3} aria-hidden="true" />
-              <span>Cà phê</span>
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={mode === 'food'}
-              className={`mode-tab ${mode === 'food' ? 'mode-tab--food' : ''}`}
-              onClick={() => handleModeChange('food')}
-              onPointerEnter={() => prefetchPlaces('food')}
-              onPointerDown={() => prefetchPlaces('food')}
-            >
-              <Utensils size={14} strokeWidth={2.3} aria-hidden="true" />
-              <span>Ăn uống</span>
-            </button>
+            <ModeTabs mode={mode} onChange={handleModeChange} />
           </div>
 
           {!isOnline && (
@@ -1575,8 +1557,6 @@ export default function App() {
                 saved={saved.has(selectedStation.id)}
                 onToggleSaved={() => toggleSaved(selectedStation.id)}
                 station={selectedStation}
-                cafes={cafes ?? []}
-                food={food ?? []}
                 distanceKm={referenceOrigin ? haversineKm(referenceOrigin, selectedStation) : undefined}
                 datasetUpdatedAt={data?.updatedAt}
                 canPreviewRoute={isRoutingConfigured() && isOnline}

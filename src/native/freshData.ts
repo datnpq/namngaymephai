@@ -3,7 +3,7 @@
 // và dùng ở lần mở sau. Mất mạng thì vẫn chạy bằng bản đang có.
 import { isNative, WEB_ORIGIN } from '../platform.ts'
 
-export type DataName = 'stations' | 'cafes' | 'food'
+export type DataName = 'stations' | 'cafes' | 'food' | 'fuel' | 'swap'
 
 /**
  * Phiên bản cách cất dữ liệu trong IndexedDB. Đổi dạng Meta hoặc dạng nội dung cất (hay app cần
@@ -32,7 +32,7 @@ const DB_NAME = 'nnmp-data'
 const STORE = 'files'
 const DAY_MS = 24 * 60 * 60 * 1000
 // Ít hơn mức này thì coi như file hỏng (dữ liệu thật có hàng nghìn dòng).
-const MIN_ROWS: Record<DataName, number> = { stations: 1000, cafes: 100, food: 100 }
+const MIN_ROWS: Record<DataName, number> = { stations: 1000, cafes: 100, food: 100, fuel: 100, swap: 10 }
 
 /** Đọc "updatedAt" ở đầu file mà không cần parse cả chục MB JSON. */
 export function peekUpdatedAt(text: string): string | null {
@@ -218,7 +218,7 @@ async function refreshOne(name: DataName): Promise<void> {
 }
 
 /** Tải ngầm dữ liệu mới từ web. Không báo lỗi ra ngoài: mất mạng thì thôi, lần sau thử lại. */
-export async function refreshData(names: DataName[] = ['stations', 'cafes', 'food']): Promise<void> {
+export async function refreshData(names: DataName[] = ['stations', 'cafes', 'food', 'fuel', 'swap']): Promise<void> {
   if (!isNative || typeof indexedDB === 'undefined') return
   if (typeof navigator !== 'undefined') {
     if (navigator.onLine === false) return

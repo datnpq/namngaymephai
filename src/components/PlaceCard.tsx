@@ -1,5 +1,5 @@
 import { SpotArt } from './SpotArt'
-import { Clock, Coffee, Navigation, Utensils, Zap } from 'lucide-react'
+import { Clock, BatteryPlus, Fuel, Coffee, Navigation, Utensils, Zap } from 'lucide-react'
 import type { Place } from '../types'
 import { directionsUrl } from '../utils/directions'
 import { formatKm } from '../utils/distance'
@@ -13,7 +13,9 @@ interface PlaceCardProps {
 
 export function PlaceCard({ place, distanceKm, selected, onClick }: PlaceCardProps) {
   const isCafe = place.kind === 'cafe'
-  const kindLabel = isCafe ? 'Cà phê' : place.kind === 'fast_food' ? 'Ăn nhanh' : 'Quán ăn'
+  const energy = place.kind === 'fuel' || place.kind === 'swap'
+  const Icon = place.kind === 'fuel' ? Fuel : place.kind === 'swap' ? BatteryPlus : isCafe ? Coffee : Utensils
+  const kindLabel = place.kind === 'fuel' ? 'Cây xăng' : place.kind === 'swap' ? 'Đổi pin' : isCafe ? 'Cà phê' : place.kind === 'fast_food' ? 'Ăn nhanh' : 'Quán ăn'
 
   return (
     <article className={`station-card ${selected ? 'station-card--selected' : ''}`}>
@@ -25,24 +27,22 @@ export function PlaceCard({ place, distanceKm, selected, onClick }: PlaceCardPro
         aria-label={`Chọn ${place.name}`}
       />
       <div className="station-card__brand-row">
-        <span className={`badge ${isCafe ? 'badge--cafe' : 'badge--food'}`}>
-          {isCafe ? (
-            <Coffee size={11} strokeWidth={2.4} aria-hidden="true" />
-          ) : (
-            <Utensils size={11} strokeWidth={2.4} aria-hidden="true" />
-          )}
+        <span className={`badge ${energy ? 'badge--active' : isCafe ? 'badge--cafe' : 'badge--food'}`}>
+          <Icon size={13} aria-hidden="true" />
           <span>{kindLabel}</span>
         </span>
-        {place.brand && <span className="station-card__code">{place.brand}</span>}
+        {place.brand && place.brand !== place.name && <span className="station-card__code">{place.brand}</span>}
         {distanceKm !== undefined && (
           <span className="station-card__distance">{formatKm(distanceKm)}</span>
         )}
       </div>
 
-      <SpotArt spot={place} />
+      {!energy && <SpotArt spot={place} />}
       <h3 className="station-card__name">{place.name}</h3>
 
-      {place.address && <p className="station-card__address">{place.address}</p>}
+      {(place.address || energy) && <p className="station-card__address">
+        {place.address || [place.province, place.lat.toFixed(5) + ', ' + place.lng.toFixed(5)].filter(Boolean).join(' · ')}
+      </p>}
 
       {(place.openHours || place.nearStationKm !== undefined) && (
         <p className="station-card__pillars">
@@ -64,7 +64,7 @@ export function PlaceCard({ place, distanceKm, selected, onClick }: PlaceCardPro
         {place.nearStationKm != null && (
           <span className="badge badge--active">⚡ Gần trạm ({formatKm(place.nearStationKm)})</span>
         )}
-        {(place.tags ?? []).slice(0, 2).map((tag) => (
+        {place.kind !== 'swap' && (place.tags ?? []).slice(0, 2).map((tag) => (
           <span className="badge badge--neutral" key={tag}>
             {tag}
           </span>

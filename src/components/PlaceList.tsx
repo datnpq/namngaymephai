@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Place, UserLocation } from '../types'
 import { haversineKm } from '../utils/distance'
+import { EnergySource } from './EnergySource'
 import { PlaceCard } from './PlaceCard'
 
 const PAGE_SIZE = 60
@@ -47,7 +48,7 @@ export function PlaceList({
   if (loading) {
     return (
       <div className="station-list station-list--empty" aria-busy="true">
-        <p>Đang tải danh sách quán…</p>
+        <p>Đang tải danh sách địa điểm…</p>
       </div>
     )
   }
@@ -55,8 +56,8 @@ export function PlaceList({
   if (places.length === 0) {
     return (
       <div className="station-list station-list--empty">
-        <p>{emptyMessage ?? 'Không tìm thấy quán nào phù hợp.'}</p>
-        <p>Thử đổi từ khóa hoặc bộ lọc.</p>
+        <p>{emptyMessage ?? 'Không tìm thấy địa điểm nào phù hợp.'}</p>
+        {!emptyActionLabel && <p>Thử đổi từ khóa hoặc bộ lọc.</p>}
         {emptyActionLabel && onEmptyAction && (
           <button type="button" className="station-list__action" onClick={onEmptyAction}>
             {emptyActionLabel}
@@ -71,6 +72,7 @@ export function PlaceList({
 
   return (
     <div className="station-list" ref={listRef}>
+      <EnergySource kind={visible[0]?.kind} />
       {visible.map((place) => (
         <div key={place.id} data-place-id={place.id}>
           <PlaceCard
@@ -87,7 +89,7 @@ export function PlaceList({
           className="station-list__more"
           onClick={() => setLimit((n) => n + PAGE_SIZE)}
         >
-          Xem thêm {Math.min(remaining, PAGE_SIZE)} quán (còn {remaining})
+          Xem thêm {Math.min(remaining, PAGE_SIZE)} địa điểm (còn {remaining})
         </button>
       )}
     </div>

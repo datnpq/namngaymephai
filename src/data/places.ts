@@ -1,14 +1,14 @@
-import type { Place, PlacesData, Station } from '../types'
+import type { AppMode, Place, PlacesData, Station } from '../types'
 import { haversineKm } from '../utils/distance.ts'
 import { loadFreshData } from '../native/freshData.ts'
 
-const inFlight = new Map<'cafes' | 'food', Promise<PlacesData>>()
+const inFlight = new Map<Exclude<AppMode, 'stations'>, Promise<PlacesData>>()
 
 /**
  * Tải danh sách quán, dùng chung một lần tải cho mỗi loại: tải trước (chạm vào tab, lúc rảnh)
  * và lúc mở tab không tải và parse file vài MB hai lần. Tải lỗi thì lần gọi sau thử lại.
  */
-export function fetchPlaces(kind: 'cafes' | 'food'): Promise<PlacesData> {
+export function fetchPlaces(kind: Exclude<AppMode, 'stations'>): Promise<PlacesData> {
   let pending = inFlight.get(kind)
   if (!pending) {
     pending = loadPlaces(kind).then((data) => {
@@ -21,17 +21,17 @@ export function fetchPlaces(kind: 'cafes' | 'food'): Promise<PlacesData> {
 }
 
 /** Tải trước dữ liệu quán, không báo lỗi. */
-export function prefetchPlaces(kind: 'cafes' | 'food'): void {
+export function prefetchPlaces(kind: Exclude<AppMode, 'stations'>): void {
   void fetchPlaces(kind)
 }
 
-async function loadPlaces(kind: 'cafes' | 'food'): Promise<PlacesData> {
+async function loadPlaces(kind: Exclude<AppMode, 'stations'>): Promise<PlacesData> {
   try {
     const fresh = await loadFreshData<PlacesData>(kind)
     if (fresh) return fresh
     const res = await fetch(`/data/${kind}.json`)
     if (!res.ok) return { updatedAt: '', places: [] }
-    return res.json()
+    return await res.json()
   } catch {
     return { updatedAt: '', places: [] }
   }

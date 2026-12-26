@@ -93,12 +93,12 @@ export default defineConfig(({ mode }) => {
       },
       workbox: {
         globPatterns: ['**/*.{js,css,svg,png,jpg,ico,json}'],
-        globIgnores: ['og-mephai.png', 'data/stations.json', 'data/cafes.json', 'data/food.json'],
+        globIgnores: ['og-mephai.png', 'data/stations.json', 'data/cafes.json', 'data/food.json', 'data/fuel.json', 'data/swap.json'],
         navigateFallback: null,
         cleanupOutdatedCaches: true,
         runtimeCaching: [
           {
-            urlPattern: /\/data\/(stations|cafes|food)\.json$/i,
+            urlPattern: /\/data\/(stations|cafes|food|fuel|swap)\.json$/i,
             handler: 'StaleWhileRevalidate',
             options: {
               cacheName: 'app-data',

@@ -7,11 +7,9 @@ import {
   SlidersHorizontal,
   ChevronDown,
   Clock,
-  Coffee,
   LocateFixed,
   MapPin,
   Search,
-  Utensils,
   X,
   Zap
 } from 'lucide-react'
@@ -20,7 +18,7 @@ import type { AppMode, ChargeFilter, PlaceFilter, SortMode, StationFilter } from
 import { Networks, Vehicles } from '../Picker'
 import type { AnchorPoint } from '../../utils/navigation'
 import { AddressSuggest } from '../AddressSuggest'
-import { prefetchPlaces } from '../../data/places'
+import { ModeTabs, placeUnits } from '../ModeTabs'
 import { CHARGE_FILTER_OPTIONS, COUNTRY_LABELS, RADIUS_OPTIONS, SORT_OPTIONS } from '../FilterBar'
 
 interface MobileTopBarProps {
@@ -159,40 +157,9 @@ export function MobileTopBar({
   return (
     <div className="m-topbar">
       <div className="m-mode-bar" role="tablist" aria-label="Chọn loại địa điểm">
-        <button
-          type="button"
-          role="tab"
-          aria-selected={mode === 'stations'}
-          className={`m-mode-pill ${mode === 'stations' ? 'm-mode-pill--stations' : ''}`}
-          onClick={() => onModeChange('stations')}
-        >
-          <Zap size={13} strokeWidth={2.4} aria-hidden="true" />
-          <span>Trạm sạc</span>
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={mode === 'cafes'}
-          className={`m-mode-pill ${mode === 'cafes' ? 'm-mode-pill--cafes' : ''}`}
-          onClick={() => onModeChange('cafes')}
-          onPointerDown={() => prefetchPlaces('cafes')}
-        >
-          <Coffee size={13} strokeWidth={2.4} aria-hidden="true" />
-          <span>Cà phê</span>
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={mode === 'food'}
-          className={`m-mode-pill ${mode === 'food' ? 'm-mode-pill--food' : ''}`}
-          onClick={() => onModeChange('food')}
-          onPointerDown={() => prefetchPlaces('food')}
-        >
-          <Utensils size={13} strokeWidth={2.4} aria-hidden="true" />
-          <span>Ăn uống</span>
-        </button>
+        <ModeTabs mobile mode={mode} onChange={onModeChange} />
         <button type="button" className="m-mode-pill trip-launch" onClick={onTrip}>
-          <Route size={13} /> Lịch trình
+          <Route size={16} /> <span>Lịch trình</span>
         </button>
       </div>
 
@@ -203,6 +170,8 @@ export function MobileTopBar({
           placeholder={
             mode === 'stations'
               ? 'Tìm trạm, mã…'
+              : mode === 'fuel' ? 'Tìm cây xăng, hãng, nhiên liệu…'
+              : mode === 'swap' ? 'Tìm VinFast, Selex, địa chỉ…'
               : mode === 'cafes'
                 ? 'Tìm cà phê, địa chỉ…'
                 : 'Tìm quán, món…'
@@ -234,7 +203,7 @@ export function MobileTopBar({
                   <option key={km} value={km}>Bán kính {km} km</option>
                 ))}
                 <option value="off">
-                  Xem tất cả {mode === 'stations' ? 'trạm' : mode === 'cafes' ? 'quán cafe' : 'quán ăn'}
+                  Xem tất cả {mode === 'stations' ? 'trạm' : placeUnits[mode]}
                 </option>
               </select>
             </label>
@@ -426,7 +395,7 @@ export function MobileTopBar({
         ) : (
           <dialog ref={dialog} className="station-filters" aria-labelledby="place-filters-heading">
             <header>
-              <h2 id="place-filters-heading">{mode === 'cafes' ? 'Lọc quán cà phê' : 'Lọc quán ăn'}</h2>
+              <h2 id="place-filters-heading">{'Lọc ' + placeUnits[mode]}</h2>
               {themeButton}
               <button onClick={() => dialog.current?.close()} aria-label="Đóng bộ lọc"><X /></button>
             </header>
@@ -456,7 +425,7 @@ export function MobileTopBar({
                 </option>
               ))}
             </ChipSelect>
-            <button
+            {mode !== 'swap' && <button
               type="button"
               className={`m-chip m-chip--btn ${placeFilter.hasHoursOnly ? 'm-chip--active' : ''}`}
               aria-pressed={placeFilter.hasHoursOnly}
@@ -466,11 +435,11 @@ export function MobileTopBar({
             >
               <Clock size={13} strokeWidth={2.4} aria-hidden="true" />
               <span>Có giờ mở</span>
-            </button>
+            </button>}
             </div>
             <footer>
               <button disabled={isDefault} onClick={onReset}>Đặt lại</button>
-              <button onClick={() => dialog.current?.close()}>Xem {localMatchCount.toLocaleString('vi-VN')} quán</button>
+              <button onClick={() => dialog.current?.close()}>Xem {localMatchCount.toLocaleString('vi-VN')} {placeUnits[mode]}</button>
             </footer>
           </dialog>
         )}

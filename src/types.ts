@@ -1,4 +1,4 @@
-export type AppMode = 'stations' | 'cafes' | 'food'
+export type AppMode = 'stations' | 'cafes' | 'food' | 'fuel' | 'swap'
 
 export type StationStatus = 'Đang hoạt động' | 'Tạm dừng' | 'Chưa rõ'
 export type StationType = 'Công cộng' | 'Cá nhân' | 'Chưa rõ'
@@ -90,12 +90,13 @@ export interface StationsData {
   stations: Station[]
 }
 
-export type PlaceKind = 'cafe' | 'restaurant' | 'fast_food'
+export type PlaceKind = 'cafe' | 'restaurant' | 'fast_food' | 'fuel' | 'swap'
 
 export interface Place {
   id: string
   country: string
   kind: PlaceKind
+  sourcePath?: string
   name: string
   brand?: string | null
   address: string

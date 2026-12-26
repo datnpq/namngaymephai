@@ -1,0 +1,3569 @@
+{
+  "fetchedAt": "2026-12-25T03:09:54.102Z",
+  "items": [
+    {
+      "id": "00479e948f74e6",
+      "path": "/khanh-hoa/xa-lam-son/ql-27a/tu-doi-pin-vinfast-bui-my-linh-nguyen-thi-kim-ly-duong-ql-27a-thon-tra-giang-3-lam-son.html",
+      "lat": 11.788444,
+      "lng": 108.766706,
+      "address": "Thửa đất số 161, tờ bản  số 149, Đường QL 27A, Thôn Trà Giang 3, Xã Lâm Sơn,",
+      "province": "Khánh Hòa",
+      "name": "Tủ đổi pin VinFast BÙI MỸ LINH/NGUYỄN THỊ KIM LÝ_ Đường QL 27A, Thôn Trà Giang 3, Lâm Sơn,"
+    },
+    {
+      "id": "007793c6bc1a76",
+      "path": "/tp-ho-chi-minh/phuong-thanh-my-tay/truong-sa/01/tu-doi-pin-vinfast-01-truong-sa.html",
+      "lat": 10.788194,
+      "lng": 106.709167,
+      "address": "Số 01 Trường Sa, Phường Gia Định, HCM",
+      "province": "TP. Hồ Chí Minh",
+      "name": "Tủ đổi pin VinFast 01 Trường Sa"
+    },
+    {
+      "id": "0201b270e1dbfd",
+      "path": "/lao-cai/phuong-van-phu/tu-doi-pin-vinfast-anh-hoang-to-8-yen-thinh.html",
+      "lat": 21.722521,
+      "lng": 104.92671,
+      "address": "Yên Thịnh, Yên Bái, Lào Cai",
+      "province": "Lào Cai",
+      "name": "Tủ đổi pin VinFast Anh Hoàng - Tổ 8, Yên Thịnh"
+    },
+    {
+      "id": "020776928c96a5",
+      "path": "/khanh-hoa/xa-lam-son/tu-doi-pin-vinfast-bui-thi-tuyet-nhung-to-ban-do-293.html",
+      "lat": 11.790943,
+      "lng": 108.764391,
+      "address": "Thửa đất số 27, tờ bản đồ 293, Thôn Trà Giang 3, Xã Lâm Sơn, Khánh Hoà",
+      "province": "Khánh Hòa",
+      "name": "Tủ đổi pin VinFast BÙI THỊ TUYẾT NHUNG_tờ bản đồ 293"
+    },
+    {
+      "id": "02259948b12707",
+      "path": "/thai-nguyen/phuong-phan-dinh-phung/tu-doi-pin-vinfast-bui-trong-huan.html",
+      "lat": 21.583752,
+      "lng": 105.836918,
+      "address": "Tổ 12, phường Phan Đình Phùng, Thái Nguyên",
+      "province": "Thái Nguyên",
+      "name": "Tủ đổi pin VinFast BÙI TRỌNG HUÂN"
+    },
+    {
+      "id": "030b6a58085231",
+      "path": "/dien-bien/xa-thanh-nua/tu-doi-pin-vinfast-ca-thi-thu-hien.html",
+      "lat": 21.428003,
+      "lng": 102.996882,
+      "address": "Bản Co Pao, Thanh Nưa, Điện Biên",
+      "province": "Điện Biên",
+      "name": "Tủ đổi pin VinFast Cà Thị Thu Hiền"
+    },
+    {
+      "id": "03d9a7301ca3e2",
+      "path": "/hue/phuong-thuan-hoa/tran-phu/100/tu-doi-pin-vinfast-100-tran-phu.html",
+      "lat": 16.452219,
+      "lng": 107.591266,
+      "address": "100 Trần Phú, Phường Thuận Hóa, TP Huế",
+      "province": "Huế",
+      "name": "Tủ đổi pin VinFast 100 Trần Phú"
+    },
+    {
+      "id": "050d8b0ae1f209",
+      "path": "/hue/xa-binh-dien/tu-doi-pin-vinfast-buu-dien-a-ngo-xa-a-luoi-2.html",
+      "lat": 16.34975,
+      "lng": 107.50577,
+      "address": "Thôn Quảng Mai, Xã A Lưới 2, TP Huế",
+      "province": "Huế",
+      "name": "Tủ đổi pin VinFast Bưu điện A Ngo - Xã A Lưới 2"
+    },
+    {
+      "id": "05e7c0de647110",
+      "path": "/vinh-long/xa-thanh-phong/tu-doi-pin-vinfast-buu-cuc-vnp-an-qui-an-qui-vinh-long.html",
+      "lat": 9.876796,
+      "lng": 106.627889,
+      "address": "Ấp An Phú-Xã An Quy-Huyện Thạnh Phú-Bến Tre",
+      "province": "Vĩnh Long",
+      "name": "Tủ đổi pin VinFast Bưu Cục VNP An Qui, An Qui, Vĩnh Long"
+    },
+    {
+      "id": "062ceddc5e894a",
+      "path": "/quang-ngai/phuong-truong-quang-trong/vo-nguyen-giap/960/tu-doi-pin-vinfast-bui-huu-thanh-cat-960-vo-nguyen-giap.html",
+      "lat": 15.151825,
+      "lng": 108.776895,
+      "address": "960 Võ Nguyên Giáp,phường Trương Quang Trọng,Quảng Ngãi",
+      "province": "Quảng Ngãi",
+      "name": "Tủ đổi pin VinFast BÙI HỮU THÀNH CÁT_960 Võ Nguyên Giáp"
+    },
+    {
+      "id": "0656e66f805b19",
+      "path": "/khanh-hoa/phuong-dong-ninh-hoa/tu-doi-pin-vinfast-bai-do-xe-ninh-thuy.html",
+      "lat": 12.512444,
+      "lng": 109.236435,
+      "address": "Tổ dân phố Mỹ Á, Phường Ninh Thủy,Phường Ninh Hòa",
+      "province": "Khánh Hòa",
+      "name": "Tủ đổi pin VinFast Bãi đỗ xe Ninh Thủy"
+    },
+    {
+      "id": "0716052d63f9bd",
+      "path": "/hai-phong/xa-thanh-mien/tu-doi-pin-vinfast-luong-xuan-thuy.html",
+      "lat": 20.759115,
+      "lng": 106.220616,
+      "address": "Thôn Cao Lý",
+      "province": "Hải Phòng",
+      "name": "Tủ đổi pin VinFast - LƯƠNG XUÂN THÙY"
+    },
+    {
+      "id": "075a59cabb6cc3",
+      "path": "/hung-yen/xa-long-hung/tu-doi-pin-vinfast-bui-thi-ngo.html",
+      "lat": 20.617616,
+      "lng": 106.151335,
+      "address": "Thôn Hưng Nhân - Xã Long Hưng - Tỉnh Hưng Yên",
+      "province": "Hưng Yên",
+      "name": "Tủ đổi pin VinFast BÙI THỊ NGỌ"
+    },
+    {
+      "id": "07799877c96da0",
+      "path": "/dien-bien/xa-muong-ang/tu-doi-pin-vinfast-cong-ty-tnhh-hoang-nga-tinh-dien-bien.html",
+      "lat": 21.520368,
+      "lng": 103.22533,
+      "address": "Khối 7,thị trấn Mường Ảng,huyện Mường Ảng,tỉnh Điện Biên",
+      "province": "Điện Biên",
+      "name": "Tủ đổi pin VinFast CÔNG TY TNHH HOÀNG NGA TỈNH ĐIỆN BIÊN"
+    },
+    {
+      "id": "07d14ce5fbf717",
+      "path": "/son-la/xa-chieng-mung/tu-doi-pin-vinfast-bui-van-thoan.html",
+      "lat": 21.224772,
+      "lng": 104.016426,
+      "address": "BẢN HỜI, XÃ CHIỀNG MUNG, SƠN LA",
+      "province": "Sơn La",
+      "name": "Tủ đổi pin VinFast BÙI VĂN THOAN"
+    },
+    {
+      "id": "081c124ef7d035",
+      "path": "/da-nang/xa-nui-thanh/tu-doi-pin-vinfast-an-tan-vien-khoi-3-nui-thanh-da-nang.html",
+      "lat": 15.429953,
+      "lng": 108.660967,
+      "address": "Thửa đất số 10, tờ bản đồ số 41, khối 3, xã Núi Thành, Đà Nẵng",
+      "province": "Đà Nẵng",
+      "name": "Tủ đổi pin VinFast An Tân Viên_Khối 3, Núi Thành, Đà Nẵng"
+    },
+    {
+      "id": "082f58561cc694",
+      "path": "/an-giang/dac-khu-phu-quoc/tu-doi-pin-vinfast-bdx-bung-goi.html",
+      "lat": 10.260141,
+      "lng": 103.968303,
+      "address": "Búng Gội, Cửa Dương, Phú Quốc",
+      "province": "An Giang",
+      "name": "Tủ đổi pin VinFast BĐX Búng Gội"
+    },
+    {
+      "id": "08c27efbe0e2ec",
+      "path": "/cao-bang/xa-bao-lac/tu-doi-pin-vinfast-cua-hang-xang-dau-viet-khanh-so-1.html",
+      "lat": 22.910383,
+      "lng": 105.677116,
+      "address": "Xóm Bản Piậy, xã Hồng Trị, Bảo Lạc, Cao Bằng",
+      "province": "Cao Bằng",
+      "name": "Tủ đổi pin VinFast Cửa hàng xăng dầu Việt Khanh Số 1"
+    },
+    {
+      "id": "08f90bae51278d",
+      "path": "/tp-ho-chi-minh/phuong-tan-dinh/hoang-sa/01/tu-doi-pin-vinfast-01-hoang-sa.html",
+      "lat": 10.792527,
+      "lng": 106.702212,
+      "address": "01 Hoàng Sa, Phường Tân Định, HCM",
+      "province": "TP. Hồ Chí Minh",
+      "name": "Tủ đổi pin VinFast 01 Hoàng Sa"
+    },
+    {
+      "id": "094ca77601048f",
+      "path": "/quang-tri/phuong-dong-hoi/tu-doi-pin-vinfast-bdx-bo-bien-bao-ninh.html",
+      "lat": 17.454356,
+      "lng": 106.645588,
+      "address": "BĐX Bờ biển Bảo Ninh",
+      "province": "Quảng Trị",
+      "name": "Tủ đổi pin VinFast BĐX Bờ biển Bảo Ninh"
+    },
+    {
+      "id": "096e5f6e434a7f",
+      "path": "/ha-noi/phuong-giang-vo/de-la-thanh/1080/tu-doi-pin-vinfast-1080-d-la-thanh-lang-thuong.html",
+      "lat": 21.02737,
+      "lng": 105.80942,
+      "address": "1080 Đê La Thành, Giarng Võ, Hà Nội",
+      "province": "Hà Nội",
+      "name": "Tủ đổi pin VinFast 1080 Đ. La Thành - Láng Thượng"
+    },
+    {
+      "id": "09c8b3d3e47849",
+      "path": "/lang-son/xa-tan-van/tu-doi-pin-vinfast-bdx-hung-hong.html",
+      "lat": 21.90362,
+      "lng": 106.4254,
+      "address": "Bình Gia, Lạng Sơn",
+      "province": "Lạng Sơn",
+      "name": "Tủ đổi pin VinFast BĐX Hùng Hồng"
+    },
+    {
+      "id": "09dcd1d28de8aa",
+      "path": "/hue/xa-a-luoi-5/tu-doi-pin-vinfast-bds-hkd-vu-hien.html",
+      "lat": 16.303684,
+      "lng": 107.337218,
+      "address": "Xóm Phú Thịnh, thôn Phú Mỹ, Xã Kiều Phú, Thành phố Hà Nội",
+      "province": "Huế",
+      "name": "Tủ đổi pin VinFast BĐS HKD Vũ Hiên"
+    },
+    {
+      "id": "09e0b6e941c295",
+      "path": "/dong-thap/xa-long-binh/tu-doi-pin-vinfast-anh-chieu-long-binh-dong-thap.html",
+      "lat": 10.296296,
+      "lng": 106.631752,
+      "address": "ấp Hoà Phú, xã Long Bình, tỉnh Đồng Tháp",
+      "province": "Đồng Tháp",
+      "name": "Tủ đổi pin VinFast ANH CHIÊU, Long Bình, Đồng Tháp"
+    },
+    {
+      "id": "0a46da56bec640",
+      "path": "/da-nang/xa-thang-an/tu-doi-pin-vinfast-binh-trieu.html",
+      "lat": 15.759298,
+      "lng": 108.393753,
+      "address": "Thôn Phước Ấm (thôn 3), Xã Thăng An, Đà Nẵng",
+      "province": "Đà Nẵng",
+      "name": "Tủ đổi pin VinFast Bình Triều"
+    },
+    {
+      "id": "0b33a48b8de349",
+      "path": "/lang-son/phuong-ky-lua/tu-doi-pin-vinfast-bui-tuan-loi.html",
+      "lat": 21.869897,
+      "lng": 106.758637,
+      "address": "Khối 14, Kỳ Lừa, Tỉnh Lạng Sơn",
+      "province": "Lạng Sơn",
+      "name": "Tủ đổi pin VinFast BÙI TUẤN LỢI"
+    },
+    {
+      "id": "0b3ba68c2cd5f3",
+      "path": "/son-la/phuong-thao-nguyen/tu-doi-pin-vinfast-bui-thi-phuong.html",
+      "lat": 20.843189,
+      "lng": 104.6806,
+      "address": "TỔ DÂN PHỐ 19/5, THẢO NGUYÊN, SƠN LA",
+      "province": "Sơn La",
+      "name": "Tủ đổi pin VinFast BÙI THỊ PHƯƠNG"
+    },
+    {
+      "id": "0e3b3faf39f749",
+      "path": "/ca-mau/phuong-tan-thanh/pham-ngoc-thach/81/tu-doi-pin-vinfast-bai-do-xe-tu-nhan-pham-ngoc-thach.html",
+      "lat": 9.185621,
+      "lng": 105.16964,
+      "address": "Số 81, Đường Phạm Ngọc Thạch, Phường Tân Thành, Tỉnh Cà Mau",
+      "province": "Cà Mau",
+      "name": "Tủ đổi pin VinFast Bãi đỗ xe tư nhân Phạm Ngọc Thạch"
+    },
+    {
+      "id": "0ef35e2244185f",
+      "path": "/dak-lak/xa-tuy-an-nam/tu-doi-pin-vinfast-buu-cuc-vnp-an-chan-thon-phu-thanh-dong-an-nam-dak-lak.html",
+      "lat": 13.181381,
+      "lng": 109.287282,
+      "address": "Thôn Phú Thạnh Đông, Xã Tuy An Nam, Đắk Lắk",
+      "province": "Đắk Lắk",
+      "name": "Tủ đổi pin VinFast Bưu cục VNP An Chấn, Thôn Phú Thạnh Đông, An Nam, Đắk Lắk"
+    },
+    {
+      "id": "106d6000a82c45",
+      "path": "/thai-nguyen/xa-an-khanh/tu-doi-pin-vinfast-anh-bao.html",
+      "lat": 21.63734,
+      "lng": 105.71984,
+      "address": "Chợ Cù Vân, xã An Khánh, Tỉnh Thái Nguyên",
+      "province": "Thái Nguyên",
+      "name": "Tủ đổi pin VinFast Anh Bảo"
+    },
+    {
+      "id": "1071e06fa715f2",
+      "path": "/vinh-long/xa-an-binh/tu-doi-pin-vinfast-buu-cuc-vnp-an-binh-cai-von-vinh-long.html",
+      "lat": 10.271453,
+      "lng": 105.964503,
+      "address": "Chợ cầu chùa, Ấp An Hòa, An Bình, Vĩnh Long, Việt Nam",
+      "province": "Vĩnh Long",
+      "name": "Tủ đổi pin VinFast Bưu Cục VNP An Bình, Cái Vồn, Vĩnh Long"
+    },
+    {
+      "id": "10c0da0107b90c",
+      "path": "/thai-nguyen/xa-vo-tranh/quoc-lo-3-so-nha-126/tu-doi-pin-vinfast-bui-ba-ngu.html",
+      "lat": 21.64713,
+      "lng": 105.75383,
+      "address": "Đường Quốc lộ 3 số nhà 126, xóm Bờ Đậu, xã Cổ Lũng, huyện Phú Lương, tỉnh Thái Nguyên",
+      "province": "Thái Nguyên",
+      "name": "Tủ đổi pin VinFast BÙI BÁ NGŨ"
+    },
+    {
+      "id": "1175af801b7aa9",
+      "path": "/quang-ngai/xa-binh-son/tu-doi-pin-vinfast-buu-cuc-nuoc-man.html",
+      "lat": 15.34322,
+      "lng": 108.73444,
+      "address": "Thôn Nam Bình, X. Bình Sơn",
+      "province": "Quảng Ngãi",
+      "name": "Tủ đổi pin VinFast Bưu Cục Nước Mặn"
+    },
+    {
+      "id": "11ba6d662c62e4",
+      "path": "/lam-dong/xa-tanh-linh/tu-doi-pin-vinfast-bdx-lac-tin.html",
+      "lat": 11.092563,
+      "lng": 107.67942,
+      "address": "Trần Hưng Đạo -Xã Tánh Linh- Tỉnh lâm Đồng",
+      "province": "Lâm Đồng",
+      "name": "Tủ đổi pin VinFast BDX Lạc Tín"
+    },
+    {
+      "id": "120688632f0444",
+      "path": "/gia-lai/phuong-dien-hong/tran-quy-cap/127/tu-doi-pin-vinfast-btn-tram-sac-thao-phuong-2.html",
+      "lat": 13.986102,
+      "lng": 107.993172,
+      "address": "127 Trần Quý Cáp, Yên Đỗ, Pleiku, Gia Lai",
+      "province": "Gia Lai",
+      "name": "Tủ đổi pin VinFast BTN - Trạm sạc Thảo Phương 2"
+    },
+    {
+      "id": "127195124f25ab",
+      "path": "/dong-nai/phuong-long-khanh/pham-the-hien/42/tu-doi-pin-vinfast-hds-102.html",
+      "lat": 10.932939,
+      "lng": 107.2562,
+      "address": "42 Phạm Thế Hiển, Long Khánh, Đồng Nai",
+      "province": "Đồng Nai",
+      "name": "Tủ đổi pin VinFast .HDS.102"
+    },
+    {
+      "id": "1327c2335829af",
+      "path": "/hai-phong/xa-truong-tan/tu-doi-pin-vinfast-le-van-vuong.html",
+      "lat": 20.80238,
+      "lng": 106.248092,
+      "address": "Thôn Cao Duệ, Xã Gia Lộc, thành phố Hải Phòng",
+      "province": "Hải Phòng",
+      "name": "Tủ đổi pin VinFast - LÊ VĂN VƯỢNG"
+    },
+    {
+      "id": "1364bf6d7304de",
+      "path": "/phu-tho/xa-yen-lap/tu-doi-pin-vinfast-an-binh-bdx-dinh-ca-yen-lap.html",
+      "lat": 21.364278,
+      "lng": 105.033917,
+      "address": "Khu Đình Cả, xã Yên Lập, Tỉnh Phú Thọ",
+      "province": "Phú Thọ",
+      "name": "Tủ đổi pin VinFast An Bình - BĐX Đình Cả, Yên Lập"
+    },
+    {
+      "id": "138c5c547f5f09",
+      "path": "/dong-nai/xa-xuan-loc/xuan-loc/1111/tu-doi-pin-vinfast-hds-109-1111-xuan-loc-long-khanh-bao-vinh-long-khanh-dong-nai.html",
+      "lat": 10.934001,
+      "lng": 107.2903,
+      "address": "1111 Xuân Lộc - Long Khánh, Bảo Vinh, Long Khánh, Đồng Nai, Việt Nam",
+      "province": "Đồng Nai",
+      "name": "Tủ đổi pin VinFast .HDS.109, 1111 Xuân Lộc - Long Khánh, Bảo Vinh, Long Khánh, Đồng Nai"
+    },
+    {
+      "id": "13aff28598e6f1",
+      "path": "/an-giang/xa-hon-dat/quoc-lo-80/tu-doi-pin-vinfast-bai-do-xe-tu-nhan-thi-tran-hon-dat.html",
+      "lat": 10.19623,
+      "lng": 104.91411,
+      "address": "Quốc lộ 80, Ấp Sư Nam, Thị Trấn Hòn Đất",
+      "province": "An Giang",
+      "name": "Tủ đổi pin VinFast Bãi đỗ xe tư nhân Thị Trấn Hòn Đất"
+    },
+    {
+      "id": "145534e115fa07",
+      "path": "/quang-ninh/phuong-quang-hanh/to-1-khu-tan-lap-2/5/tu-doi-pin-vinfast-bui-thi-tuyet-nhung.html",
+      "lat": 21.009686,
+      "lng": 107.259632,
+      "address": "SN5 -Tổ 1 -khu Tân Lập 2, Cẩm Phả, Quảng Ninh",
+      "province": "Quảng Ninh",
+      "name": "Tủ đổi pin VinFast BÙI THỊ TUYẾT NHUNG"
+    },
+    {
+      "id": "1474a01c62b351",
+      "path": "/quang-ngai/xa-dong-son/tu-doi-pin-vinfast-bd-vhx-va-vo-tram-binh-hiep.html",
+      "lat": 15.251432,
+      "lng": 108.78097,
+      "address": "Thôn Liên Trì, X. Đông Sơn",
+      "province": "Quảng Ngãi",
+      "name": "Tủ đổi pin VinFast BĐ-VHX và Vỏ Trạm Bình Hiệp"
+    },
+    {
+      "id": "15a421923ecbda",
+      "path": "/hung-yen/xa-viet-tien/tu-doi-pin-vinfast-3h-innocom-hung-yen.html",
+      "lat": 20.832362,
+      "lng": 106.04058,
+      "address": "Khu CN ECOLAND - Việt Tiến, Hưng YÊn",
+      "province": "Hưng Yên",
+      "name": "Tủ đổi pin VinFast 3H Innocom Hưng Yên"
+    },
+    {
+      "id": "18447e22a8c6f3",
+      "path": "/dong-thap/xa-vinh-binh/quoc-lo-50/tu-doi-pin-vinfast-bai-do-xe-tu-nhan-thanh-nhut.html",
+      "lat": 10.357,
+      "lng": 106.539417,
+      "address": "Quốc Lộ 50, Vĩnh Bình, Đồng Tháp",
+      "province": "Đồng Tháp",
+      "name": "Tủ đổi pin VinFast Bãi đỗ xe tư nhân Thạnh Nhựt"
+    },
+    {
+      "id": "195405c5b7fbe8",
+      "path": "/dong-nai/xa-xuan-loc/tu-doi-pin-vinfast-nha-nghi-hoang-long-vip.html",
+      "lat": 10.915951,
+      "lng": 107.40255,
+      "address": "Thửa đất số 120, TBđ số 48, KP4, Thị xã Gia Ray, Huyện Xuân Lộc , Đồng Nai",
+      "province": "Đồng Nai",
+      "name": "Tủ đổi pin VinFast - Nhà Nghỉ Hoàng Long VIP"
+    },
+    {
+      "id": "19bee2205dfcd7",
+      "path": "/hue/xa-quang-dien/nguyen-dinh/54/tu-doi-pin-vinfast-buu-cuc-quang-dien.html",
+      "lat": 16.577554,
+      "lng": 107.509911,
+      "address": "54 Nguyễn Dĩnh, Quảng Điền, Huế",
+      "province": "Huế",
+      "name": "Tủ đổi pin VinFast Bưu cục Quảng Điền"
+    },
+    {
+      "id": "19f53588f090c1",
+      "path": "/quang-tri/phuong-dong-thuan/tu-doi-pin-vinfast-bdx-bac-ly-dong-hoi.html",
+      "lat": 17.482739,
+      "lng": 106.580318,
+      "address": "Bắc Lý, Đồng Hới, Quảng Bình",
+      "province": "Quảng Trị",
+      "name": "Tủ đổi pin VinFast BĐX Bắc Lý Đồng Hới"
+    },
+    {
+      "id": "1aab08a2ca592d",
+      "path": "/gia-lai/xa-cuu-an/tu-doi-pin-vinfast-bai-do-xe-hkt.html",
+      "lat": 14.062445,
+      "lng": 108.673218,
+      "address": "Thôn Cửu Đạo 1, Xã Tú An",
+      "province": "Gia Lai",
+      "name": "Tủ đổi pin VinFast Bãi đỗ xe HKT"
+    },
+    {
+      "id": "1ab84ea92687b9",
+      "path": "/nghe-an/xa-hanh-lam/tu-doi-pin-vinfast-bai-do-xe-hanh-lam.html",
+      "lat": 18.813578,
+      "lng": 105.189659,
+      "address": "Thửa đất số 13, 59, 56, 210, 25, 314, 237, 309, tờ bản đồ số 2, 3, 6, Xóm 5, Lâm Sơn, xã Hạnh Lâm, tỉnh Nghệ An",
+      "province": "Nghệ An",
+      "name": "Tủ đổi pin VinFast Bãi đỗ xe Hạnh Lâm"
+    },
+    {
+      "id": "1adf5d7fe7fc95",
+      "path": "/dong-nai/phuong-long-khanh/duong-21-4/469/tu-doi-pin-vinfast-hds-11.html",
+      "lat": 10.919865,
+      "lng": 107.237597,
+      "address": "Số 469, Đường 21/4, P. Long Khánh, Đồng Nai",
+      "province": "Đồng Nai",
+      "name": "Tủ đổi pin VinFast .HDS.11"
+    },
+    {
+      "id": "1b4b8f36723618",
+      "path": "/nghe-an/xa-nghia-dong/tu-doi-pin-vinfast-anh-ha-khu-5-huong-non.html",
+      "lat": 19.173701,
+      "lng": 105.382767,
+      "address": "Xóm Nguyễn Bình Sơn, Xã Nghĩa Đồng, Tỉnh Nghệ An",
+      "province": "Nghệ An",
+      "name": "Tủ đổi pin VinFast Anh Hà - Khu 5 Hương Nộn"
+    },
+    {
+      "id": "1ef6adca1e1621",
+      "path": "/da-nang/xa-thang-an/tu-doi-pin-vinfast-binh-giang.html",
+      "lat": 15.795,
+      "lng": 108.365143,
+      "address": "Thôn 3 (làng Bình Túy), Xã Thăng An, Đà Nẵng",
+      "province": "Đà Nẵng",
+      "name": "Tủ đổi pin VinFast Bình Giang"
+    },
+    {
+      "id": "1f16781e14a5c1",
+      "path": "/hue/phuong-thuan-hoa/le-loi/16/tu-doi-pin-vinfast-bai-do-xe-tru-so-ubnd-thanh-pho-hue.html",
+      "lat": 16.461596,
+      "lng": 107.585083,
+      "address": "16 Lê Lợi, Vĩnh Ninh, Huế, Thành phố Huế, Vietnam",
+      "province": "Huế",
+      "name": "Tủ đổi pin VinFast Bãi đỗ xe Trụ sở UBND Thành phố Huế"
+    },
+    {
+      "id": "200f4e17abc0fb",
+      "path": "/bac-ninh/xa-hiep-hoa/tu-doi-pin-vinfast-bai-do-xe-kcn-song-khe-noi-hoang.html",
+      "lat": 21.314737,
+      "lng": 106.025446,
+      "address": "CCN ĐOAN BÁI (HIỆP HÒA CŨ)",
+      "province": "Bắc Ninh",
+      "name": "Tủ đổi pin VinFast Bãi đỗ xe KCN Song Khê - Nội Hoàng"
+    },
+    {
+      "id": "20c7f203d89fe4",
+      "path": "/cao-bang/xa-truong-ha/tu-doi-pin-vinfast-chxd-pvo-hn-so-1.html",
+      "lat": 22.902804,
+      "lng": 106.07114,
+      "address": "Tổ Xuân Lộc, xã Trường Hà, tỉnh Cao Bằng",
+      "province": "Cao Bằng",
+      "name": "Tủ đổi pin VinFast CHXD PVO HN Số 1"
+    },
+    {
+      "id": "20f5f502986f63",
+      "path": "/cao-bang/xa-trung-khanh/tu-doi-pin-vinfast-chu-thi-quy.html",
+      "lat": 22.835396,
+      "lng": 106.51785,
+      "address": "Thửa đất số 49, tờ bản đồ 28, xóm 3",
+      "province": "Cao Bằng",
+      "name": "Tủ đổi pin VinFast Chu Thị Quý"
+    },
+    {
+      "id": "21e1ba9f66bad0",
+      "path": "/bac-ninh/xa-hiep-hoa/tu-doi-pin-vinfast-bui-thanh-trung.html",
+      "lat": 21.315016,
+      "lng": 105.978596,
+      "address": "Đại Đồng 1, xã Hiệp Hoà, tỉnh Bắc Ninh",
+      "province": "Bắc Ninh",
+      "name": "Tủ đổi pin VinFast Bùi Thành Trung"
+    },
+    {
+      "id": "22fbd4371a185d",
+      "path": "/quang-tri/phuong-dong-ha/tu-doi-pin-vinfast-bdx-le-duan.html",
+      "lat": 16.833214,
+      "lng": 107.092056,
+      "address": "Khóm 1 và 2, P. Đông Hà, Quảng Trị",
+      "province": "Quảng Trị",
+      "name": "Tủ đổi pin VinFast BĐX LÊ DUẨN"
+    },
+    {
+      "id": "2330fbf7688fa7",
+      "path": "/can-tho/phuong-thot-not/tu-doi-pin-vinfast-avk-cth-tno-thot-not.html",
+      "lat": 10.270889,
+      "lng": 105.531538,
+      "address": "khu vực Long Thạnh 1, Phường Thốt Nốt, Thành phố Cần Thơ, Việt Nam",
+      "province": "Cần Thơ",
+      "name": "Tủ đổi pin VinFast AVK_CTH_TNO - Thốt Nốt"
+    },
+    {
+      "id": "2353cd70887766",
+      "path": "/dong-thap/phuong-go-cong/vo-van-kiet/tu-doi-pin-vinfast-bai-do-xe-cafe-go-cong.html",
+      "lat": 10.3479,
+      "lng": 106.66391,
+      "address": "Đường tỉnh 877, Đường Võ Văn Kiệt, Xã Long Hoà",
+      "province": "Đồng Tháp",
+      "name": "Tủ đổi pin VinFast Bãi đỗ xe Cafe Gò Công"
+    },
+    {
+      "id": "243b4fc705e1a2",
+      "path": "/dien-bien/phuong-dien-bien-phu/tu-doi-pin-vinfast-bdx-fudeco-muong-thanh-dien-bien.html",
+      "lat": 21.37912,
+      "lng": 103.01441,
+      "address": "92H7+JQV Điện Biên Phủ, Điện Biên, Việt Nam",
+      "province": "Điện Biên",
+      "name": "Tủ đổi pin VinFast BĐX FUDECO Mường Thanh Điện Biên"
+    },
+    {
+      "id": "246a06045bfe49",
+      "path": "/phu-tho/phuong-viet-tri/tu-doi-pin-vinfast-bddx-tu-nhan-chi-ha-duu-lau-viet-tri-phu-tgoj.html",
+      "lat": 21.33719,
+      "lng": 105.39636,
+      "address": "Nguyễn Du, Dữu Lâu, Việt Trì, Phú thọ",
+      "province": "Phú Thọ",
+      "name": "Tủ đổi pin VinFast BDDX tư nhân chị Hà - Dữu Lâu, Việt Trì, Phú Tgoj"
+    },
+    {
+      "id": "2507274e660abf",
+      "path": "/tay-ninh/phuong-an-tinh/tu-doi-pin-vinfast-bai-xe-tu-nhan-chu-vinh.html",
+      "lat": 11.07505,
+      "lng": 106.406553,
+      "address": "Khu phố Lộc Vĩnh, Phường Lộc Hưng",
+      "province": "Tây Ninh",
+      "name": "Tủ đổi pin VinFast Bãi Xe tư nhân Chú Vinh"
+    },
+    {
+      "id": "2526e74979ae71",
+      "path": "/hue/phuong-thuan-hoa/nguyen-luong-bang/50/tu-doi-pin-vinfast-50-nguyen-luong-bang.html",
+      "lat": 16.464498,
+      "lng": 107.598895,
+      "address": "50 Nguyễn Lương Bằng, Phường Phú Hội, TP Huế",
+      "province": "Huế",
+      "name": "Tủ đổi pin VinFast 50 Nguyễn Lương Bằng"
+    },
+    {
+      "id": "25391d91d61b21",
+      "path": "/quang-tri/xa-con-tien/tu-doi-pin-vinfast-bdx-gio-an.html",
+      "lat": 16.92484,
+      "lng": 107.0201,
+      "address": "xã Gio An, huyện Gio Linh, tỉnh Quảng Trị",
+      "province": "Quảng Trị",
+      "name": "Tủ đổi pin VinFast BDX Gio An"
+    },
+    {
+      "id": "258df89aa67907",
+      "path": "/hai-phong/xa-nam-thanh-mien/tu-doi-pin-vinfast-nguyen-huu-thuong.html",
+      "lat": 20.7238,
+      "lng": 106.253,
+      "address": "Thôn Phù  Tải 2 xã Nam Thanh Miện Thành phố Hải Phòng",
+      "province": "Hải Phòng",
+      "name": "Tủ đổi pin VinFast - NGUYỄN HỮU THƯỜNG"
+    },
+    {
+      "id": "2593f9adadfc65",
+      "path": "/dak-lak/phuong-dong-hoa/tu-doi-pin-vinfast-bui-van-canh.html",
+      "lat": 12.995456,
+      "lng": 109.318203,
+      "address": "KP Phú Lương, Đông Hòa, Đắk Lắk",
+      "province": "Đắk Lắk",
+      "name": "Tủ đổi pin VinFast BÙI VĂN CẢNH"
+    },
+    {
+      "id": "25f76cd89148ac",
+      "path": "/thanh-hoa/phuong-nguyet-vien/kieu-tien/tu-doi-pin-vinfast-anh-canh-pho-kieu-tien.html",
+      "lat": 19.807146,
+      "lng": 105.841242,
+      "address": "Phố Kiều Tiến, Phường Nguyệt Viên, Thanh Hoá",
+      "province": "Thanh Hóa",
+      "name": "Tủ đổi pin VinFast Anh Cảnh - Phố Kiều Tiến"
+    },
+    {
+      "id": "27260a95f07fd2",
+      "path": "/dak-lak/xa-ea-wy/tu-doi-pin-vinfast-bai-do-xe-taxi-ecogo-4.html",
+      "lat": 13.213082,
+      "lng": 108.073425,
+      "address": "Xã Ea Wy, Huyện Ea Hleo",
+      "province": "Đắk Lắk",
+      "name": "Tủ đổi pin VinFast Bãi đỗ xe Taxi ECOGO 4"
+    },
+    {
+      "id": "27ad07032e6e7f",
+      "path": "/dien-bien/xa-na-tau/tu-doi-pin-vinfast-chxd-24-24-na-tau.html",
+      "lat": 21.498385,
+      "lng": 103.11933,
+      "address": "Trung tâm I, xã Nà Tấu, tỉnh Điện Biên",
+      "province": "Điện Biên",
+      "name": "Tủ đổi pin VinFast CHXD 24/24 Nà Tấu"
+    },
+    {
+      "id": "27dcc131fde036",
+      "path": "/quang-tri/xa-kim-phu/ho-chi-minh/tu-doi-pin-vinfast-bdx-phu-nhieu-d-ho-chi-minh-phu-minh-kim-phu-quang-tri.html",
+      "lat": 17.679392,
+      "lng": 106.058319,
+      "address": "Đường  Hồ Chí Minh, Phú Minh, Kim Phú, Quảng Trị, Việt N",
+      "province": "Quảng Trị",
+      "name": "Tủ đổi pin VinFast BĐX Phú Nhiêu, Đ. Hồ Chí Minh, Phú Minh, Kim Phú, Quảng Trị"
+    },
+    {
+      "id": "282c8a57eaeab5",
+      "path": "/ha-tinh/phuong-ha-huy-tap/tu-doi-pin-vinfast-ba-hang-binh-thuy-ha-huy-tap.html",
+      "lat": 18.337214,
+      "lng": 105.860268,
+      "address": "Thôn Nam Bình, Phường Hà Huy Tập, Hà Tĩnh",
+      "province": "Hà Tĩnh",
+      "name": "Tủ đổi pin VinFast Bà Hằng ( Bình Thúy), Hà Huy Tập"
+    },
+    {
+      "id": "28cb07b9005d3c",
+      "path": "/da-nang/xa-dong-duong/tu-doi-pin-vinfast-binh-tri.html",
+      "lat": 15.658058,
+      "lng": 108.280382,
+      "address": "Thôn Châu Lâm(làng Nho Lâm, Châu Đức, Châu Nho), Xã Đồng Dương, Đà Nẵng",
+      "province": "Đà Nẵng",
+      "name": "Tủ đổi pin VinFast Bình Trị"
+    },
+    {
+      "id": "29205f6c61107f",
+      "path": "/quang-ngai/xa-ve-giang/tu-doi-pin-vinfast-buu-cuc-song-ve.html",
+      "lat": 15.04208,
+      "lng": 108.85021,
+      "address": "Tổ dân phố Sông Vệ, X. Vệ Giang",
+      "province": "Quảng Ngãi",
+      "name": "Tủ đổi pin VinFast Bưu Cục Sông Vệ"
+    },
+    {
+      "id": "2926a3c91844ed",
+      "path": "/thai-nguyen/phuong-quan-trieu/tu-doi-pin-vinfast-an-nhien-home.html",
+      "lat": 21.607033,
+      "lng": 105.825646,
+      "address": "Toà Nhà A4 - Chung cư Tiến Bộ,  phường Quan Triều,Thái Nguyên",
+      "province": "Thái Nguyên",
+      "name": "Tủ đổi pin VinFast An Nhien Home"
+    },
+    {
+      "id": "292c85735509c0",
+      "path": "/lam-dong/xa-ham-thuan/tu-doi-pin-vinfast-bc-ham-thuan-bac-ham-thuan-lam-dong.html",
+      "lat": 11.073085,
+      "lng": 108.130593,
+      "address": "Thôn Lâm Hoà Hàm Thuận, tỉnh Lâm Đồng",
+      "province": "Lâm Đồng",
+      "name": "Tủ đổi pin VinFast BC Hàm Thuận Bắc, Hàm Thuận, Lâm Đồng"
+    },
+    {
+      "id": "2945f16221ca7d",
+      "path": "/tay-ninh/xa-duc-lap/tu-doi-pin-vinfast-ba-nguyen-thi-ha.html",
+      "lat": 10.88447,
+      "lng": 106.4607,
+      "address": "Ấp Rừng Sến, xã Đức Lập, tỉnh Tây Ninh",
+      "province": "Tây Ninh",
+      "name": "Tủ đổi pin VinFast Bà Nguyễn Thị Hà"
+    },
+    {
+      "id": "29a622ad1308b8",
+      "path": "/da-nang/xa-tay-giang/tu-doi-pin-vinfast-a-tieng.html",
+      "lat": 15.90902,
+      "lng": 107.4964,
+      "address": "Thôn Ahu, Xã Tây Giang, Đà Nẵng",
+      "province": "Đà Nẵng",
+      "name": "Tủ đổi pin VinFast A Tiêng"
+    },
+    {
+      "id": "29d70a6f27f00f",
+      "path": "/tp-ho-chi-minh/phuong-thuan-giao/duong-22-12/1-146/tu-doi-pin-vinfast-1-146-duong-22-12.html",
+      "lat": 10.949583,
+      "lng": 106.711388,
+      "address": "1/146 Đường 22/12, KP Hòa Lân",
+      "province": "TP. Hồ Chí Minh",
+      "name": "Tủ đổi pin VinFast 1/146 Đường 22/12"
+    },
+    {
+      "id": "2a9a396203b819",
+      "path": "/ninh-binh/phuong-yen-son/tu-doi-pin-vinfast-bui-thanh-tam.html",
+      "lat": 20.164804,
+      "lng": 105.925536,
+      "address": "tổ 4 phường yên sơn,  ninh bình",
+      "province": "Ninh Bình",
+      "name": "Tủ đổi pin VinFast BÙI THANH TÂM"
+    },
+    {
+      "id": "2afa4acea423ac",
+      "path": "/ninh-binh/phuong-hoa-lu/nam-chiem/tu-doi-pin-vinfast-bui-thi-khuy.html",
+      "lat": 20.2853,
+      "lng": 105.9497,
+      "address": "phố Nam Chiêm, Ninh Mỹ, Hoa Lư, Ninh Bình",
+      "province": "Ninh Bình",
+      "name": "Tủ đổi pin VinFast BÙI THỊ KHUY"
+    },
+    {
+      "id": "2c424502e0a036",
+      "path": "/thanh-hoa/xa-sao-vang/tu-doi-pin-vinfast-an-thi-toan.html",
+      "lat": 19.867706,
+      "lng": 105.416415,
+      "address": "Thửa đất số 819, tờ bản đồ số 12 thôn Xuân Phú, xã Sao Vàng, , tỉnh Thanh Hóa (trước là xã Xuân Phú, huyện Thọ Xuân, Thanh Hóa)",
+      "province": "Thanh Hóa",
+      "name": "Tủ đổi pin VinFast An Thị Toan"
+    },
+    {
+      "id": "2da03d891d0ca3",
+      "path": "/dak-lak/xa-pong-drang/tu-doi-pin-vinfast-bach-hoa-xuan-kien-5.html",
+      "lat": 12.9538,
+      "lng": 108.247117,
+      "address": "Chợ Pơng Drang, TDP 3 - xã Pơng Drang - Đăk Lăk",
+      "province": "Đắk Lắk",
+      "name": "Tủ đổi pin VinFast Bách hóa Xuân Kiên 5"
+    },
+    {
+      "id": "2ded97fb8ab756",
+      "path": "/vinh-long/xa-an-phu-tan/tu-doi-pin-vinfast-buu-cuc-vnp-an-phu-tan-an-hoi-vinh-long.html",
+      "lat": 9.876435,
+      "lng": 106.016154,
+      "address": "Ấp An Trại-Xã An Phú Tân-Huyện Cầu Kè-Trà Vinh",
+      "province": "Vĩnh Long",
+      "name": "Tủ đổi pin VinFast Bưu Cục VNP An Phú Tân, An Hội, Vĩnh Long"
+    },
+    {
+      "id": "307d66cb497dbc",
+      "path": "/ha-tinh/xa-huong-xuan/tu-doi-pin-vinfast-bui-thi-mai-thon-phu-xuan-huong-xuan-ha-tinh.html",
+      "lat": 18.158028,
+      "lng": 105.693611,
+      "address": "Thôn Phú Xuân, Hương Xuân, Hà Tĩnh",
+      "province": "Hà Tĩnh",
+      "name": "Tủ đổi pin VinFast BÙI THỊ MAI - THÔN PHÚ XUÂN, HƯƠNG XUÂN, HÀ TĨNH"
+    },
+    {
+      "id": "31eb3dd054416f",
+      "path": "/lao-cai/phuong-van-phu/tu-doi-pin-vinfast-anh-hoang-yen-thinh.html",
+      "lat": 21.724364,
+      "lng": 104.92348,
+      "address": "Yên Thịnh, Yên Bái, Lào Cai",
+      "province": "Lào Cai",
+      "name": "Tủ đổi pin VinFast Anh Hoàng - Yên Thịnh"
+    },
+    {
+      "id": "329782c85033f1",
+      "path": "/tuyen-quang/xa-yen-son/tu-doi-pin-vinfast-an-binh-bdx-bac-quang-tuyen-quang.html",
+      "lat": 21.87,
+      "lng": 105.1443,
+      "address": "Tổ 6, xã Bắc Quang, Tuyên Quang",
+      "province": "Tuyên Quang",
+      "name": "Tủ đổi pin VinFast An Bình - BĐX Bắc Quang, Tuyên Quang"
+    },
+    {
+      "id": "32d190cd8e576a",
+      "path": "/dien-bien/xa-thanh-nua/tu-doi-pin-vinfast-ca-van-han.html",
+      "lat": 21.36395,
+      "lng": 102.999345,
+      "address": "Bản Co Mỵ Xã Thanh Nưa , Tỉnh Điện Biên",
+      "province": "Điện Biên",
+      "name": "Tủ đổi pin VinFast Cà Văn Hân"
+    },
+    {
+      "id": "334b00cf8a1d27",
+      "path": "/quang-ngai/phuong-nghia-lo/hai-ba-trung/475/tu-doi-pin-vinfast-buu-cuc-hai-ba-trung.html",
+      "lat": 15.126224,
+      "lng": 108.778545,
+      "address": "475 Hai Bà Trưng, P. Nghĩa Lộ",
+      "province": "Quảng Ngãi",
+      "name": "Tủ đổi pin VinFast Bưu Cục Hai Bà Trưng"
+    },
+    {
+      "id": "334b1ac3ffd1ac",
+      "path": "/da-nang/xa-thang-phu/tu-doi-pin-vinfast-binh-phu.html",
+      "lat": 15.6459,
+      "lng": 108.334186,
+      "address": "Thôn Lý Trường, Xã Thăng Phú, Đà Nẵng",
+      "province": "Đà Nẵng",
+      "name": "Tủ đổi pin VinFast Bình Phú"
+    },
+    {
+      "id": "33ce9be840c86a",
+      "path": "/lam-dong/xa-di-linh/d-hung-vuong/968/tu-doi-pin-vinfast-avk-ldo-dli-di-linh.html",
+      "lat": 11.586465,
+      "lng": 108.078209,
+      "address": "968 đường Đ. Hùng Vương, tổ dân phố 08, Di Linh, Lâm Đồng 66000, Việt Nam",
+      "province": "Lâm Đồng",
+      "name": "Tủ đổi pin VinFast AVK_LDO_DLI - Di Linh"
+    },
+    {
+      "id": "347e2fa1803829",
+      "path": "/lao-cai/xa-tran-yen/tu-doi-pin-vinfast-an-thi-huong-ly-thon-dao-thinh-1.html",
+      "lat": 21.796902,
+      "lng": 104.793473,
+      "address": "THÔN ĐÀO THỊNH 1, XÃ TRẤN YÊN, LÀO CAI",
+      "province": "Lào Cai",
+      "name": "Tủ đổi pin VinFast AN THỊ HƯƠNG LÝ - THÔN ĐÀO THỊNH 1"
+    },
+    {
+      "id": "34c777465d7d45",
+      "path": "/hue/xa-binh-dien/tu-doi-pin-vinfast-bdx-van-thanh.html",
+      "lat": 16.4,
+      "lng": 107.5,
+      "address": "Huế",
+      "province": "Huế",
+      "name": "Tủ đổi pin VinFast BDX Van Thanh"
+    },
+    {
+      "id": "34eb066c7c5a80",
+      "path": "/tuyen-quang/phuong-ha-giang-1/tu-doi-pin-vinfast-bc-ha-giang.html",
+      "lat": 22.817726,
+      "lng": 104.980774,
+      "address": "BC Hà Giang, Hà Giang 1,Tuyên Quang",
+      "province": "Tuyên Quang",
+      "name": "Tủ đổi pin VinFast BC Hà Giang"
+    },
+    {
+      "id": "35797d216a8863",
+      "path": "/quang-ninh/phuong-quang-hanh/tu-doi-pin-vinfast-bui-thi-my.html",
+      "lat": 21.005473,
+      "lng": 107.24531,
+      "address": "Tổ 6, khu phố Trần Hưng Đạo, Quang Hanh, Quảng Ninh",
+      "province": "Quảng Ninh",
+      "name": "Tủ đổi pin VinFast Bùi Thị Mý"
+    },
+    {
+      "id": "35c3b15154563f",
+      "path": "/bac-ninh/phuong-chu/tu-doi-pin-vinfast-bui-hong-cam.html",
+      "lat": 21.385578,
+      "lng": 106.599403,
+      "address": "TDP Kép 1, Chũ, Bắc Ninh",
+      "province": "Bắc Ninh",
+      "name": "Tủ đổi pin VinFast Bùi Hồng Cẩm"
+    },
+    {
+      "id": "362d74498b6dd0",
+      "path": "/hung-yen/xa-van-giang/tu-doi-pin-vinfast-bi-tuan-vinh.html",
+      "lat": 20.924193,
+      "lng": 105.925987,
+      "address": "Lối lên đê và cổng chào Liên Nghĩa, Văn Giang, Hưng Yên",
+      "province": "Hưng Yên",
+      "name": "Tủ đổi pin VinFast BÌ TUẦN VĨNH"
+    },
+    {
+      "id": "3731bcc79761f2",
+      "path": "/tuyen-quang/xa-ham-yen/tu-doi-pin-vinfast-an-binh-bdx-thai-son-ham-yen.html",
+      "lat": 22.0246,
+      "lng": 105.0435,
+      "address": "Thôn 1 Minh Thái Thái Sơn Hàm yên Tuyên Quang",
+      "province": "Tuyên Quang",
+      "name": "Tủ đổi pin VinFast An Bình - BĐX Thái Sơn, Hàm Yên"
+    },
+    {
+      "id": "37543e2ec6dbd4",
+      "path": "/thai-nguyen/xa-tran-phu/tu-doi-pin-vinfast-bts-hao-nghia-tram-vt-bdvh.html",
+      "lat": 22.112888,
+      "lng": 106.10745,
+      "address": "Thôn khu chợ xã Hỏa Nghĩa- Na Rì",
+      "province": "Thái Nguyên",
+      "name": "Tủ đổi pin VinFast BTS Hảo Nghĩa (Trạm VT-BĐVH)"
+    },
+    {
+      "id": "3790e7c574de3e",
+      "path": "/lam-dong/xa-hiep-thanh/tu-doi-pin-vinfast-avk-ldo-dtr-hiep-thanh.html",
+      "lat": 11.784728,
+      "lng": 108.412481,
+      "address": "Tổ 20, Thôn Phi Nôm, Xã Hiệp Thạnh, Tỉnh Lâm Đồng, Việt Nam",
+      "province": "Lâm Đồng",
+      "name": "Tủ đổi pin VinFast AVK_LDO_DTR - Hiệp Thạnh"
+    },
+    {
+      "id": "38242cc24fce4a",
+      "path": "/hue/phuong-thuy-xuan/bui-thi-xuan/568/tu-doi-pin-vinfast-568-bui-thi-xuan.html",
+      "lat": 16.450847,
+      "lng": 107.550704,
+      "address": "568 Bùi Thị Xuân, Phường Thủy Xuân, TP Huế",
+      "province": "Huế",
+      "name": "Tủ đổi pin VinFast 568 Bùi Thị Xuân"
+    },
+    {
+      "id": "3881a4afa77384",
+      "path": "/quang-ngai/xa-ve-giang/pham-khoa/36/tu-doi-pin-vinfast-bui-thi-thanh-thuy.html",
+      "lat": 15.046483,
+      "lng": 108.85023,
+      "address": "số 36 Phạm Khoa, thôn Sông Vệ, xã Vệ Giang, tỉnh Quảng Ngãi, Việt Nam",
+      "province": "Quảng Ngãi",
+      "name": "Tủ đổi pin VinFast BÙI THỊ THANH THÚY"
+    },
+    {
+      "id": "38f8174d336a42",
+      "path": "/quang-ninh/phuong-mao-khe/tu-doi-pin-vinfast-bui-van-hoang.html",
+      "lat": 21.058329,
+      "lng": 106.601749,
+      "address": "Thửa đất số 01, Tờ bản đồ số 01, Khu Hoàng Hoa Thám, TT. Mạo Khuê, Huyện Đông Triều, Tỉnh Quảng Ninh",
+      "province": "Quảng Ninh",
+      "name": "Tủ đổi pin VinFast BÙI VĂN HOÀNG"
+    },
+    {
+      "id": "39bebe99aac775",
+      "path": "/lang-son/xa-vu-le/tu-doi-pin-vinfast-bui-thi-cuu.html",
+      "lat": 21.799758,
+      "lng": 106.169219,
+      "address": "Thôn Ngả Hai, Vũ Lễ,  Lạng Sơn",
+      "province": "Lạng Sơn",
+      "name": "Tủ đổi pin VinFast BÙI THỊ CỬU"
+    },
+    {
+      "id": "3a84db6ba1227e",
+      "path": "/phu-tho/phuong-phong-chau/tu-doi-pin-vinfast-anh-chien.html",
+      "lat": 21.456694,
+      "lng": 105.248108,
+      "address": "Vietnam, Phú Thọ Province · Phong Châu Ward · Phu Ho Commune",
+      "province": "Phú Thọ",
+      "name": "Tủ đổi pin VinFast Anh Chiến"
+    },
+    {
+      "id": "3c656d3a591990",
+      "path": "/vinh-long/xa-mo-cay/quoc-lo-57/tu-doi-pin-vinfast-bai-do-xe-tu-nhan-da-phuoc-hoi-mo-cay.html",
+      "lat": 10.127249,
+      "lng": 106.306267,
+      "address": "Quốc Lộ 57, Xã Đa Phước Hội,Huyện Mỏ Cày Nam,Bến Tre",
+      "province": "Vĩnh Long",
+      "name": "Tủ đổi pin VinFast Bãi đỗ xe tư nhân Đa Phước Hội - Mỏ Cày"
+    },
+    {
+      "id": "3c6c9519362ca2",
+      "path": "/vinh-long/xa-tam-binh/tu-doi-pin-vinfast-bai-do-xe-duong-tinh-904-tam-binh.html",
+      "lat": 10.070403,
+      "lng": 105.995911,
+      "address": "Đường tỉnh 904, Xã Tam Bình",
+      "province": "Vĩnh Long",
+      "name": "Tủ đổi pin VinFast Bãi đỗ xe Đường tỉnh 904 Tam Bình"
+    },
+    {
+      "id": "3c814a58a32f39",
+      "path": "/dong-nai/phuong-bao-vinh/tu-doi-pin-vinfast-hds-107-xuan-loc-long-khanh-p-bao-vinh-dn.html",
+      "lat": 10.93559,
+      "lng": 107.2848,
+      "address": "Xuân Lộc - Long Khánh, P. Bảo Vinh, ĐN",
+      "province": "Đồng Nai",
+      "name": "Tủ đổi pin VinFast .HDS.107, Xuân Lộc - Long Khánh, P. Bảo Vinh, ĐN"
+    },
+    {
+      "id": "3c94fb478eea63",
+      "path": "/tuyen-quang/xa-yen-son/tu-doi-pin-vinfast-an-binh-bdx-yen-son-tuyen-quang.html",
+      "lat": 21.87,
+      "lng": 105.1443,
+      "address": "Xã Yên Sơn, Tuyên Quang",
+      "province": "Tuyên Quang",
+      "name": "Tủ đổi pin VinFast An Bình - BĐX Yên Sơn, Tuyên Quang"
+    },
+    {
+      "id": "3d36de5de42fdd",
+      "path": "/tuyen-quang/xa-bac-me/tu-doi-pin-vinfast-bc-bac-me.html",
+      "lat": 22.738618,
+      "lng": 105.311507,
+      "address": "Bắc Mê,Trung Sơn, Tuyên Quang",
+      "province": "Tuyên Quang",
+      "name": "Tủ đổi pin VinFast BC Bắc Mê"
+    },
+    {
+      "id": "3d47c9ec9b0468",
+      "path": "/bac-ninh/xa-kien-lao/tu-doi-pin-vinfast-bang-thi-thu.html",
+      "lat": 21.4853,
+      "lng": 106.521902,
+      "address": "thôn Yên Phú, Đạo Trù, Phú Thọ",
+      "province": "Bắc Ninh",
+      "name": "Tủ đổi pin VinFast BÀNG THỊ THU"
+    },
+    {
+      "id": "3d57b2266232e2",
+      "path": "/thanh-hoa/xa-luu-ve/quoc-lo-1a/tu-doi-pin-vinfast-bai-do-xe-nha-hang-sake.html",
+      "lat": 19.749557,
+      "lng": 105.779662,
+      "address": "Quốc Lộ 1A, thị trấn Tân Phong",
+      "province": "Thanh Hóa",
+      "name": "Tủ đổi pin VinFast Bãi đỗ xe nhà hàng Sake"
+    },
+    {
+      "id": "3d9bdcc03519ff",
+      "path": "/dong-thap/xa-my-tho/tu-doi-pin-vinfast-bai-do-xe-tram-dung-nghi-com-nieu-cao-lanh.html",
+      "lat": 10.418026,
+      "lng": 105.71196,
+      "address": "Mỹ Thọ, Đồng Tháp, Việt Nam",
+      "province": "Đồng Tháp",
+      "name": "Tủ đổi pin VinFast Bãi đỗ xe Trạm dừng nghỉ Cơm Niêu Cao Lãnh"
+    },
+    {
+      "id": "3e1122d3cd96f1",
+      "path": "/lao-cai/phuong-yen-bai/tu-doi-pin-vinfast-anh-tuan.html",
+      "lat": 21.72036,
+      "lng": 104.8841,
+      "address": "Tổ 11 Nguyễn Thái Học, P. Yên Bái, tỉnh Lào Cai",
+      "province": "Lào Cai",
+      "name": "Tủ đổi pin VinFast Anh Tuấn"
+    },
+    {
+      "id": "3e6869056934ee",
+      "path": "/can-tho/phuong-o-mon/quoc-lo-91/tu-doi-pin-vinfast-avk-cth-omo-chau-van-liem.html",
+      "lat": 10.109147,
+      "lng": 105.621932,
+      "address": "Quốc lộ 91, khu vực 11, Phường Ô Môn, Thành phố Cần Thơ, Việt Nam",
+      "province": "Cần Thơ",
+      "name": "Tủ đổi pin VinFast AVK_CTH_OMO - Châu Văn Liêm"
+    },
+    {
+      "id": "3ec30b15c61439",
+      "path": "/ninh-binh/xa-nam-hong/tu-doi-pin-vinfast-bui-van-hien.html",
+      "lat": 20.3362,
+      "lng": 106.2516,
+      "address": "Bách Tính Nam Hồng",
+      "province": "Ninh Bình",
+      "name": "Tủ đổi pin VinFast BÙI VĂN HIẾN"
+    },
+    {
+      "id": "3ec6f3600017da",
+      "path": "/an-giang/phuong-long-xuyen/nguyen-van-troi-long-xuyen/76/tu-doi-pin-vinfast-bai-do-xe-tu-nhan-long-xuyen.html",
+      "lat": 10.363721,
+      "lng": 105.427092,
+      "address": "76 Nguyễn Văn Trỗi  Long Xuyên, An Giang, Việt Nam",
+      "province": "An Giang",
+      "name": "Tủ đổi pin VinFast Bãi đỗ xe tư nhân Long Xuyên"
+    },
+    {
+      "id": "3f40115266a2e4",
+      "path": "/dong-thap/phuong-cao-lanh/tu-doi-pin-vinfast-bai-do-xe-tu-nhan-tan-viet-hoa.html",
+      "lat": 10.431829,
+      "lng": 105.648125,
+      "address": "Ấp Tịnh Châu, Cao Lãnh, Đồng Tháp, Việt Nam",
+      "province": "Đồng Tháp",
+      "name": "Tủ đổi pin VinFast Bãi đỗ xe tư nhân Tân Việt Hoà"
+    },
+    {
+      "id": "3f4173ef1ed569",
+      "path": "/quang-ninh/phuong-mong-cai-1/hung-vuong/1/tu-doi-pin-vinfast-buu-dien-gd2-mong-cai.html",
+      "lat": 21.52957,
+      "lng": 107.968262,
+      "address": "1 Đường Hùng Vương, Móng Cái 1, Quảng Ninh",
+      "province": "Quảng Ninh",
+      "name": "Tủ đổi pin VinFast Bưu điện GD2 Móng Cái"
+    },
+    {
+      "id": "3f41a8925e9515",
+      "path": "/hung-yen/xa-nam-tien-hai/tu-doi-pin-vinfast-bui-van-thanh.html",
+      "lat": 20.325711,
+      "lng": 106.522217,
+      "address": "Làng sen Nam Hồng, xã Nam Tiền Hải, tỉnh Hưng Yên",
+      "province": "Hưng Yên",
+      "name": "Tủ đổi pin VinFast BUÌ VĂN THANH"
+    },
+    {
+      "id": "3feba1bb07f71f",
+      "path": "/son-la/phuong-van-son/thao-nguyen/292/tu-doi-pin-vinfast-bdx-vu-thi-huong.html",
+      "lat": 20.83014,
+      "lng": 104.71355,
+      "address": "292 Thảo Nguyên, Vân Sơn, Sơn La",
+      "province": "Sơn La",
+      "name": "Tủ đổi pin VinFast BĐX Vũ Thị Hương"
+    },
+    {
+      "id": "40264968f64615",
+      "path": "/bac-ninh/phuong-phuong-son/tu-doi-pin-vinfast-bui-thi-duyen.html",
+      "lat": 21.380829,
+      "lng": 106.5317,
+      "address": "TDP Phúc Thành, Phượng Sơn, Bắc Ninh",
+      "province": "Bắc Ninh",
+      "name": "Tủ đổi pin VinFast Bùi Thị Duyên"
+    },
+    {
+      "id": "40f23d76b27017",
+      "path": "/ha-noi/phuong-phuc-loi/nguyen-van-linh/105-107/tu-doi-pin-vinfast-11-duy-tan-50m-dich-vong-hau.html",
+      "lat": 21.0452,
+      "lng": 105.89537,
+      "address": "105-107 Nguyễn Văn Linh",
+      "province": "Hà Nội",
+      "name": "Tủ đổi pin VinFast 11 Duy Tân 50M - Dịch Vọng Hậu"
+    },
+    {
+      "id": "41e6285b78e2ef",
+      "path": "/phu-tho/xa-van-xuan/tu-doi-pin-vinfast-bui-chi-minh.html",
+      "lat": 21.32239,
+      "lng": 105.269142,
+      "address": "Thửa đất số 88, tờ bản đồ số 53, Khu 1, Xã Vạn Xuân, Huyện Tam Nông, Tỉnh Phú Thọ",
+      "province": "Phú Thọ",
+      "name": "Tủ đổi pin VinFast BÙI CHÍ MINH"
+    },
+    {
+      "id": "420aeb647a38fa",
+      "path": "/quang-tri/xa-kim-dien/tu-doi-pin-vinfast-bac-tiep-nguyen-van-tiep.html",
+      "lat": 17.856277,
+      "lng": 105.875557,
+      "address": "Thôn Lâm Khai, Xã Hóa Hợp, Huyện Minh Hóa, Tỉnh Quảng Bình",
+      "province": "Quảng Trị",
+      "name": "Tủ đổi pin VinFast Bác Tiếp (Nguyễn Văn Tiếp)"
+    },
+    {
+      "id": "42bd18f046b089",
+      "path": "/an-giang/xa-tan-hiep/tu-doi-pin-vinfast-avk-kgi-thi-tan-hiep-ql80.html",
+      "lat": 10.116073,
+      "lng": 105.284236,
+      "address": "Số 21, tổ 3, khu phố B, Xã Tân Hiệp, Tỉnh An Giang, Việt Nam",
+      "province": "An Giang",
+      "name": "Tủ đổi pin VinFast AVK_KGI_THI - Tân Hiệp (QL80)"
+    },
+    {
+      "id": "42f8217642a820",
+      "path": "/phu-tho/xa-bang-luan/tu-doi-pin-vinfast-an-binh-bdx-bang-luan-phu-tho-2.html",
+      "lat": 21.632139,
+      "lng": 105.071722,
+      "address": "Khu 6, Xã Bằng Luân, Tỉnh Phú Thọ",
+      "province": "Phú Thọ",
+      "name": "Tủ đổi pin VinFast An Bình - BĐX Bằng Luân, Phú Thọ 2"
+    },
+    {
+      "id": "4443a07473cbf1",
+      "path": "/cao-bang/xa-hoa-an/tu-doi-pin-vinfast-bdx-be-trieu.html",
+      "lat": 22.710638,
+      "lng": 106.178928,
+      "address": "Bế Triều, Hòa An, Cao Bằng",
+      "province": "Cao Bằng",
+      "name": "Tủ đổi pin VinFast BĐX Bế Triều"
+    },
+    {
+      "id": "4658e27ead2ce1",
+      "path": "/nghe-an/xa-vinh-tuong/tu-doi-pin-vinfast-bui-thi-ha.html",
+      "lat": 18.978796,
+      "lng": 105.009103,
+      "address": "Thôn Quyết Thắng, xã Vĩnh Tường, tỉnh Nghệ An.",
+      "province": "Nghệ An",
+      "name": "Tủ đổi pin VinFast BÙI THỊ HÀ"
+    },
+    {
+      "id": "46d61bfa68d2ad",
+      "path": "/quang-ngai/xa-binh-son/tu-doi-pin-vinfast-bui-thien-vi.html",
+      "lat": 15.353589,
+      "lng": 108.767982,
+      "address": "Chợ Cù Lao,Thôn Bình Chánh",
+      "province": "Quảng Ngãi",
+      "name": "Tủ đổi pin VinFast BÙI THIỆN VĨ"
+    },
+    {
+      "id": "46e80d94bc6142",
+      "path": "/hung-yen/xa-dong-tien-hai/tu-doi-pin-vinfast-bui-quang-hieu.html",
+      "lat": 20.445579,
+      "lng": 106.573937,
+      "address": "Thôn Kinh Xuyên, xã Đông Tiền Hải, Hưng Yên",
+      "province": "Hưng Yên",
+      "name": "Tủ đổi pin VinFast BÙI QUANG HIẾU"
+    },
+    {
+      "id": "474601b02b5f73",
+      "path": "/lang-son/xa-tan-thanh/tu-doi-pin-vinfast-be-van-nam.html",
+      "lat": 21.496,
+      "lng": 106.430778,
+      "address": "Thôn Làng Cống, Tân Thành, Tỉnh Lạng Sơn",
+      "province": "Lạng Sơn",
+      "name": "Tủ đổi pin VinFast BẾ VĂN NAM"
+    },
+    {
+      "id": "47ce26a5c64fc3",
+      "path": "/lang-son/xa-hung-vu/tu-doi-pin-vinfast-bui-thi-cuc.html",
+      "lat": 21.837937,
+      "lng": 106.351016,
+      "address": "Thôn Mỏ Nhài, Hưng Vũ,  Lạng Sơn",
+      "province": "Lạng Sơn",
+      "name": "Tủ đổi pin VinFast BÙI THỊ CÚC"
+    },
+    {
+      "id": "47d61a4a7739af",
+      "path": "/tuyen-quang/phuong-ha-giang-2/tu-doi-pin-vinfast-bc-minh-khai.html",
+      "lat": 22.821684,
+      "lng": 104.987197,
+      "address": "BC Minh Khai, Hà Giang 2, Tuyên Quang",
+      "province": "Tuyên Quang",
+      "name": "Tủ đổi pin VinFast BC Minh Khai"
+    },
+    {
+      "id": "47ed4123df30ac",
+      "path": "/tp-ho-chi-minh/phuong-chanh-hiep/dai-lo-binh-duong/1009/tu-doi-pin-vinfast-1009-dai-lo-binh-duong.html",
+      "lat": 11.013417,
+      "lng": 106.647167,
+      "address": "1009 Đại Lộ Bình Dương",
+      "province": "TP. Hồ Chí Minh",
+      "name": "Tủ đổi pin VinFast 1009 Đại Lộ Bình Dương"
+    },
+    {
+      "id": "48f9700fad1175",
+      "path": "/lam-dong/xa-tanh-linh/cach-mang-thang-tam/477/tu-doi-pin-vinfast-bc-duc-linh-duc-linh-lam-dong.html",
+      "lat": 11.089,
+      "lng": 107.6794,
+      "address": "477 Cách mạng tháng tám , thôn võ xu 1 Xã Đức Linh, Tỉnh Lâm Đồng",
+      "province": "Lâm Đồng",
+      "name": "Tủ đổi pin VinFast BC Đức Linh, Đức Linh, Lâm Đồng"
+    },
+    {
+      "id": "49471e259cfa45",
+      "path": "/son-la/phuong-moc-son/tu-doi-pin-vinfast-bdx-kdl-rung-thong-ban-ang.html",
+      "lat": 20.829777,
+      "lng": 104.632256,
+      "address": "Rừng thông Bản Áng, xã Đông Sang, huyện Mộc Châu, tỉnh Sơn La",
+      "province": "Sơn La",
+      "name": "Tủ đổi pin VinFast BĐX KDL Rừng Thông Bản Áng"
+    },
+    {
+      "id": "49b8604d23a5ce",
+      "path": "/ca-mau/xa-vinh-my/duong-978/tu-doi-pin-vinfast-bui-van-men.html",
+      "lat": 9.337205,
+      "lng": 105.646616,
+      "address": "Đường 978, Xã Vĩnh Mỹ, Tỉnh Cà Mau",
+      "province": "Cà Mau",
+      "name": "Tủ đổi pin VinFast BÙI VĂN MẾN"
+    },
+    {
+      "id": "4a6471b4aaca1d",
+      "path": "/can-tho/phuong-phu-loi/tu-doi-pin-vinfast-bai-do-xe-khach-san-que-toi.html",
+      "lat": 9.6003,
+      "lng": 105.9612,
+      "address": "Số 278, Phường Phú Lợi, Thành Phố Trung Ương Cần Thơ",
+      "province": "Cần Thơ",
+      "name": "Tủ đổi pin VinFast Bãi đỗ xe Khách sạn Quê Tôi"
+    },
+    {
+      "id": "4b4a440ce9cf0d",
+      "path": "/lam-dong/xa-hong-thai/tu-doi-pin-vinfast-bdx-hong-thai.html",
+      "lat": 11.21575,
+      "lng": 108.4048,
+      "address": "QL1A,Xã Thái Thuận,Phường Hồng Thái, Tỉnh Lâm Đồng, Việt Nam",
+      "province": "Lâm Đồng",
+      "name": "Tủ đổi pin VinFast BDX Hồng Thái"
+    },
+    {
+      "id": "4bb9256c04eaa5",
+      "path": "/hung-yen/xa-nguyen-du/tu-doi-pin-vinfast-bui-tran-hoang-1.html",
+      "lat": 20.630769,
+      "lng": 106.301023,
+      "address": "Gần cổng chào Thôn Hải An, xã Nguyễn Du, Hưng Yên",
+      "province": "Hưng Yên",
+      "name": "Tủ đổi pin VinFast BÙI TRẦN HOÀNG 1"
+    },
+    {
+      "id": "4bc9b1b350d47e",
+      "path": "/lang-son/xa-vu-le/tu-doi-pin-vinfast-buu-cuc-xa-vu-le.html",
+      "lat": 21.792822,
+      "lng": 106.163275,
+      "address": "Thôn Vũ Lâm, Xã Vũ Lễ, Tỉnh Lạng Sơn",
+      "province": "Lạng Sơn",
+      "name": "Tủ đổi pin VinFast Bưu cục xã Vũ Lễ"
+    },
+    {
+      "id": "4d24bfa082d346",
+      "path": "/lam-dong/xa-duc-linh/hung-vuong/368a/tu-doi-pin-vinfast-anh-thach-so-368a-hung-vuong.html",
+      "lat": 11.188312,
+      "lng": 107.570489,
+      "address": "Số 368A Hùng Vương , thôn Võ Xu 2 xã Đức Linh tỉnh Lâm Đồng",
+      "province": "Lâm Đồng",
+      "name": "Tủ đổi pin VinFast Anh Thạch Số 368A Hùng Vương"
+    },
+    {
+      "id": "4da347332afd25",
+      "path": "/ca-mau/phuong-tan-thanh/thoai-ngoc-hau/177/tu-doi-pin-vinfast-bai-do-xe-tu-nhan-thoai-ngoc-hau.html",
+      "lat": 9.184329,
+      "lng": 105.171089,
+      "address": "Số 177, Đường Thoại Ngọc Hầu, Phường Tân Thành, Tỉnh Cà Mau",
+      "province": "Cà Mau",
+      "name": "Tủ đổi pin VinFast Bãi đỗ xe tư nhân Thoại Ngọc Hầu"
+    },
+    {
+      "id": "4e73c8790df7a6",
+      "path": "/nghe-an/xa-nam-dan/tu-doi-pin-vinfast-bdx-cong-ty-tnhh-tinh-vinh.html",
+      "lat": 18.709929,
+      "lng": 105.456106,
+      "address": "Xóm 7, Xã Nam Đàn, tỉnh Nghệ An",
+      "province": "Nghệ An",
+      "name": "Tủ đổi pin VinFast BDX Công ty TNHH Tình Vinh"
+    },
+    {
+      "id": "4e902fe23901b0",
+      "path": "/da-nang/xa-thang-phu/tu-doi-pin-vinfast-binh-chanh.html",
+      "lat": 15.664535,
+      "lng": 108.354761,
+      "address": "Thôn Rừng Bồng, Xã Thăng Phú, Đà Nẵng",
+      "province": "Đà Nẵng",
+      "name": "Tủ đổi pin VinFast Bình Chánh"
+    },
+    {
+      "id": "4ecb69fc37d661",
+      "path": "/ha-tinh/phuong-thanh-sen/nguyen-huy-tu/tu-doi-pin-vinfast-bdx-duong-nguyen-huy-tu-cty-hoang-quan.html",
+      "lat": 18.352645,
+      "lng": 105.898998,
+      "address": "đường Nguyễn Huy Tú - phường Thành Sen, Tỉnh Hà Tĩnh",
+      "province": "Hà Tĩnh",
+      "name": "Tủ đổi pin VinFast BDX Đường Nguyễn Huy Tú - Cty Hoàng Quân"
+    },
+    {
+      "id": "4f6a40d3a55bc3",
+      "path": "/ca-mau/phuong-bac-lieu/nguyen-van-cu/tu-doi-pin-vinfast-bai-do-xe-tu-nhan-nguyen-van-cu.html",
+      "lat": 9.313707,
+      "lng": 105.728477,
+      "address": "thửa đất số 327, tờ bản đồ số 2,Đường Nguyễn Văn Cừ, Phường Bạc Liêu, Tỉnh Cà Mau",
+      "province": "Cà Mau",
+      "name": "Tủ đổi pin VinFast Bãi đỗ xe tư nhân Nguyễn Văn Cừ"
+    },
+    {
+      "id": "4fb6e3d955db87",
+      "path": "/khanh-hoa/xa-cam-lam/truong-chinh/282/tu-doi-pin-vinfast-ban-chi-huy-quan-su-van-ninh.html",
+      "lat": 12.057741,
+      "lng": 109.16032,
+      "address": "282 Trường Chinh, Xã Cam Lâm, Tỉnh Khánh Hòa, Việt Nam",
+      "province": "Khánh Hòa",
+      "name": "Tủ đổi pin VinFast Ban chỉ huy Quân sự Vạn Ninh"
+    },
+    {
+      "id": "503a4ffc8a1b5d",
+      "path": "/quang-ngai/xa-ba-to/tu-doi-pin-vinfast-ba-to.html",
+      "lat": 14.723686,
+      "lng": 108.616,
+      "address": "TDP Nam Hoàn Đồn, xã Ba Tơ, tỉnh Quảng Ngãi",
+      "province": "Quảng Ngãi",
+      "name": "Tủ đổi pin VinFast Ba Tơ"
+    },
+    {
+      "id": "50c33ef8c68de9",
+      "path": "/dong-nai/phuong-long-khanh/ho-thi-huong/442/tu-doi-pin-vinfast-hds-03.html",
+      "lat": 10.921326,
+      "lng": 107.260486,
+      "address": "Số 442, Hồ Thị Hương, P. Long Khánh, Đồng Nai",
+      "province": "Đồng Nai",
+      "name": "Tủ đổi pin VinFast .HDS.03"
+    },
+    {
+      "id": "519ca280781a6e",
+      "path": "/tp-ho-chi-minh/phuong-chanh-hiep/dx107/51/tu-doi-pin-vinfast-hds-01.html",
+      "lat": 11.013177,
+      "lng": 106.640867,
+      "address": "51 DX107, P. Chánh Hiệp, TP.HCM",
+      "province": "TP. Hồ Chí Minh",
+      "name": "Tủ đổi pin VinFast .HDS.01"
+    },
+    {
+      "id": "525813d569bfc4",
+      "path": "/quang-tri/xa-cam-hong/tu-doi-pin-vinfast-bdx-vo-xuan-sang.html",
+      "lat": 17.2544,
+      "lng": 106.8012,
+      "address": "Nhà nghỉ Đức Thịnh, thôn Thanh Mỹ, X. Cam Hồng,Quảng Trị",
+      "province": "Quảng Trị",
+      "name": "Tủ đổi pin VinFast BĐX Võ Xuân Sang"
+    },
+    {
+      "id": "532e8f36d8f1d5",
+      "path": "/nghe-an/xa-quy-hop/tu-doi-pin-vinfast-anh-suu-xom-tho-son.html",
+      "lat": 19.335,
+      "lng": 105.21472,
+      "address": "xóm Thọ Sơn, xã Quỳ Hợp, Nghệ An",
+      "province": "Nghệ An",
+      "name": "Tủ đổi pin VinFast Anh Sửu- xóm Thọ Sơn"
+    },
+    {
+      "id": "541cfa89675d91",
+      "path": "/thanh-hoa/xa-cam-thuy/tu-doi-pin-vinfast-bai-do-xe-cong-ty-xuan-thanh.html",
+      "lat": 20.216977,
+      "lng": 105.488759,
+      "address": "Thôn Dương ĐÌnh Huệ, Thị trấn Phong Sơn",
+      "province": "Thanh Hóa",
+      "name": "Tủ đổi pin VinFast Bãi đỗ xe Công ty Xuân Thành"
+    },
+    {
+      "id": "54264ac6ad833d",
+      "path": "/tay-ninh/phuong-binh-minh/tu-doi-pin-vinfast-binh-minh.html",
+      "lat": 11.349495,
+      "lng": 106.093233,
+      "address": "Ấp Kinh Tế-Xã Bình Minh-Thành phố Tây Ninh-Tây Ninh",
+      "province": "Tây Ninh",
+      "name": "Tủ đổi pin VinFast Bình Minh"
+    },
+    {
+      "id": "543145d72d9ba3",
+      "path": "/dien-bien/phuong-dien-bien-phu/tu-doi-pin-vinfast-bui-van-chung-kv-3.html",
+      "lat": 21.389183,
+      "lng": 103.019458,
+      "address": "tổ 13 Phường Mường Thanh , Thành Phố Điện Biên Phủ Tỉnh Điện Biên",
+      "province": "Điện Biên",
+      "name": "Tủ đổi pin VinFast Bùi Văn Chung KV 3"
+    },
+    {
+      "id": "54adea3bf4b422",
+      "path": "/hung-yen/xa-tan-hung/tu-doi-pin-vinfast-bui-ngoc-bao.html",
+      "lat": 20.644983,
+      "lng": 106.093463,
+      "address": "Ngã 4 dốc Vị, Thôn Phương Thông, xã Tân Hưng, Hưng Yên",
+      "province": "Hưng Yên",
+      "name": "Tủ đổi pin VinFast BÙI NGỌC BẢO"
+    },
+    {
+      "id": "54e6a2b1d1e770",
+      "path": "/hung-yen/xa-khoai-chau/tu-doi-pin-vinfast-an-spa-sauna.html",
+      "lat": 20.83658,
+      "lng": 105.97643,
+      "address": "Khu Giãn Dân Sau Sân Vận Động, Xã Khoái Châu",
+      "province": "Hưng Yên",
+      "name": "Tủ đổi pin VinFast AN SPA SAUNA"
+    },
+    {
+      "id": "56c214cbd05335",
+      "path": "/quang-ninh/xa-binh-lieu/duong-18c-khu-binh-quyen/tu-doi-pin-vinfast-buu-dien-gd2-binh-lieu.html",
+      "lat": 21.526911,
+      "lng": 107.40035,
+      "address": "Đường 18c Khu Bình Quyền, Xã Bình Liêu, Quảng Ninh",
+      "province": "Quảng Ninh",
+      "name": "Tủ đổi pin VinFast Bưu điện GD2 Bình Liêu"
+    },
+    {
+      "id": "56e6204e83f115",
+      "path": "/quang-ninh/phuong-cam-pha/tran-phu/tu-doi-pin-vinfast-buu-dien-gd3-gd-cam-pha.html",
+      "lat": 21.009943,
+      "lng": 107.275904,
+      "address": "Đường Trần Phú, Cẩm Phả, Quảng Ninh",
+      "province": "Quảng Ninh",
+      "name": "Tủ đổi pin VinFast Bưu điện GD3 GD Cẩm Phả"
+    },
+    {
+      "id": "58b96eac784ae8",
+      "path": "/khanh-hoa/xa-xuan-hai/tu-doi-pin-vinfast-hds-123.html",
+      "lat": 11.651101,
+      "lng": 109.0225,
+      "address": "QL1A, Xã Tân Hải, Khánh Hòa",
+      "province": "Khánh Hòa",
+      "name": "Tủ đổi pin VinFast .HDS.123"
+    },
+    {
+      "id": "58c21558f6c3ed",
+      "path": "/dak-lak/xa-hoa-xuan/tu-doi-pin-vinfast-bui-xuan-hien.html",
+      "lat": 12.96729,
+      "lng": 109.358761,
+      "address": "KP Thạch Xuân, Hòa Xuân, Đắk Lắk",
+      "province": "Đắk Lắk",
+      "name": "Tủ đổi pin VinFast BÙI XUÂN HIẾN"
+    },
+    {
+      "id": "5908d849e353aa",
+      "path": "/tuyen-quang/xa-vi-xuyen/tu-doi-pin-vinfast-an-binh-bdx-vi-xuyen-tuyen-quang.html",
+      "lat": 22.62936,
+      "lng": 104.9626,
+      "address": "Vị Xuyên, Tuyên Quang",
+      "province": "Tuyên Quang",
+      "name": "Tủ đổi pin VinFast An Bình - BĐX Vị Xuyên, Tuyên Quang"
+    },
+    {
+      "id": "59154961781b39",
+      "path": "/ha-noi/phuong-dai-mo/cuong-kien/105/tu-doi-pin-vinfast-105-cuong-kien-me-tri.html",
+      "lat": 20.99902,
+      "lng": 105.78065,
+      "address": "105 Cương Kiên",
+      "province": "Hà Nội",
+      "name": "Tủ đổi pin VinFast 105 Cương Kiên - Mễ Trì"
+    },
+    {
+      "id": "592a5e5f7198da",
+      "path": "/ha-tinh/xa-huong-son/tu-doi-pin-vinfast-bai-do-xe-trung-tam-the-thao-bach-dai-dung.html",
+      "lat": 18.507954,
+      "lng": 105.42809,
+      "address": "Bãi đỗ xe trung tâm thể thao Bách Đại Dũng, khối 2 thị trấn Phố Châu",
+      "province": "Hà Tĩnh",
+      "name": "Tủ đổi pin VinFast Bãi đỗ xe trung tâm thể thao Bách Đại Dũng"
+    },
+    {
+      "id": "5983b02d34a30d",
+      "path": "/dong-nai/xa-xuan-hoa/duy-tan/983/tu-doi-pin-vinfast-hds-110-983-duy-tan-xuan-tho-xuan-loc-dong-nai-viet-nam.html",
+      "lat": 10.903001,
+      "lng": 107.4238,
+      "address": "983 Duy Tân, Xuân Thọ, Xuân Lộc, Đồng Nai, Việt Nam",
+      "province": "Đồng Nai",
+      "name": "Tủ đổi pin VinFast .HDS.110, 983 Duy Tân, Xuân Thọ, Xuân Lộc, Đồng Nai, Việt Nam"
+    },
+    {
+      "id": "59b5e06a7d715c",
+      "path": "/ha-noi/phuong-hoan-kiem/le-phung-hieu/01/tu-doi-pin-vinfast-1-le-phung-hieu.html",
+      "lat": 21.02631,
+      "lng": 105.85852,
+      "address": "Số 01 Lê Phụng Hiểu,  phường Hoàn Kiếm, Hà Nội",
+      "province": "Hà Nội",
+      "name": "Tủ đổi pin VinFast 1 Lê Phụng Hiểu"
+    },
+    {
+      "id": "5ae32163d9eee3",
+      "path": "/phu-tho/xa-phu-ninh/tu-doi-pin-vinfast-anh-dang-phu-nham.html",
+      "lat": 21.427676,
+      "lng": 105.320313,
+      "address": "Khu 2B Phú Nham, Phù Ninh, Phú Thọ",
+      "province": "Phú Thọ",
+      "name": "Tủ đổi pin VinFast Anh Đăng - Phú Nham"
+    },
+    {
+      "id": "5b280807ffbe48",
+      "path": "/tuyen-quang/xa-chiem-hoa/tu-doi-pin-vinfast-an-binh-bdx-phuc-tam-chiem-hoa.html",
+      "lat": 22.16313,
+      "lng": 105.2292,
+      "address": "Thôn Phúc Tâm, xã Chiêm Hóa, Tỉnh Tuyên Quang",
+      "province": "Tuyên Quang",
+      "name": "Tủ đổi pin VinFast An Bình - BĐX Phúc Tâm, Chiêm Hóa"
+    },
+    {
+      "id": "5b586745053570",
+      "path": "/phu-tho/xa-cam-khe/tu-doi-pin-vinfast-an-binh-bdx-cua-mieu-cam-khe.html",
+      "lat": 21.391361,
+      "lng": 105.09,
+      "address": "Khu Cửa Miếu, xã Cẩm Khê, Tỉnh Phú Thọ",
+      "province": "Phú Thọ",
+      "name": "Tủ đổi pin VinFast An Bình - BĐX Cửa Miếu, Cẩm Khê"
+    },
+    {
+      "id": "5c1697044acce5",
+      "path": "/da-nang/xa-thang-truong/tu-doi-pin-vinfast-binh-hai.html",
+      "lat": 15.650914,
+      "lng": 108.485651,
+      "address": "Thôn Hiệp Hưng, Xã Thăng Trường, Đà Nẵng",
+      "province": "Đà Nẵng",
+      "name": "Tủ đổi pin VinFast Bình Hải"
+    },
+    {
+      "id": "5c2c98110085d0",
+      "path": "/ha-noi/phuong-viet-hung/ngo-gia-tu/1095/tu-doi-pin-vinfast-1095-ngo-gia-tu.html",
+      "lat": 21.074617,
+      "lng": 105.906512,
+      "address": "1095 Ngô Gia Tự, Phường Việt Hưng",
+      "province": "Hà Nội",
+      "name": "Tủ đổi pin VinFast 1095 Ngô Gia Tự."
+    },
+    {
+      "id": "5c37e89b73155b",
+      "path": "/phu-tho/phuong-nong-trang/bach-dang/03/tu-doi-pin-vinfast-bidv-cn-viet-tri-nong-trang-viet-tri-phu-tho-viet-nam.html",
+      "lat": 21.337737,
+      "lng": 105.370828,
+      "address": "số 03 Bạch Đằng, P. Vân Cơ, TP Việt trì, tỉnh Phú Thọ",
+      "province": "Phú Thọ",
+      "name": "Tủ đổi pin VinFast BIDV CN Việt Trì- Nông Trang, Việt Trì, Phú Thọ, Việt Nam"
+    },
+    {
+      "id": "5d1802cf6377d4",
+      "path": "/can-tho/xa-thoi-lai/tu-doi-pin-vinfast-bui-thi-huong.html",
+      "lat": 10.058592,
+      "lng": 105.559717,
+      "address": "Thửa đất số 830 tờ bản đồ số 37 Ấp Thới Thuận A, Xã Thới Lai, TP Cần Thơ",
+      "province": "Cần Thơ",
+      "name": "Tủ đổi pin VinFast BÙI THỊ HƯƠNG"
+    },
+    {
+      "id": "5d1cfd5cdb06c9",
+      "path": "/gia-lai/xa-phu-my-dong/dt632/tu-doi-pin-vinfast-hds-07.html",
+      "lat": 14.207689,
+      "lng": 109.16238,
+      "address": "Đường DT632, Xã Phù Mỹ Đông, Gia Lai",
+      "province": "Gia Lai",
+      "name": "Tủ đổi pin VinFast .HDS.07"
+    },
+    {
+      "id": "5e66098a08c5a4",
+      "path": "/quang-tri/xa-nam-trach/tu-doi-pin-vinfast-bdx-bo-bien-bao-ninh.html",
+      "lat": 17.52209,
+      "lng": 106.574034,
+      "address": "1",
+      "province": "Quảng Trị",
+      "name": "Tủ đổi pin VinFast BĐX Bờ biển Bảo Ninh"
+    },
+    {
+      "id": "5f48296c03b6db",
+      "path": "/khanh-hoa/xa-lam-son/ql-27a/tu-doi-pin-vinfast-bui-van-tien-tran-thi-thien-huong-duong-ql-27a-thon-lam-quy-lam-son.html",
+      "lat": 11.820769,
+      "lng": 108.708403,
+      "address": "Thửa đất số 199, tờ bản  số 111, Đường QL 27A, Thôn Lâm Quý, Xã Lâm Sơn",
+      "province": "Khánh Hòa",
+      "name": "Tủ đổi pin VinFast BÙI VĂN TIẾN/TRẦN THỊ THIÊN HƯƠNG_ Đường QL 27A, Thôn Lâm Quý, Lâm Sơn"
+    },
+    {
+      "id": "605998a613d8af",
+      "path": "/thanh-hoa/xa-thach-quang/tu-doi-pin-vinfast-bai-do-xe-nha-khach-minh-hoang.html",
+      "lat": 20.3632,
+      "lng": 105.4643,
+      "address": "Bến đò Yến Vỹ - Xóm 8, Thôn Yến Vỹ, Xã Hương Sơn",
+      "province": "Thanh Hóa",
+      "name": "Tủ đổi pin VinFast Bãi đỗ xe Nhà khách Minh Hoàng"
+    },
+    {
+      "id": "608e681db4da77",
+      "path": "/quang-ngai/phuong-nghia-lo/nguyen-chi-thanh/168/tu-doi-pin-vinfast-bui-minh-do-huynh-thi-my-lan.html",
+      "lat": 15.121361,
+      "lng": 108.778694,
+      "address": "168 Nguyễn Chí Thanh",
+      "province": "Quảng Ngãi",
+      "name": "Tủ đổi pin VinFast BÙI MINH ĐÓ/HUỲNH THỊ MỸ LAN"
+    },
+    {
+      "id": "609cc4e063cb3b",
+      "path": "/dong-nai/xa-xuan-hoa/tu-doi-pin-vinfast-hds-111-xuan-hoa-dong-nai-viet-nam.html",
+      "lat": 10.905433,
+      "lng": 107.423635,
+      "address": "Xuân Hòa, Đồng Nai, Việt Nam",
+      "province": "Đồng Nai",
+      "name": "Tủ đổi pin VinFast .HDS.111, Xuân Hòa, Đồng Nai, Việt Nam"
+    },
+    {
+      "id": "613200a46b7242",
+      "path": "/ninh-binh/xa-gia-lam/duong-479/tu-doi-pin-vinfast-bui-thi-hoa.html",
+      "lat": 20.4333,
+      "lng": 105.7805,
+      "address": "đường 479,thôn Liên Minh, Hoa Lư, Ninh Bình",
+      "province": "Ninh Bình",
+      "name": "Tủ đổi pin VinFast BÙI THỊ HOA"
+    },
+    {
+      "id": "61e7efc8ba5c64",
+      "path": "/hai-phong/xa-nam-thanh-mien/tu-doi-pin-vinfast-hoang-van-tham.html",
+      "lat": 20.699786,
+      "lng": 106.25049,
+      "address": "Thôn My Động 2 xã Nam Thanh Miện - Hải Phòng",
+      "province": "Hải Phòng",
+      "name": "Tủ đổi pin VinFast - HOÀNG VĂN THÁM"
+    },
+    {
+      "id": "6241ed43eadbf5",
+      "path": "/dak-lak/xa-krong-ana/tu-doi-pin-vinfast-bui-thi-ly-buon-rung-krong-ana-dak-lak.html",
+      "lat": 12.502806,
+      "lng": 108.046739,
+      "address": "Buôn Rung, Krông Ana, Đắk Lắk,",
+      "province": "Đắk Lắk",
+      "name": "Tủ đổi pin VinFast Bùi Thị Lý_Buôn Rung, Krông Ana, Đắk Lắk"
+    },
+    {
+      "id": "6400179f74e099",
+      "path": "/an-giang/dac-khu-phu-quoc/tu-doi-pin-vinfast-bdx-rach-ham.html",
+      "lat": 10.175213,
+      "lng": 104.028557,
+      "address": "Rạch Hàm, Hàm Ninh, Phú Quốc",
+      "province": "An Giang",
+      "name": "Tủ đổi pin VinFast BĐX Rạch Hàm"
+    },
+    {
+      "id": "64f77f697c68b9",
+      "path": "/hai-phong/xa-duong-an/tu-doi-pin-vinfast-chu-van-tuong.html",
+      "lat": 20.885454,
+      "lng": 106.181893,
+      "address": "Thôn Bá Đông",
+      "province": "Hải Phòng",
+      "name": "Tủ đổi pin VinFast - CHU VĂN TƯỞNG"
+    },
+    {
+      "id": "6511c826dbabc9",
+      "path": "/an-giang/xa-phu-tan/ton-duc-thang/6/tu-doi-pin-vinfast-avk-agi-pta-phu-my.html",
+      "lat": 10.597633,
+      "lng": 105.352912,
+      "address": "6 Tôn Đức Thắng, Xã Phú Tân, Tỉnh An Giang, Việt Nam",
+      "province": "An Giang",
+      "name": "Tủ đổi pin VinFast AVK_AGI_PTA - Phú Mỹ"
+    },
+    {
+      "id": "664725b714a27a",
+      "path": "/phu-tho/xa-muong-dong/tu-doi-pin-vinfast-bui-van-thao.html",
+      "lat": 20.735311,
+      "lng": 105.458465,
+      "address": "Thôn Đồng Ngoài, xã Mường Động, Tỉnh Phú Thọ",
+      "province": "Phú Thọ",
+      "name": "Tủ đổi pin VinFast BÙI VĂN THẢO"
+    },
+    {
+      "id": "676176ce170c20",
+      "path": "/dong-nai/xa-xuan-loc/tu-doi-pin-vinfast-nha-nghi-son-long.html",
+      "lat": 10.936779,
+      "lng": 107.406997,
+      "address": "Thửa đất số 11, TBĐ số 10, KP2 , Thị Trấn Gia Ray, Huyện Xuân Lộc , Tỉnh Đồng Nai",
+      "province": "Đồng Nai",
+      "name": "Tủ đổi pin VinFast - Nhà Nghỉ Sơn Long"
+    },
+    {
+      "id": "683b50f9bcc999",
+      "path": "/bac-ninh/xa-luc-ngan/tu-doi-pin-vinfast-bui-thi-hoa.html",
+      "lat": 21.389996,
+      "lng": 106.64492,
+      "address": "Thôn Lim, Lục Ngạn, Bắc Ninh",
+      "province": "Bắc Ninh",
+      "name": "Tủ đổi pin VinFast Bùi Thị Hòa"
+    },
+    {
+      "id": "68589f3b3e77d6",
+      "path": "/ha-tinh/xa-thach-ha/tu-doi-pin-vinfast-bui-thi-thu.html",
+      "lat": 18.373749,
+      "lng": 105.857567,
+      "address": "Phạm Văn Thoả + Nguyễn Thị Huệ, 08/ Phan Huy Chú- Xã Thạch Hà- Tĩnh Hà Tĩnh",
+      "province": "Hà Tĩnh",
+      "name": "Tủ đổi pin VinFast BÙI THỊ THU"
+    },
+    {
+      "id": "68fe334a29548e",
+      "path": "/da-nang/xa-thang-truong/tu-doi-pin-vinfast-binh-nam.html",
+      "lat": 15.650973,
+      "lng": 108.485518,
+      "address": "Thôn Nghĩa Hòa, Xã Thăng Trường, Đà Nẵng",
+      "province": "Đà Nẵng",
+      "name": "Tủ đổi pin VinFast Bình Nam"
+    },
+    {
+      "id": "69156a583cce16",
+      "path": "/ha-tinh/xa-cam-hung/tu-doi-pin-vinfast-anh-van.html",
+      "lat": 18.23328,
+      "lng": 106.0291,
+      "address": "Thôn Thắng Thành, xã Cẩm Hưng, tỉnh Hà Tĩnh",
+      "province": "Hà Tĩnh",
+      "name": "Tủ đổi pin VinFast Anh Văn"
+    },
+    {
+      "id": "697d7cf66ac610",
+      "path": "/tay-ninh/phuong-tan-an/tu-doi-pin-vinfast-binh-tam.html",
+      "lat": 10.527718,
+      "lng": 106.445049,
+      "address": "Ấp 3-Xã Bình Tâm-Thành phố Tân An-Long An",
+      "province": "Tây Ninh",
+      "name": "Tủ đổi pin VinFast BÌnh Tâm"
+    },
+    {
+      "id": "6a113bb8d88b24",
+      "path": "/nghe-an/xa-nam-dan/tu-doi-pin-vinfast-bui-danh-quang.html",
+      "lat": 18.728428,
+      "lng": 105.503712,
+      "address": "Xóm Tháp Thổ, xã Nam Đàn, tỉnh Nghệ An",
+      "province": "Nghệ An",
+      "name": "Tủ đổi pin VinFast Bùi Danh Quảng"
+    },
+    {
+      "id": "6a3ceb9173a92f",
+      "path": "/cao-bang/phuong-thuc-phan/tu-doi-pin-vinfast-chxd-pvo-hn-so-2.html",
+      "lat": 22.701577,
+      "lng": 106.187398,
+      "address": "Tổ dân phố Hồng Quang 2, phường Thục Phán, tỉnh Cao Bằng",
+      "province": "Cao Bằng",
+      "name": "Tủ đổi pin VinFast CHXD PVO HN Số 2"
+    },
+    {
+      "id": "6aa505849de389",
+      "path": "/lang-son/xa-van-lang/tu-doi-pin-vinfast-chu-thi-cam-nhung.html",
+      "lat": 22.059066,
+      "lng": 106.593371,
+      "address": "Tà Coóc, Xã Văn Lãng, Tỉnh Lạng Sơn",
+      "province": "Lạng Sơn",
+      "name": "Tủ đổi pin VinFast CHU THỊ CẨM NHUNG"
+    },
+    {
+      "id": "6b02fefcbdf6da",
+      "path": "/tay-ninh/phuong-binh-minh/tran-van-tra/537/tu-doi-pin-vinfast-bai-do-xe-gara-hd.html",
+      "lat": 11.360998,
+      "lng": 106.096252,
+      "address": "537 Đ. Trần Văn Trà, Bình Minh, Tây Ninh, Việt Nam",
+      "province": "Tây Ninh",
+      "name": "Tủ đổi pin VinFast Bãi đỗ xe Gara HD"
+    },
+    {
+      "id": "6b1bfe183aa945",
+      "path": "/hung-yen/xa-long-hung/tu-doi-pin-vinfast-bui-van-huy.html",
+      "lat": 20.622126,
+      "lng": 106.154021,
+      "address": "Thôn Lam Sơn - Xã Long Hưng - Tỉnh Hưng Yên",
+      "province": "Hưng Yên",
+      "name": "Tủ đổi pin VinFast BÙI VĂN HUY"
+    },
+    {
+      "id": "6b78f4d48f0fd4",
+      "path": "/phu-tho/xa-lien-hoa/tu-doi-pin-vinfast-bui-thi-yen.html",
+      "lat": 21.414599,
+      "lng": 105.521545,
+      "address": "xã Liên Hòa,Liên Hòa,Phú Thọ",
+      "province": "Phú Thọ",
+      "name": "Tủ đổi pin VinFast BÙI THỊ YẾN"
+    },
+    {
+      "id": "6bcecc52521a8d",
+      "path": "/tay-ninh/phuong-go-dau/tu-doi-pin-vinfast-btc-go-dau.html",
+      "lat": 11.098139,
+      "lng": 106.269676,
+      "address": "37X9+GWH, Gò Dầu, Tây Ninh, Việt Nam",
+      "province": "Tây Ninh",
+      "name": "Tủ đổi pin VinFast BTC- Gò Dầu"
+    },
+    {
+      "id": "6be955752fc606",
+      "path": "/thanh-hoa/xa-hoang-tien/dh-hh13/52/tu-doi-pin-vinfast-52.html",
+      "lat": 19.855289,
+      "lng": 105.933909,
+      "address": "52, đường DH_HH13 , thôn Thanh Xuân, xã Hoằng Tiến, Tỉnh Thanh Hoá",
+      "province": "Thanh Hóa",
+      "name": "Tủ đổi pin VinFast 52"
+    },
+    {
+      "id": "6cad16aa01afc7",
+      "path": "/ninh-binh/phuong-phu-ly/luong-van-dai/tu-doi-pin-vinfast-bui-thi-thuong.html",
+      "lat": 20.5372,
+      "lng": 105.9309,
+      "address": "Đường Lương Văn Đài, phường phủ lý tỉnh Ninh Bình",
+      "province": "Ninh Bình",
+      "name": "Tủ đổi pin VinFast BÙI THỊ THƯƠNG"
+    },
+    {
+      "id": "6cdd304442fe0f",
+      "path": "/quang-tri/xa-nam-trach/tu-doi-pin-vinfast-bdx-phu-quy.html",
+      "lat": 17.47266,
+      "lng": 106.5096,
+      "address": "Tổ dân phố Phú Quý, X. Nam Trạch, Quảng Trị",
+      "province": "Quảng Trị",
+      "name": "Tủ đổi pin VinFast BĐX Phú Qúy"
+    },
+    {
+      "id": "6ce34cb32d43e8",
+      "path": "/tay-ninh/phuong-kien-tuong/quoc-lo-62/tu-doi-pin-vinfast-avk-lan-ktu-phuong-1.html",
+      "lat": 10.773653,
+      "lng": 105.934973,
+      "address": "Quốc Lộ 62, Khu phố 4, Phường Kiến Tường, Tỉnh Tây Ninh, Việt Nam",
+      "province": "Tây Ninh",
+      "name": "Tủ đổi pin VinFast AVK_LAN_KTU - Phường 1"
+    },
+    {
+      "id": "6d722ef20cd380",
+      "path": "/tay-ninh/xa-an-ninh/tu-doi-pin-vinfast-an-ninh-dong.html",
+      "lat": 10.974514,
+      "lng": 106.34084,
+      "address": "Ấp An Hiệp-Xã An Ninh Đông-Huyện Đức Hoà-Long An",
+      "province": "Tây Ninh",
+      "name": "Tủ đổi pin VinFast An Ninh Đông"
+    },
+    {
+      "id": "6f7db0bd815f41",
+      "path": "/hai-phong/xa-vinh-lai/tu-doi-pin-vinfast-bui-khac-thu.html",
+      "lat": 20.79039,
+      "lng": 106.343977,
+      "address": "Thôn Đỗ Xá, Xã Vĩnh Lại, thành phố Hải Phòng",
+      "province": "Hải Phòng",
+      "name": "Tủ đổi pin VinFast - BÙI KHẮC THỤ"
+    },
+    {
+      "id": "705b54d326ca56",
+      "path": "/can-tho/phuong-an-binh/tu-doi-pin-vinfast-bai-do-xe-nguyen-van-cu-nd.html",
+      "lat": 10.000629,
+      "lng": 105.717611,
+      "address": "Khu đô thị Đường Nguyễn Văn Cừ, Phường An Bình",
+      "province": "Cần Thơ",
+      "name": "Tủ đổi pin VinFast Bãi đỗ xe Nguyễn Văn Cừ ND"
+    },
+    {
+      "id": "723fcbdca8d278",
+      "path": "/son-la/phuong-chieng-sinh/tu-doi-pin-vinfast-bui-anh-tuan.html",
+      "lat": 21.294435,
+      "lng": 103.953732,
+      "address": "TỔ 1, PHƯỜNG CHIỀNG SINH, TỈNH SƠN LA",
+      "province": "Sơn La",
+      "name": "Tủ đổi pin VinFast BÙI ANH TUẤN"
+    },
+    {
+      "id": "73c2939b6ae77d",
+      "path": "/ha-noi/phuong-phuong-liet/truong-chinh/105/tu-doi-pin-vinfast-105-truong-chinh.html",
+      "lat": 20.99832,
+      "lng": 105.8383,
+      "address": "105 Trường Chinh, Phương Liệt, Hà Nội",
+      "province": "Hà Nội",
+      "name": "Tủ đổi pin VinFast 105 Trường Chinh"
+    },
+    {
+      "id": "740619bf3a015c",
+      "path": "/vinh-long/phuong-binh-minh/tu-doi-pin-vinfast-avk-vlo-cvo-binh-minh.html",
+      "lat": 10.0708,
+      "lng": 105.82281,
+      "address": "Phường Cái Vồn, Tỉnh Vĩnh Long, Việt Nam",
+      "province": "Vĩnh Long",
+      "name": "Tủ đổi pin VinFast AVK_VLO_CVO - Bình Minh"
+    },
+    {
+      "id": "746cfbd34d7fd8",
+      "path": "/thanh-hoa/xa-quang-ngoc/tu-doi-pin-vinfast-bui-ngoc-thai.html",
+      "lat": 19.675678,
+      "lng": 105.754276,
+      "address": "Số nhà 23, thôn Kỳ Vỹ, xã Quảng Ngọc, tỉnh Thanh hóa",
+      "province": "Thanh Hóa",
+      "name": "Tủ đổi pin VinFast Bùi Ngọc Thái"
+    },
+    {
+      "id": "74b1eef3f5965c",
+      "path": "/ninh-binh/xa-nho-quan/tu-doi-pin-vinfast-bui-thi-le.html",
+      "lat": 20.30974,
+      "lng": 105.737093,
+      "address": "Thôn An Thượng, xã Văn Phong,Nho Quan,Ninh Bình",
+      "province": "Ninh Bình",
+      "name": "Tủ đổi pin VinFast BÙI THỊ LỆ"
+    },
+    {
+      "id": "74c0877105c29b",
+      "path": "/dong-thap/xa-tan-hoa/dt-862/tu-doi-pin-vinfast-avk-tgi-gcd-tan-hoa.html",
+      "lat": 10.319403,
+      "lng": 106.706312,
+      "address": "Đường DT 862, Khu phố Dương Phú, Xã Tân Hòa, Tỉnh Đồng Tháp, Việt Nam",
+      "province": "Đồng Tháp",
+      "name": "Tủ đổi pin VinFast AVK_TGI_GCD - Tân Hoà"
+    },
+    {
+      "id": "7518fb14a06f32",
+      "path": "/ha-noi/phuong-long-bien/nguyen-van-linh/105-107/tu-doi-pin-vinfast-105-107-nguyen-van-linh.html",
+      "lat": 21.045235,
+      "lng": 105.892694,
+      "address": "105-107 Nguyễn Văn Linh, Phường Phúc Lợi",
+      "province": "Hà Nội",
+      "name": "Tủ đổi pin VinFast 105 - 107 Nguyễn Văn Linh"
+    },
+    {
+      "id": "751e965cb1189a",
+      "path": "/cao-bang/xa-hoa-an/giua/tu-doi-pin-vinfast-ca-nhan-pho-giua.html",
+      "lat": 22.736569,
+      "lng": 106.152734,
+      "address": "phố Giữa , xã Hoà An , tỉnh Cao Bằng",
+      "province": "Cao Bằng",
+      "name": "Tủ đổi pin VinFast Cá nhân - phố Giữa"
+    },
+    {
+      "id": "75e227accb05e2",
+      "path": "/can-tho/xa-nhon-ai/tu-doi-pin-vinfast-bui-van-chin-thon-quang-long.html",
+      "lat": 9.995934,
+      "lng": 105.665138,
+      "address": "Nhơn Thọ 1, xã Nhơn Ái, thành phố Cần Thơ",
+      "province": "Cần Thơ",
+      "name": "Tủ đổi pin VinFast BÙI VĂN CHÍN_Thôn Quảng Long"
+    },
+    {
+      "id": "75f446e460aa6f",
+      "path": "/ha-noi/phuong-tay-ho/lac-long-quan/111/tu-doi-pin-vinfast-105-111-lac-long-quan-gan-doi-dien-nga-3-thuy-khue.html",
+      "lat": 21.048995,
+      "lng": 105.806508,
+      "address": "105 - 111 Lạc Long Quân, Tây Hồ, Hà Nội",
+      "province": "Hà Nội",
+      "name": "Tủ đổi pin VinFast 105 - 111 Lạc Long Quân (Gần Đối Diện Ngã 3 Thụy Khuê)"
+    },
+    {
+      "id": "76c3a949b18643",
+      "path": "/hai-phong/xa-vinh-lai/tu-doi-pin-vinfast-duong-trung-kien.html",
+      "lat": 20.7837,
+      "lng": 106.366,
+      "address": "xã Vĩnh Lại, TP.Hải Phòng",
+      "province": "Hải Phòng",
+      "name": "Tủ đổi pin VinFast - DƯƠNG TRUNG KIÊN"
+    },
+    {
+      "id": "77353e43f378d6",
+      "path": "/ninh-binh/xa-nho-quan/tu-doi-pin-vinfast-bui-ngoc-tang.html",
+      "lat": 20.306547,
+      "lng": 105.737232,
+      "address": "Thôn An Thượng, xã Văn Phong,Nho Quan,Ninh Bình",
+      "province": "Ninh Bình",
+      "name": "Tủ đổi pin VinFast BÙI NGỌC TẶNG"
+    },
+    {
+      "id": "77838c28eab260",
+      "path": "/nghe-an/xa-an-chau/tu-doi-pin-vinfast-bui-ngoc-son.html",
+      "lat": 18.894177,
+      "lng": 105.599347,
+      "address": "Xóm An Trung, xã An Châu, tỉnh Nghệ An.",
+      "province": "Nghệ An",
+      "name": "Tủ đổi pin VinFast BÙI NGỌC SƠN"
+    },
+    {
+      "id": "77ebb974901ae5",
+      "path": "/quang-ninh/phuong-quang-hanh/tu-doi-pin-vinfast-buu-cuc-viettel-post-cam-pha.html",
+      "lat": 20.997737,
+      "lng": 107.263227,
+      "address": "X7X7+37X, Cẩm Thu, Cẩm Phả, Quảng Ninh, Việt Nam",
+      "province": "Quảng Ninh",
+      "name": "Tủ đổi pin VinFast Bưu cục Viettel Post - Cẩm phả"
+    },
+    {
+      "id": "79d81fbc1bbfa1",
+      "path": "/tuyen-quang/xa-bac-quang/tu-doi-pin-vinfast-an-binh-bdx-bac-quang-2-tuyen-quang.html",
+      "lat": 22.46573,
+      "lng": 104.8657,
+      "address": "Thôn Nậm Buông, xã Bắc Quang, Tuyên Quang",
+      "province": "Tuyên Quang",
+      "name": "Tủ đổi pin VinFast An Bình - BĐX Bắc Quang 2, Tuyên Quang"
+    },
+    {
+      "id": "7b60ab40bd4587",
+      "path": "/dien-bien/xa-thanh-nua/tu-doi-pin-vinfast-bui-thi-tuyet.html",
+      "lat": 21.367679,
+      "lng": 103.00138,
+      "address": "Ngã 4 Thôn C4  Thanh Nưa Tỉnh Điện Biên",
+      "province": "Điện Biên",
+      "name": "Tủ đổi pin VinFast Bùi Thị Tuyết"
+    },
+    {
+      "id": "7c44a529fa6bbc",
+      "path": "/dak-lak/phuong-phu-yen/tu-doi-pin-vinfast-bui-van-try.html",
+      "lat": 13.032632,
+      "lng": 109.297037,
+      "address": "Thôn Sơn Thọ, Sơn Thành, Đắk Lắk",
+      "province": "Đắk Lắk",
+      "name": "Tủ đổi pin VinFast BÙI VĂN TRỸ"
+    },
+    {
+      "id": "7ca0e9836ea15e",
+      "path": "/ha-tinh/xa-ha-linh/tu-doi-pin-vinfast-bai-do-xe-tu-nhan-tong-phuc-long.html",
+      "lat": 18.314665,
+      "lng": 105.608481,
+      "address": "Thôn Nam Trung, Xã Điền Mỹ",
+      "province": "Hà Tĩnh",
+      "name": "Tủ đổi pin VinFast Bãi đỗ xe tư nhân Tống Phúc Long"
+    },
+    {
+      "id": "7cae8614c80fa7",
+      "path": "/dak-lak/xa-ea-wer/tu-doi-pin-vinfast-bui-thi-thu-thanh-thon-9.html",
+      "lat": 12.761624,
+      "lng": 107.928096,
+      "address": "Thôn 9, Ea Wer, Tỉnh Đắk Lắk",
+      "province": "Đắk Lắk",
+      "name": "Tủ đổi pin VinFast Bùi Thị Thu Thanh_Thôn 9"
+    },
+    {
+      "id": "7dca88ef920a07",
+      "path": "/gia-lai/phuong-hoai-nhon-nam/hoang-quoc-viet/257/tu-doi-pin-vinfast-hds-04.html",
+      "lat": 14.459321,
+      "lng": 109.005201,
+      "address": "Số 257, Hoàng Quốc Việt, P. Hoài Nhơn Nam, Gia Lai",
+      "province": "Gia Lai",
+      "name": "Tủ đổi pin VinFast .HDS.04"
+    },
+    {
+      "id": "7facbf78db8dff",
+      "path": "/an-giang/phuong-rach-gia/mai-thi-hong-hanh/89-1/tu-doi-pin-vinfast-avk-kgi-rgi-89-mai-thi-hong-hanh.html",
+      "lat": 9.953044,
+      "lng": 105.122269,
+      "address": "87 - 89/1 Mai Thị Hồng Hạnh, khu phố 4, Phường Rạch Giá, Tỉnh An Giang, Việt Nam",
+      "province": "An Giang",
+      "name": "Tủ đổi pin VinFast AVK_KGI_RGI - 89 Mai Thị Hồng Hạnh"
+    },
+    {
+      "id": "7fc1b68d356612",
+      "path": "/hue/xa-phu-loc/tu-doi-pin-vinfast-buu-dien-a-dot-td-xa-a-luoi-4.html",
+      "lat": 16.283038,
+      "lng": 107.859692,
+      "address": "Thôn Chi Lanh, Xã A Lưới 4, TP Huế",
+      "province": "Huế",
+      "name": "Tủ đổi pin VinFast Bưu điện A Đớt (TD) - Xã A Lưới 4"
+    },
+    {
+      "id": "82a477c6068918",
+      "path": "/khanh-hoa/xa-dien-khanh/tu-doi-pin-vinfast-bql-dich-vu-cong-ich-huyen-duyen-khanh-cu.html",
+      "lat": 12.25292,
+      "lng": 109.090826,
+      "address": "BQL dịch vụ công ích,Diên Khánh,Khánh Hòa",
+      "province": "Khánh Hòa",
+      "name": "Tủ đổi pin VinFast BQL dịch vụ công ích huyện Duyên Khánh cũ"
+    },
+    {
+      "id": "82d57d36792486",
+      "path": "/hai-phong/xa-hong-chau/tu-doi-pin-vinfast-le-van-phuc.html",
+      "lat": 20.7579,
+      "lng": 106.275,
+      "address": "Thôn Xuân Trì xã Hồng Châu thành phố Hải Phòng",
+      "province": "Hải Phòng",
+      "name": "Tủ đổi pin VinFast - LÊ VĂN PHÚC"
+    },
+    {
+      "id": "848d7a8d9b2679",
+      "path": "/dong-nai/phuong-bao-vinh/duy-tan/11/tu-doi-pin-vinfast-hds-105-11-duy-tan-bao-vinh-long-khanh-dong-nai-viet-nam.html",
+      "lat": 10.937098,
+      "lng": 107.27656,
+      "address": "11 Duy Tân, Bảo Vinh, Long Khánh, Đồng Nai, Việt Nam",
+      "province": "Đồng Nai",
+      "name": "Tủ đổi pin VinFast .HDS.105, 11 Duy Tân, Bảo Vinh, Long Khánh, Đồng Nai, Việt Nam"
+    },
+    {
+      "id": "85719601f4f85c",
+      "path": "/khanh-hoa/phuong-ninh-chu/tu-doi-pin-vinfast-ban-quan-ly-du-an-ninh-chu-ninh-chu.html",
+      "lat": 11.592091,
+      "lng": 109.033605,
+      "address": "Ban quản lý dự án ninh chữ, ninh chữ,Ninh Chữ,Khánh Hòa",
+      "province": "Khánh Hòa",
+      "name": "Tủ đổi pin VinFast Ban quản lý dự án ninh chữ, ninh chữ"
+    },
+    {
+      "id": "862959839a8ff3",
+      "path": "/quang-tri/phuong-dong-thuan/le-mo-khai/tu-doi-pin-vinfast-bdx-cong-san-bay-dong-hoi-duong-le-mo-khai-thon-13-loc-ninh-dong-hoi-quang-binh.html",
+      "lat": 17.509384,
+      "lng": 106.58889,
+      "address": ",đường Lê Mộ Khải, thôn 13,Lộc Ninh,Đồng Hới,Quảng Bình",
+      "province": "Quảng Trị",
+      "name": "Tủ đổi pin VinFast BĐX Cổng sân bay Đồng Hới,đường Lê Mộ Khải, thôn 13,Lộc Ninh,Đồng Hới,Quảng Bình"
+    },
+    {
+      "id": "86bb5bc5e1075b",
+      "path": "/quang-ninh/phuong-uong-bi/tu-doi-pin-vinfast-bui-dinh-chien.html",
+      "lat": 21.0354,
+      "lng": 106.77539,
+      "address": "Uông Bí, Quảng Ninh, Việt Nam",
+      "province": "Quảng Ninh",
+      "name": "Tủ đổi pin VinFast Bùi Đình Chiến"
+    },
+    {
+      "id": "8833240e5e82d5",
+      "path": "/thai-nguyen/xa-xuan-duong/tu-doi-pin-vinfast-bts-xuan-duong-tram-vt-bdvh.html",
+      "lat": 22.029259,
+      "lng": 106.07695,
+      "address": "Khu Chợ xã Xuân Dương-Na Rì",
+      "province": "Thái Nguyên",
+      "name": "Tủ đổi pin VinFast BTS Xuân Dương( Trạm VT-BĐVH)"
+    },
+    {
+      "id": "88c6778ebe5441",
+      "path": "/can-tho/xa-co-do/tu-doi-pin-vinfast-avk-cth-cdo-co-do.html",
+      "lat": 10.093638,
+      "lng": 105.43014,
+      "address": "Thửa đất số 95-102, tờ bản đồ số 19, ấp Thới Thuận, Xã Cờ Đỏ, Thành phố Cần Thơ, Việt Nam",
+      "province": "Cần Thơ",
+      "name": "Tủ đổi pin VinFast AVK_CTH_CDO - Cờ Đỏ"
+    },
+    {
+      "id": "88d0c7e55ebeda",
+      "path": "/lam-dong/phuong-3-bao-loc/y-lan/21/tu-doi-pin-vinfast-14-3-y-lan-ngo-thi-nu.html",
+      "lat": 11.498372,
+      "lng": 107.743466,
+      "address": "21 Ỷ Lan, 3 Bảo Lộc, Lâm Đồng, Việt Nam",
+      "province": "Lâm Đồng",
+      "name": "Tủ đổi pin VinFast 14/3 Ỷ lan Ngô thị Nụ"
+    },
+    {
+      "id": "891073a7ca2c53",
+      "path": "/gia-lai/xa-an-lao/tu-doi-pin-vinfast-buu-cuc-vnp-an-hung-thon-2-an-hung-an-lao-binh-dinh.html",
+      "lat": 14.630785,
+      "lng": 108.896431,
+      "address": "Thôn 2, Xã An Lão, Gia Lai",
+      "province": "Gia Lai",
+      "name": "Tủ đổi pin VinFast Bưu Cục VNP An Hưng, Thôn 2, An Hưng, An Lão, Bình Định"
+    },
+    {
+      "id": "8ab87d0cfdf016",
+      "path": "/ha-noi/phuong-phuc-loi/phuc-loi/319/tu-doi-pin-vinfast-b-phuc-loi-chung-cu-ruby-city.html",
+      "lat": 21.036025,
+      "lng": 105.932155,
+      "address": "319 Phúc Lợi, Phường Phúc Lợi",
+      "province": "Hà Nội",
+      "name": "Tủ đổi pin VinFast (B) Phúc Lợi (Chung Cư Ruby City)"
+    },
+    {
+      "id": "8bd937c91c0bbb",
+      "path": "/nghe-an/xa-kim-lien/tu-doi-pin-vinfast-bui-minh-chau-kim-lien.html",
+      "lat": 18.684312,
+      "lng": 105.575698,
+      "address": "xóm Liên Mậu 3, xã Kim Liên, Tỉnh Nghệ An",
+      "province": "Nghệ An",
+      "name": "Tủ đổi pin VinFast Bùi Minh Châu, Kim Liên"
+    },
+    {
+      "id": "8c1f9a10a6f3eb",
+      "path": "/tp-ho-chi-minh/phuong-bay-hien/dong-den/1/tu-doi-pin-vinfast-1-dong-den.html",
+      "lat": 10.796336,
+      "lng": 106.645685,
+      "address": "1 Đồng Đen, phường Bảy Hiền",
+      "province": "TP. Hồ Chí Minh",
+      "name": "Tủ đổi pin VinFast 1 Đồng Đen"
+    },
+    {
+      "id": "8ca3e681949c15",
+      "path": "/dak-lak/xa-tuy-an-tay/tu-doi-pin-vinfast-bui-van-mai.html",
+      "lat": 13.259674,
+      "lng": 109.17896,
+      "address": "Thửa đất số 328, tờ bản đồ số 16, thôn Phong Thái, xã Tuy An Tây, Đắk Lắk",
+      "province": "Đắk Lắk",
+      "name": "Tủ đổi pin VinFast BÙI VĂN MAI"
+    },
+    {
+      "id": "8cc5e6b3d7bbf2",
+      "path": "/ha-noi/phuong-ha-dong/nguyen-khuyen/104/tu-doi-pin-vinfast-104-nguyen-khuyen.html",
+      "lat": 20.97608,
+      "lng": 105.78883,
+      "address": "104 Nguyễn Khuyến, Phường Văn Miếu - Quốc Tử Giám, Hà Nội",
+      "province": "Hà Nội",
+      "name": "Tủ đổi pin VinFast 104 Nguyễn Khuyến"
+    },
+    {
+      "id": "8cfc1f815c2a65",
+      "path": "/lam-dong/phuong-bac-gia-nghia/truong-dinh/25/tu-doi-pin-vinfast-ak1-dng-gng-25-truong-dinh.html",
+      "lat": 12.00571,
+      "lng": 107.683716,
+      "address": "25 Trương Định, Phường Bắc Gia Nghĩa, Tỉnh Lâm Đồng, Việt Nam",
+      "province": "Lâm Đồng",
+      "name": "Tủ đổi pin VinFast AK1_DNG_GNG - 25 Trương Định"
+    },
+    {
+      "id": "8e15647bd9dffb",
+      "path": "/bac-ninh/xa-tay-yen-tu/tu-doi-pin-vinfast-ban-van-quy.html",
+      "lat": 21.209703,
+      "lng": 106.739212,
+      "address": "Thôn Tân Phú, xã Tây Yên Tử, tỉnh Bắc Ninh",
+      "province": "Bắc Ninh",
+      "name": "Tủ đổi pin VinFast Bàn Văn Quý"
+    },
+    {
+      "id": "8e46c3550171aa",
+      "path": "/tp-ho-chi-minh/phuong-tang-nhon-phu/le-van-viet/10/tu-doi-pin-vinfast-10-le-van-viet.html",
+      "lat": 10.848194,
+      "lng": 106.775,
+      "address": "10 Lê Văn Việt, Phường Tăng Nhơn Phú",
+      "province": "TP. Hồ Chí Minh",
+      "name": "Tủ đổi pin VinFast 10 Lê Văn Việt"
+    },
+    {
+      "id": "90007d9bdc2b8a",
+      "path": "/dien-bien/xa-na-tau/tu-doi-pin-vinfast-chxd-phieng-ban.html",
+      "lat": 21.530635,
+      "lng": 103.153554,
+      "address": "Bản Phiêng Ban, xã Nà Tấu, tỉnh Điện Biên",
+      "province": "Điện Biên",
+      "name": "Tủ đổi pin VinFast CHXD Phiêng Ban"
+    },
+    {
+      "id": "910fb62358fce6",
+      "path": "/tuyen-quang/xa-chiem-hoa/tu-doi-pin-vinfast-an-binh-bdx-bac-ngoa-chiem-hoa.html",
+      "lat": 22.20389,
+      "lng": 105.332,
+      "address": "Thôn Bắc Ngõa, xã Chiêm Hóa, Tỉnh Tuyên Quang",
+      "province": "Tuyên Quang",
+      "name": "Tủ đổi pin VinFast An Bình - BĐX Bắc Ngõa, Chiêm Hóa"
+    },
+    {
+      "id": "913a4b396a18b2",
+      "path": "/hue/phuong-kim-long/van-thanh/226/tu-doi-pin-vinfast-bdx-van-thanh.html",
+      "lat": 16.44816,
+      "lng": 107.527498,
+      "address": "226 Đường Văn Thánh, Long Hồ, Hương Trà, Huế",
+      "province": "Huế",
+      "name": "Tủ đổi pin VinFast BDX Văn Thánh"
+    },
+    {
+      "id": "913abef8c15b7f",
+      "path": "/khanh-hoa/phuong-phan-rang/thong-nhat/304/tu-doi-pin-vinfast-avk-khh-pra-304-thong-nhat.html",
+      "lat": 11.571015,
+      "lng": 108.991261,
+      "address": "Số 304 đường Thống Nhất, Phường Phan Rang, Tỉnh Khánh Hòa, Việt Nam",
+      "province": "Khánh Hòa",
+      "name": "Tủ đổi pin VinFast AVK_KHH_PRA - 304 Thống Nhất"
+    },
+    {
+      "id": "92cf676695a447",
+      "path": "/ca-mau/xa-hoa-binh/quoc-lo-1a/541/tu-doi-pin-vinfast-avk-bli-vlo-hoa-binh.html",
+      "lat": 9.281161,
+      "lng": 105.624571,
+      "address": "Số 541 Quốc lộ 1A, ấp thị trấn B, Xã Hòa Bình, Tỉnh Cà Mau, Việt Nam",
+      "province": "Cà Mau",
+      "name": "Tủ đổi pin VinFast AVK_BLI_VLO - Hoà Bình"
+    },
+    {
+      "id": "937661bfa2538a",
+      "path": "/da-nang/xa-dong-duong/tu-doi-pin-vinfast-binh-lanh.html",
+      "lat": 15.638678,
+      "lng": 108.250912,
+      "address": "Thôn Nam Bình Sơn, Xã Đồng Dương, Đà Nẵng",
+      "province": "Đà Nẵng",
+      "name": "Tủ đổi pin VinFast Bình Lãnh"
+    },
+    {
+      "id": "940a55b0ebb12d",
+      "path": "/vinh-long/xa-phu-tuc/tu-doi-pin-vinfast-buu-cuc-vnp-an-hoa-hoa-thuan-vinh-long.html",
+      "lat": 10.259752,
+      "lng": 106.317185,
+      "address": "Ấp An Hòa Thạnh-Xã An Hoá-Huyện Châu Thành-Bến Tre",
+      "province": "Vĩnh Long",
+      "name": "Tủ đổi pin VinFast Bưu Cục VNP An Hóa, Hòa Thuận, Vĩnh Long"
+    },
+    {
+      "id": "96198121367608",
+      "path": "/lao-cai/phuong-au-lau/ngo-minh-loan/90/tu-doi-pin-vinfast-anh-tuan-mobile-1.html",
+      "lat": 21.693504,
+      "lng": 104.86799,
+      "address": "Số 90 đường Ngô Minh Loan, Yên Bái, Lào Cai",
+      "province": "Lào Cai",
+      "name": "Tủ đổi pin VinFast Anh Tuấn Mobile 1"
+    },
+    {
+      "id": "973112a4cb0763",
+      "path": "/ninh-binh/xa-nho-quan/tu-doi-pin-vinfast-bui-ngoc-chien.html",
+      "lat": 20.30199,
+      "lng": 105.738185,
+      "address": "An thương, thôn Ngải, xã Văn Phong,Nho Quan,Ninh Bình",
+      "province": "Ninh Bình",
+      "name": "Tủ đổi pin VinFast BÙI NGỌC CHIẾN"
+    },
+    {
+      "id": "9739274d99d09b",
+      "path": "/bac-ninh/phuong-tu-lan/tu-doi-pin-vinfast-bai-gui-xe-may-cua-cong-nhan-02-tang.html",
+      "lat": 21.306277,
+      "lng": 106.050253,
+      "address": "CCN VIỆT TIẾN, ĐOAN BÁI (BẮC NINH)",
+      "province": "Bắc Ninh",
+      "name": "Tủ đổi pin VinFast Bãi gửi xe máy của Công nhân (02 tầng)"
+    },
+    {
+      "id": "98199ff6af5a82",
+      "path": "/son-la/phuong-chieng-coi/van-tien-dung/19/tu-doi-pin-vinfast-bai-do-xe-ho-kinh-doanh-chieng-coi.html",
+      "lat": 21.316866,
+      "lng": 103.90799,
+      "address": "19, Đường Văn Tiến Dũng, Chieng Coi Ward, Chiềng Cơi Ward, Sơn La",
+      "province": "Sơn La",
+      "name": "Tủ đổi pin VinFast Bãi đỗ xe Hộ kinh doanh Chiềng Cơi"
+    },
+    {
+      "id": "9829d7a7aff781",
+      "path": "/cao-bang/xa-thach-an/tu-doi-pin-vinfast-cua-hang-xang-dau-hoang-thinh-cao-bang-so-1.html",
+      "lat": 22.433632,
+      "lng": 106.439705,
+      "address": "Xóm Nà Danh, Xã Lê Lai, Thạch An, Cao Bằng",
+      "province": "Cao Bằng",
+      "name": "Tủ đổi pin VinFast Cửa hàng xăng dầu Hoàng Thịnh Cao Bằng Số 1"
+    },
+    {
+      "id": "99b7a8cb48f2a9",
+      "path": "/gia-lai/phuong-hoai-nhon-nam/nguyen-duc-canh/52/tu-doi-pin-vinfast-hds-05.html",
+      "lat": 14.448669,
+      "lng": 109.01859,
+      "address": "Số 52, Nguyễn Đức Cảnh, P. Hoài Nhơn Nam, Gia Lai",
+      "province": "Gia Lai",
+      "name": "Tủ đổi pin VinFast .HDS.05"
+    },
+    {
+      "id": "9a0df616a6cfff",
+      "path": "/son-la/xa-phieng-khoai/tu-doi-pin-vinfast-bui-thi-luyen.html",
+      "lat": 20.943906,
+      "lng": 104.339741,
+      "address": "Thôn Hồng Mon 2, xã Phiêng Khoài, tỉnh Sơn La",
+      "province": "Sơn La",
+      "name": "Tủ đổi pin VinFast Bùi Thị Luyên"
+    },
+    {
+      "id": "9a1972c92952c9",
+      "path": "/dong-thap/phuong-go-cong/tu-doi-pin-vinfast-bui-thi-kim-binh.html",
+      "lat": 10.34405,
+      "lng": 106.6907,
+      "address": "Thửa đất số 1355, tờ bản đồ số 61, Tổ 8 KP Việt Hùng, P Gò Công, Tỉnh Đồng Tháp",
+      "province": "Đồng Tháp",
+      "name": "Tủ đổi pin VinFast BÙI THỊ KIM BÌNH"
+    },
+    {
+      "id": "9c14ac24dbc5fd",
+      "path": "/thanh-hoa/xa-quang-yen/duong-504/8/tu-doi-pin-vinfast-bui-cong-an.html",
+      "lat": 19.718375,
+      "lng": 105.730989,
+      "address": "Thửa đất số 252, tờ bản đồ số 2,số nhà 8, đường 504, thôn Lộc Xá ,xã Quảng Long, tỉnh Thanh Hoá",
+      "province": "Thanh Hóa",
+      "name": "Tủ đổi pin VinFast Bùi Công An"
+    },
+    {
+      "id": "9f3a789b8ab5f1",
+      "path": "/tp-ho-chi-minh/phuong-tan-thoi-hiep/le-duc-tho/1/tu-doi-pin-vinfast-1-le-duc-tho-1-d-le-duc-tho.html",
+      "lat": 10.860558,
+      "lng": 106.649895,
+      "address": "1 Đường Lê Đức Thọ",
+      "province": "TP. Hồ Chí Minh",
+      "name": "Tủ đổi pin VinFast 1 Lê Đức Thọ, 1 Đ Lê Đức Thọ"
+    },
+    {
+      "id": "9f602072ab86f4",
+      "path": "/khanh-hoa/phuong-cam-linh/duong-22-8/131/tu-doi-pin-vinfast-avk-khh-cli-131-duong-22-8.html",
+      "lat": 11.914228,
+      "lng": 109.14905,
+      "address": "Số 131 đường 22/8, khóm 5, phường Cam Linh, Tỉnh Khánh Hòa, Việt Nam",
+      "province": "Khánh Hòa",
+      "name": "Tủ đổi pin VinFast AVK_KHH_CLI - 131 Đường 22/8"
+    },
+    {
+      "id": "9f6b24e669fb90",
+      "path": "/lam-dong/phuong-la-gi/tu-doi-pin-vinfast-385-nguyen-truong-to.html",
+      "lat": 10.680067,
+      "lng": 107.759452,
+      "address": "Xã Tân Thiện, Huyện Hàm Tân, Bình Thuận",
+      "province": "Lâm Đồng",
+      "name": "Tủ đổi pin VinFast 385 Nguyễn Trường Tộ"
+    },
+    {
+      "id": "a0f814bc3bb39a",
+      "path": "/hai-phong/xa-hong-chau/tu-doi-pin-vinfast-bui-thi-luyen.html",
+      "lat": 20.6959,
+      "lng": 106.282,
+      "address": "Thôn Hào Khê, xã Hồng Châu, TP Hải Phòng",
+      "province": "Hải Phòng",
+      "name": "Tủ đổi pin VinFast - BÙI THỊ LUYẾN"
+    },
+    {
+      "id": "a23968261fab9c",
+      "path": "/hung-yen/xa-viet-tien/tu-doi-pin-vinfast-bui-quoc-thinh-vvt.html",
+      "lat": 20.831894,
+      "lng": 106.005483,
+      "address": "Thôn Mậu Lâm, Việt Tiến, Hưng Yên",
+      "province": "Hưng Yên",
+      "name": "Tủ đổi pin VinFast BÙI QUỐC THỊNH_VVT"
+    },
+    {
+      "id": "a3295c9f311976",
+      "path": "/hung-yen/xa-nguyen-du/tu-doi-pin-vinfast-bui-tran-hoang-2.html",
+      "lat": 20.629872,
+      "lng": 106.302849,
+      "address": "Ngã 3 thôn Hải An, xã Nguyễn Du, Hưng Yên",
+      "province": "Hưng Yên",
+      "name": "Tủ đổi pin VinFast BÙI TRẦN HOÀNG 2"
+    },
+    {
+      "id": "a366406693e57d",
+      "path": "/thai-nguyen/xa-cho-ra/tu-doi-pin-vinfast-anh-phat-bql-ben-xe-cho-ra-ba-be.html",
+      "lat": 22.449684,
+      "lng": 105.719393,
+      "address": "Tỉnh Bắc Kạn",
+      "province": "Thái Nguyên",
+      "name": "Tủ đổi pin VinFast Anh Phát (BQL Bến xe Chợ Rã - Ba Bể)"
+    },
+    {
+      "id": "a42abdedf5b826",
+      "path": "/thai-nguyen/xa-con-minh/tu-doi-pin-vinfast-bts-con-minh-tram-vt-bdvh.html",
+      "lat": 22.128429,
+      "lng": 106.02255,
+      "address": "Thôn Chợ A, xã Côn Minh-Na Rì",
+      "province": "Thái Nguyên",
+      "name": "Tủ đổi pin VinFast BTS Côn Minh (Trạm VT-BĐVH)"
+    },
+    {
+      "id": "a48fc12eaa2f3c",
+      "path": "/tuyen-quang/phuong-my-lam/tu-doi-pin-vinfast-bc-my-bang.html",
+      "lat": 21.749256,
+      "lng": 105.092479,
+      "address": "BC Mỹ Bằng,  Tuyên Quang",
+      "province": "Tuyên Quang",
+      "name": "Tủ đổi pin VinFast BC Mỹ Bằng"
+    },
+    {
+      "id": "aa3257cae51715",
+      "path": "/lam-dong/xa-nam-dong/tu-doi-pin-vinfast-bc-nam-dong-nam-dong-lam-dong.html",
+      "lat": 12.658826,
+      "lng": 107.868262,
+      "address": "Thôn Trung X. Nam Dong Lâm Đồng",
+      "province": "Lâm Đồng",
+      "name": "Tủ đổi pin VinFast BC Nam Dong, Nam Dong, Lâm Đồng"
+    },
+    {
+      "id": "aabef12f9fbc22",
+      "path": "/cao-bang/phuong-thuc-phan/tu-doi-pin-vinfast-hkd-le-thi-thuong-cb.html",
+      "lat": 22.669,
+      "lng": 106.258,
+      "address": "Sô 40 phố Vườn Cam, tổ dân phố Hợp Giang 9, pường Thục Phán, tỉnh Cao Bằng",
+      "province": "Cao Bằng",
+      "name": "Tủ đổi pin VinFast HKD Lê Thị Thương CB"
+    },
+    {
+      "id": "ac50356632c7a0",
+      "path": "/ca-mau/phuong-tan-thanh/tran-hung-dao/80/tu-doi-pin-vinfast-avk-cma-cma-thua-13-phuong-5.html",
+      "lat": 9.180943,
+      "lng": 105.158072,
+      "address": "80 Trần Hưng Đạo, Phường Tân Thành, Tỉnh Cà Mau, Việt Nam",
+      "province": "Cà Mau",
+      "name": "Tủ đổi pin VinFast AVK_CMA_CMA - Thửa 13 Phường 5"
+    },
+    {
+      "id": "ad14d0ff40039e",
+      "path": "/bac-ninh/phuong-phuong-son/tu-doi-pin-vinfast-bui-thi-giang.html",
+      "lat": 21.349478,
+      "lng": 106.50486,
+      "address": "TDP Mào Gà, Phượng Sơn, Bắc Ninh",
+      "province": "Bắc Ninh",
+      "name": "Tủ đổi pin VinFast Bùi Thị Giang"
+    },
+    {
+      "id": "adcfd87842820f",
+      "path": "/bac-ninh/phuong-phuong-son/tu-doi-pin-vinfast-banh-quang-vinh.html",
+      "lat": 21.394239,
+      "lng": 106.530746,
+      "address": "TDP Đồng Giao, phường Phượng Sơn, Bắc Ninh",
+      "province": "Bắc Ninh",
+      "name": "Tủ đổi pin VinFast Bành Quang Vinh"
+    },
+    {
+      "id": "af023e34bd7100",
+      "path": "/phu-tho/xa-son-luong/tu-doi-pin-vinfast-an-binh-bdx-an-luong-phu-tho.html",
+      "lat": 21.488139,
+      "lng": 104.947472,
+      "address": "Xã An Lương, Tỉnh Phú Thọ",
+      "province": "Phú Thọ",
+      "name": "Tủ đổi pin VinFast An Bình - BĐX An Lương, Phú Thọ"
+    },
+    {
+      "id": "b006a8c6c3c2fe",
+      "path": "/dien-bien/phuong-muong-lay/tu-doi-pin-vinfast-cua-hang-gd-chi-luong.html",
+      "lat": 22.035636,
+      "lng": 103.153354,
+      "address": "Khu tái định cư Chi Luông, phường Na Lay, thị xã Mường Lay, tỉnh Điện Biên",
+      "province": "Điện Biên",
+      "name": "Tủ đổi pin VinFast Cửa hàng GD Chi Luông"
+    },
+    {
+      "id": "b0af73444da0fe",
+      "path": "/lao-cai/phuong-nam-cuong/tu-doi-pin-vinfast-an-binh-bdx-minh-bao-nam-cuong.html",
+      "lat": 21.745056,
+      "lng": 104.912278,
+      "address": "Minh Bảo, Phường Nam Cường, Lào Cai",
+      "province": "Lào Cai",
+      "name": "Tủ đổi pin VinFast An Bình - BĐX Minh Bảo, Nam Cường"
+    },
+    {
+      "id": "b1b1f583eefe23",
+      "path": "/nghe-an/xa-yen-thanh/tu-doi-pin-vinfast-bai-do-xe-van-son-xom-van-son-xa-yen-thanh.html",
+      "lat": 19.01918,
+      "lng": 105.45239,
+      "address": "Xóm Văn Sơn xã Yên Thành tỉnh Nghệ An",
+      "province": "Nghệ An",
+      "name": "Tủ đổi pin VinFast Bãi đỗ xe Văn Sơn - Xóm Văn Sơn xã Yên Thành"
+    },
+    {
+      "id": "b1e0aa84296ec0",
+      "path": "/quang-ninh/xa-tien-yen/ly-thuong-kiet/tu-doi-pin-vinfast-buu-dien-gd2-tien-yen.html",
+      "lat": 21.332267,
+      "lng": 107.3999,
+      "address": "Phố Lý Thường Kiệt, Xã Tiên Yên, Quảng Ninh",
+      "province": "Quảng Ninh",
+      "name": "Tủ đổi pin VinFast Bưu điện GD2 Tiên Yên"
+    },
+    {
+      "id": "b232af1724257d",
+      "path": "/quang-ninh/phuong-ha-long/tu-doi-pin-vinfast-buu-dien-gd3-cot-5.html",
+      "lat": 20.941992,
+      "lng": 107.114835,
+      "address": "Tổ 60c, Khu 5a, Hạ Long, Quảng Ninh",
+      "province": "Quảng Ninh",
+      "name": "Tủ đổi pin VinFast Bưu điện GD3 Cột 5"
+    },
+    {
+      "id": "b2eb48e06757c6",
+      "path": "/thai-nguyen/phuong-tich-luong/tu-doi-pin-vinfast-anh-ha-bui-hr5h-4vg-tich-luong-thai-nguyen-viet-nam.html",
+      "lat": 21.557819,
+      "lng": 105.829704,
+      "address": "HR5H+4VG Tích Lương, Thái Nguyên, Việt Nam",
+      "province": "Thái Nguyên",
+      "name": "Tủ đổi pin VinFast Anh Hà Bùi,HR5H+4VG Tích Lương, Thái Nguyên, Việt Nam"
+    },
+    {
+      "id": "b3a9297031509f",
+      "path": "/ninh-binh/phuong-hoa-lu/tu-doi-pin-vinfast-bui-danh-kham.html",
+      "lat": 20.2704,
+      "lng": 105.9474,
+      "address": "P. Đê Lộc,Hoa Lư,Ninh Bình",
+      "province": "Ninh Bình",
+      "name": "Tủ đổi pin VinFast BÙI DANH KHÂM"
+    },
+    {
+      "id": "b3dcda5d27e947",
+      "path": "/ca-mau/phuong-tan-thanh/quan-lo-phung-hiep/tu-doi-pin-vinfast-bai-do-xe-tu-nhan-dong-tam.html",
+      "lat": 9.19211,
+      "lng": 105.175401,
+      "address": "đường Quản lộ Phụng Hiệp, Phường Tân Thành, tỉnh Cà Mau",
+      "province": "Cà Mau",
+      "name": "Tủ đổi pin VinFast Bãi đỗ xe tư nhân Đồng Tâm"
+    },
+    {
+      "id": "b466202fffc077",
+      "path": "/hai-phong/xa-nguyen-luong-bang/tu-doi-pin-vinfast-nguyen-luong-tho.html",
+      "lat": 20.83141,
+      "lng": 106.227387,
+      "address": "Thôn Đông - P.Nguyễn Lương Bằng - Hải Phòng",
+      "province": "Hải Phòng",
+      "name": "Tủ đổi pin VinFast - NGUYỄN LƯƠNG THO"
+    },
+    {
+      "id": "b499c8f428ebf0",
+      "path": "/lang-son/xa-huu-lung/tu-doi-pin-vinfast-bui-thi-ly.html",
+      "lat": 21.4931,
+      "lng": 106.338,
+      "address": "Thôn Dốc Mới 2, Xã Hữu Lũng, Tỉnh Lạng Sơn",
+      "province": "Lạng Sơn",
+      "name": "Tủ đổi pin VinFast Bùi Thị Lý"
+    },
+    {
+      "id": "b57905dfdf2ee6",
+      "path": "/lao-cai/xa-bao-thang/lu/tu-doi-pin-vinfast-anh-luu-pho-lu-bao-thang.html",
+      "lat": 22.327158,
+      "lng": 104.18029,
+      "address": "KĐT Mới Phú Long, Phố Lu, Bảo Thắng, Lào Cai",
+      "province": "Lào Cai",
+      "name": "Tủ đổi pin VinFast Anh Lưu - Phố Lu, Bảo Thắng"
+    },
+    {
+      "id": "b5968a824ba42b",
+      "path": "/ha-noi/phuong-phuc-loi/nguyen-lam/102/tu-doi-pin-vinfast-102-nguyen-lam.html",
+      "lat": 21.044467,
+      "lng": 105.898162,
+      "address": "102 Nguyễn Lam, Phường Phúc Lợi",
+      "province": "Hà Nội",
+      "name": "Tủ đổi pin VinFast 102 Nguyễn Lam"
+    },
+    {
+      "id": "b61cc543448fc4",
+      "path": "/lao-cai/xa-bao-ai/tu-doi-pin-vinfast-an-binh-bdx-mong-son.html",
+      "lat": 21.877203,
+      "lng": 104.902046,
+      "address": "Xã Mông Sơn, Lào Cai ( Đối diện cây xăng Mông Sơn), Bảo Ái",
+      "province": "Lào Cai",
+      "name": "Tủ đổi pin VinFast An Bình - BĐX Mông Sơn"
+    },
+    {
+      "id": "b6694f115eb91d",
+      "path": "/lao-cai/xa-tran-yen/tu-doi-pin-vinfast-an-binh-bdx-bao-dap-tran-yen.html",
+      "lat": 21.81925,
+      "lng": 104.760361,
+      "address": "Báo Đáp, xã Trấn Yên, Lào Cai",
+      "province": "Lào Cai",
+      "name": "Tủ đổi pin VinFast An Bình - BĐX Báo Đáp, Trấn Yên"
+    },
+    {
+      "id": "b756a4946f1d57",
+      "path": "/gia-lai/xa-ia-hiao/tu-doi-pin-vinfast-bui-xuan-su.html",
+      "lat": 13.449171,
+      "lng": 108.378342,
+      "address": "Thôn Yên Phú 1, xã Ia Hiao, Gia Lai",
+      "province": "Gia Lai",
+      "name": "Tủ đổi pin VinFast Bùi Xuân Sử"
+    },
+    {
+      "id": "b83ecab0613448",
+      "path": "/ha-tinh/xa-can-loc/tu-doi-pin-vinfast-bai-do-xe-cong-ty-thien-loc.html",
+      "lat": 18.471739,
+      "lng": 105.761536,
+      "address": "Bãi đỗ xe Công ty Thiên Lộc, TT Nghèn, Can Lộc, Hà Tĩnh",
+      "province": "Hà Tĩnh",
+      "name": "Tủ đổi pin VinFast Bãi đỗ xe Công ty Thiên Lộc"
+    },
+    {
+      "id": "b8e8236c7125e5",
+      "path": "/da-nang/phuong-an-khe/truong-chinh/237/tu-doi-pin-vinfast-an-khe.html",
+      "lat": 16.050589,
+      "lng": 108.182744,
+      "address": "237 Đường Trường Chinh, Phường An Khê, Đà Nẵng",
+      "province": "Đà Nẵng",
+      "name": "Tủ đổi pin VinFast An Khê"
+    },
+    {
+      "id": "b8f231c751aa31",
+      "path": "/dien-bien/xa-thanh-nua/tu-doi-pin-vinfast-bui-thi-nga.html",
+      "lat": 21.385328,
+      "lng": 102.979321,
+      "address": "Đội 1, Thanh Nưa, Điện Biên",
+      "province": "Điện Biên",
+      "name": "Tủ đổi pin VinFast Bùi Thị Nga"
+    },
+    {
+      "id": "b9dc08ad5a7aba",
+      "path": "/ca-mau/phuong-gia-rai/tu-doi-pin-vinfast-bai-do-xe-cho-ho-phong.html",
+      "lat": 9.227833,
+      "lng": 105.414436,
+      "address": "Khóm 2, phường Giá Rai, Tỉnh Cà Mau",
+      "province": "Cà Mau",
+      "name": "Tủ đổi pin VinFast Bãi đỗ xe Chợ Hộ Phòng"
+    },
+    {
+      "id": "baf49bd20b933c",
+      "path": "/quang-ngai/xa-ba-vi/tu-doi-pin-vinfast-bd-vhx-va-buu-cuc-ba-vi.html",
+      "lat": 14.70551,
+      "lng": 108.55799,
+      "address": "Thôn Giá Vực, X. Ba Vì",
+      "province": "Quảng Ngãi",
+      "name": "Tủ đổi pin VinFast BĐ VHX và Bưu Cục Ba Vì"
+    },
+    {
+      "id": "bb3b540b7be8ac",
+      "path": "/dak-lak/xa-xuan-phuoc/tu-doi-pin-vinfast-bai-do-xe-xuan-phuoc.html",
+      "lat": 13.30026,
+      "lng": 109.073318,
+      "address": "Ngã tư Xuân Phước, Đắk Lắk, Việt Nam",
+      "province": "Đắk Lắk",
+      "name": "Tủ đổi pin VinFast Bãi đỗ xe Xuân Phước"
+    },
+    {
+      "id": "bbc38f6453ea70",
+      "path": "/quang-ngai/phuong-nghia-lo/hai-ba-trung/658/tu-doi-pin-vinfast-bui-minh-duc-2.html",
+      "lat": 15.12717,
+      "lng": 108.7829,
+      "address": "658 Hai Bà Trưng, P. Nghĩa Lộ, Quảng Ngãi",
+      "province": "Quảng Ngãi",
+      "name": "Tủ đổi pin VinFast Bùi Minh Đức 2"
+    },
+    {
+      "id": "bc3a42be8efa6f",
+      "path": "/quang-tri/phuong-dong-son/tu-doi-pin-vinfast-bai-do-xe-cong-ty-thanh-vinh.html",
+      "lat": 17.442142,
+      "lng": 106.602676,
+      "address": "TP đồng hới",
+      "province": "Quảng Trị",
+      "name": "Tủ đổi pin VinFast Bãi đỗ xe Công ty Thành Vĩnh"
+    },
+    {
+      "id": "bd2ecdb3e3e049",
+      "path": "/cao-bang/xa-ly-bon/tu-doi-pin-vinfast-cua-hang-xang-dau-ly-bon.html",
+      "lat": 22.93564,
+      "lng": 105.55351,
+      "address": "WHP3+7C2 Lý Bôn, Cao Bằng, Việt Nam",
+      "province": "Cao Bằng",
+      "name": "Tủ đổi pin VinFast Cửa hàng xăng dầu Lý Bôn"
+    },
+    {
+      "id": "bdae0e78001770",
+      "path": "/ninh-binh/xa-khanh-nhac/tu-doi-pin-vinfast-bui-van-hoa.html",
+      "lat": 20.170938,
+      "lng": 106.090052,
+      "address": "Xóm 10 Khánh Nhạc, Ninh Bình",
+      "province": "Ninh Bình",
+      "name": "Tủ đổi pin VinFast BÙI VĂN HÓA"
+    },
+    {
+      "id": "beb248357fd845",
+      "path": "/an-giang/phuong-ha-tien/tu-doi-pin-vinfast-bai-do-xe-tu-nhan-le-thi-no-cua-hang-xang-dau-hung-ha.html",
+      "lat": 10.383694,
+      "lng": 104.478256,
+      "address": "Khu phố 2, Phường Pháo Đài",
+      "province": "An Giang",
+      "name": "Tủ đổi pin VinFast Bãi đỗ xe tư nhân Lê Thị Nở (Cửa hàng xăng dầu Hùng Hà)"
+    },
+    {
+      "id": "bedaeb69859065",
+      "path": "/bac-ninh/xa-yen-phong/tu-doi-pin-vinfast-bai-do-xe-cum-cong-nghiep-trung-nghia.html",
+      "lat": 21.178032,
+      "lng": 105.95703,
+      "address": "CCN Trung Nghĩa, Yên Phong, Bắc Ninh",
+      "province": "Bắc Ninh",
+      "name": "Tủ đổi pin VinFast Bãi đỗ xe - Cụm Công Nghiệp Trung Nghĩa"
+    },
+    {
+      "id": "bfeca50df27c7c",
+      "path": "/tay-ninh/phuong-long-an/vo-van-mon/29/tu-doi-pin-vinfast-bui-thanh-khiet.html",
+      "lat": 10.526432,
+      "lng": 106.395741,
+      "address": "Thửa đất số 1024, tờ bản đồ số 160 – 29 Võ Văn Môn, phường Long An, tỉnh Tây Ninh",
+      "province": "Tây Ninh",
+      "name": "Tủ đổi pin VinFast BÙI THANH KHIẾT"
+    },
+    {
+      "id": "c104542838dcbb",
+      "path": "/ca-mau/phuong-an-xuyen/tu-doi-pin-vinfast-bai-do-xe-tu-nhan-tp-ca-mau.html",
+      "lat": 9.197123,
+      "lng": 105.128471,
+      "address": "Thửa đất số 145, tờ bản đồ số 3 ,Phường An Xuyên, Tỉnh Cà Mau",
+      "province": "Cà Mau",
+      "name": "Tủ đổi pin VinFast Bãi đỗ xe tư nhân TP Cà Mau"
+    },
+    {
+      "id": "c2e6aeaa487f51",
+      "path": "/ha-tinh/xa-huong-khe/tran-phu/188/tu-doi-pin-vinfast-bui-ngoc-du-188-duong-tran-phu.html",
+      "lat": 18.181167,
+      "lng": 105.693972,
+      "address": "188 ĐƯỜNG TRẦN PHÚ, XÃ HƯƠNG KHÊ, HÀ TĨNH",
+      "province": "Hà Tĩnh",
+      "name": "Tủ đổi pin VinFast BÙI NGỌC DU - 188 ĐƯỜNG TRẦN PHÚ"
+    },
+    {
+      "id": "c2e8ea5175f77c",
+      "path": "/an-giang/phuong-chau-doc/thu-khoa-nghia/89/tu-doi-pin-vinfast-avk-agi-cdo-89-thu-khoa-nghia.html",
+      "lat": 10.711768,
+      "lng": 105.115361,
+      "address": "89 Thủ Khoa Nghĩa, Phường Châu Đốc, Tỉnh An Giang, Việt Nam",
+      "province": "An Giang",
+      "name": "Tủ đổi pin VinFast AVK_AGI_CDO - 89 Thủ Khoa Nghĩa"
+    },
+    {
+      "id": "c480fcab0d585a",
+      "path": "/thanh-hoa/xa-hoang-thanh/tu-doi-pin-vinfast-bai-do-xe-cho-vuc.html",
+      "lat": 19.847372,
+      "lng": 105.906387,
+      "address": "Cổng chợ Ligth Land, Xã Hoằng Ngọc",
+      "province": "Thanh Hóa",
+      "name": "Tủ đổi pin VinFast Bãi đỗ xe Chợ Vực"
+    },
+    {
+      "id": "c619942fdbfc73",
+      "path": "/gia-lai/xa-chu-pah/tu-doi-pin-vinfast-bai-do-xe-tu-nhan-chu-pah.html",
+      "lat": 14.09936,
+      "lng": 107.973245,
+      "address": "Lê Lợi,TT Phú Hòa,Gia Lai",
+      "province": "Gia Lai",
+      "name": "Tủ đổi pin VinFast Bãi đỗ xe tư nhân Chư Păh"
+    },
+    {
+      "id": "c638e162911a67",
+      "path": "/quang-ninh/phuong-bai-chay/tu-doi-pin-vinfast-bai-do-xe-khu-do-thi-beverly-hill-ha-long.html",
+      "lat": 20.962523,
+      "lng": 107.053444,
+      "address": "Bãi đỗ xe khu C, khu đô thị Beverly Hill Hạ Long, Hải Quân, Bãi Cháy",
+      "province": "Quảng Ninh",
+      "name": "Tủ đổi pin VinFast Bãi đỗ xe khu đô thị Beverly Hill Hạ Long"
+    },
+    {
+      "id": "c741963f664676",
+      "path": "/hue/xa-a-luoi-1/tu-doi-pin-vinfast-buu-dien-a-roang-xa-a-luoi-4.html",
+      "lat": 16.355834,
+      "lng": 107.131988,
+      "address": "Thôn A Roàng 1, Xã A Lưới 4, TP Huế",
+      "province": "Huế",
+      "name": "Tủ đổi pin VinFast Bưu điện A Roàng - Xã A Lưới 4"
+    },
+    {
+      "id": "c762f2acfe07f8",
+      "path": "/ca-mau/phuong-hoa-thanh/ly-thuong-kiet/323/tu-doi-pin-vinfast-bai-do-xe-khu-du-lich-sinh-thai-thu-duy.html",
+      "lat": 9.164401,
+      "lng": 105.219681,
+      "address": "Số 323 Lý Thường Kiệt, Phường Hòa Thành, Tỉnh Cà Mau",
+      "province": "Cà Mau",
+      "name": "Tủ đổi pin VinFast Bãi đỗ xe khu du lịch Sinh Thái Thư Duy"
+    },
+    {
+      "id": "c7d40e043a5317",
+      "path": "/dong-thap/xa-chau-thanh/le-van-quoi/343/tu-doi-pin-vinfast-343-le-van-quoi.html",
+      "lat": 10.46334,
+      "lng": 106.36311,
+      "address": "343 Đ. Lê Văn Quới, phường Bình Tân, TP.Hồ Chí Minh",
+      "province": "Đồng Tháp",
+      "name": "Tủ đổi pin VinFast 343 Lê Văn Quới"
+    },
+    {
+      "id": "c947b15c4ba12d",
+      "path": "/son-la/phuong-moc-chau/tu-doi-pin-vinfast-bdx-khu-du-lich-cau-kinh-bach-long-moc-chau.html",
+      "lat": 20.845251,
+      "lng": 104.575098,
+      "address": "Bản Lùn, Phường Mộc Châu, Tỉnh Sơn La, Việt Nam",
+      "province": "Sơn La",
+      "name": "Tủ đổi pin VinFast BĐX Khu du lịch Cầu Kính Bạch Long – Mộc Châu"
+    },
+    {
+      "id": "ca2be36b8efb74",
+      "path": "/dien-bien/xa-thanh-nua/tu-doi-pin-vinfast-cam-thi-nam.html",
+      "lat": 21.459837,
+      "lng": 103.013717,
+      "address": "Bản Tâu 3, Thanh Nưa, Điện Biên",
+      "province": "Điện Biên",
+      "name": "Tủ đổi pin VinFast Cầm Thị Nam"
+    },
+    {
+      "id": "ca5dc30003ed72",
+      "path": "/can-tho/phuong-soc-trang/hung-vuong/163/tu-doi-pin-vinfast-163-hung-vuong.html",
+      "lat": 9.614967,
+      "lng": 105.966867,
+      "address": "163 Hùng Vương,Phường Sóc Trăng,Thành Phố Cần Thơ",
+      "province": "Cần Thơ",
+      "name": "Tủ đổi pin VinFast 163 Hùng Vương"
+    },
+    {
+      "id": "cbc2668485174e",
+      "path": "/lao-cai/phuong-au-lau/tu-doi-pin-vinfast-anh-thao-kdt-yen-bai-riverside.html",
+      "lat": 21.70273,
+      "lng": 104.8897,
+      "address": "LK03-28, Âu Lâu, Lào Cai",
+      "province": "Lào Cai",
+      "name": "Tủ đổi pin VinFast Anh Thao - KĐT Yên Bái Riverside"
+    },
+    {
+      "id": "cc869828a57f3f",
+      "path": "/ha-tinh/xa-cam-xuyen/tu-doi-pin-vinfast-bui-quang-dat-tdp-8-thi-tran-cam-xuyen.html",
+      "lat": 18.25362,
+      "lng": 106.006622,
+      "address": "TDP 8 THỊ TRẤN CẨM XUYÊN,  XÃ CẨM XUYÊN  , HÀ TĨNH",
+      "province": "Hà Tĩnh",
+      "name": "Tủ đổi pin VinFast BÙI QUANG ĐẠT - TDP 8 THỊ TRẤN CẨM XUYÊN"
+    },
+    {
+      "id": "cf9edab4349da5",
+      "path": "/vinh-long/xa-tam-ngai/tu-doi-pin-vinfast-bdx-huu-binh-3.html",
+      "lat": 9.898879,
+      "lng": 106.011604,
+      "address": "Ấp Giồng Nổi, Xã Tam Ngãi, Huyện Cầu Kè,Tỉnh Trà Vinh",
+      "province": "Vĩnh Long",
+      "name": "Tủ đổi pin VinFast BĐX Hữu Bình 3"
+    },
+    {
+      "id": "cfd283b6cf6fcd",
+      "path": "/can-tho/xa-thoi-lai/tu-doi-pin-vinfast-bai-do-xe-cafe-thai-an.html",
+      "lat": 10.066324,
+      "lng": 105.554961,
+      "address": "DT 922 Ấp Thới Phong A, Thị trấn Thới Lai",
+      "province": "Cần Thơ",
+      "name": "Tủ đổi pin VinFast Bãi đỗ xe Café Thái An"
+    },
+    {
+      "id": "cfe5ddefec349a",
+      "path": "/quang-ngai/xa-binh-son/tu-doi-pin-vinfast-bui-the-cuong.html",
+      "lat": 15.32212,
+      "lng": 108.761545,
+      "address": "TDP 4,Thôn An Châu",
+      "province": "Quảng Ngãi",
+      "name": "Tủ đổi pin VinFast BÙI THẾ CƯƠNG"
+    },
+    {
+      "id": "d11ca10bf06448",
+      "path": "/lao-cai/xa-van-chan/tu-doi-pin-vinfast-an-binh-bdx-van-chan.html",
+      "lat": 21.564639,
+      "lng": 104.576,
+      "address": "Xã Văn Chấn, Tỉnh Lào Cai",
+      "province": "Lào Cai",
+      "name": "Tủ đổi pin VinFast An Bình - BĐX Văn Chấn"
+    },
+    {
+      "id": "d139d6d8d76755",
+      "path": "/nghe-an/xa-thien-nhan/tu-doi-pin-vinfast-banh-quoc-cuong.html",
+      "lat": 18.587675,
+      "lng": 105.600265,
+      "address": "Xóm Dương Phổ, Nam Đàn, Tỉnh Nghệ An",
+      "province": "Nghệ An",
+      "name": "Tủ đổi pin VinFast Bành Quốc Cường"
+    },
+    {
+      "id": "d2e39053c9637c",
+      "path": "/an-giang/dac-khu-phu-quoc/tu-doi-pin-vinfast-bdx-cua-can.html",
+      "lat": 10.310775,
+      "lng": 103.899594,
+      "address": "Cửa Cạn, Phú Quốc, Kiên Giang",
+      "province": "An Giang",
+      "name": "Tủ đổi pin VinFast BĐX Cửa Cạn"
+    },
+    {
+      "id": "d304cfa2f0b97a",
+      "path": "/an-giang/dac-khu-phu-quoc/duong-dong/tu-doi-pin-vinfast-bai-do-xe-gsm-phu-quoc-khach-san-fla-village.html",
+      "lat": 10.231319,
+      "lng": 103.967529,
+      "address": "Đường Dương Đông - Cửa Cạn, Dương Đông",
+      "province": "An Giang",
+      "name": "Tủ đổi pin VinFast Bãi đỗ xe GSM Phú Quốc - Khách sạn Fla Village"
+    },
+    {
+      "id": "d3288989dd05fb",
+      "path": "/ninh-binh/phuong-phu-ly/tu-doi-pin-vinfast-bui-hong-thu.html",
+      "lat": 20.542,
+      "lng": 105.9328,
+      "address": "Cầu Liêm Chính, Phường Phủ Lý, Ninh Bình",
+      "province": "Ninh Bình",
+      "name": "Tủ đổi pin VinFast BÙI HỒNG THỤ"
+    },
+    {
+      "id": "d38a5d3e66f932",
+      "path": "/bac-ninh/phuong-phuong-lieu/tu-doi-pin-vinfast-bui-cap-trang.html",
+      "lat": 21.16392,
+      "lng": 106.1482,
+      "address": "Khu phố Hà Liễu, Phương Liễu, Bắc Ninh",
+      "province": "Bắc Ninh",
+      "name": "Tủ đổi pin VinFast Bùi Cấp Tráng"
+    },
+    {
+      "id": "d433f39909b783",
+      "path": "/lao-cai/xa-viet-hong/tu-doi-pin-vinfast-an-binh-bdx-viet-hong.html",
+      "lat": 21.63525,
+      "lng": 104.859194,
+      "address": "Xã Việt Hồng, Lào Cai",
+      "province": "Lào Cai",
+      "name": "Tủ đổi pin VinFast An Bình - BĐX Việt Hồng"
+    },
+    {
+      "id": "d4cfe7bdb279b6",
+      "path": "/gia-lai/phuong-hoai-nhon-tay/tu-doi-pin-vinfast-bui-thi-thao.html",
+      "lat": 14.514808,
+      "lng": 109.004651,
+      "address": "Thửa 1164 tờ bản đồ số 13, KP Lâm Trúc 1,Hoài Nhơn, Bình Định",
+      "province": "Gia Lai",
+      "name": "Tủ đổi pin VinFast Bùi Thị Thảo"
+    },
+    {
+      "id": "d55bf8baacfb71",
+      "path": "/lang-son/phuong-tam-thanh/ngo-thi-vi-khoi-8/11/tu-doi-pin-vinfast-bui-thanh-hang.html",
+      "lat": 21.856389,
+      "lng": 106.752444,
+      "address": "Số 11- Ngô Thì Vị -Khối 8, Phường Tam Thanh, Tỉnh Lạng Sơn",
+      "province": "Lạng Sơn",
+      "name": "Tủ đổi pin VinFast Bùi Thanh Hằng"
+    },
+    {
+      "id": "d598972b89b715",
+      "path": "/ha-tinh/xa-duc-dong/tu-doi-pin-vinfast-bai-do-xe-tu-nhan-nguyen-huu-tien.html",
+      "lat": 18.450409,
+      "lng": 105.566645,
+      "address": "thôn Hồng Hoa, xã Đức Đồng, huyện Đức Thọ, tỉnh Hà Tĩnh",
+      "province": "Hà Tĩnh",
+      "name": "Tủ đổi pin VinFast Bãi đỗ xe tư nhân Nguyễn Hữu Tiến"
+    },
+    {
+      "id": "d6428fe365129f",
+      "path": "/thai-nguyen/xa-nam-hoa/tu-doi-pin-vinfast-bui-hai-son.html",
+      "lat": 21.599879,
+      "lng": 105.940744,
+      "address": "Xóm Bờ Suối, xã Nam Hòa, tỉnh Thái Nguyên",
+      "province": "Thái Nguyên",
+      "name": "Tủ đổi pin VinFast BÙI HẢI SƠN"
+    },
+    {
+      "id": "d8929fa62dcb02",
+      "path": "/dak-lak/xa-krong-pac/giai-phong/464/tu-doi-pin-vinfast-bach-hoa-xuan-kien-6.html",
+      "lat": 12.711897,
+      "lng": 108.2954,
+      "address": "464 giải phóng, thôn phước an 3, xã Krông pắc, tỉnh Daklak",
+      "province": "Đắk Lắk",
+      "name": "Tủ đổi pin VinFast Bách hóa Xuân Kiên 6"
+    },
+    {
+      "id": "d914e7d9792c87",
+      "path": "/thai-nguyen/phuong-tich-luong/cach-mang-thang-8/522-1/tu-doi-pin-vinfast-anh-dang-522-1-duong-cach-mang-thang-8-tich-luong-thai-nguyen.html",
+      "lat": 21.528389,
+      "lng": 105.884,
+      "address": "522/1 Đường Cách Mạng Tháng 8, Tích Lương, Thái Nguyên",
+      "province": "Thái Nguyên",
+      "name": "Tủ đổi pin VinFast Anh Đăng - 522/1 Đường Cách Mạng Tháng 8, Tích Lương, Thái Nguyên"
+    },
+    {
+      "id": "d9666e4f7479d6",
+      "path": "/tp-ho-chi-minh/phuong-thuan-giao/duong-22-12/1-67/tu-doi-pin-vinfast-1-67-duong-22-12.html",
+      "lat": 10.950166,
+      "lng": 106.708472,
+      "address": "1/67 Đường 22/12, KP Hòa Lân",
+      "province": "TP. Hồ Chí Minh",
+      "name": "Tủ đổi pin VinFast 1/67 Đường 22/12"
+    },
+    {
+      "id": "d99bc2ec178a15",
+      "path": "/gia-lai/xa-phu-my-dong/dt632/tu-doi-pin-vinfast-hds-06.html",
+      "lat": 14.205097,
+      "lng": 109.16278,
+      "address": "Đường DT632, Xã Phù Mỹ Đông, Gia Lai",
+      "province": "Gia Lai",
+      "name": "Tủ đổi pin VinFast .HDS.06"
+    },
+    {
+      "id": "dc14f86090aaa5",
+      "path": "/dong-nai/xa-xuan-loc/tu-doi-pin-vinfast-hds-104.html",
+      "lat": 10.937052,
+      "lng": 107.4091,
+      "address": "WCP5+RJG Xuân Lộc, Đồng Nai, Việt Nam/ 00 Đường hồ Núi Le, TT. Gia Ray, Xuân Lộc, Đồng Nai, Việt Nam",
+      "province": "Đồng Nai",
+      "name": "Tủ đổi pin VinFast .HDS.104"
+    },
+    {
+      "id": "dd59f480721e52",
+      "path": "/dien-bien/phuong-dien-bien-phu/tu-doi-pin-vinfast-cong-ty-fudeco-vina-bdx-thanh-binh.html",
+      "lat": 21.399751,
+      "lng": 103.008579,
+      "address": "Tổ 13, Phường Thanh Bình, TP Điện Biên phủ, Tỉnh Điện Biên",
+      "province": "Điện Biên",
+      "name": "Tủ đổi pin VinFast CÔNG TY FUDECO VINA - BĐX Thanh Bình"
+    },
+    {
+      "id": "dedf9f7c49c5f6",
+      "path": "/dong-thap/phuong-my-tra/tu-doi-pin-vinfast-bai-do-xe-tu-nhan-thien-an-4.html",
+      "lat": 10.44759,
+      "lng": 105.674438,
+      "address": "Bãi đỗ xe tư nhân Thiên Ân 4",
+      "province": "Đồng Tháp",
+      "name": "Tủ đổi pin VinFast Bãi đỗ xe tư nhân Thiên Ân 4"
+    },
+    {
+      "id": "df2ca01d74661e",
+      "path": "/tay-ninh/xa-my-yen/tu-doi-pin-vinfast-avk-tni-mye-my-yen.html",
+      "lat": 10.638298,
+      "lng": 106.534858,
+      "address": "Thửa đất số 257-258-260, bản đồ số 32, khu 3, ấp Chợ, Xã Mỹ Yên, Tỉnh Tây Ninh, Việt Nam",
+      "province": "Tây Ninh",
+      "name": "Tủ đổi pin VinFast AVK_TNI_MYE - Mỹ Yên"
+    },
+    {
+      "id": "dfe9e10e1ea0f0",
+      "path": "/vinh-long/xa-cho-lach/tu-doi-pin-vinfast-bai-do-xe-tu-nhan-cho-lach.html",
+      "lat": 10.248472,
+      "lng": 106.152222,
+      "address": "65X2+8RW, Chợ Lách, Vĩnh Long, Việt Nam",
+      "province": "Vĩnh Long",
+      "name": "Tủ đổi pin VinFast Bãi đỗ xe tư nhân Chợ Lách"
+    },
+    {
+      "id": "e009e6ba36391e",
+      "path": "/can-tho/phuong-hung-phu/phu-loi/408/tu-doi-pin-vinfast-bach-hoa-kim-di.html",
+      "lat": 9.965827,
+      "lng": 105.81756,
+      "address": "408 Phú Lợi, Hưng Phú, Cần Thơ 940000, Việt Nam",
+      "province": "Cần Thơ",
+      "name": "Tủ đổi pin VinFast Bách Hoá Kim Dì"
+    },
+    {
+      "id": "e0a706e959d7ed",
+      "path": "/quang-ninh/phuong-hiep-hoa/tu-doi-pin-vinfast-bui-tien-trung.html",
+      "lat": 20.946697,
+      "lng": 106.805267,
+      "address": "Thửa đất số Ô 08, Tờ bản đồ số Lô C Số nhà 76 Đường  hiệp  hòa khu 5 theo GCN số DD 145408",
+      "province": "Quảng Ninh",
+      "name": "Tủ đổi pin VinFast BÙI TIẾN TRUNG"
+    },
+    {
+      "id": "e18553dd21474f",
+      "path": "/phu-tho/xa-hien-luong/tu-doi-pin-vinfast-an-binh-bdx-hien-luong.html",
+      "lat": 21.571639,
+      "lng": 104.9585,
+      "address": "Khu 7, xã Hiền Lương. Phú Thọ",
+      "province": "Phú Thọ",
+      "name": "Tủ đổi pin VinFast An Bình - BĐX Hiền Lương"
+    },
+    {
+      "id": "e25877b5d1231d",
+      "path": "/son-la/xa-mai-son/tu-doi-pin-vinfast-bui-duc-quynh.html",
+      "lat": 21.177545,
+      "lng": 104.122016,
+      "address": "TIỂU KHU 1, XÃ MAI SƠN, SƠN LA",
+      "province": "Sơn La",
+      "name": "Tủ đổi pin VinFast BÙI ĐỨC QUỲNH"
+    },
+    {
+      "id": "e2989c3bce5f30",
+      "path": "/ha-noi/phuong-khuong-dinh/nguyen-xien/101/tu-doi-pin-vinfast-101-nguyen-xien.html",
+      "lat": 20.98813,
+      "lng": 105.8062,
+      "address": "101 Nguyễn Xiển, Khương Đình, Hà Nội",
+      "province": "Hà Nội",
+      "name": "Tủ đổi pin VinFast 101 Nguyễn Xiển"
+    },
+    {
+      "id": "e3c8a0e98f2dca",
+      "path": "/vinh-long/phuong-tra-vinh/tu-doi-pin-vinfast-avk-tvi-tvi-phuong-6.html",
+      "lat": 9.925135,
+      "lng": 106.341036,
+      "address": "Khóm 4, Phường Trà Vinh, Tỉnh Vĩnh Long, Việt Nam",
+      "province": "Vĩnh Long",
+      "name": "Tủ đổi pin VinFast AVK_TVI_TVI - Phường 6"
+    },
+    {
+      "id": "e47665d8acc934",
+      "path": "/nghe-an/xa-van-an/tu-doi-pin-vinfast-bach-hoa-hoang-nuong.html",
+      "lat": 18.714606,
+      "lng": 105.494578,
+      "address": "Cầu Đòn, Xã Vạn An, tỉnh Nghệ An",
+      "province": "Nghệ An",
+      "name": "Tủ đổi pin VinFast Bách hoá Hoàng Nương"
+    },
+    {
+      "id": "e48f67fe027d0c",
+      "path": "/da-nang/xa-thang-binh/tu-doi-pin-vinfast-binh-nguyen.html",
+      "lat": 15.761191,
+      "lng": 108.344596,
+      "address": "Thôn Thanh Ly 1, Xã Thăng Bình, Đà Nẵng",
+      "province": "Đà Nẵng",
+      "name": "Tủ đổi pin VinFast Bình Nguyên"
+    },
+    {
+      "id": "e4957d9566ed6f",
+      "path": "/vinh-long/phuong-phu-tan/tu-doi-pin-vinfast-bui-duy-phuong-1.html",
+      "lat": 10.25011,
+      "lng": 106.43,
+      "address": "Thửa đất số 347, tờ bản đồ số 28, khu phố Đại Định, phường Phú Tân, tỉnh Vĩnh Long",
+      "province": "Vĩnh Long",
+      "name": "Tủ đổi pin VinFast BÙI DUY PHƯƠNG 1"
+    },
+    {
+      "id": "e49de463c45c65",
+      "path": "/thanh-hoa/xa-vinh-loc/trinh-kha/406/tu-doi-pin-vinfast-bui-ngoc-anh.html",
+      "lat": 20.0421,
+      "lng": 105.614,
+      "address": "thửa đất số 984, tờ bản đồ số 9, SN 406 đường Trịnh Khả, khu phố Hà Lương, xã Vĩnh Lộc, tỉnh Thanh Hoá",
+      "province": "Thanh Hóa",
+      "name": "Tủ đổi pin VinFast Bùi Ngọc Anh"
+    },
+    {
+      "id": "e5e5ccd62139d9",
+      "path": "/ninh-binh/xa-nho-quan/tu-doi-pin-vinfast-bui-ngoc-thanh-tu.html",
+      "lat": 20.313698,
+      "lng": 105.706122,
+      "address": "Yên Phú, Yên Quang,Nho Quan,Ninh Bình",
+      "province": "Ninh Bình",
+      "name": "Tủ đổi pin VinFast BÙI NGỌC THANH TÚ"
+    },
+    {
+      "id": "e6864e0814ef71",
+      "path": "/lang-son/xa-chi-lang/tu-doi-pin-vinfast-chu-van-huong-ut.html",
+      "lat": 21.557639,
+      "lng": 106.489417,
+      "address": "Khu Chiến Thắng, Xã Chi Lăng, Tỉnh Lạng Sơn",
+      "province": "Lạng Sơn",
+      "name": "Tủ đổi pin VinFast CHU VĂN HƯƠNG ( ÚT)"
+    },
+    {
+      "id": "e6b2e7e865bca0",
+      "path": "/can-tho/phuong-cai-khe/luong-dinh-cua/15/tu-doi-pin-vinfast-bai-do-xe-auto-care-17.html",
+      "lat": 10.043997,
+      "lng": 105.787042,
+      "address": "Số 15, đường Lương Định Của, phường Cái Khế",
+      "province": "Cần Thơ",
+      "name": "Tủ đổi pin VinFast Bãi đỗ xe Auto Care 17"
+    },
+    {
+      "id": "e8ceed2c80eb76",
+      "path": "/dong-thap/xa-binh-hang-trung/tu-doi-pin-vinfast-bai-do-xe-tu-nhan-cao-lanh.html",
+      "lat": 10.369783,
+      "lng": 105.754456,
+      "address": "9Q93+WQ8 Bình Hàng Trung, Đồng Tháp, Việt Nam",
+      "province": "Đồng Tháp",
+      "name": "Tủ đổi pin VinFast Bãi đỗ xe tư nhân Cao Lãnh"
+    },
+    {
+      "id": "e9fa8bcba56f96",
+      "path": "/tuyen-quang/phuong-minh-xuan/tu-doi-pin-vinfast-bc-cau-cha.html",
+      "lat": 21.811208,
+      "lng": 105.213528,
+      "address": "Cầu Chả,  Tuyên Quang",
+      "province": "Tuyên Quang",
+      "name": "Tủ đổi pin VinFast BC Cầu Chả"
+    },
+    {
+      "id": "eaddf09c60623f",
+      "path": "/ca-mau/phuong-hiep-thanh/bach-dang/tu-doi-pin-vinfast-bai-do-xe-khu-du-lich-nha-mat.html",
+      "lat": 9.205446,
+      "lng": 105.744377,
+      "address": "Khu du lịch Nhà Mát, đường Bạch Đằng, phường Hiệp Thành, Tỉnh Cà Mau",
+      "province": "Cà Mau",
+      "name": "Tủ đổi pin VinFast Bãi đỗ xe khu du lịch nhà Mát"
+    },
+    {
+      "id": "eb1c8727ca25c7",
+      "path": "/dak-lak/phuong-buon-ho/hung-vuong/1186/tu-doi-pin-vinfast-bach-hoa-xuan-kien-2.html",
+      "lat": 12.862584,
+      "lng": 108.253194,
+      "address": "1186 Hùng Vương, phường Buôn Hồ, tỉnh Đăk Lăk",
+      "province": "Đắk Lắk",
+      "name": "Tủ đổi pin VinFast Bách hóa Xuân Kiên 2"
+    },
+    {
+      "id": "eba1f659d1d771",
+      "path": "/tay-ninh/xa-cau-khoi/tu-doi-pin-vinfast-bai-do-xe-phuoc-ninh.html",
+      "lat": 11.338389,
+      "lng": 106.25428,
+      "address": "Bãi đỗ xe Phước Ninh",
+      "province": "Tây Ninh",
+      "name": "Tủ đổi pin VinFast Bãi đỗ xe Phước Ninh"
+    },
+    {
+      "id": "ec8696480b5d48",
+      "path": "/tp-ho-chi-minh/phuong-phu-tho/lu-gia/03/tu-doi-pin-vinfast-03-lu-gia-03-lu-gia.html",
+      "lat": 10.771141,
+      "lng": 106.65326,
+      "address": "03 Lữ Gia",
+      "province": "TP. Hồ Chí Minh",
+      "name": "Tủ đổi pin VinFast 03 Lữ Gia, 03 Lữ Gia"
+    },
+    {
+      "id": "ecc92896dcf456",
+      "path": "/ha-tinh/phuong-nam-hong-linh/nguyen-dong-chi/58/tu-doi-pin-vinfast-bai-do-xe-khach-san-hoang-quan.html",
+      "lat": 18.525383,
+      "lng": 105.702054,
+      "address": "Bãi đỗ xe khách Sạn Hoàng Quân, số 58 Nguyễn Đổng Chi, phường Nam Hồng",
+      "province": "Hà Tĩnh",
+      "name": "Tủ đổi pin VinFast Bãi đỗ xe Khách Sạn Hoàng Quân"
+    },
+    {
+      "id": "eccbc4fd42ec1f",
+      "path": "/dong-thap/phuong-cao-lanh/nguyen-thai-hoc/409-32/tu-doi-pin-vinfast-bai-do-xe-tu-nhan-nguyen-thai-hoc.html",
+      "lat": 10.461074,
+      "lng": 105.628868,
+      "address": "Số 409-32, Đường Nguyễn Thái Học",
+      "province": "Đồng Tháp",
+      "name": "Tủ đổi pin VinFast Bãi đỗ xe tư nhân Nguyễn Thái Học"
+    },
+    {
+      "id": "ef461168f805fd",
+      "path": "/can-tho/phuong-vi-tan/tran-hoang-na/tu-doi-pin-vinfast-avk-cth-nki-tran-hoang-na.html",
+      "lat": 9.783293,
+      "lng": 105.47077,
+      "address": "Đường Trần Hoàng Na, Khu vực 3, Phường Tân An, Thành phố Cần Thơ, Việt Nam",
+      "province": "Cần Thơ",
+      "name": "Tủ đổi pin VinFast AVK_CTH_NKI - Trần Hoàng Na"
+    },
+    {
+      "id": "efe0651d63bab1",
+      "path": "/thanh-hoa/xa-hau-loc/tu-doi-pin-vinfast-binh-cuong.html",
+      "lat": 19.903431,
+      "lng": 105.886183,
+      "address": "Khu 2B-TT Hậu Lộc-Thanh Hóa",
+      "province": "Thanh Hóa",
+      "name": "Tủ đổi pin VinFast Bình Cường"
+    },
+    {
+      "id": "f0af7cb98a162c",
+      "path": "/lang-son/phuong-ky-lua/tu-doi-pin-vinfast-ben-xe-phia-bac-lang-son.html",
+      "lat": 21.873388,
+      "lng": 106.761544,
+      "address": "Số 3, Tổ 5, Khối 1+2, Thị trấn Cao Lộc",
+      "province": "Lạng Sơn",
+      "name": "Tủ đổi pin VinFast Bến xe phía bắc Lạng Sơn"
+    },
+    {
+      "id": "f13dd445344577",
+      "path": "/dong-thap/xa-phu-thanh/tu-doi-pin-vinfast-bai-do-xe-tu-nhan-yen-luong.html",
+      "lat": 10.353968,
+      "lng": 106.633018,
+      "address": "Xã Yên Luông, 9J3M+H6J Phú Thành, Đồng Tháp, Việt Nam",
+      "province": "Đồng Tháp",
+      "name": "Tủ đổi pin VinFast Bãi đỗ xe tư nhân Yên Luông"
+    },
+    {
+      "id": "f171d74291d555",
+      "path": "/khanh-hoa/phuong-ninh-hoa/ngo-den-tdp1/07/tu-doi-pin-vinfast-07-ngo-den-tdp1-phuong-ninh-hoa.html",
+      "lat": 12.485316,
+      "lng": 109.126408,
+      "address": "07 ngô đến tdp1-,Ninh Hòa,Khánh Hòa",
+      "province": "Khánh Hòa",
+      "name": "Tủ đổi pin VinFast 07 ngô đến tdp1- phường ninh hoà"
+    },
+    {
+      "id": "f1922ccf2afdb4",
+      "path": "/hue/phuong-an-cuu/mat-tien-vo-van-kiet/35/tu-doi-pin-vinfast-bdx-vo-van-kiet.html",
+      "lat": 16.43294,
+      "lng": 107.595799,
+      "address": "Lô T34,35 Mặt tiền Võ Văn Kiệt, Phường An Cựu, TP Huế",
+      "province": "Huế",
+      "name": "Tủ đổi pin VinFast BĐX Võ Văn Kiệt"
+    },
+    {
+      "id": "f20a3e13623e9f",
+      "path": "/cao-bang/xa-tinh-tuc/tu-doi-pin-vinfast-bd-cao-bo.html",
+      "lat": 22.74645,
+      "lng": 105.905844,
+      "address": "Cao Bồ, Vị Xuyên Tuyên Quang",
+      "province": "Cao Bằng",
+      "name": "Tủ đổi pin VinFast BĐ Cao Bồ"
+    },
+    {
+      "id": "f2583d5aeaa09b",
+      "path": "/tp-ho-chi-minh/phuong-thuan-giao/tu-doi-pin-vinfast-376a-5-cv-thuan-giao.html",
+      "lat": 10.954111,
+      "lng": 106.726055,
+      "address": "( 376A/5 ) CV Thuận Giao, Thuận An Hòa, Tổ 21, KP4",
+      "province": "TP. Hồ Chí Minh",
+      "name": "Tủ đổi pin VinFast ( 376A/5 ) CV Thuận Giao"
+    },
+    {
+      "id": "f2ed066f5d4166",
+      "path": "/lang-son/xa-thien-tan/tu-doi-pin-vinfast-be-van-kieu.html",
+      "lat": 21.546722,
+      "lng": 106.235333,
+      "address": "Thôn Đoàn Kết, Thiện Tân,  Lạng Sơn",
+      "province": "Lạng Sơn",
+      "name": "Tủ đổi pin VinFast BẾ VĂN KIỀU"
+    },
+    {
+      "id": "f2ff4d17b78af7",
+      "path": "/son-la/xa-yen-chau/tu-doi-pin-vinfast-bui-thi-hang.html",
+      "lat": 21.050667,
+      "lng": 104.291016,
+      "address": "Tiểu khu 6, Yên Châu, Sơn La",
+      "province": "Sơn La",
+      "name": "Tủ đổi pin VinFast BÙI THỊ HẰNG"
+    },
+    {
+      "id": "f4196f7068cdd1",
+      "path": "/gia-lai/xa-phu-my-dong/tu-doi-pin-vinfast-hds-97.html",
+      "lat": 14.209638,
+      "lng": 109.148323,
+      "address": "Thôn Cát Tường, P. Phù Mỹ Đông, Gia Lai",
+      "province": "Gia Lai",
+      "name": "Tủ đổi pin VinFast .HDS.97"
+    },
+    {
+      "id": "f41f648147b2a7",
+      "path": "/hung-yen/xa-dong-thai-ninh/tu-doi-pin-vinfast-bui-thanh-lap.html",
+      "lat": 20.491545,
+      "lng": 106.567747,
+      "address": "Gần cây xăng Hải Linh, thôn Hải Linh, xã Đông Thái Ninh, Hưng Yên",
+      "province": "Hưng Yên",
+      "name": "Tủ đổi pin VinFast BÙI THÀNH LẬP"
+    },
+    {
+      "id": "f48c8716646288",
+      "path": "/cao-bang/phuong-nung-tri-cao/tu-doi-pin-vinfast-cong-ty-co-phan-thuong-mai-va-to-chuc-su-kien-hoan-hao.html",
+      "lat": 22.67522,
+      "lng": 106.25053,
+      "address": "Tổ 6, Phường Nùng Trí Cao, Tỉnh Cao Bằng, Việt Nam.",
+      "province": "Cao Bằng",
+      "name": "Tủ đổi pin VinFast CÔNG TY CỔ PHẦN THƯƠNG MẠI VÀ TỔ CHỨC SỰ KIỆN HOÀN HẢO"
+    },
+    {
+      "id": "f494642cb852ac",
+      "path": "/vinh-long/xa-tan-long-hoi/tu-doi-pin-vinfast-bai-do-xe-duong-tinh-903.html",
+      "lat": 10.166528,
+      "lng": 106.048836,
+      "address": "Đường tỉnh 903, Xã Tân Long Hội",
+      "province": "Vĩnh Long",
+      "name": "Tủ đổi pin VinFast Bãi đỗ xe Đường tỉnh 903"
+    },
+    {
+      "id": "f58efab3cdbd50",
+      "path": "/nghe-an/xa-nhan-hoa/tu-doi-pin-vinfast-bui-viet-hung.html",
+      "lat": 18.983898,
+      "lng": 104.992233,
+      "address": "Thôn Cẩm Sơn 3, xã Nhân Hòa, tỉnh Nghệ An.",
+      "province": "Nghệ An",
+      "name": "Tủ đổi pin VinFast BÙI VIẾT HÙNG"
+    },
+    {
+      "id": "f66c5cb8963cc4",
+      "path": "/thanh-hoa/phuong-hac-thanh/ham-nghi/9/tu-doi-pin-vinfast-bai-do-xe-gsm-thanh-hoa-vinhomes-star-city.html",
+      "lat": 19.811678,
+      "lng": 105.805042,
+      "address": "Số 9, đường Hàm Nghi, Đông Hải, Thanh Hóa",
+      "province": "Thanh Hóa",
+      "name": "Tủ đổi pin VinFast Bãi đỗ xe GSM Thanh Hóa - Vinhomes Star City"
+    },
+    {
+      "id": "f6ae2c8a10965b",
+      "path": "/ca-mau/phuong-an-xuyen/vanh-dai-1/217-107/tu-doi-pin-vinfast-bai-do-xe-tu-nhan-vanh-dai-1.html",
+      "lat": 9.197833,
+      "lng": 105.149445,
+      "address": "Số 217-107, Đường Vành Đai 1, Phường An Xuyên, Tỉnh Cà Mau",
+      "province": "Cà Mau",
+      "name": "Tủ đổi pin VinFast Bãi đỗ xe tư nhân Vành Đai 1"
+    },
+    {
+      "id": "f6dd18d2ac5de5",
+      "path": "/son-la/phuong-chieng-coi/tu-doi-pin-vinfast-bui-van-thang.html",
+      "lat": 21.284082,
+      "lng": 103.934784,
+      "address": "Đội 1, Hoàng Văn Thụ, Hua La, Chiềng Cơi, Sơn La",
+      "province": "Sơn La",
+      "name": "Tủ đổi pin VinFast Bùi Văn Thắng"
+    },
+    {
+      "id": "f7941894f23209",
+      "path": "/hai-phong/xa-kien-thuy/tu-doi-pin-vinfast-nguyen-ngoc-trao.html",
+      "lat": 20.760844,
+      "lng": 106.66213,
+      "address": "Xóm 15- Thôn Lập Lễ- Xã Hà Đông- Thành phố Hải Phòng",
+      "province": "Hải Phòng",
+      "name": "Tủ đổi pin VinFast - NGUYỄN NGỌC TRẢO"
+    },
+    {
+      "id": "f7a7125bd668f3",
+      "path": "/khanh-hoa/phuong-dong-hai/tu-doi-pin-vinfast-ban-quan-ly-du-an-quy-dat-dong-hai.html",
+      "lat": 11.553344,
+      "lng": 109.008807,
+      "address": "Ban quản lý dự án quỹ đất đông hải,Đông Hải,Khánh Hòa",
+      "province": "Khánh Hòa",
+      "name": "Tủ đổi pin VinFast Ban quản lý dự án quỹ đất đông hải"
+    },
+    {
+      "id": "f83b578edb392c",
+      "path": "/dong-nai/phuong-bao-vinh/hoang-van-thu/68/tu-doi-pin-vinfast-hds-103-68-hoang-van-thu-long-khanh-dong-nai.html",
+      "lat": 10.937632,
+      "lng": 107.2745,
+      "address": "68 Hoàng Văn Thụ, Long Khánh, Đồng Nai",
+      "province": "Đồng Nai",
+      "name": "Tủ đổi pin VinFast .HDS.103, 68 Hoàng Văn Thụ, Long Khánh, Đồng Nai"
+    },
+    {
+      "id": "f83ba63ff40624",
+      "path": "/gia-lai/phuong-dien-hong/hoang-xa/368/tu-doi-pin-vinfast-bai-do-xe-tu-nhan-hoang-sa.html",
+      "lat": 13.952798,
+      "lng": 107.989128,
+      "address": "Số 368, Đường Hoàng Xa, Xã Diên Phú",
+      "province": "Gia Lai",
+      "name": "Tủ đổi pin VinFast Bãi đỗ xe tư nhân Hoàng Sa"
+    },
+    {
+      "id": "f869c7283f0a6e",
+      "path": "/thai-nguyen/phuong-duc-xuan/tu-doi-pin-vinfast-bui-thanh-ba.html",
+      "lat": 22.143893,
+      "lng": 105.838086,
+      "address": "số nhà 413 tổ 9 phường Đức Xuân, tỉnh Thái Nguyên",
+      "province": "Thái Nguyên",
+      "name": "Tủ đổi pin VinFast BÙI THANH BA"
+    },
+    {
+      "id": "f8b562501685aa",
+      "path": "/an-giang/xa-an-chau/quoc-lo-91/581/tu-doi-pin-vinfast-bai-do-xe-tu-nhan-chau-thanh-an-giang.html",
+      "lat": 10.444455,
+      "lng": 105.377589,
+      "address": "Số 581, Quốc lộ 91, Ấp Hòa Long 3, Thị trấn An Châu",
+      "province": "An Giang",
+      "name": "Tủ đổi pin VinFast Bãi đỗ xe tư nhân Châu Thành An Giang"
+    },
+    {
+      "id": "f9ceb677b2b938",
+      "path": "/son-la/phuong-van-son/hoang-quoc-viet/329/tu-doi-pin-vinfast-buu-cuc-viettel-post-nong-truong.html",
+      "lat": 20.84219,
+      "lng": 104.661118,
+      "address": "329 Hoàng Quốc Việt, tiếu khu 32, Mộc Châu, Sơn La, Việt Nam",
+      "province": "Sơn La",
+      "name": "Tủ đổi pin VinFast Bưu cục Viettel Post - NÔNG TRƯỜNG"
+    },
+    {
+      "id": "fa35e5a6ed2b09",
+      "path": "/lam-dong/phuong-1-bao-loc/tu-doi-pin-vinfast-avk-ldo-1bl-le-hong-phong.html",
+      "lat": 11.543543,
+      "lng": 107.811102,
+      "address": "Phường 1 Bảo Lộc, Tỉnh Lâm Đồng, Việt Nam",
+      "province": "Lâm Đồng",
+      "name": "Tủ đổi pin VinFast AVK_LDO_1BL - Lê Hồng Phong"
+    },
+    {
+      "id": "fbf02e56a0d963",
+      "path": "/tp-ho-chi-minh/phuong-ben-thanh/huyen-tran-cong-chua/1/tu-doi-pin-vinfast-1-huyen-tran-cong-chua.html",
+      "lat": 10.775115,
+      "lng": 106.695584,
+      "address": "1 Huyền Trân Công Chúa, Phường Bến Thành, HCM",
+      "province": "TP. Hồ Chí Minh",
+      "name": "Tủ đổi pin VinFast 1 Huyền Trân Công Chúa"
+    },
+    {
+      "id": "fdd1cefbc70fd6",
+      "path": "/tay-ninh/phuong-an-tinh/tu-doi-pin-vinfast-an-phu.html",
+      "lat": 11.089531,
+      "lng": 106.418703,
+      "address": "Tỉnh lộ 15 Ấp An Hòa-Xã An Phú-Huyện Củ Chi-TP. HCM",
+      "province": "Tây Ninh",
+      "name": "Tủ đổi pin VinFast An Phú"
+    },
+    {
+      "id": "fdf55ab7eb1836",
+      "path": "/quang-tri/xa-tan-thanh/tu-doi-pin-vinfast-bdx-minh-hoa.html",
+      "lat": 17.876212,
+      "lng": 105.843085,
+      "address": "Thôn Yên Thành, xã Hòa Tiến, huyện Minh Hóa, Quảng Bình",
+      "province": "Quảng Trị",
+      "name": "Tủ đổi pin VinFast BĐX Minh Hóa"
+    },
+    {
+      "id": "feb7e6a920a2de",
+      "path": "/hai-phong/xa-tan-ky/tu-doi-pin-vinfast-bui-cong-linh.html",
+      "lat": 20.827043,
+      "lng": 106.346898,
+      "address": "Thôn Nghi Khê",
+      "province": "Hải Phòng",
+      "name": "Tủ đổi pin VinFast - BÙI CÔNG LINH"
+    },
+    {
+      "id": "fffdcd31a884ec",
+      "path": "/cao-bang/xa-hoa-an/tu-doi-pin-vinfast-ca-nhan-pho-giua.html",
+      "lat": 22.73349,
+      "lng": 106.15815,
+      "address": "Cao Bằng",
+      "province": "Cao Bằng",
+      "name": "Tủ đổi pin VinFast Cá nhân - phố Giữa"
+    }
+  ]
+}

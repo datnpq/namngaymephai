@@ -1,3 +1,5 @@
+import { NearbyLinks } from './ExploreNearby'
+import { EnergySource } from './EnergySource'
 import { SpotArt } from './SpotArt'
 import { useEffect, useState } from 'react'
 import {
@@ -5,7 +7,7 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
-  Coffee,
+  BatteryPlus, Fuel, Coffee,
   Copy,
   MapPin,
   Navigation,
@@ -65,7 +67,9 @@ export function PlaceDetail({
   }, [place.id])
 
   const isCafe = place.kind === 'cafe'
-  const kindLabel = isCafe ? 'Cà phê' : place.kind === 'fast_food' ? 'Ăn nhanh' : 'Quán ăn'
+  const energy = place.kind === 'fuel' || place.kind === 'swap'
+  const Icon = place.kind === 'fuel' ? Fuel : place.kind === 'swap' ? BatteryPlus : isCafe ? Coffee : Utensils
+  const kindLabel = place.kind === 'fuel' ? 'Cây xăng' : place.kind === 'swap' ? 'Đổi pin' : isCafe ? 'Cà phê' : place.kind === 'fast_food' ? 'Ăn nhanh' : 'Quán ăn'
   const nearestStation = nearestStationForPlace(place, stations)
   const coordsText = `${place.lat.toFixed(6)}, ${place.lng.toFixed(6)}`
 
@@ -120,12 +124,8 @@ export function PlaceDetail({
       </div>
 
       <div className="m-detail__meta">
-        <span className={`badge ${isCafe ? 'badge--cafe' : 'badge--food'}`}>
-          {isCafe ? (
-            <Coffee size={12} strokeWidth={2.4} aria-hidden="true" />
-          ) : (
-            <Utensils size={12} strokeWidth={2.4} aria-hidden="true" />
-          )}
+        <span className={`badge ${energy ? 'badge--active' : isCafe ? 'badge--cafe' : 'badge--food'}`}>
+          <Icon size={13} aria-hidden="true" />
           <span>{kindLabel}</span>
         </span>
         {place.brand && <span className="badge badge--code">{place.brand}</span>}
@@ -134,9 +134,10 @@ export function PlaceDetail({
         )}
       </div>
 
-      <SpotArt spot={place} />
+      {!energy && <SpotArt spot={place} />}
       <h2 className="m-detail__name">{place.name}</h2>
 
+      <EnergySource kind={place.kind} place={place} />
       <div className="detail-specs">
         <div className="detail-spec">
           <span className="detail-spec__label">Giờ mở cửa</span>
@@ -144,7 +145,7 @@ export function PlaceDetail({
             {place.openHours || 'Chưa cập nhật'}
           </strong>
           <span className="detail-spec__sub">
-            {place.tags?.includes('24/7') ? 'Mở xuyên đêm' : 'Theo OpenStreetMap'}
+            {place.tags?.includes('24/7') ? 'Mở xuyên đêm' : energy ? '' : 'Theo OpenStreetMap'}
           </span>
         </div>
         <div className="detail-spec">
@@ -152,11 +153,11 @@ export function PlaceDetail({
           <strong className="detail-spec__value detail-spec__value--sm">
             {place.district || place.province || 'Việt Nam'}
           </strong>
-          <span className="detail-spec__sub">{place.province || 'OpenStreetMap'}</span>
+          <span className="detail-spec__sub">{energy ? 'Việt Nam' : place.province || 'OpenStreetMap'}</span>
         </div>
       </div>
 
-      {(place.tags ?? []).length > 0 && (
+      {place.kind !== 'swap' && (place.tags ?? []).length > 0 && (
         <div className="m-detail__breakdown">
           {place.tags?.map((tag) => (
             <span className="chip chip--power" key={tag}>
@@ -169,7 +170,7 @@ export function PlaceDetail({
       <div className="detail-location">
         <p className="m-detail__address">
           <MapPin size={15} strokeWidth={2.2} aria-hidden="true" />
-          <span>{place.address || `${place.district ?? ''} ${place.province ?? ''}`.trim()}</span>
+          <span>{!place.address && energy ? 'Chưa có địa chỉ đường, xem tọa độ bên dưới' : place.address || `${place.district ?? ''} ${place.province ?? ''}`.trim()}</span>
         </p>
         <div className="detail-location__coords">
           <span>GPS: {coordsText}</span>
@@ -197,7 +198,7 @@ export function PlaceDetail({
           rel="noopener noreferrer"
         >
           <Navigation size={16} strokeWidth={2.2} aria-hidden="true" />
-          Chỉ đường tới quán
+          Chỉ đường
         </a>
         {canPreviewRoute && onPreviewRoute && (
           <button
@@ -251,11 +252,12 @@ export function PlaceDetail({
 
       {routeError && <p className="detail-route-error">{routeError}</p>}
 
+      <NearbyLinks origin={place} />
       {nearestStation && (
         <div className="detail-nearby">
           <h3 className="m-detail__section detail-nearby__title">
             <Zap size={15} strokeWidth={2.2} aria-hidden="true" />
-            Trạm sạc EV gần quán nhất
+            Trạm sạc EV gần nhất
           </h3>
           <div className="detail-nearby__item">
             <div className="detail-nearby__item-head">

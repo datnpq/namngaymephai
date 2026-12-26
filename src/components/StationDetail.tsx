@@ -8,7 +8,6 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
-  Coffee,
   Copy,
   ExternalLink,
   MapPin,
@@ -18,13 +17,11 @@ import {
   Route,
   Share2,
   Smartphone,
-  Store,
-  Utensils,
   X
 } from 'lucide-react'
-import type { AppMode, Place, Station } from '../types'
-import { nearbyPlaces } from '../data/places'
-import { directionsUrl, nearbyPlaceSearchUrl } from '../utils/directions'
+import type { AppMode, Station } from '../types'
+import { ExploreNearby } from './ExploreNearby'
+import { directionsUrl } from '../utils/directions'
 import { formatKm } from '../utils/distance'
 import { formatRouteSummary, type RoutePreview } from '../utils/navigation'
 import { shareStation } from '../utils/share'
@@ -42,8 +39,6 @@ interface StationDetailProps {
   station: Station
   saved: boolean
   onToggleSaved: () => void
-  cafes?: Place[]
-  food?: Place[]
   distanceKm?: number
   datasetUpdatedAt?: string
   canPreviewRoute?: boolean
@@ -80,8 +75,6 @@ export function StationDetail({
   saved,
   onToggleSaved,
   station,
-  cafes = [],
-  food = [],
   distanceKm,
   datasetUpdatedAt,
   canPreviewRoute = false,
@@ -104,7 +97,6 @@ export function StationDetail({
   const [copiedShare, setCopiedShare] = useState(false)
   const [copiedCoords, setCopiedCoords] = useState(false)
   const [imgFailed, setImgFailed] = useState(false)
-  const [nearbyTab, setNearbyTab] = useState<'cafes' | 'food'>('cafes')
 
   useEffect(() => {
     setImgFailed(false)
@@ -483,114 +475,7 @@ export function StationDetail({
         </p>
       )}
 
-      <div className="detail-nearby">
-        <div className="detail-nearby__head">
-          <h3 className="m-detail__section detail-nearby__title">
-            <Coffee size={15} strokeWidth={2.2} aria-hidden="true" />
-            Ngồi chờ sạc quanh trạm (≤ 800 m)
-          </h3>
-          {(cafes.length > 0 || food.length > 0) && (
-            <div className="detail-nearby__tabs" role="tablist">
-              <button
-                type="button"
-                role="tab"
-                aria-selected={nearbyTab === 'cafes'}
-                className={`detail-nearby__tab ${nearbyTab === 'cafes' ? 'detail-nearby__tab--active' : ''}`}
-                onClick={() => { track('nearby_cafes'); setNearbyTab('cafes') }}
-              >
-                Cà phê ({nearbyPlaces(station, cafes, 0.8, 12).length})
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={nearbyTab === 'food'}
-                className={`detail-nearby__tab ${nearbyTab === 'food' ? 'detail-nearby__tab--active' : ''}`}
-                onClick={() => { track('nearby_food'); setNearbyTab('food') }}
-              >
-                Ăn uống ({nearbyPlaces(station, food, 0.8, 12).length})
-              </button>
-            </div>
-          )}
-        </div>
-        {nearbyPlaces(station, nearbyTab === 'cafes' ? cafes : food, 0.8, 5).length > 0 && (
-          <ul className="detail-nearby__list">
-            {nearbyPlaces(station, nearbyTab === 'cafes' ? cafes : food, 0.8, 5).map(
-              ({ place, distanceKm: dKm, walkMinutes }) => (
-                <li className="detail-nearby__item" key={place.id}>
-                  <div className="detail-nearby__item-head">
-                    <strong>{place.name}</strong>
-                    <span>
-                      {formatKm(dKm)} · ~{walkMinutes} phút
-                    </span>
-                  </div>
-                  {(place.brand || place.openHours || place.address) && (
-                    <p className="detail-nearby__item-meta">
-                      {[place.brand, place.openHours, place.address].filter(Boolean).join(' · ')}
-                    </p>
-                  )}
-                  <div className="detail-nearby__item-foot">
-                    <div className="detail-nearby__chips">
-                      {(place.tags ?? []).slice(0, 3).map((tag) => (
-                        <span className="chip chip--power" key={tag}>
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                    <div className="detail-nearby__item-links">
-                      {onOpenPlace && (
-                        <button
-                          type="button"
-                          className="detail-nearby__switch"
-                          onClick={() => onOpenPlace(nearbyTab, place.id)}
-                        >
-                          Xem
-                        </button>
-                      )}
-                      <a
-                        className="detail-nearby__go"
-                        href={directionsUrl(place)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        Tới quán
-                      </a>
-                    </div>
-                  </div>
-                </li>
-              )
-            )}
-          </ul>
-        )}
-        <div className="detail-nearby__quick">
-          <a
-            className="detail-nearby__pill"
-            href={nearbyPlaceSearchUrl(station, 'cafe')}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Coffee size={14} strokeWidth={2.2} aria-hidden="true" />
-            <span>Tìm cà phê quanh trạm</span>
-          </a>
-          <a
-            className="detail-nearby__pill"
-            href={nearbyPlaceSearchUrl(station, 'quán ăn')}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Utensils size={14} strokeWidth={2.2} aria-hidden="true" />
-            <span>Quán ăn</span>
-          </a>
-          <a
-            className="detail-nearby__pill"
-            href={nearbyPlaceSearchUrl(station, 'cửa hàng tiện lợi')}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Store size={14} strokeWidth={2.2} aria-hidden="true" />
-            <span>Tiện lợi</span>
-          </a>
-        </div>
-      </div>
+      <ExploreNearby key={station.id} station={station} onOpenPlace={onOpenPlace} />
     </div>
   )
 }
