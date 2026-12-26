@@ -221,7 +221,7 @@ export function MobileTopBar({
               onClick={() => dialog.current?.showModal()}
               aria-haspopup="dialog"
             >
-              <SlidersHorizontal size={15} /> {tr("Lọc")}{count > 0 ? ' · ' + count : ''}
+              <SlidersHorizontal size={15} /><span className="quick-filter__text">{tr("Lọc")}</span>{count > 0 ? ' · ' + count : ''}
             </button>
         </>
       </div>
