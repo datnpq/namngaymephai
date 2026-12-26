@@ -1,3 +1,4 @@
+import { BadgeShelf } from './BadgeShelf'
 import { tr } from '../i18n'
 import { useCallback, useEffect, useState, type CSSProperties, type FormEvent } from 'react'
 import { Award, Car, Crown, LogOut, MapPinPlus, Pencil, Trash2, TriangleAlert, Trophy, X } from 'lucide-react'
@@ -145,7 +146,7 @@ export function CommunityProfile(props: CommunityProfileProps) {
   return (
     <div className="cm-backdrop" role="dialog" aria-modal="true" aria-labelledby={removal === 'idle' ? 'cm-title' : 'cm-delete-title'}
       onClick={removing ? undefined : onClose}>
-      <div className="cm-modal" onClick={(e) => e.stopPropagation()}>
+      <div className="cm-modal cm-profile" onClick={(e) => e.stopPropagation()}>
         <button type="button" className="cm-close" aria-label={tr("Đóng hồ sơ")} onClick={onClose} disabled={removing}>
           <X size={18} />
         </button>
@@ -241,7 +242,7 @@ export function CommunityProfile(props: CommunityProfileProps) {
           )}
           <p className="cm-level">
             {levelIndex === LEVELS.length - 1 ? <Crown size={16} aria-hidden="true" /> : <Award size={16} aria-hidden="true" />}
-            {tr(profile?.level ?? 'Lính mới')}
+            {tr('Cấp')} {levelIndex + 1} · {tr(profile?.level ?? 'Lính mới')}
           </p>
           <div className="cm-points">
             {profile ? <strong>{shownPoints}</strong> : <span className="cm-skel cm-skel--score" aria-hidden="true" />} {tr("điểm")}
@@ -251,13 +252,16 @@ export function CommunityProfile(props: CommunityProfileProps) {
             <span style={{ width: `${Math.round((profile?.progress ?? 0) * 100)}%` }} />
           </div>
           <p className="cm-next">
-            {tr(profile?.nextLevel
+            {profile && tr(profile.nextLevel
               ? `${tr('Còn')} ${toNext} ${tr('điểm nữa lên')} ${tr(profile.nextLevel.name)}`
-              : 'Bạn là Trùm sò rồi đó!')}
+              : 'Bạn đã đạt cấp cao nhất!')}
           </p>
         </div>
 
-        <div className="cm-tabs" role="tablist">
+        <div className="cm-tabs" role="tablist" onClick={e => {
+          const panel = e.currentTarget.closest('.cm-profile')
+          if (panel && panel.scrollTop >= e.currentTarget.offsetTop) panel.scrollTop = 0
+        }}>
           <button role="tab" aria-selected={tab === 'me'} onClick={() => setTab('me')}>{tr("Của tôi")}</button>
           <button role="tab" aria-selected={tab === 'top'} onClick={() => { track('leaderboard_open'); setTab('top') }}>
             <Trophy size={14} aria-hidden="true" /> {tr("Bảng xếp hạng")}
@@ -280,16 +284,7 @@ export function CommunityProfile(props: CommunityProfileProps) {
               <em>{tr(vehicle ? 'Đổi' : 'Chọn xe')}</em>
             </button>
 
-            <h3>{tr("Huy hiệu")}</h3>
-            <ul className="cm-badges">
-              {(profile?.badges ?? []).map((b, i) => (
-                <li key={b.id} className={b.earned ? 'is-earned' : ''} title={tr(b.description)} style={{ '--i': i } as CSSProperties}>
-                  <span className="cm-badge-icon" aria-hidden="true">{b.earned ? '🏅' : '🔒'}</span>
-                  <strong>{tr(b.name)}</strong>
-                  <small>{tr(b.description)}</small>
-                </li>
-              ))}
-            </ul>
+            {profile && <BadgeShelf profile={profile} level={levelIndex + 1} />}
 
             <h3>{tr("Cách tích điểm")}</h3>
             <ul className="cm-howto">

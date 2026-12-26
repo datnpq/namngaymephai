@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { createTestDb } from './helpers/d1.ts'
-import { deleteAccount, ensureUser, publicProfile } from '../server/community.ts'
+import { deleteAccount, ensureUser, memberProfile, publicProfile } from '../server/community.ts'
 import { readCamp, saveCamp } from '../server/camping.ts'
 import { blankReport, parseCamp, supported, campStatus } from '../src/community/camping.ts'
 import { campIds } from '../server/campIds.ts'
@@ -64,6 +64,10 @@ test('Camping checks daily cap and bans', async t => {
   const {env} = db
   for(let i=0;i<10;i++) await saveCamp(env,a,String(i),report)
   await saveCamp(env,a,'1',report)
+  const mine = await memberProfile(env, await ensureUser(env, a))
+  const other = await memberProfile(env, await ensureUser(env, b))
+  assert.equal(mine.badges.find(badge => badge.id === 'off-grid')?.earned, true)
+  assert.equal(other.badges.find(badge => badge.id === 'off-grid')?.current, 0)
   await assert.rejects(saveCamp(env,a,'11',report),/10 bãi/)
   await env.DB.prepare('UPDATE users SET blocked=1').run()
   await assert.rejects(saveCamp(env,a,'1',report),/khoá/)

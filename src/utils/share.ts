@@ -13,7 +13,7 @@ export function placeShareUrl(place: Pick<Place, 'id' | 'kind'>): string {
   return `${publicAppUrl()}?mode=${mode}&place=${encodeURIComponent(place.id)}${language === 'en' ? '&lang=en' : ''}`
 }
 
-async function shareUrl(title: string, text: string, url: string): Promise<'shared' | 'copied' | 'cancelled'> {
+async function shareUrl(title: string, text: string, url: string, fallback = url, file?: File): Promise<'shared' | 'copied' | 'cancelled'> {
   // Trong app: dùng bảng chia sẻ của máy. Lỗi thì rơi xuống cách của web.
   const native = await nativeApi()
   if (native) {
@@ -25,17 +25,19 @@ async function shareUrl(title: string, text: string, url: string): Promise<'shar
   }
   if (navigator.share) {
     try {
-      await navigator.share({ title, text, url })
+      const data: ShareData = { title, text, url }
+      if (file && navigator.canShare?.({ ...data, files: [file] })) data.files = [file]
+      await navigator.share(data)
       return 'shared'
     } catch (err) {
       if ((err as Error).name === 'AbortError') return 'cancelled'
     }
   }
   try {
-    await navigator.clipboard.writeText(url)
+    await navigator.clipboard.writeText(fallback)
     return 'copied'
   } catch {
-    window.prompt(tr('Sao chép liên kết:'), url)
+    window.prompt(tr('Sao chép liên kết:'), fallback)
     return 'copied'
   }
 }
@@ -58,5 +60,12 @@ export async function sharePlace(place: Place): Promise<'shared' | 'copied' | 'c
     placeShareUrl(place)
   )
   if (result !== 'cancelled') track('share', { content_type: place.kind, item_id: place.id, method: result })
+  return result
+}
+
+export async function shareAchievement(id: string, title: string, text: string, file?: File) {
+  const url = publicAppUrl() + (language === 'en' ? '?lang=en' : '')
+  const result = await shareUrl(title, text, url, text + '\n' + url, file)
+  if (result !== 'cancelled') track('share', { content_type: 'badge', item_id: id, method: result })
   return result
 }

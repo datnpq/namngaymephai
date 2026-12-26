@@ -10,15 +10,19 @@ import {
 } from '../src/community/rules.ts'
 
 describe('community levels', () => {
-  it('maps points to levels with Trùm sò on top', () => {
+  it('keeps existing ranks and extends the progression above Trùm sò', () => {
     assert.equal(levelFor(0).level.name, 'Lính mới')
     assert.equal(levelFor(49).level.name, 'Lính mới')
     assert.equal(levelFor(50).level.name, 'Dân phượt')
     assert.equal(levelFor(200).level.name, 'Thổ địa')
     const top = levelFor(900)
     assert.equal(top.level.name, 'Trùm sò')
-    assert.equal(top.next, null)
-    assert.equal(top.progress, 1)
+    assert.equal(top.next?.min, 1000)
+    assert.equal(top.progress, 0.8)
+    assert.equal(levelFor(1000).level.name, 'Hoa tiêu')
+    assert.equal(levelFor(2500).level.name, 'Thuyền trưởng')
+    assert.equal(levelFor(5000).next, null)
+    assert.equal(levelFor(5000).progress, 1)
   })
 
   it('computes progress toward the next level', () => {
@@ -27,6 +31,17 @@ describe('community levels', () => {
 })
 
 describe('community badges', () => {
+  it('caps progress and keeps the first camping milestone after removal', () => {
+    const stats = { reportCount: 0, confirmedCount: 0, firstCount: 0, visits: 4, campBonus: true }
+    const badges = badgesFor(stats)
+    assert.deepEqual(badges.filter(b => b.earned).map(b => b.id), ['first-charge', 'dan-camping'])
+    assert.equal(badges.find(b => b.id === 'road-trip')?.current, 4)
+    assert.equal(badges.find(b => b.id === 'camp-scout')?.current, 0)
+    const full = badgesFor({ reportCount: 50, confirmedCount: 12, firstCount: 3,
+      visits: 20, camps: 11, approved: 5, hasVehicle: true })
+    assert.equal(new Set(full.map(b => b.id)).size, 16)
+    assert.ok(full.every(b => b.earned && b.current === b.goal))
+  })
   it('awards Thợ săn trụ after 5 reports', () => {
     const before = badgesFor({ reportCount: 4, confirmedCount: 0, firstCount: 0 })
     const after = badgesFor({ reportCount: 5, confirmedCount: 0, firstCount: 0 })

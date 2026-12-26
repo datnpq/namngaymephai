@@ -98,7 +98,18 @@ export async function requireActiveUser(env: Env, user: VerifiedUser): Promise<U
 }
 
 /** Hồ sơ trả cho chính chủ. */
-export function publicProfile(row: UserRow) {
+type Activity = { visits: number; camps: number; approved: number }
+
+export async function memberProfile(env: Env, row: UserRow) {
+  const totals = await env.DB.prepare(`
+    SELECT (SELECT COUNT(*) FROM charge_visits WHERE uid = ?) AS visits,
+           (SELECT COUNT(*) FROM camp_reports WHERE uid = ?) AS camps,
+           (SELECT COUNT(*) FROM station_submissions WHERE uid = ? AND status = 'approved') AS approved
+  `).bind(row.uid, row.uid, row.uid).first<Activity>()
+  return publicProfile(row, totals ?? undefined)
+}
+
+export function publicProfile(row: UserRow, totals?: Activity) {
   const { level, next, progress } = levelFor(row.points)
   return {
     publicId: row.public_id,
@@ -113,12 +124,14 @@ export function publicProfile(row: UserRow) {
     vehicle: vehicleById(row.vehicle)?.id ?? null,
     vehiclePublic: Boolean(row.vehicle_public),
     vehicleBonus: Boolean(row.vehicle_bonus),
-    badges: [...badgesFor({
+    badges: badgesFor({
+      ...totals,
+      campBonus: Boolean(row.camp_bonus),
       reportCount: row.report_count,
       confirmedCount: row.confirmed_count,
       firstCount: row.first_count,
       hasVehicle: Boolean(vehicleById(row.vehicle))
-    }), { id:'dan-camping', name:'Dân Camping', description:'Góp thông tin một bãi', earned:!!row.camp_bonus }]
+    })
   }
 }
 

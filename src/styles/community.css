@@ -77,6 +77,7 @@
 }
 .cm-hero[data-level="1"] { background: linear-gradient(160deg, #ccfbf1, #fff 70%) }
 .cm-hero[data-level="2"] { background: linear-gradient(160deg, #ffe4b5, #fff 70%) }
+.cm-hero[data-level="4"], .cm-hero[data-level="5"], .cm-hero[data-level="6"] { background: linear-gradient(150deg, #bdfff1, #eadcff 55%, #fff) }
 .cm-hero[data-level="3"] { background: linear-gradient(160deg, #ffc93c, #fff4cc 55%, #fff) }
 .cm-avatar {
   display: inline-grid; place-items: center; width: 76px; height: 76px; object-fit: cover;
@@ -100,24 +101,43 @@
 .cm-progress span { display: block; height: 100%; background: linear-gradient(90deg, #2f3bd6, #0d9488); border-radius: inherit; transition: width .6s ease }
 .cm-next { margin: 0; font-size: 12px; color: #57577a }
 
-.cm-tabs { display: flex; gap: 4px; padding: 0 16px; border-bottom: 1px solid #e2e8f0 }
+.cm-profile { scroll-padding-top: 56px; min-width: 0 }
+.cm-profile > .cm-close { position: sticky; top: 5px; margin: 0 6px -36px auto; width: 36px; height: 36px; z-index: 3 }
+.cm-tabs { display: flex; position: sticky; top: 0; z-index: 2; background: white; gap: 4px; padding: 0 44px 0 6px; border-bottom: 1px solid #e2e8f0 }
 .cm-tabs button {
   display: inline-flex; align-items: center; gap: 5px; padding: 12px 10px;
-  font: inherit; font-weight: 700; color: #64748b; background: none; border: 0; border-bottom: 3px solid transparent; cursor: pointer;
+  font: inherit; font-size: 14px; font-weight: 700; color: #64748b; background: none; border: 0; border-bottom: 3px solid transparent; cursor: pointer;
 }
 .cm-tabs button[aria-selected="true"] { color: #1b1a3a; border-bottom-color: #ffc93c }
 .cm-body { padding: 14px 18px 20px }
 .cm-body h3 { margin: 14px 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: #57577a }
 .cm-body h3:first-child { margin-top: 2px }
-.cm-badges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0; padding: 0; list-style: none }
+.cm-shelf { margin: 14px 0 }
+.cm-prize { background: #ffce46; color: #1b1a3a; padding: 12px; border: 2px solid; border-radius: 16px; margin-bottom: 12px; text-align: center }
+.cm-prize > div { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px }
+.cm-prize button, .cm-expand {
+  display: inline-flex; gap: 5px; align-items: center; justify-content: center; flex: auto;
+  min-height: 42px; padding: 6px; border: 2px solid #1b1a3a; background: white; color: #1b1a3a;
+  border-radius: 12px; font: inherit; font-weight: 700; font-size: 13px; cursor: pointer;
+}
+.cm-prize button:first-child { background: #343bd7; color: white }
+.cm-expand { width: 100%; margin-top: 10px }
+.cm-badges progress { max-width: 90%; width: 90px; height: 8px; accent-color: #343bd7 }
+.cm-badges li button {
+  display: grid; width: 100%; justify-items: center; gap: 4px; border: none; background: transparent;
+  color: inherit; font: inherit; cursor: pointer; padding: 0; overflow-wrap: anywhere;
+}
+.cm-badges li.is-earned:has([aria-pressed=true]) { border-color: #343bd7; background: #edf0ff; box-shadow: 2px 2px #343bd7 }
+.cm-badges li:not(.is-earned) .cm-badge-icon { filter: grayscale(1) }
+.cm-badges { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(122px, 100%), 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none }
 .cm-badges li {
   display: grid; justify-items: center; gap: 2px; padding: 10px 6px; text-align: center;
-  background: #f8fafc; border: 1.5px dashed #cbd5e1; border-radius: 14px; filter: grayscale(1); opacity: .75;
+  background: #f8fafc; border: 1.5px dashed #cbd5e1; border-radius: 14px; align-content: start; overflow-wrap: anywhere;
 }
 .cm-badges li.is-earned { background: #fff8e1; border: 2px solid #1b1a3a; box-shadow: 2px 2px 0 #1b1a3a; filter: none; opacity: 1 }
 .cm-badge-icon { font-size: 24px }
 .cm-badges strong { font-size: 12px }
-.cm-badges small { font-size: 10.5px; color: #64748b; line-height: 1.25 }
+.cm-badges small { font-size: 12px; color: #475569; line-height: 1.25 }
 .cm-howto { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.6; color: #334155 }
 .cm-empty { margin: 4px 0; font-size: 13px; color: #64748b }
 .cm-reports { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none }

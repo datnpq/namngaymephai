@@ -42,7 +42,10 @@ export const LEVELS: Level[] = [
   { name: 'Lính mới', min: 0 },
   { name: 'Dân phượt', min: 50 },
   { name: 'Thổ địa', min: 200 },
-  { name: 'Trùm sò', min: 500 }
+  { name: 'Trùm sò', min: 500 },
+  { name: 'Hoa tiêu', min: 1000 },
+  { name: 'Thuyền trưởng', min: 2500 },
+  { name: 'Huyền thoại', min: 5000 }
 ]
 
 export function levelFor(points: number): { level: Level; next: Level | null; progress: number } {
@@ -59,41 +62,44 @@ export interface ContributorStats {
   confirmedCount: number
   firstCount: number
   hasVehicle?: boolean
+  campBonus?: boolean
+  visits?: number
+  camps?: number
+  approved?: number
 }
 
 export interface Badge {
   id: string
+  icon: string
   name: string
   description: string
   earned: boolean
+  current: number
+  goal: number
 }
 
 export function badgesFor(stats: ContributorStats): Badge[] {
+  const { visits = 0, camps = 0, approved = 0 } = stats
+  function badge(id: string, icon: string, name: string, description: string, count: number, goal: number): Badge {
+    return { id, icon, name, description, earned: count >= goal, current: Math.min(count, goal), goal }
+  }
   return [
-    {
-      id: 'chinh-chu',
-      name: 'Chính chủ',
-      description: 'Khai báo xe điện của mình',
-      earned: Boolean(stats.hasVehicle)
-    },
-    {
-      id: 'tho-san-tru',
-      name: 'Thợ săn trụ',
-      description: 'Báo số trụ & kW cho 5 trạm',
-      earned: stats.reportCount >= 5
-    },
-    {
-      id: 'nguoi-mo-duong',
-      name: 'Người mở đường',
-      description: 'Là người đầu tiên báo cho 3 trạm',
-      earned: stats.firstCount >= 3
-    },
-    {
-      id: 'mat-than',
-      name: 'Mắt thần',
-      description: '3 báo cáo được người khác xác nhận',
-      earned: stats.confirmedCount >= 3
-    }
+    badge('chinh-chu', '🚙', 'Chính chủ', 'Khai báo xe điện của mình', Number(stats.hasVehicle ?? false), 1),
+    badge('first-report', '🔌', 'Cắm mốc', 'Báo số trụ và công suất tại 1 trạm', stats.reportCount, 1),
+    badge('first-charge', '⚡', 'Đầy pin', 'Xác nhận sạc thành công tại 1 trạm', visits, 1),
+    badge('dan-camping', '⛺', 'Dân Camping', 'Góp thông tin một bãi', Math.max(camps, Number(stats.campBonus ?? false)), 1),
+    badge('first-site', '📍', 'Thêm chấm xanh', 'Đề xuất 1 trạm mới được duyệt', approved, 1),
+    badge('verified', '🤝', 'Có đồng đội', 'Có 1 báo cáo số trụ được xác nhận', stats.confirmedCount, 1),
+    badge('tho-san-tru', '🎯', 'Thợ săn trụ', 'Báo số trụ & kW cho 5 trạm', stats.reportCount, 5),
+    badge('nguoi-mo-duong', '🧭', 'Người mở đường', 'Là người đầu tiên báo cho 3 trạm', stats.firstCount, 3),
+    badge('mat-than', '👁️', 'Mắt thần', '3 báo cáo được người khác xác nhận', stats.confirmedCount, 3),
+    badge('road-trip', '🛣️', 'Bon bon', 'Xác nhận sạc tại 5 trạm khác nhau', visits, 5),
+    badge('camp-scout', '🏕️', 'Trinh sát bãi', 'Có báo cáo ở 3 bãi camping', camps, 3),
+    badge('off-grid', '🌲', 'Ngủ dưới sao', 'Có báo cáo ở 10 bãi camping', camps, 10),
+    badge('cartographer', '🗺️', 'Vẽ bản đồ', 'Đề xuất 5 trạm mới được duyệt', approved, 5),
+    badge('charge-pro', '🔋', 'Tay lái đường dài', 'Xác nhận sạc tại 20 trạm khác nhau', visits, 20),
+    badge('field-guide', '📡', 'Radar trạm sạc', 'Báo số trụ và công suất tại 25 trạm', stats.reportCount, 25),
+    badge('trusted', '💎', 'Uy tín vàng', 'Có 10 báo cáo số trụ được xác nhận', stats.confirmedCount, 10)
   ]
 }
 

@@ -1,5 +1,5 @@
 import { HttpError, json, requireUser, route, preflight } from '../../server/lib.ts'
-import { deleteAccount, ensureUser, publicProfile, recentReports, updateProfile, type ProfilePatch } from '../../server/community.ts'
+import { deleteAccount, ensureUser, memberProfile, recentReports, updateProfile, type ProfilePatch } from '../../server/community.ts'
 import { cleanNickname } from '../../src/community/rules.ts'
 import { vehicleById } from '../../src/community/vehicles.ts'
 
@@ -8,7 +8,7 @@ export const onRequestGet = route(async ({ request, env }) => {
   const user = await requireUser(request, env)
   // Hai truy vấn độc lập: chạy song song để bớt một lượt đi về D1.
   const [row, reports] = await Promise.all([ensureUser(env, user), recentReports(env, user.uid)])
-  return json({ profile: publicProfile(row), reports })
+  return json({ profile: await memberProfile(env, row), reports })
 })
 
 // Đổi tên hiển thị, xe của mình và việc có hiện xe trên bảng xếp hạng hay không.
@@ -33,7 +33,7 @@ export const onRequestPatch = route(async ({ request, env }) => {
   if ('vehiclePublic' in body) patch.vehiclePublic = body.vehiclePublic === true
   const pointsEarned = await updateProfile(env, user, patch)
   const row = await ensureUser(env, user)
-  return json({ profile: publicProfile(row), pointsEarned })
+  return json({ profile: await memberProfile(env, row), pointsEarned })
 })
 
 // Xóa tài khoản Community: xóa hồ sơ, giữ số liệu trạm đã góp dưới dạng ẩn danh

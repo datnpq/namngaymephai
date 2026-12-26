@@ -1,6 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { resolveLanguage, setLanguage, tr, locale, placeName } from '../src/i18n/index.ts'
+import { badgesFor, LEVELS } from '../src/community/rules.ts'
 import { visitVehicles, payments, accessLabels } from '../src/community/visits.ts'
 import { stationShareUrl, placeShareUrl } from '../src/utils/share.ts'
 
@@ -58,6 +59,11 @@ test('English UI handles compound station labels and generated campsite names', 
 test('English community labels cover vehicle choices, badges and leaderboard counts', t => {
   t.after(() => setLanguage('vi'))
   setLanguage('en')
+  for (const badge of badgesFor({ reportCount: 0, confirmedCount: 0, firstCount: 0 })) {
+    assert.notEqual(tr(badge.name), badge.name)
+    assert.notEqual(tr(badge.description), badge.description)
+  }
+  for (const level of LEVELS) assert.notEqual(tr(level.name), level.name)
   const choices = [...visitVehicles.map(v => v.label), ...payments, ...Object.values(accessLabels)]
   for (const label of choices) assert.doesNotMatch(tr(label), /[ạ-ỹđĐà-ü]/u, label)
   assert.equal(tr('BYD dòng khác (chưa rõ mẫu)'), 'Other BYD (model unknown)')
