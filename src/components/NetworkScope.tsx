@@ -1,3 +1,4 @@
+import { tr, locale } from '../i18n'
 import { Car } from 'lucide-react'
 import { VETC_LOGO } from '../utils/brands'
 import type { NetworkScope as Scope, VehicleOption } from '../community/vehicles'
@@ -28,7 +29,7 @@ export function NetworkScope(props: NetworkScopeProps) {
   return (
     <>
     <div className="net-scope">
-      <div className="net-scope__seg" role="radiogroup" aria-label="Mạng sạc">
+      <div className="net-scope__seg" role="radiogroup" aria-label={tr("Mạng sạc")}>
         {options.map((o) => (
           <button
             type="button"
@@ -38,28 +39,28 @@ export function NetworkScope(props: NetworkScopeProps) {
             className="net-scope__btn"
             onClick={() => onChange(o.id)}
           >
-            {o.label}
-            {o.count !== undefined && <small>{o.count.toLocaleString('vi-VN')}</small>}
+            {tr(o.label)}
+            {o.count !== undefined && <small>{o.count.toLocaleString(locale)}</small>}
           </button>
         ))}
       </div>
-      <button type="button" className="net-scope__car" onClick={onPickVehicle} title={vehicle?.label ?? "Xe của tôi"} aria-label={vehicle ? "Xe của tôi · " + vehicle.label : "Chọn xe"}>
+      <button type="button" className="net-scope__car" onClick={onPickVehicle} title={tr(vehicle?.label ?? "Xe của tôi")} aria-label={tr(vehicle ? "Xe của tôi · " + vehicle.label : "Chọn xe")}>
         <Car size={14} aria-hidden="true" />
-        <span>{carLabel}</span>
+        <span>{tr(carLabel)}</span>
       </button>
     </div>
     {value === 'others' && (
-      <div className="net-quick" role="group" aria-label="Lọc nhanh mạng sạc">
+      <div className="net-quick" role="group" aria-label={tr("Lọc nhanh mạng sạc")}>
         <button
           type="button" aria-pressed={vetcOnly} onClick={() => onQuick('vetc')}
-          title="Mạng đối tác VETC. Kiểm tra từng điểm trên ứng dụng VETC."
+          title={tr("Mạng đối tác VETC. Kiểm tra từng điểm trên ứng dụng VETC.")}
         >
           <img className="vetc-logo" src={VETC_LOGO} alt="" /> VETC {vetcCount}
         </button>
         {['TMT-EGREEN', 'SolarEV', 'ESKY Charge', 'ChargeLink'].map(name => (
           <button key={name} type="button" aria-pressed={brand === name}
-            title={name} onClick={() => onQuick(name)}>
-            {name === 'TMT-EGREEN' ? 'TMT' : name === 'ESKY Charge' ? 'Esky' : name}
+            title={tr(name)} onClick={() => onQuick(name)}>
+            {tr(name === 'TMT-EGREEN' ? 'TMT' : name === 'ESKY Charge' ? 'Esky' : name)}
           </button>
         ))}
       </div>

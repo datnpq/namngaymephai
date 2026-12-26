@@ -1,3 +1,4 @@
+import { tr } from '../../i18n'
 import { useCallback, useEffect, useRef } from 'react'
 import { ChevronDown, ChevronUp, ChevronsUp, ChevronsDown } from 'lucide-react'
 import type { ReactNode } from 'react'
@@ -140,11 +141,11 @@ export function MobileSheet({
         <div className="m-sheet__header-row">
           <div className="m-sheet__header-main">{header}</div>
           <div className="m-sheet__header-actions">
-            {headerAction}
+            {tr(headerAction)}
             {snap !== 'peek' && <button
               type="button"
               className="m-sheet__toggle"
-              aria-label={snap === 'full' ? 'Xem cùng bản đồ' : 'Mở rộng bảng'}
+              aria-label={tr(snap === 'full' ? 'Xem cùng bản đồ' : 'Mở rộng bảng')}
               onClick={() => onSnapChange(snap === 'full' ? 'half' : 'full')}
             >
               {snap === 'full' ? <ChevronsDown size={19} /> : <ChevronsUp size={19} />}
@@ -153,7 +154,7 @@ export function MobileSheet({
               type="button"
               className="m-sheet__toggle"
               onClick={toggleSnap}
-              aria-label={snap === 'peek' ? 'Mở bảng thông tin' : 'Thu gọn để xem bản đồ'}
+              aria-label={tr(snap === 'peek' ? 'Mở bảng thông tin' : 'Thu gọn để xem bản đồ')}
             >
               {snap === 'peek' ? (
                 <ChevronUp size={16} strokeWidth={2.3} aria-hidden="true" />

@@ -1,3 +1,4 @@
+import { tr } from '../i18n'
 import { Networks, Vehicles } from './Picker'
 import { NetworkFilters } from './NetworkFilters'
 import {
@@ -71,7 +72,7 @@ function Select({
 }) {
   return (
     <label className={className}>
-      <select value={value} onChange={(e) => onChange(e.target.value)} aria-label={ariaLabel}>
+      <select value={value} onChange={(e) => onChange(e.target.value)} aria-label={tr(ariaLabel)}>
         {children}
       </select>
       <ChevronDown className="select__chevron" size={15} strokeWidth={2.2} aria-hidden="true" />
@@ -130,17 +131,17 @@ export function FilterBar({
           ref={searchInputRef}
           type="text"
           className="search-field__input"
-          placeholder="Tìm tên trạm, địa chỉ, tỉnh, mã trạm, hãng… (/)"
+          placeholder={tr("Tìm tên trạm, địa chỉ, tỉnh, mã trạm, hãng… (/)")}
           value={filter.query}
           onChange={(e) => onChange({ ...filter, query: e.target.value })}
-          aria-label="Tìm trạm sạc"
+          aria-label={tr("Tìm trạm sạc")}
         />
         {filter.query && (
           <button
             type="button"
             className="search-field__clear"
             onClick={() => onChange({ ...filter, query: '' })}
-            aria-label="Xóa từ khóa tìm kiếm"
+            aria-label={tr("Xóa từ khóa tìm kiếm")}
           >
             <X size={14} strokeWidth={2.4} aria-hidden="true" />
           </button>
@@ -157,12 +158,12 @@ export function FilterBar({
       {anchorPoint && (
         <div className="anchor-pill">
           <MapPin size={13} strokeWidth={2.3} aria-hidden="true" />
-          <span>Quanh: {anchorPoint.label}</span>
+          <span>{tr('Quanh:')} {anchorPoint.label}</span>
           <button
             type="button"
             onClick={onClearAnchor}
-            aria-label="Bỏ khu vực đã chọn"
-            title="Bỏ khu vực đã chọn"
+            aria-label={tr("Bỏ khu vực đã chọn")}
+            title={tr("Bỏ khu vực đã chọn")}
           >
             <X size={12} strokeWidth={2.4} aria-hidden="true" />
           </button>
@@ -181,10 +182,10 @@ export function FilterBar({
           onChange={(v) => onChange({ ...filter, province: v })}
           ariaLabel="Lọc theo tỉnh thành"
         >
-          <option value="all">Mọi tỉnh / TP</option>
+          <option value="all">{tr("Mọi tỉnh / TP")}</option>
           {provinces.map((p) => (
             <option key={p} value={p}>
-              {p}
+              {tr(p)}
             </option>
           ))}
         </Select>
@@ -195,7 +196,7 @@ export function FilterBar({
         >
           {CHARGE_FILTER_OPTIONS.map((opt) => (
             <option key={opt.value} value={opt.value}>
-              {opt.shortLabel}
+              {tr(opt.shortLabel)}
             </option>
           ))}
         </Select>
@@ -211,10 +212,10 @@ export function FilterBar({
                 onChange={(v) => onChange({ ...filter, country: v, province: 'all' })}
                 ariaLabel="Lọc theo quốc gia"
               >
-                <option value="all">Mọi quốc gia</option>
+                <option value="all">{tr("Mọi quốc gia")}</option>
                 {countries.map((c) => (
                   <option key={c} value={c}>
-                    {COUNTRY_LABELS[c] ?? c}
+                    {tr(COUNTRY_LABELS[c] ?? c)}
                   </option>
                 ))}
               </Select>
@@ -226,7 +227,7 @@ export function FilterBar({
             >
               {SORT_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
-                  {opt.label}
+                  {tr(opt.label)}
                 </option>
               ))}
             </Select>
@@ -238,10 +239,10 @@ export function FilterBar({
               onChange={(v) => onChange({ ...filter, type: v as StationFilter['type'] })}
               ariaLabel="Lọc theo loại trạm"
             >
-              <option value="all">Mọi loại trạm</option>
-              <option value="Công cộng">Công cộng</option>
-              <option value="Cá nhân">Cá nhân</option>
-              <option value="Chưa rõ">Chưa rõ</option>
+              <option value="all">{tr("Mọi loại trạm")}</option>
+              <option value="Công cộng">{tr("Công cộng")}</option>
+              <option value="Cá nhân">{tr("Cá nhân")}</option>
+              <option value="Chưa rõ">{tr("Chưa rõ")}</option>
             </Select>
           </div>
         </>
@@ -255,7 +256,7 @@ export function FilterBar({
           disabled={locating}
         >
           <LocateFixed size={15} strokeWidth={2.2} aria-hidden="true" />
-          {locating ? 'Đang định vị…' : 'Gần tôi'}
+          {tr(locating ? 'Đang định vị…' : 'Gần tôi')}
         </button>
         {nearMeActive && (
           <Select
@@ -276,8 +277,8 @@ export function FilterBar({
           className={`toggle-pill toggle-pill--inline ${filter.onlySaved ? 'toggle-pill--active' : ''}`}
           aria-pressed={filter.onlySaved}
           onClick={() => onChange({ ...filter, onlySaved: !filter.onlySaved })}
-          aria-label="Trạm đã lưu"
-          title="Trạm đã lưu"
+          aria-label={tr("Trạm đã lưu")}
+          title={tr("Trạm đã lưu")}
         >
           <Heart size={16} fill={filter.onlySaved ? 'currentColor' : 'none'} />
         </button>
@@ -288,7 +289,7 @@ export function FilterBar({
           onClick={() => onChange({ ...filter, onlyWithPower: !filter.onlyWithPower })}
         >
           <CheckCircle2 size={13} strokeWidth={2.3} aria-hidden="true" />
-          Có công suất
+          {tr("Có công suất")}
         </button>
         <button
           type="button"
@@ -299,18 +300,18 @@ export function FilterBar({
             setAdvancedOpen((v) => !v)
             if (!advancedOpen) requestAnimationFrame(() => button.scrollIntoView({ block: 'nearest' }))
           }}
-          title="Lọc loại trạm, hãng xe và sắp xếp"
+          title={tr("Lọc loại trạm, hãng xe và sắp xếp")}
         >
           <SlidersHorizontal size={13} strokeWidth={2.3} aria-hidden="true" />
-          <span>Lọc{advancedCount > 0 ? ` (${advancedCount})` : ''}</span>
+          <span>{tr("Lọc")}{advancedCount > 0 ? ` (${advancedCount})` : ''}</span>
         </button>
         {!isDefault && (
           <button
             type="button"
             className="btn btn--reset btn--compact"
             onClick={onReset}
-            title="Đặt lại bộ lọc"
-            aria-label="Đặt lại bộ lọc"
+            title={tr("Đặt lại bộ lọc")}
+            aria-label={tr("Đặt lại bộ lọc")}
           >
             <RotateCcw size={14} strokeWidth={2.2} aria-hidden="true" />
           </button>

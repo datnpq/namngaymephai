@@ -1,3 +1,4 @@
+import { tr } from '../i18n'
 import { Tent, BatteryPlus, Coffee, Fuel, Utensils, Zap } from 'lucide-react'
 import { prefetchPlaces } from '../data/places'
 import type { AppMode } from '../types'
@@ -19,10 +20,10 @@ export function ModeTabs({ mobile, mode, onChange }: {
   return tabs.map(([key, label, short, Icon]) => {
     const prepare = () => { if (key !== 'stations') prefetchPlaces(key) }
     return <button key={key} type="button" role="tab" aria-selected={mode === key}
-      aria-label={label} className={base + (mode === key ? ' ' + base + '--' + key : '')}
+      aria-label={tr(label)} className={base + (mode === key ? ' ' + base + '--' + key : '')}
       onClick={() => onChange(key)} onPointerEnter={mobile ? undefined : prepare} onPointerDown={prepare}>
       <Icon size={16} strokeWidth={2.3} aria-hidden="true" />
-      <span>{mobile ? short : label}</span>
+      <span>{tr(mobile ? short : label)}</span>
     </button>
   })
 }

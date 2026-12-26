@@ -1,3 +1,4 @@
+import { tr, locale } from '../i18n'
 import { useState } from 'react'
 import { Car, X } from 'lucide-react'
 
@@ -25,11 +26,10 @@ export function VehicleNudge({ othersCount, onPick }: { othersCount: number; onP
     <div className="vehicle-nudge">
       <Car size={20} aria-hidden="true" />
       <p>
-        <strong>Bạn đi xe gì?</strong> Wuling, BYD, MG… chọn xe là app gom {othersCount.toLocaleString('vi-VN')} trạm
-        ngoài VinFast cho bạn.
+        <strong>{tr("Bạn đi xe gì?")}</strong> {tr("Wuling, BYD, MG… chọn xe là app gom")} {othersCount.toLocaleString(locale)} {tr("trạm ngoài VinFast cho bạn.")}
       </p>
-      <button type="button" className="vehicle-nudge__go" onClick={onPick}>Chọn xe</button>
-      <button type="button" className="vehicle-nudge__x" aria-label="Ẩn gợi ý" onClick={dismiss}>
+      <button type="button" className="vehicle-nudge__go" onClick={onPick}>{tr("Chọn xe")}</button>
+      <button type="button" className="vehicle-nudge__x" aria-label={tr("Ẩn gợi ý")} onClick={dismiss}>
         <X size={14} />
       </button>
     </div>

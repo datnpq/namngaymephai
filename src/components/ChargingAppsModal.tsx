@@ -1,3 +1,4 @@
+import { tr, locale, englishLabel } from '../i18n'
 import { useEffect, useMemo, useState } from 'react'
 import { ExternalLink, Search, Smartphone, X } from 'lucide-react'
 import { CHARGING_APPS, appStoreLinks } from '../utils/chargingApps'
@@ -36,7 +37,7 @@ export function ChargingAppsModal({
       if (tab === 'vetc' && !app.roaming && !isVetcPartner(app.brand)) return false
       if (tab === 'bike' && app.vehicle !== 'bike' && app.vehicle !== 'all') return false
       if (q) {
-        const hay = normalizeText(`${app.name} ${app.brand} ${app.note ?? ''}`)
+        const hay = normalizeText(`${app.name} ${app.brand} ${app.note ?? ''} ${englishLabel(app.note ?? '')}`)
         if (!hay.includes(q)) return false
       }
       return true
@@ -52,17 +53,17 @@ export function ChargingAppsModal({
       onClick={onClose}
     >
       <div className="cm-modal apps-modal" onClick={(e) => e.stopPropagation()}>
-        <button type="button" className="cm-close" aria-label="Đóng" onClick={onClose}>
+        <button type="button" className="cm-close" aria-label={tr("Đóng")} onClick={onClose}>
           <X size={18} />
         </button>
 
         <div className="vp-head">
           <p className="cm-kicker">
-            <Smartphone size={12} aria-hidden="true" /> Ứng dụng sạc
+            <Smartphone size={12} aria-hidden="true" /> {tr("Ứng dụng sạc")}
           </p>
-          <h2 id="apps-title">Danh mục ứng dụng sạc tại Việt Nam</h2>
+          <h2 id="apps-title">{tr("Danh mục ứng dụng sạc tại Việt Nam")}</h2>
           <p>
-            Liên kết tải chính thức trên cửa hàng ứng dụng cho {CHARGING_APPS.length} ứng dụng sạc ô tô và xe máy điện.
+            {tr("Liên kết tải chính thức trên cửa hàng ứng dụng cho")} {CHARGING_APPS.length} {tr("ứng dụng sạc ô tô và xe máy điện.")}
           </p>
         </div>
 
@@ -72,24 +73,24 @@ export function ChargingAppsModal({
             <input
               type="text"
               className="search-field__input"
-              placeholder="Tìm tên ứng dụng hoặc hãng sạc…"
+              placeholder={tr("Tìm tên ứng dụng hoặc hãng sạc…")}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              aria-label="Tìm ứng dụng sạc"
+              aria-label={tr("Tìm ứng dụng sạc")}
             />
             {query && (
               <button
                 type="button"
                 className="search-field__clear"
                 onClick={() => setQuery('')}
-                aria-label="Xóa từ khóa"
+                aria-label={tr("Xóa từ khóa")}
               >
                 <X size={13} strokeWidth={2.4} aria-hidden="true" />
               </button>
             )}
           </div>
 
-          <div className="apps-tabs" role="tablist" aria-label="Lọc ứng dụng sạc">
+          <div className="apps-tabs" role="tablist" aria-label={tr("Lọc ứng dụng sạc")}>
             <button
               type="button"
               role="tab"
@@ -97,7 +98,7 @@ export function ChargingAppsModal({
               className={`apps-tab ${tab === 'all' ? 'apps-tab--active' : ''}`}
               onClick={() => setTab('all')}
             >
-              Tất cả ({CHARGING_APPS.length})
+              {tr("Tất cả (")}{CHARGING_APPS.length})
             </button>
             <button
               type="button"
@@ -106,7 +107,7 @@ export function ChargingAppsModal({
               className={`apps-tab ${tab === 'vetc' ? 'apps-tab--active' : ''}`}
               onClick={() => setTab('vetc')}
             >
-              <img className="vetc-logo" src={VETC_LOGO} alt="" /> Đối tác VETC
+              <img className="vetc-logo" src={VETC_LOGO} alt="" /> {tr("Đối tác VETC")}
             </button>
             <button
               type="button"
@@ -115,14 +116,14 @@ export function ChargingAppsModal({
               className={`apps-tab ${tab === 'bike' ? 'apps-tab--active' : ''}`}
               onClick={() => setTab('bike')}
             >
-              Xe máy điện
+              {tr("Xe máy điện")}
             </button>
           </div>
         </div>
 
         <div className="vp-body apps-list">
           {filtered.length === 0 ? (
-            <p className="apps-empty">Không thấy ứng dụng nào khớp với “{query}”.</p>
+            <p className="apps-empty">{tr("Không thấy ứng dụng nào khớp với “")}{query}”.</p>
           ) : (
             filtered.map((app) => {
               const meta = getBrandMeta(app.brand)
@@ -143,13 +144,13 @@ export function ChargingAppsModal({
                         <span className="apps-row__brand">{app.brand}</span>
                       )}
                       {app.roaming && (
-                        <span className="badge badge--active">Liên mạng</span>
+                        <span className="badge badge--active">{tr("Liên mạng")}</span>
                       )}
                       {!app.roaming && isVetcPartner(app.brand) && (
                         <span className="badge badge--neutral"><img className="vetc-logo" src={VETC_LOGO} alt="" /> VETC</span>
                       )}
                     </div>
-                    {app.note && <p className="apps-row__note">{app.note}</p>}
+                    {app.note && <p className="apps-row__note">{tr(app.note)}</p>}
                     <div className="apps-row__actions">
                       {links.map((l) => (
                         <a
@@ -160,7 +161,7 @@ export function ChargingAppsModal({
                           rel="noopener noreferrer"
                           onClick={() => track('click_outbound', { item_id: app.id })}
                         >
-                          <span>{l.label}</span>
+                          <span>{tr(l.label)}</span>
                           <ExternalLink size={11} strokeWidth={2.3} aria-hidden="true" />
                         </a>
                       ))}
@@ -173,7 +174,7 @@ export function ChargingAppsModal({
                             onClose()
                           }}
                         >
-                          Xem {count.toLocaleString('vi-VN')} trạm
+                          {tr("Xem")} {count.toLocaleString(locale)} {tr("trạm")}
                         </button>
                       )}
                     </div>

@@ -1,3 +1,4 @@
+import { tr } from '../i18n'
 import { Fragment, useEffect, useRef, useState } from 'react'
 import { MapPinPlus } from 'lucide-react'
 import type { Station, UserLocation } from '../types'
@@ -57,7 +58,7 @@ export function StationList({
   if (loading) {
     return (
       <div className="station-list station-list--empty" aria-busy="true">
-        <p>Đang tải dữ liệu trạm sạc…</p>
+        <p>{tr("Đang tải dữ liệu trạm sạc…")}</p>
       </div>
     )
   }
@@ -65,16 +66,16 @@ export function StationList({
   if (stations.length === 0) {
     return (
       <div className="station-list station-list--empty">
-        <p>{emptyMessage ?? 'Không tìm thấy trạm nào phù hợp.'}</p>
+        <p>{tr(emptyMessage ?? 'Không tìm thấy trạm nào phù hợp.')}</p>
 
         {emptyActionLabel && onEmptyAction && (
           <button type="button" className="station-list__action" onClick={onEmptyAction}>
-            {emptyActionLabel}
+            {tr(emptyActionLabel)}
           </button>
         )}
         {onAddStation && (
           <button type="button" className="station-list__action" onClick={() => onAddStation('empty')}>
-            Biết trạm chưa có trên bản đồ? Báo trạm mới
+            {tr("Biết trạm chưa có trên bản đồ? Báo trạm mới")}
           </button>
         )}
       </div>
@@ -101,7 +102,7 @@ export function StationList({
           {onAddStation && i === Math.min(INVITE_AFTER, visible.length) - 1 && (
             <button type="button" className="station-list__invite" onClick={() => onAddStation('list')}>
               <MapPinPlus size={18} strokeWidth={2.2} aria-hidden="true" />
-              <span>Không thấy trạm bạn biết? <b>Báo trạm mới</b></span>
+              <span>{tr("Không thấy trạm bạn biết?")} <b>{tr("Báo trạm mới")}</b></span>
             </button>
           )}
         </Fragment>
@@ -112,7 +113,7 @@ export function StationList({
           className="station-list__more"
           onClick={() => setLimit((n) => n + PAGE_SIZE)}
         >
-          Xem thêm {Math.min(remaining, PAGE_SIZE)} trạm (còn {remaining})
+          {tr("Xem thêm")} {Math.min(remaining, PAGE_SIZE)} {tr("trạm (còn")} {remaining})
         </button>
       )}
     </div>

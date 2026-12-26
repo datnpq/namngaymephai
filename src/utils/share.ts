@@ -1,15 +1,16 @@
+import { language, tr } from '../i18n/index.ts'
 import { publicAppUrl } from '../platform.ts'
 import type { Place, Station } from '../types'
 import { track } from '../analytics.ts'
 import { nativeApi } from '../native/bridge.ts'
 
 export function stationShareUrl(stationId: string): string {
-  return `${publicAppUrl()}?station=${encodeURIComponent(stationId)}`
+  return `${publicAppUrl()}?station=${encodeURIComponent(stationId)}${language === 'en' ? '&lang=en' : ''}`
 }
 
 export function placeShareUrl(place: Pick<Place, 'id' | 'kind'>): string {
   const mode = place.kind === 'fuel' || place.kind === 'swap' || place.kind === 'camping' ? place.kind : place.kind === 'cafe' ? 'cafes' : 'food'
-  return `${publicAppUrl()}?mode=${mode}&place=${encodeURIComponent(place.id)}`
+  return `${publicAppUrl()}?mode=${mode}&place=${encodeURIComponent(place.id)}${language === 'en' ? '&lang=en' : ''}`
 }
 
 async function shareUrl(title: string, text: string, url: string): Promise<'shared' | 'copied' | 'cancelled'> {
@@ -34,7 +35,7 @@ async function shareUrl(title: string, text: string, url: string): Promise<'shar
     await navigator.clipboard.writeText(url)
     return 'copied'
   } catch {
-    window.prompt('Sao chép liên kết:', url)
+    window.prompt(tr('Sao chép liên kết:'), url)
     return 'copied'
   }
 }

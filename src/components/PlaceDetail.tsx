@@ -1,3 +1,4 @@
+import { tr } from '../i18n'
 import { NearbyLinks } from './ExploreNearby'
 import { EnergySource } from './EnergySource'
 import { SpotArt } from './SpotArt'
@@ -99,17 +100,17 @@ export function PlaceDetail({
       <div className="m-detail__topbar">
         <button type="button" className="m-detail__back" onClick={onBack}>
           <ArrowLeft size={16} strokeWidth={2.2} aria-hidden="true" />
-          Danh sách
+          {tr("Danh sách")}
         </button>
         {(onPrev || onNext) && (
           <div className="m-detail__pager">
-            {positionLabel && <span className="m-detail__pos">{positionLabel}</span>}
+            {positionLabel && <span className="m-detail__pos">{tr(positionLabel)}</span>}
             <button
               type="button"
               className="m-detail__nav-btn"
               onClick={onPrev}
               disabled={!onPrev}
-              aria-label="Quán trước"
+              aria-label={tr("Quán trước")}
             >
               <ChevronLeft size={16} strokeWidth={2.2} aria-hidden="true" />
             </button>
@@ -118,7 +119,7 @@ export function PlaceDetail({
               className="m-detail__nav-btn"
               onClick={onNext}
               disabled={!onNext}
-              aria-label="Quán tiếp theo"
+              aria-label={tr("Quán tiếp theo")}
             >
               <ChevronRight size={16} strokeWidth={2.2} aria-hidden="true" />
             </button>
@@ -129,11 +130,11 @@ export function PlaceDetail({
       <div className="m-detail__meta">
         <span className={`badge ${energy ? 'badge--active' : isCafe ? 'badge--cafe' : 'badge--food'}`}>
           <Icon size={13} aria-hidden="true" />
-          <span>{kindLabel}</span>
+          <span>{tr(kindLabel)}</span>
         </span>
         {place.brand && <span className="badge badge--code">{place.brand}</span>}
         {distanceKm !== undefined && (
-          <span className="badge badge--distance">{formatKm(distanceKm)}</span>
+          <span className="badge badge--distance">{tr(formatKm(distanceKm))}</span>
         )}
       </div>
 
@@ -144,20 +145,20 @@ export function PlaceDetail({
       {campSlot}
       {!camping && <div className="detail-specs">
         <div className="detail-spec">
-          <span className="detail-spec__label">Giờ mở cửa</span>
+          <span className="detail-spec__label">{tr("Giờ mở cửa")}</span>
           <strong className="detail-spec__value detail-spec__value--sm">
-            {place.openHours || 'Chưa cập nhật'}
+            {tr(place.openHours || 'Chưa cập nhật')}
           </strong>
           <span className="detail-spec__sub">
-            {place.tags?.includes('24/7') ? 'Mở xuyên đêm' : energy ? '' : 'Theo OpenStreetMap'}
+            {tr(place.tags?.includes('24/7') ? 'Mở xuyên đêm' : energy ? '' : 'Theo OpenStreetMap')}
           </span>
         </div>
         <div className="detail-spec">
-          <span className="detail-spec__label">Khu vực</span>
+          <span className="detail-spec__label">{tr("Khu vực")}</span>
           <strong className="detail-spec__value detail-spec__value--sm">
-            {place.district || place.province || 'Việt Nam'}
+            {tr(place.district || place.province || 'Việt Nam')}
           </strong>
-          <span className="detail-spec__sub">{energy ? 'Việt Nam' : place.province || 'OpenStreetMap'}</span>
+          <span className="detail-spec__sub">{tr(energy ? 'Việt Nam' : place.province || 'OpenStreetMap')}</span>
         </div>
       </div>}
 
@@ -165,7 +166,7 @@ export function PlaceDetail({
         <div className="m-detail__breakdown">
           {place.tags?.map((tag) => (
             <span className="chip chip--power" key={tag}>
-              {tag}
+              {tr(tag)}
             </span>
           ))}
         </div>
@@ -174,7 +175,7 @@ export function PlaceDetail({
       <div className="detail-location">
         <p className="m-detail__address">
           <MapPin size={15} strokeWidth={2.2} aria-hidden="true" />
-          <span>{!place.address && energy ? 'Chưa có địa chỉ đường, xem tọa độ bên dưới' : place.address || `${place.district ?? ''} ${place.province ?? ''}`.trim()}</span>
+          <span>{!place.address && energy ? tr('Chưa có địa chỉ đường, xem tọa độ bên dưới') : place.address || `${place.district ?? ''} ${place.province ?? ''}`.trim()}</span>
         </p>
         <div className="detail-location__coords">
           <span>GPS: {coordsText}</span>
@@ -182,12 +183,12 @@ export function PlaceDetail({
             {copiedCoords ? (
               <>
                 <Check size={12} strokeWidth={2.5} aria-hidden="true" />
-                Đã chép
+                {tr("Đã chép")}
               </>
             ) : (
               <>
                 <Copy size={12} strokeWidth={2.2} aria-hidden="true" />
-                Chép tọa độ
+                {tr("Chép tọa độ")}
               </>
             )}
           </button>
@@ -202,7 +203,7 @@ export function PlaceDetail({
           rel="noopener noreferrer"
         >
           <Navigation size={16} strokeWidth={2.2} aria-hidden="true" />
-          Chỉ đường
+          {tr("Chỉ đường")}
         </a>
         {canPreviewRoute && onPreviewRoute && (
           <button
@@ -210,25 +211,25 @@ export function PlaceDetail({
             className={`m-detail__route ${routePreview ? 'm-detail__route--active' : ''}`}
             onClick={routePreview && onClearRoute ? onClearRoute : onPreviewRoute}
             disabled={routeLoading}
-            aria-label="Xem lộ trình trên bản đồ"
-            title="Xem trước lộ trình trên bản đồ"
+            aria-label={tr("Xem lộ trình trên bản đồ")}
+            title={tr("Xem trước lộ trình trên bản đồ")}
           >
             <Route size={16} strokeWidth={2.2} aria-hidden="true" />
-            <span>{routeLoading ? 'Đang tìm…' : routePreview ? 'Ẩn tuyến' : 'Lộ trình'}</span>
+            <span>{tr(routeLoading ? 'Đang tìm…' : routePreview ? 'Ẩn tuyến' : 'Lộ trình')}</span>
           </button>
         )}
         <button
           type="button"
           className="m-detail__share"
           onClick={handleShare}
-          aria-label="Chia sẻ địa điểm"
+          aria-label={tr("Chia sẻ địa điểm")}
         >
           {copiedShare ? (
             <Check size={16} strokeWidth={2.4} aria-hidden="true" />
           ) : (
             <Share2 size={16} strokeWidth={2.2} aria-hidden="true" />
           )}
-          <span>{copiedShare ? 'Đã chép' : 'Chia sẻ'}</span>
+          <span>{tr(copiedShare ? 'Đã chép' : 'Chia sẻ')}</span>
         </button>
       </div>
 
@@ -236,9 +237,9 @@ export function PlaceDetail({
         <div className="detail-route-card" role="status">
           <div className="detail-route-card__info">
             <Route size={15} strokeWidth={2.3} aria-hidden="true" />
-            <strong>{formatRouteSummary(routePreview.distanceMeters, routePreview.durationSeconds)}</strong>
+            <strong>{tr(formatRouteSummary(routePreview.distanceMeters, routePreview.durationSeconds))}</strong>
             <span className="detail-route-card__via">
-              qua {routePreview.provider === 'goong' ? 'Goong' : 'VietMap'}
+              {tr('qua')} {routePreview.provider === 'goong' ? 'Goong' : 'VietMap'}
             </span>
           </div>
           {onClearRoute && (
@@ -246,7 +247,7 @@ export function PlaceDetail({
               type="button"
               className="detail-route-card__close"
               onClick={onClearRoute}
-              aria-label="Xóa tuyến đường"
+              aria-label={tr("Xóa tuyến đường")}
             >
               <X size={13} strokeWidth={2.4} aria-hidden="true" />
             </button>
@@ -254,19 +255,19 @@ export function PlaceDetail({
         </div>
       )}
 
-      {routeError && <p className="detail-route-error">{routeError}</p>}
+      {routeError && <p className="detail-route-error">{tr(routeError)}</p>}
 
       <NearbyLinks origin={place} />
       {nearestStation && (
         <div className="detail-nearby">
           <h3 className="m-detail__section detail-nearby__title">
             <Zap size={15} strokeWidth={2.2} aria-hidden="true" />
-            Trạm sạc EV gần nhất
+            {tr("Trạm sạc EV gần nhất")}
           </h3>
           <div className="detail-nearby__item">
             <div className="detail-nearby__item-head">
               <BrandBadge brand={nearestStation.station.brand} size="sm" />
-              <span>{formatKm(nearestStation.distanceKm)}</span>
+              <span>{tr(formatKm(nearestStation.distanceKm))}</span>
             </div>
             <p className="detail-nearby__station-name">{nearestStation.station.name}</p>
             <p className="detail-nearby__item-meta">{nearestStation.station.address}</p>
@@ -278,14 +279,14 @@ export function PlaceDetail({
                     : nearestStation.station.status === 'Tạm dừng' ? 'badge--paused' : 'badge--neutral'
                 }`}
               >
-                {nearestStation.station.status}
+                {tr(nearestStation.station.status)}
               </span>
               <button
                 type="button"
                 className="detail-nearby__switch"
                 onClick={() => onOpenStation(nearestStation.station.id)}
               >
-                Xem trạm sạc →
+                {tr("Xem trạm sạc →")}
               </button>
             </div>
           </div>

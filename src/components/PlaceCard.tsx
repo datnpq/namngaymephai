@@ -1,3 +1,4 @@
+import { tr } from '../i18n'
 import { SpotArt } from './SpotArt'
 import { Clock, Tent, BatteryPlus, Fuel, Coffee, Navigation, Utensils, Zap } from 'lucide-react'
 import type { Place } from '../types'
@@ -25,16 +26,16 @@ export function PlaceCard({ place, distanceKm, selected, onClick }: PlaceCardPro
         className="station-card__trigger"
         onClick={onClick}
         aria-pressed={selected}
-        aria-label={`Chọn ${place.name}`}
+        aria-label={`${tr('Chọn')} ${place.name}`}
       />
       <div className="station-card__brand-row">
         <span className={`badge ${energy ? 'badge--active' : isCafe ? 'badge--cafe' : 'badge--food'}`}>
           <Icon size={13} aria-hidden="true" />
-          <span>{kindLabel}</span>
+          <span>{tr(kindLabel)}</span>
         </span>
         {place.brand && place.brand !== place.name && <span className="station-card__code">{place.brand}</span>}
         {distanceKm !== undefined && (
-          <span className="station-card__distance">{formatKm(distanceKm)}</span>
+          <span className="station-card__distance">{tr(formatKm(distanceKm))}</span>
         )}
       </div>
 
@@ -45,20 +46,20 @@ export function PlaceCard({ place, distanceKm, selected, onClick }: PlaceCardPro
         {place.address || [place.province, place.lat.toFixed(5) + ', ' + place.lng.toFixed(5)].filter(Boolean).join(' · ')}
       </p>}
 
-      {camping && <p className="camp-warning">{place.noTent ? 'Nguồn ghi không cho dựng lều' :
+      {camping && <p className="camp-warning">{tr(place.noTent ? 'Nguồn ghi không cho dựng lều' :
         place.tags?.includes('Picnic') ? 'Dã ngoại ban ngày' :
-        place.campFacts ? place.campFacts.reports + ' người góp thông tin · Xem điều kiện' : 'Qua đêm chưa xác minh'}</p>}
+        place.campFacts ? place.campFacts.reports + ' người góp thông tin · Xem điều kiện' : 'Qua đêm chưa xác minh')}</p>}
       {!camping && (place.openHours || place.nearStationKm !== undefined) && (
         <p className="station-card__pillars">
           {place.openHours ? (
             <>
               <Clock size={13} strokeWidth={2.2} aria-hidden="true" />
-              <span>{place.openHours}</span>
+              <span>{tr(place.openHours)}</span>
             </>
           ) : (
             <>
               <Zap size={13} strokeWidth={2.2} aria-hidden="true" />
-              <span>Cách trạm sạc {formatKm(place.nearStationKm ?? 0)}</span>
+              <span>{tr("Cách trạm sạc")} {tr(formatKm(place.nearStationKm ?? 0))}</span>
             </>
           )}
         </p>
@@ -66,11 +67,11 @@ export function PlaceCard({ place, distanceKm, selected, onClick }: PlaceCardPro
 
       <div className="station-card__meta">
         {place.nearStationKm != null && (
-          <span className="badge badge--active">⚡ Gần trạm ({formatKm(place.nearStationKm)})</span>
+          <span className="badge badge--active">{tr("⚡ Gần trạm (")}{tr(formatKm(place.nearStationKm))})</span>
         )}
         {place.kind !== 'swap' && (place.tags ?? []).slice(camping ? 1 : 0, camping ? 3 : 2).map((tag) => (
           <span className="badge badge--neutral" key={tag}>
-            {tag}
+            {tr(tag)}
           </span>
         ))}
         <a
@@ -80,7 +81,7 @@ export function PlaceCard({ place, distanceKm, selected, onClick }: PlaceCardPro
           rel="noopener noreferrer"
         >
           <Navigation size={13} strokeWidth={2.2} aria-hidden="true" />
-          Chỉ đường
+          {tr("Chỉ đường")}
         </a>
       </div>
     </article>

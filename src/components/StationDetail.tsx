@@ -1,3 +1,4 @@
+import { tr, locale } from '../i18n'
 import { track } from '../analytics'
 import { isVetcPartner } from '../utils/networks'
 import { SaveStation } from './SaveStation'
@@ -62,7 +63,7 @@ function formatDateTime(iso?: string | null): string | null {
   if (!iso) return null
   const date = new Date(iso)
   if (Number.isNaN(date.getTime())) return null
-  return date.toLocaleString('vi-VN', {
+  return date.toLocaleString(locale, {
     day: '2-digit',
     month: '2-digit',
     year: 'numeric',
@@ -151,19 +152,19 @@ export function StationDetail({
       <div className="m-detail__topbar">
         <button type="button" className="m-detail__back" onClick={onBack}>
           <ArrowLeft size={16} strokeWidth={2.2} aria-hidden="true" />
-          Danh sách
+          {tr("Danh sách")}
         </button>
         <SaveStation name={station.name} saved={saved} onToggle={onToggleSaved} />
         {(onPrev || onNext) && (
           <div className="m-detail__pager">
-            {positionLabel && <span className="m-detail__pos">{positionLabel}</span>}
+            {positionLabel && <span className="m-detail__pos">{tr(positionLabel)}</span>}
             <button
               type="button"
               className="m-detail__nav-btn"
               onClick={onPrev}
               disabled={!onPrev}
-              aria-label="Trạm trước"
-              title="Trạm trước"
+              aria-label={tr("Trạm trước")}
+              title={tr("Trạm trước")}
             >
               <ChevronLeft size={16} strokeWidth={2.2} aria-hidden="true" />
             </button>
@@ -172,8 +173,8 @@ export function StationDetail({
               className="m-detail__nav-btn"
               onClick={onNext}
               disabled={!onNext}
-              aria-label="Trạm tiếp theo"
-              title="Trạm tiếp theo"
+              aria-label={tr("Trạm tiếp theo")}
+              title={tr("Trạm tiếp theo")}
             >
               <ChevronRight size={16} strokeWidth={2.2} aria-hidden="true" />
             </button>
@@ -184,19 +185,19 @@ export function StationDetail({
       <div className="m-detail__meta">
         <BrandBadge brand={station.brand === 'Khác' && station.venueBrand ? 'Chưa rõ mạng' : station.brand} size="md" />
         {station.code && <span className="badge badge--code">{station.code}</span>}
-        {station.status === 'Tạm dừng' && <span className="badge badge--paused">Tạm dừng</span>}
+        {station.status === 'Tạm dừng' && <span className="badge badge--paused">{tr("Tạm dừng")}</span>}
         <span className="badge badge--neutral">
-          {station.access === 'internal' ? 'Nội khu' : station.type === 'Chưa rõ' ? 'Chưa rõ quyền vào' : station.type}
+          {tr(station.access === 'internal' ? 'Nội khu' : station.type === 'Chưa rõ' ? 'Chưa rõ quyền vào' : station.type)}
         </span>
-        {station.contributed && <span className="badge badge--community">Cộng đồng góp</span>}
-        {station.vehicle === 'car' && <span className="badge badge--neutral">Ô tô điện</span>}
-        {station.vehicle === 'bike' && <span className="badge badge--neutral">Xe máy điện</span>}
-        {station.vehicle === 'all' && <span className="badge badge--neutral">Ô tô &amp; Xe máy</span>}
+        {station.contributed && <span className="badge badge--community">{tr("Cộng đồng góp")}</span>}
+        {station.vehicle === 'car' && <span className="badge badge--neutral">{tr("Ô tô điện")}</span>}
+        {station.vehicle === 'bike' && <span className="badge badge--neutral">{tr("Xe máy điện")}</span>}
+        {station.vehicle === 'all' && <span className="badge badge--neutral">{tr("Ô tô & Xe máy")}</span>}
         {station.is24h && <span className="badge badge--neutral">24/7</span>}
-        {station.parkingFee === false && <span className="badge badge--active">Miễn phí gửi xe</span>}
-        {station.parkingFee === true && <span className="badge badge--neutral">Có phí gửi xe</span>}
+        {station.parkingFee === false && <span className="badge badge--active">{tr("Miễn phí gửi xe")}</span>}
+        {station.parkingFee === true && <span className="badge badge--neutral">{tr("Có phí gửi xe")}</span>}
         {distanceKm !== undefined && (
-          <span className="badge badge--distance">{formatKm(distanceKm)}</span>
+          <span className="badge badge--distance">{tr(formatKm(distanceKm))}</span>
         )}
       </div>
 
@@ -209,7 +210,7 @@ export function StationDetail({
           rel="noopener noreferrer"
         >
           <Navigation size={16} strokeWidth={2.2} aria-hidden="true" />
-          Chỉ đường
+          {tr("Chỉ đường")}
         </a>
         {canPreviewRoute && onPreviewRoute && (
           <button
@@ -217,59 +218,59 @@ export function StationDetail({
             className={`m-detail__route ${routePreview ? 'm-detail__route--active' : ''}`}
             onClick={routePreview && onClearRoute ? onClearRoute : onPreviewRoute}
             disabled={routeLoading}
-            aria-label="Xem lộ trình trên bản đồ"
-            title="Xem trước lộ trình trên bản đồ"
+            aria-label={tr("Xem lộ trình trên bản đồ")}
+            title={tr("Xem trước lộ trình trên bản đồ")}
           >
             <Route size={16} strokeWidth={2.2} aria-hidden="true" />
-            <span>{routeLoading ? 'Đang tìm…' : routePreview ? 'Ẩn tuyến' : 'Lộ trình'}</span>
+            <span>{tr(routeLoading ? 'Đang tìm…' : routePreview ? 'Ẩn tuyến' : 'Lộ trình')}</span>
           </button>
         )}
         {station.phone && (
-          <a className="m-detail__call" href={`tel:${station.phone}`} aria-label="Gọi hỗ trợ trạm">
+          <a className="m-detail__call" href={`tel:${station.phone}`} aria-label={tr("Gọi hỗ trợ trạm")}>
             <Phone size={16} strokeWidth={2.2} aria-hidden="true" />
-            <span>Gọi</span>
+            <span>{tr("Gọi")}</span>
           </a>
         )}
         <button
           type="button"
           className="m-detail__share"
           onClick={handleShare}
-          aria-label={copiedShare ? 'Đã chép' : 'Chia sẻ trạm sạc'}
+          aria-label={tr(copiedShare ? 'Đã chép' : 'Chia sẻ trạm sạc')}
         >
           {copiedShare ? (
             <Check size={16} strokeWidth={2.4} aria-hidden="true" />
           ) : (
             <Share2 size={16} strokeWidth={2.2} aria-hidden="true" />
           )}
-          <span>{copiedShare ? 'Đã chép' : 'Chia sẻ'}</span>
+          <span>{tr(copiedShare ? 'Đã chép' : 'Chia sẻ')}</span>
         </button>
       </div>
       <p className="snapshot-note">
         {station.tramEvPorts && <>
-          <strong>Cổng sạc tham khảo</strong> · {station.tramEvPorts}
-          {station.tramEvUrl && <> · <a href={station.tramEvUrl} target="_blank" rel="noreferrer">Trạm EV</a></>}
+          <strong>{tr("Cổng sạc tham khảo")}</strong> · {station.tramEvPorts}
+          {station.tramEvUrl && <> · <a href={station.tramEvUrl} target="_blank" rel="noreferrer">{tr("Trạm EV")}</a></>}
           <br />
         </>}
-        {station.venueBrand && <><strong>Điểm đặt · {station.venueBrand}</strong> — Gọi trước để hỏi giờ và điều kiện vào sạc.<br /></>}
+        {station.venueBrand && <><strong>{tr("Điểm đặt ·")} {station.venueBrand}</strong> {tr("— Gọi trước để hỏi giờ và điều kiện vào sạc.")}<br /></>}
         {station.contributed && <>
-          <strong>Trạm do cộng đồng góp</strong>, đã xem qua trước khi hiện nhưng chưa được nhà vận hành xác nhận. Kiểm tra trước khi đi.{' '}
-          Thấy sai hoặc không phù hợp? <a href={CONTACT_URL} target="_blank" rel="noopener noreferrer">Báo trạm sai</a> (mã {station.id}).
+          <strong>{tr("Trạm do cộng đồng góp")}</strong>{tr(", đã xem qua trước khi hiện nhưng chưa được nhà vận hành xác nhận. Kiểm tra trước khi đi.")}{' '}
+          {tr("Thấy sai hoặc không phù hợp?")} <a href={CONTACT_URL} target="_blank" rel="noopener noreferrer">{tr("Báo trạm sai")}</a> {tr("(mã")} {station.id}).
         </>}
-        {station.accessNote && <>{station.accessNote}<br /></>}
+        {station.accessNote && <>{tr(station.accessNote)}<br /></>}
         {isVetcPartner(station.brand) && <>
-          <img className="vetc-logo" src={VETC_LOGO} alt="" /> Mạng đối tác VETC. Kiểm tra trụ này trong <a href="https://vetc.com.vn/huong-dan-su-dung-tinh-nang-vetc-tram-sac-tren-ung-dung-vetc-n361.html" target="_blank" rel="noreferrer">ứng dụng VETC</a> trước khi đi.<br />
+          <img className="vetc-logo" src={VETC_LOGO} alt="" /> {tr("Mạng đối tác VETC. Kiểm tra trụ này trong")} <a href="https://vetc.com.vn/huong-dan-su-dung-tinh-nang-vetc-tram-sac-tren-ung-dung-vetc-n361.html" target="_blank" rel="noreferrer">{tr("ứng dụng VETC")}</a> {tr("trước khi đi.")}<br />
         </>}
         {station.source && (
           <a href={station.source} target="_blank" rel="noreferrer">
-            {station.sourceLabel ?? station.brand}
+            {tr(station.sourceLabel ?? station.brand)}
           </a>
         )}
-        {station.addressUrl && <a href={station.addressUrl} target="_blank" rel="noreferrer"> · Nguồn địa chỉ</a>}
-        {station.specsUrl && <a href={station.specsUrl} target="_blank" rel="noreferrer"> · Thông số</a>}
+        {station.addressUrl && <a href={station.addressUrl} target="_blank" rel="noreferrer"> {tr("· Nguồn địa chỉ")}</a>}
+        {station.specsUrl && <a href={station.specsUrl} target="_blank" rel="noreferrer"> {tr("· Thông số")}</a>}
         {!station.source && station.id.startsWith('dl-') && 'DiLab · VinFast / © OpenStreetMap'}
-        {station.observedOn && ` · ${new Date(station.observedOn).toLocaleDateString('vi-VN')}. `}
-        {station.rvSpecs && <a href="https://renewablevietnam.com/evcharging/ev/" target="_blank" rel="noreferrer">Công suất tham khảo · Renewable Vietnam. </a>}
-        {!station.access && !station.venueBrand && 'Kiểm tra quyền vào và thông số trước khi đi.'}
+        {station.observedOn && ` · ${new Date(station.observedOn).toLocaleDateString(locale)}. `}
+        {station.rvSpecs && <a href="https://renewablevietnam.com/evcharging/ev/" target="_blank" rel="noreferrer">{tr("Công suất tham khảo · Renewable Vietnam.")} </a>}
+        {tr(!station.access && !station.venueBrand && 'Kiểm tra quyền vào và thông số trước khi đi.')}
       </p>
 
       {stationApps.length > 0 && (
@@ -277,7 +278,7 @@ export function StationDetail({
           <div className="detail-apps__head">
             <span className="detail-apps__title">
               <Smartphone size={14} strokeWidth={2.3} aria-hidden="true" />
-              Ứng dụng sạc tại trạm
+              {tr("Ứng dụng sạc tại trạm")}
             </span>
             {onOpenChargingApps && (
               <button
@@ -285,7 +286,7 @@ export function StationDetail({
                 className="detail-apps__all"
                 onClick={onOpenChargingApps}
               >
-                Tất cả app sạc →
+                {tr("Tất cả app sạc →")}
               </button>
             )}
           </div>
@@ -298,7 +299,7 @@ export function StationDetail({
                   <img className="detail-apps__logo" src={meta.logo} alt="" aria-hidden="true" />
                   <div className="detail-apps__name">
                     <strong>{app.name}</strong>
-                    {app.roaming && <span>Sạc liên mạng VETC</span>}
+                    {app.roaming && <span>{tr("Sạc liên mạng VETC")}</span>}
                   </div>
                   <div className="detail-apps__links">
                     {links.map((l) => (
@@ -310,7 +311,7 @@ export function StationDetail({
                         rel="noopener noreferrer"
                         onClick={() => track('click_outbound', { item_id: app.id })}
                       >
-                        <span>{l.label}</span>
+                        <span>{tr(l.label)}</span>
                         <ExternalLink size={11} strokeWidth={2.3} aria-hidden="true" />
                       </a>
                     ))}
@@ -326,7 +327,7 @@ export function StationDetail({
         <div className="m-detail__photo">
           <img
             src={station.image}
-            alt={`Ảnh trạm sạc ${station.name}`}
+            alt={`${tr('Ảnh trạm sạc')} ${station.name}`}
             loading="lazy"
             onError={() => setImgFailed(true)}
           />
@@ -335,36 +336,36 @@ export function StationDetail({
 
       <div className="detail-specs">
         <div className="detail-spec">
-          <span className="detail-spec__label">Công suất tối đa</span>
-          <strong className="detail-spec__value">{powerValue}</strong>
-          <span className="detail-spec__sub">{powerSub}</span>
+          <span className="detail-spec__label">{tr("Công suất tối đa")}</span>
+          <strong className="detail-spec__value">{tr(powerValue)}</strong>
+          <span className="detail-spec__sub">{tr(powerSub)}</span>
         </div>
         <div className="detail-spec">
-          <span className="detail-spec__label">Thiết bị</span>
-          <strong className="detail-spec__value">{stats.totalPillars || fact?.pillars ? (stats.totalPillars || fact?.pillars) + ' trụ' : station.chargers ? station.chargers + ' điểm sạc' : 'Chưa rõ'}</strong>
-          <span className="detail-spec__sub">{stats.totalConnectors ? stats.totalConnectors + ' cổng' : fact ? 'Cộng đồng báo' : 'Số trụ / điểm sạc'}</span>
+          <span className="detail-spec__label">{tr("Thiết bị")}</span>
+          <strong className="detail-spec__value">{tr(stats.totalPillars || fact?.pillars ? (stats.totalPillars || fact?.pillars) + ' trụ' : station.chargers ? station.chargers + ' điểm sạc' : 'Chưa rõ')}</strong>
+          <span className="detail-spec__sub">{tr(stats.totalConnectors ? stats.totalConnectors + ' cổng' : fact ? 'Cộng đồng báo' : 'Số trụ / điểm sạc')}</span>
         </div>
         <div className="detail-spec">
-          <span className="detail-spec__label">{station.owner === 'Chưa rõ' ? 'Mạng sạc' : 'Đơn vị vận hành'}</span>
-          <strong className="detail-spec__value detail-spec__value--sm">{station.owner === 'Chưa rõ' ? station.brand : station.owner}</strong>
-          <span className="detail-spec__sub">{station.owner === 'Chưa rõ' ? station.venueBrand : station.brand}</span>
+          <span className="detail-spec__label">{tr(station.owner === 'Chưa rõ' ? 'Mạng sạc' : 'Đơn vị vận hành')}</span>
+          <strong className="detail-spec__value detail-spec__value--sm">{tr(station.owner === 'Chưa rõ' ? station.brand : station.owner)}</strong>
+          <span className="detail-spec__sub">{tr(station.owner === 'Chưa rõ' ? station.venueBrand : station.brand)}</span>
         </div>
         <div className="detail-spec">
-          <span className="detail-spec__label">{station.phone ? 'Hotline trạm' : 'Khu vực'}</span>
+          <span className="detail-spec__label">{tr(station.phone ? 'Hotline trạm' : 'Khu vực')}</span>
           {station.phone ? (
             <>
               <a className="detail-spec__phone" href={`tel:${station.phone}`}>
                 {station.phone}
               </a>
-              <span className="detail-spec__sub">{station.province || 'Việt Nam'}</span>
+              <span className="detail-spec__sub">{tr(station.province || 'Việt Nam')}</span>
             </>
           ) : (
             <>
               <strong className="detail-spec__value detail-spec__value--sm">
-                {station.province || 'Việt Nam'}
+                {tr(station.province || 'Việt Nam')}
               </strong>
               <span className="detail-spec__sub">
-                {station.type === 'Chưa rõ' ? 'Chưa rõ quyền vào' : station.type}
+                {tr(station.type === 'Chưa rõ' ? 'Chưa rõ quyền vào' : station.type)}
               </span>
             </>
           )}
@@ -374,21 +375,21 @@ export function StationDetail({
       <div className="detail-location">
         <p className="m-detail__address">
           <MapPin size={15} strokeWidth={2.2} aria-hidden="true" />
-          <span>{station.address || station.province || 'Chưa có địa chỉ chi tiết'}</span>
+          <span>{station.address || station.province || tr('Chưa có địa chỉ chi tiết')}</span>
         </p>
-        {landmarkNote && <p className="detail-location__note">Ghi chú vị trí: {landmarkNote}</p>}
+        {landmarkNote && <p className="detail-location__note">{tr("Ghi chú vị trí:")} {tr(landmarkNote)}</p>}
         <div className="detail-location__coords">
           <span>GPS: {coordsText}</span>
           <button type="button" className="detail-location__copy" onClick={() => { track('copy_coords'); void handleCopyCoords() }}>
             {copiedCoords ? (
               <>
                 <Check size={12} strokeWidth={2.5} aria-hidden="true" />
-                Đã chép
+                {tr("Đã chép")}
               </>
             ) : (
               <>
                 <Copy size={12} strokeWidth={2.2} aria-hidden="true" />
-                Chép tọa độ
+                {tr("Chép tọa độ")}
               </>
             )}
           </button>
@@ -400,10 +401,10 @@ export function StationDetail({
           <div className="detail-route-card__info">
             <Route size={15} strokeWidth={2.3} aria-hidden="true" />
             <strong>
-              {formatRouteSummary(routePreview.distanceMeters, routePreview.durationSeconds)}
+              {tr(formatRouteSummary(routePreview.distanceMeters, routePreview.durationSeconds))}
             </strong>
             <span className="detail-route-card__via">
-              qua {routePreview.provider === 'goong' ? 'Goong' : 'VietMap'}
+              {tr('qua')} {routePreview.provider === 'goong' ? 'Goong' : 'VietMap'}
             </span>
           </div>
           {onClearRoute && (
@@ -411,7 +412,7 @@ export function StationDetail({
               type="button"
               className="detail-route-card__close"
               onClick={onClearRoute}
-              aria-label="Xóa tuyến đường"
+              aria-label={tr("Xóa tuyến đường")}
             >
               <X size={13} strokeWidth={2.4} aria-hidden="true" />
             </button>
@@ -419,24 +420,24 @@ export function StationDetail({
         </div>
       )}
 
-      {routeError && <p className="detail-route-error">{routeError}</p>}
+      {routeError && <p className="detail-route-error">{tr(routeError)}</p>}
 
       {visitsSlot}
-      {pillars.length === 0 && communitySlot}
+      {tr(pillars.length === 0 && communitySlot)}
 
       {pillars.length > 0 ? (
         <>
           <div className="m-detail__section-row">
             <h3 className="m-detail__section">
               <PlugZap size={15} strokeWidth={2.2} aria-hidden="true" />
-              Chi tiết trụ sạc ({pillars.length})
+              {tr("Chi tiết trụ sạc (")}{pillars.length})
             </h3>
           </div>
 
           {station.status === 'Tạm dừng' && (
             <p className="m-detail__warning">
               <AlertTriangle size={14} strokeWidth={2.2} aria-hidden="true" />
-              <span>Nguồn dữ liệu ghi nhận trạm tạm dừng.</span>
+              <span>{tr("Nguồn dữ liệu ghi nhận trạm tạm dừng.")}</span>
             </p>
           )}
 
@@ -447,17 +448,17 @@ export function StationDetail({
               return (
                 <li className="m-detail__pillar" key={i}>
                   <div className="m-detail__pillar-row">
-                    <span className="m-detail__pillar-name">{p.name || `Trụ ${i + 1}`}</span>
+                    <span className="m-detail__pillar-name">{tr(p.name || `Trụ ${i + 1}`)}</span>
                     <span
                       className={`m-detail__pillar-power ${
                         p.current === 'DC' ? 'm-detail__pillar-power--dc' : ''
                       }`}
                     >
-                      {pillarLabel(p)}
+                      {tr(pillarLabel(p))}
                     </span>
                   </div>
-                  {detail && <p className="m-detail__pillar-detail">{detail}</p>}
-                  {p.connectors.length > 0 && <span>{p.connectors.length} cổng</span>}
+                  {detail && <p className="m-detail__pillar-detail">{tr(detail)}</p>}
+                  {p.connectors.length > 0 && <span>{p.connectors.length} {tr("cổng")}</span>}
                 </li>
               )
             })}
@@ -465,13 +466,13 @@ export function StationDetail({
         </>
       ) : (
         <div className="m-detail__nopillars-box">
-          <p className="m-detail__nopillars">Chưa có dữ liệu chi tiết từng trụ của {station.brand}.</p>
+          <p className="m-detail__nopillars">{tr("Chưa có dữ liệu chi tiết từng trụ của")} {station.brand}.</p>
         </div>
       )}
 
       {stationUpdatedLabel && (
         <p className="m-detail__updated">
-          {station.updatedAt ? 'Dữ liệu trạm' : 'Bản tổng hợp'} · {stationUpdatedLabel}
+          {tr(station.updatedAt ? 'Dữ liệu trạm' : 'Bản tổng hợp')} · {tr(stationUpdatedLabel)}
         </p>
       )}
 

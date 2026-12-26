@@ -1,3 +1,4 @@
+import { tr } from '../i18n'
 import { useEffect, useRef, useState } from 'react'
 import { Check, Coffee, Compass, Globe2, Info, Layers, Map as MapIcon, MapPinPlus, Moon, Satellite, Sun } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
@@ -81,16 +82,16 @@ export function MapView({ variant = 'desktop', onAddStation, ...props }: MapView
 
   return (
     <>
-      <div ref={containerRef} className="map" role="application" aria-label="Bản đồ" />
+      <div ref={containerRef} className="map" role="application" aria-label={tr("Bản đồ")} />
       {mapError && (
         <div className="map-fallback" role="status">
-          <p>{mapError}</p>
+          <p>{tr(mapError)}</p>
         </div>
       )}
 
       {variant === 'desktop' ? (
         <>
-          <div className="map-toolbar" role="group" aria-label="Chế độ hiển thị bản đồ">
+          <div className="map-toolbar" role="group" aria-label={tr("Chế độ hiển thị bản đồ")}>
             <div className="segmented">
               {STYLE_OPTIONS.map(({ key, label, Icon }) => (
                 <button
@@ -101,7 +102,7 @@ export function MapView({ variant = 'desktop', onAddStation, ...props }: MapView
                   aria-pressed={styleKey === key}
                 >
                   <Icon size={14} strokeWidth={2.2} aria-hidden="true" />
-                  <span>{label}</span>
+                  <span>{tr(label)}</span>
                 </button>
               ))}
             </div>
@@ -110,10 +111,10 @@ export function MapView({ variant = 'desktop', onAddStation, ...props }: MapView
               className={`globe-btn ${globe ? 'globe-btn--active' : ''}`}
               onClick={toggleGlobe}
               aria-pressed={globe}
-              title="Chế độ địa cầu"
+              title={tr("Chế độ địa cầu")}
             >
               <Globe2 size={15} strokeWidth={2.2} aria-hidden="true" />
-              <span>Địa cầu</span>
+              <span>{tr("Địa cầu")}</span>
             </button>
             {hasOverlayCafes && (
               <button
@@ -121,16 +122,16 @@ export function MapView({ variant = 'desktop', onAddStation, ...props }: MapView
                 className={`globe-btn ${props.showCafesOverlay ? 'globe-btn--cafe' : ''}`}
                 onClick={props.onToggleCafesOverlay}
                 aria-pressed={props.showCafesOverlay}
-                title="Hiện thêm quán cà phê quanh trạm"
+                title={tr("Hiện thêm quán cà phê quanh trạm")}
               >
                 <Coffee size={15} strokeWidth={2.2} aria-hidden="true" />
-                <span>Cà phê</span>
+                <span>{tr("Cà phê")}</span>
               </button>
             )}
             {onAddStation && props.mode === 'stations' && (
-              <button type="button" className="globe-btn" onClick={onAddStation} title="Báo trạm chưa có trên bản đồ">
+              <button type="button" className="globe-btn" onClick={onAddStation} title={tr("Báo trạm chưa có trên bản đồ")}>
                 <MapPinPlus size={15} strokeWidth={2.2} aria-hidden="true" />
-                <span>Báo trạm mới</span>
+                <span>{tr("Báo trạm mới")}</span>
               </button>
             )}
           </div>
@@ -144,7 +145,7 @@ export function MapView({ variant = 'desktop', onAddStation, ...props }: MapView
                 aria-expanded={legendOpen}
               >
                 <Info size={13} strokeWidth={2.3} aria-hidden="true" />
-                <span>Chú giải</span>
+                <span>{tr("Chú giải")}</span>
               </button>
               {legendOpen && (
                 <div className="map-legend__body">
@@ -178,7 +179,7 @@ export function MapView({ variant = 'desktop', onAddStation, ...props }: MapView
                   }}
                 >
                   <Icon size={15} strokeWidth={2.2} aria-hidden="true" />
-                  <span>{label}</span>
+                  <span>{tr(label)}</span>
                   {styleKey === key && <Check size={14} strokeWidth={2.6} aria-hidden="true" />}
                 </button>
               ))}
@@ -193,7 +194,7 @@ export function MapView({ variant = 'desktop', onAddStation, ...props }: MapView
                 }}
               >
                 <Globe2 size={15} strokeWidth={2.2} aria-hidden="true" />
-                <span>Địa cầu</span>
+                <span>{tr("Địa cầu")}</span>
                 {globe && <Check size={14} strokeWidth={2.6} aria-hidden="true" />}
               </button>
               {hasOverlayCafes && (
@@ -208,7 +209,7 @@ export function MapView({ variant = 'desktop', onAddStation, ...props }: MapView
                   }}
                 >
                   <Coffee size={15} strokeWidth={2.2} aria-hidden="true" />
-                  <span>Hiện thêm cà phê</span>
+                  <span>{tr("Hiện thêm cà phê")}</span>
                   {props.showCafesOverlay && <Check size={14} strokeWidth={2.6} aria-hidden="true" />}
                 </button>
               )}
@@ -219,12 +220,12 @@ export function MapView({ variant = 'desktop', onAddStation, ...props }: MapView
             className="m-fab"
             onClick={() => setLayersOpen((v) => !v)}
             aria-expanded={layersOpen}
-            aria-label="Chế độ hiển thị bản đồ"
+            aria-label={tr("Chế độ hiển thị bản đồ")}
           >
             <Layers size={21} strokeWidth={2} aria-hidden="true" />
           </button>
           {onAddStation && props.mode === 'stations' && (
-            <button type="button" className="m-fab m-fab--add" onClick={onAddStation} aria-label="Báo trạm mới">
+            <button type="button" className="m-fab m-fab--add" onClick={onAddStation} aria-label={tr("Báo trạm mới")}>
               <MapPinPlus size={21} strokeWidth={2} aria-hidden="true" />
             </button>
           )}

@@ -1,3 +1,4 @@
+import { language, tr } from '../i18n'
 import { track } from '../analytics'
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import maplibregl from 'maplibre-gl'
@@ -100,13 +101,13 @@ function hardwareSummaryHtml(station: Station): string {
   if (stats.maxPowerKw) {
     const currents = station.current || stats.currents.join('/')
     parts.push(
-      `<span class="chip chip--power">⚡ ${currents ? `${currents} ` : ''}tối đa ${stats.maxPowerKw} kW</span>`
+      `<span class="chip chip--power">⚡ ${currents ? `${currents} ` : ''}${tr('tối đa')} ${stats.maxPowerKw} kW</span>`
     )
   }
   if (station.status === 'Tạm dừng') {
-    parts.push(`<span class="chip chip--unavailable">Tạm dừng</span>`)
+    parts.push(`<span class="chip chip--unavailable">${tr('Tạm dừng')}</span>`)
   }
-  if (stats.totalPillars) parts.push(`<span class="chip">${stats.totalPillars} trụ</span>`)
+  if (stats.totalPillars) parts.push(`<span class="chip">${stats.totalPillars} ${tr('trụ')}</span>`)
   return `<div class="popup__summary">${parts.join('')}</div>`
 }
 
@@ -121,20 +122,20 @@ function stationPopupHtml(station: Station): string {
           <span class="brand-badge__name">${escapeHtml(brand.name)}</span>
         </span>
         ${station.code ? `<span class="popup__code">${escapeHtml(station.code)}</span>` : ''}
-        ${station.contributed ? '<span class="popup__code">Cộng đồng góp</span>' : ''}
+        ${station.contributed ? `<span class="popup__code">${tr('Cộng đồng góp')}</span>` : ''}
       </div>
       <h3 class="popup__name">${escapeHtml(station.name)}</h3>
       ${station.address ? `<p class="popup__address">${escapeHtml(station.address)}</p>` : ''}
-      ${showOwner ? `<p class="popup__owner">Vận hành: ${escapeHtml(station.owner)}</p>` : ''}
+      ${showOwner ? `<p class="popup__owner">${tr('Vận hành:')} ${escapeHtml(station.owner)}</p>` : ''}
       ${hardwareSummaryHtml(station)}
       <div class="popup__actions">
         <a class="popup__directions" href="${directionsUrl(station)}" target="_blank" rel="noopener noreferrer">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
-          Chỉ đường
+          ${tr('Chỉ đường')}
         </a>
         <button type="button" class="popup__share" data-share-id="${escapeHtml(station.id)}">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-          <span>Chia sẻ</span>
+          <span>${tr('Chia sẻ')}</span>
         </button>
       </div>
     </div>`
@@ -146,24 +147,24 @@ function placePopupHtml(place: Place): string {
   const badgeClass = isCafe ? 'badge--cafe' : 'badge--food'
   const tagsHtml = (place.tags ?? [])
     .slice(0, 3)
-    .map((t) => `<span class="chip chip--power">${escapeHtml(t)}</span>`)
+    .map((t) => `<span class="chip chip--power">${escapeHtml(tr(t))}</span>`)
     .join('')
   return `
     <div class="popup">
       <div class="popup__brand-row">
-        <span class="badge ${badgeClass}">${badgeText}</span>
+        <span class="badge ${badgeClass}">${tr(badgeText)}</span>
         ${place.brand ? `<span class="popup__code">${escapeHtml(place.brand)}</span>` : ''}
       </div>
       <h3 class="popup__name">${escapeHtml(place.name)}</h3>
       ${place.address ? `<p class="popup__address">${escapeHtml(place.address)}</p>` : ''}
-      ${place.openHours ? `<p class="popup__owner">Giờ mở: ${escapeHtml(place.openHours)}</p>` : ''}
+      ${place.openHours ? `<p class="popup__owner">${tr('Giờ mở:')} ${escapeHtml(place.openHours)}</p>` : ''}
       ${tagsHtml ? `<div class="popup__summary">${tagsHtml}</div>` : ''}
       <div class="popup__actions">
         <a class="popup__directions" href="${directionsUrl(place)}" target="_blank" rel="noopener noreferrer">
-          Chỉ đường
+          ${tr('Chỉ đường')}
         </a>
         <button type="button" class="popup__share" data-share-id="${escapeHtml(place.id)}">
-          <span>Chia sẻ</span>
+          <span>${tr('Chia sẻ')}</span>
         </button>
       </div>
     </div>`
@@ -1168,9 +1169,9 @@ export function useMapLibre({
         if (result === 'copied') {
           const label = shareBtn.querySelector('span')
           if (label) {
-            label.textContent = 'Đã chép link'
+            label.textContent = tr('Đã chép link')
             setTimeout(() => {
-              label.textContent = 'Chia sẻ'
+              label.textContent = tr('Chia sẻ')
             }, 2000)
           }
         }
@@ -1178,7 +1179,7 @@ export function useMapLibre({
       popupRef.current = popup
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selection, styleGeneration, mode])
+  }, [selection, styleGeneration, mode, language])
 
   useEffect(() => {
     const map = mapRef.current

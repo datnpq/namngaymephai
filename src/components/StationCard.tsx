@@ -1,3 +1,4 @@
+import { tr } from '../i18n'
 import { SpotArt } from './SpotArt'
 import { isVetcPartner } from '../utils/networks'
 import { VETC_LOGO } from '../utils/brands'
@@ -37,16 +38,16 @@ export function StationCard({
         className="station-card__trigger"
         onClick={onClick}
         aria-pressed={selected}
-        aria-label={`Chọn trạm ${station.name}`}
+        aria-label={`${tr('Chọn trạm')} ${station.name}`}
       />
       <div className="station-card__brand-row">
         <BrandBadge brand={station.brand === 'Khác' && station.venueBrand ? 'Chưa rõ mạng' : station.brand} size="sm" />
         {station.code && <span className="station-card__code">{station.code}</span>}
-        {station.vehicle === 'car' && <span className="station-card__code">Ô tô</span>}
-        {station.vehicle === 'bike' && <span className="station-card__code">Xe máy</span>}
-        {station.vehicle === 'all' && <span className="station-card__code">Ô tô &amp; Xe máy</span>}
+        {station.vehicle === 'car' && <span className="station-card__code">{tr("Ô tô")}</span>}
+        {station.vehicle === 'bike' && <span className="station-card__code">{tr("Xe máy")}</span>}
+        {station.vehicle === 'all' && <span className="station-card__code">{tr("Ô tô & Xe máy")}</span>}
         {distanceKm !== undefined && (
-          <span className="station-card__distance">{formatKm(distanceKm)}</span>
+          <span className="station-card__distance">{tr(formatKm(distanceKm))}</span>
         )}
         <SaveStation name={station.name} saved={saved} onToggle={onToggleSaved} />
       </div>
@@ -59,40 +60,40 @@ export function StationCard({
       )}
       {(station.venueBrand || isVetcPartner(station.brand)) && (
         <p className="station-card__owner">
-          {station.venueBrand && 'Điểm đặt · ' + station.venueBrand}
+          {station.venueBrand && tr('Điểm đặt · ') + station.venueBrand}
           {station.venueBrand && isVetcPartner(station.brand) && ' · '}
-          {isVetcPartner(station.brand) && <><img className="vetc-logo" src={VETC_LOGO} alt="" /> Mạng đối tác VETC</>}
+          {isVetcPartner(station.brand) && <><img className="vetc-logo" src={VETC_LOGO} alt="" /> {tr("Mạng đối tác VETC")}</>}
         </p>
       )}
-      {showOwner && <p className="station-card__owner">Vận hành: {station.owner}</p>}
+      {showOwner && <p className="station-card__owner">{tr("Vận hành:")} {station.owner}</p>}
 
       {stats.totalPillars > 0 ? (
         <p className="station-card__pillars">
           <PlugZap size={14} strokeWidth={2.2} aria-hidden="true" />
           <span>
-            {pillarSummary(station.pillars)}
-            {' · '}{stats.totalPillars} trụ
+            {tr(pillarSummary(station.pillars))}
+            {' · '}{stats.totalPillars} {tr("trụ")}
           </span>
         </p>
       ) : (
         <p className="station-card__pillars station-card__pillars--muted">
           <PlugZap size={14} strokeWidth={2.2} aria-hidden="true" />
           <span>
-            {station.community && !stats.maxPowerKw
+            {tr(station.community && !stats.maxPowerKw
               ? `${formatCommunityFact(station.community)} · ${station.community.confirmed ? 'cộng đồng xác nhận' : 'cộng đồng báo'}`
               : station.powerLabel ||
                 (station.maxPowerKw ? [station.current, station.maxPowerKw + ' kW'].filter(Boolean).join(' ') : station.current) ||
-                (station.chargers ? `${station.chargers} điểm sạc` : knownChargeFacts(station))}
+                (station.chargers ? `${station.chargers} điểm sạc` : knownChargeFacts(station)))}
           </span>
         </p>
       )}
 
       <div className="station-card__meta">
-        {station.status === 'Tạm dừng' && <span className="badge badge--paused">Tạm dừng</span>}
+        {station.status === 'Tạm dừng' && <span className="badge badge--paused">{tr("Tạm dừng")}</span>}
         <span className="badge badge--neutral">
-          {station.access === 'internal' ? 'Nội khu' : station.type === 'Chưa rõ' ? 'Chưa rõ quyền vào' : station.type}
+          {tr(station.access === 'internal' ? 'Nội khu' : station.type === 'Chưa rõ' ? 'Chưa rõ quyền vào' : station.type)}
         </span>
-        {station.contributed && <span className="badge badge--community">Cộng đồng góp</span>}
+        {station.contributed && <span className="badge badge--community">{tr("Cộng đồng góp")}</span>}
         {station.is24h && <span className="badge badge--neutral">24/7</span>}
         <a
           className="station-card__directions"
@@ -101,7 +102,7 @@ export function StationCard({
           rel="noopener noreferrer"
         >
           <Navigation size={13} strokeWidth={2.2} aria-hidden="true" />
-          Chỉ đường
+          {tr("Chỉ đường")}
         </a>
       </div>
     </article>

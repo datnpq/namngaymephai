@@ -1,3 +1,4 @@
+import { tr } from '../i18n'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import maplibregl from 'maplibre-gl'
 import { LocateFixed, MapPin, Sparkles, X } from 'lucide-react'
@@ -92,27 +93,27 @@ export function AddStation(props: AddStationProps) {
   return (
     <div className="cm-backdrop" role="dialog" aria-modal="true" aria-labelledby="as-title">
       <div className="cm-modal vp-modal">
-        <button type="button" className="cm-close" aria-label="Đóng" onClick={onClose}>
+        <button type="button" className="cm-close" aria-label={tr("Đóng")} onClick={onClose}>
           <X size={18} />
         </button>
         <div className="vp-head">
-          <p className="cm-kicker">Góp cho bản đồ</p>
-          <h2 id="as-title">{asking ? 'Có phải trạm này không?' : 'Báo trạm mới'}</h2>
+          <p className="cm-kicker">{tr("Góp cho bản đồ")}</p>
+          <h2 id="as-title">{tr(asking ? 'Có phải trạm này không?' : 'Báo trạm mới')}</h2>
           <p>
             {asking
-              ? `Trong vòng ${SAME_PLACE_METERS} m quanh ghim đã có trạm trên bản đồ.`
-              : `Trạm hiện lên bản đồ sau khi được duyệt, lúc đó bạn nhận ${brand
-                ? `+${newStationReward(brand)} điểm` : `+${POINTS.newStationOther} điểm (trạm VinFast: +${POINTS.newStation})`}.`}
+              ? `${tr('Trong vòng')} ${SAME_PLACE_METERS} ${tr('m quanh ghim đã có trạm trên bản đồ.')}`
+              : `${tr('Trạm hiện lên bản đồ sau khi được duyệt, lúc đó bạn nhận')} ${brand
+                ? `+${newStationReward(brand)} ${tr('điểm')}` : `+${POINTS.newStationOther} ${tr('điểm (trạm VinFast: +')}${POINTS.newStation})`}.`}
           </p>
         </div>
 
         {!signedIn ? (
           <div className="vp-body as-signin">
-            <p>Đăng nhập để báo trạm, theo dõi việc duyệt và nhận điểm.</p>
+            <p>{tr("Đăng nhập để báo trạm, theo dõi việc duyệt và nhận điểm.")}</p>
             <button type="button" className="community-cta" onClick={onSignIn} disabled={signInBusy}>
-              <Sparkles size={15} aria-hidden="true" /> {signInBusy ? 'Đang đăng nhập…' : 'Đăng nhập để báo trạm'}
+              <Sparkles size={15} aria-hidden="true" /> {tr(signInBusy ? 'Đang đăng nhập…' : 'Đăng nhập để báo trạm')}
             </button>
-            {signInError && <p className="community-form__error" role="alert">{signInError}</p>}
+            {signInError && <p className="community-form__error" role="alert">{tr(signInError)}</p>}
           </div>
         ) : (
           <>
@@ -124,16 +125,16 @@ export function AddStation(props: AddStationProps) {
                     <button type="button" disabled={busy} onClick={() => onOpenExisting(station.id)}>
                       <BrandBadge brand={station.brand} size="sm" />
                       <span>{station.name}</span>
-                      <small>Cách ghim {meters} m · {station.address || station.province}</small>
-                      <em>{station.pillars.length ? 'Đúng trạm này, mở xem' : 'Đúng trạm này, báo số trụ & kW'}</em>
+                      <small>{tr("Cách ghim")} {meters} m · {station.address || station.province}</small>
+                      <em>{tr(station.pillars.length ? 'Đúng trạm này, mở xem' : 'Đúng trạm này, báo số trụ & kW')}</em>
                     </button>
                   </li>
                 ))}
               </ul>
               <div className="vp-actions">
-                <button type="button" className="vp-clear" disabled={busy} onClick={() => setAsking(null)}>Sửa lại</button>
+                <button type="button" className="vp-clear" disabled={busy} onClick={() => setAsking(null)}>{tr("Sửa lại")}</button>
                 <button type="button" className="community-cta" disabled={busy} onClick={() => send(asking.submission)}>
-                  {busy ? 'Đang gửi…' : 'Không, đây là trạm khác'}
+                  {tr(busy ? 'Đang gửi…' : 'Không, đây là trạm khác')}
                 </button>
               </div>
             </>
@@ -144,60 +145,59 @@ export function AddStation(props: AddStationProps) {
               <PinMap location={location} locating={locating} locationError={locationError} onLocate={onLocate} onPin={setPin} />
 
               <label className="community-form__row">
-                <span>Tên trạm</span>
+                <span>{tr("Tên trạm")}</span>
                 <input className="as-input" value={name} maxLength={LIMITS.name[1]} autoComplete="off"
-                  placeholder="Ví dụ: Trạm sạc bãi xe Lê Lai" onChange={(e) => setName(e.target.value)} />
+                  placeholder={tr("Ví dụ: Trạm sạc bãi xe Lê Lai")} onChange={(e) => setName(e.target.value)} />
               </label>
               <label className="community-form__row">
-                <span>Mạng sạc</span>
+                <span>{tr("Mạng sạc")}</span>
                 <select className="as-input" value={brand} onChange={(e) => setBrand(e.target.value)}>
-                  <option value="" disabled>Chọn mạng sạc</option>
+                  <option value="" disabled>{tr("Chọn mạng sạc")}</option>
                   {SUBMISSION_BRANDS.map((b) => <option key={b.key} value={b.key}>{b.name}</option>)}
                 </select>
               </label>
               <label className="community-form__row">
-                <span>Địa chỉ</span>
+                <span>{tr("Địa chỉ")}</span>
                 <input className="as-input" value={address} maxLength={LIMITS.address[1]} autoComplete="off"
-                  placeholder="Số nhà, đường, phường, tỉnh thành" onChange={(e) => setAddress(e.target.value)} />
+                  placeholder={tr("Số nhà, đường, phường, tỉnh thành")} onChange={(e) => setAddress(e.target.value)} />
               </label>
 
               <div className="as-pair">
                 <label className="community-form__row">
-                  <span>Số trụ <small>(nếu biết)</small></span>
+                  <span>{tr("Số trụ")} <small>{tr("(nếu biết)")}</small></span>
                   <input className="as-input" type="number" inputMode="numeric" min={1} max={50} value={pillars}
                     onChange={(e) => setPillars(e.target.value)} />
                 </label>
                 <label className="community-form__row">
-                  <span>kW lớn nhất <small>(nếu biết)</small></span>
+                  <span>{tr("kW lớn nhất")} <small>{tr("(nếu biết)")}</small></span>
                   <input className="as-input" type="number" inputMode="decimal" min={3} max={400} step="any" value={maxKw}
                     onChange={(e) => setMaxKw(e.target.value)} />
                 </label>
               </div>
               <fieldset className="community-form__row">
-                <legend>Loại dòng <small>(nếu biết)</small></legend>
+                <legend>{tr("Loại dòng")} <small>{tr("(nếu biết)")}</small></legend>
                 <div className="community-presets">
                   {(['AC', 'DC', 'AC+DC'] as Current[]).map((c) => (
                     <button type="button" key={c} aria-pressed={current === c} onClick={() => setCurrent(current === c ? null : c)}>
-                      {c === 'AC+DC' ? 'Cả hai' : c}
+                      {tr(c === 'AC+DC' ? 'Cả hai' : c)}
                     </button>
                   ))}
                 </div>
               </fieldset>
               <label className="community-form__row">
-                <span>Ghi chú cho người duyệt <small>(không hiện công khai)</small></span>
+                <span>{tr("Ghi chú cho người duyệt")} <small>{tr("(không hiện công khai)")}</small></span>
                 <textarea className="as-input" rows={2} value={note} maxLength={LIMITS.note}
-                  placeholder="Ví dụ: trong hầm B2, gửi xe có phí" onChange={(e) => setNote(e.target.value)} />
+                  placeholder={tr("Ví dụ: trong hầm B2, gửi xe có phí")} onChange={(e) => setNote(e.target.value)} />
               </label>
               <p className="community-form__hint">
-                Chỉ báo trạm bạn tận mắt thấy hoặc biết chắc. Tên và địa chỉ trạm hiện công khai sau khi duyệt, không kèm tên bạn,
-                nên đừng ghi số điện thoại hay thông tin riêng. Tối đa {DAILY_SUBMISSION_LIMIT} trạm mỗi ngày.{' '}
-                <a href={`${WEB_ORIGIN}/dieu-khoan/`} target="_blank" rel="noopener">Điều khoản</a>
+                {tr("Chỉ báo trạm bạn tận mắt thấy hoặc biết chắc. Tên và địa chỉ trạm hiện công khai sau khi duyệt, không kèm tên bạn, nên đừng ghi số điện thoại hay thông tin riêng. Tối đa")} {DAILY_SUBMISSION_LIMIT} {tr("trạm mỗi ngày.")}{' '}
+                <a href={`${WEB_ORIGIN}/dieu-khoan/`} target="_blank" rel="noopener">{tr("Điều khoản")}</a>
               </p>
-              {error && <p className="community-form__error" role="alert">{error}</p>}
+              {error && <p className="community-form__error" role="alert">{tr(error)}</p>}
             </div>
             <div className="vp-actions">
               <button type="submit" className="community-cta" disabled={busy || !stations}>
-                {busy ? 'Đang gửi…' : stations ? 'Gửi để duyệt' : 'Đang tải dữ liệu trạm…'}
+                {tr(busy ? 'Đang gửi…' : stations ? 'Gửi để duyệt' : 'Đang tải dữ liệu trạm…')}
               </button>
             </div>
           </form>
@@ -276,23 +276,23 @@ function PinMap({ location, locating, locationError, onLocate, onPin }: PinMapPr
 
   return (
     <div className="community-form__row">
-      <span>Vị trí trạm</span>
+      <span>{tr("Vị trí trạm")}</span>
       {failed ? (
-        <p className="community-form__hint">Trình duyệt không vẽ được bản đồ. Bạn vẫn ghim được bằng vị trí hiện tại khi đang đứng ở trạm.</p>
+        <p className="community-form__hint">{tr("Trình duyệt không vẽ được bản đồ. Bạn vẫn ghim được bằng vị trí hiện tại khi đang đứng ở trạm.")}</p>
       ) : (
         <div className="as-map">
-          <div ref={containerRef} className="as-map__canvas" role="application" aria-label="Bản đồ đặt ghim, kéo hoặc dùng phím mũi tên để di chuyển" />
+          <div ref={containerRef} className="as-map__canvas" role="application" aria-label={tr("Bản đồ đặt ghim, kéo hoặc dùng phím mũi tên để di chuyển")} />
           <MapPin className="as-map__pin" size={38} strokeWidth={2} aria-hidden="true" />
         </div>
       )}
       <button type="button" className="as-locate" disabled={locating}
         onClick={() => { waiting.current = true; setAsked(true); onLocate() }}>
-        <LocateFixed size={15} strokeWidth={2.3} aria-hidden="true" /> {locating ? 'Đang định vị…' : 'Dùng vị trí của tôi'}
+        <LocateFixed size={15} strokeWidth={2.3} aria-hidden="true" /> {tr(locating ? 'Đang định vị…' : 'Dùng vị trí của tôi')}
       </button>
       <span className={`as-map__state ${pin ? 'is-ok' : ''}`} role="status">
-        {asked && locationError && !locating ? locationError
+        {tr(asked && locationError && !locating ? locationError
           : pin ? `Ghim: ${pin.lat.toFixed(5)}, ${pin.lng.toFixed(5)}`
-            : failed ? 'Chưa có ghim' : 'Phóng to và kéo bản đồ để ghim nằm đúng chỗ trạm'}
+            : failed ? 'Chưa có ghim' : 'Phóng to và kéo bản đồ để ghim nằm đúng chỗ trạm')}
       </span>
     </div>
   )

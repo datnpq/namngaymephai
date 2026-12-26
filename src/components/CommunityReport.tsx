@@ -1,3 +1,4 @@
+import { tr } from '../i18n'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { BadgeCheck, Sparkles, Users } from 'lucide-react'
 import type { Station } from '../types'
@@ -56,45 +57,45 @@ export function CommunityReport({ station, signedIn, loginEnabled, startOpen = f
   }
 
   return (
-    <section ref={boxRef} className="community-box" aria-label="Thông tin từ cộng đồng">
+    <section ref={boxRef} className="community-box" aria-label={tr("Thông tin từ cộng đồng")}>
       <header className="community-box__head">
         <Users size={15} strokeWidth={2.3} aria-hidden="true" />
-        <h3>Cộng đồng Nằm Ngay Mé Phải</h3>
+        <h3>{tr("Cộng đồng Nằm Ngay Mé Phải")}</h3>
       </header>
 
       {fact ? (
         <p className="community-box__fact">
-          <strong>{formatCommunityFact(fact)}</strong>
+          <strong>{tr(formatCommunityFact(fact))}</strong>
           <span className={`community-chip ${fact.confirmed ? 'community-chip--ok' : ''}`}>
-            {fact.confirmed ? <><BadgeCheck size={12} aria-hidden="true" /> Đã xác nhận</> : 'Chưa xác nhận'}
+            {fact.confirmed ? <><BadgeCheck size={12} aria-hidden="true" /> {tr("Đã xác nhận")}</> : 'Chưa xác nhận'}
           </span>
         </p>
       ) : (
-        <p className="community-box__empty">Trạm này chưa có ai báo số trụ & kW. Làm người mở đường đi!</p>
+        <p className="community-box__empty">{tr("Trạm này chưa có ai báo số trụ & kW. Làm người mở đường đi!")}</p>
       )}
 
       {!loginEnabled ? null : !signedIn ? (
         <button type="button" className="community-cta" onClick={onSignIn}>
-          <Sparkles size={15} aria-hidden="true" /> Đăng nhập để góp & tích điểm
+          <Sparkles size={15} aria-hidden="true" /> {tr("Đăng nhập để góp & tích điểm")}
         </button>
       ) : !open ? (
         <button type="button" className="community-cta" onClick={() => setOpen(true)}>
           <Sparkles size={15} aria-hidden="true" />
-          {fact ? 'Xác nhận hoặc sửa' : 'Báo số trụ & kW'} · +{POINTS.report} điểm
+          {tr(fact ? 'Xác nhận hoặc sửa' : 'Báo số trụ & kW')} · +{POINTS.report} {tr("điểm")}
         </button>
       ) : (
         <form className="community-form" onSubmit={submit}>
           <label className="community-form__row">
-            <span>Số trụ</span>
+            <span>{tr("Số trụ")}</span>
             <span className="community-stepper">
-              <button type="button" aria-label="Bớt một trụ" onClick={() => setPillars((p) => Math.max(1, p - 1))}>−</button>
+              <button type="button" aria-label={tr("Bớt một trụ")} onClick={() => setPillars((p) => Math.max(1, p - 1))}>−</button>
               <output aria-live="polite" key={pillars}>{pillars}</output>
-              <button type="button" aria-label="Thêm một trụ" onClick={() => setPillars((p) => Math.min(50, p + 1))}>+</button>
+              <button type="button" aria-label={tr("Thêm một trụ")} onClick={() => setPillars((p) => Math.min(50, p + 1))}>+</button>
             </span>
           </label>
 
           <fieldset className="community-form__row">
-            <legend>Công suất lớn nhất</legend>
+            <legend>{tr("Công suất lớn nhất")}</legend>
             <div className="community-presets">
               {KW_PRESETS.map((kw) => (
                 <button
@@ -115,8 +116,8 @@ export function CommunityReport({ station, signedIn, loginEnabled, startOpen = f
                 min={3}
                 max={400}
                 step="any"
-                placeholder="kW khác"
-                aria-label="Công suất kW"
+                placeholder={tr("kW khác")}
+                aria-label={tr("Công suất kW")}
                 value={maxKw}
                 onChange={(e) => setMaxKw(e.target.value)}
               />
@@ -124,25 +125,25 @@ export function CommunityReport({ station, signedIn, loginEnabled, startOpen = f
           </fieldset>
 
           <fieldset className="community-form__row">
-            <legend>Loại dòng</legend>
+            <legend>{tr("Loại dòng")}</legend>
             <div className="community-presets">
               {(['AC', 'DC', 'AC+DC'] as Current[]).map((c) => (
                 <button type="button" key={c} aria-pressed={current === c} onClick={() => setCurrent(c)}>
-                  {c === 'AC+DC' ? 'Cả hai' : c}
+                  {tr(c === 'AC+DC' ? 'Cả hai' : c)}
                 </button>
               ))}
             </div>
           </fieldset>
 
-          {error && <p className="community-form__error" role="alert">{error}</p>}
+          {error && <p className="community-form__error" role="alert">{tr(error)}</p>}
           <div className="community-form__actions">
-            <button type="button" onClick={() => setOpen(false)}>Hủy</button>
+            <button type="button" onClick={() => setOpen(false)}>{tr("Hủy")}</button>
             <button type="submit" className="community-cta" disabled={busy || !maxKw}>
-              {busy ? 'Đang gửi…' : 'Gửi báo cáo'}
+              {tr(busy ? 'Đang gửi…' : 'Gửi báo cáo')}
             </button>
           </div>
           <p className="community-form__hint">
-            +{POINTS.report} điểm khi gửi, thêm +{POINTS.confirmed} khi có người báo trùng khớp.
+            +{POINTS.report} {tr("điểm khi gửi, thêm +")}{POINTS.confirmed} {tr("khi có người báo trùng khớp.")}
           </p>
         </form>
       )}

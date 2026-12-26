@@ -1,3 +1,4 @@
+import { localizeStatic } from './i18n'
 import { version } from '../package.json'
 import './styles/release.css'
 
@@ -25,6 +26,7 @@ export function showRelease() {
       <p class="release-legal"><a href="https://namngaymephai.com/chinh-sach-bao-mat/" target="_blank" rel="noopener">Chính sách bảo mật</a> · <a href="https://namngaymephai.com/dieu-khoan/" target="_blank" rel="noopener">Điều khoản</a></p>
       <button class="release-done">Đã hiểu</button>
     </form>`
+  localizeStatic(dialog)
   dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close() })
   dialog.addEventListener('close', () => dialog.remove(), { once: true })
   document.body.append(dialog)

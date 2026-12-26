@@ -1,3 +1,4 @@
+import { tr } from '../i18n'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { CommunityFact } from '../types'
 import { hadSession, type AuthUser } from '../firebase'
@@ -104,9 +105,9 @@ export function useCommunity(user: AuthUser | null, active: boolean) {
       return { ...prev, [stationId]: { pillars, maxKw, current, confirmed: result.confirmed } }
     })
     track('community_report', { item_id: stationId, confirmed: result.confirmed, points: result.pointsEarned })
-    const levelUp = before && result.profile.level !== before ? ` · Lên cấp ${result.profile.level}!` : ''
+    const levelUp = before && result.profile.level !== before ? ` ${tr('· Lên cấp')} ${tr(result.profile.level)}!` : ''
     const text = result.pointsEarned > 0
-      ? `+${result.pointsEarned} điểm${result.confirmed ? ' · Đã khớp với người khác' : ''}${levelUp}`
+      ? `+${result.pointsEarned} ${tr('điểm')}${result.confirmed ? tr(' · Đã khớp với người khác') : ''}${levelUp}`
       : result.updated ? 'Đã cập nhật báo cáo của bạn' : 'Đã ghi nhận'
     setToast({ id: Date.now(), text })
     void refreshProfile(true)

@@ -1,3 +1,4 @@
+import { tr } from '../i18n'
 import { useEffect, useRef, useState } from 'react'
 import { Loader2, MapPin, Search } from 'lucide-react'
 import {
@@ -102,7 +103,7 @@ export function AddressSuggest({
       <div className={`address-suggest address-suggest--${variant}`}>
         <button type="button" className="address-suggest__trigger" onClick={triggerManualSearch}>
           <Search size={13} strokeWidth={2.3} aria-hidden="true" />
-          <span>Tìm khu vực “{trimmed}” trên bản đồ</span>
+          <span>{tr("Tìm khu vực “")}{trimmed}{tr("” trên bản đồ")}</span>
         </button>
       </div>
     )
@@ -114,12 +115,12 @@ export function AddressSuggest({
     <div
       className={`address-suggest address-suggest--${variant}`}
       role="listbox"
-      aria-label="Gợi ý địa điểm trên bản đồ"
+      aria-label={tr("Gợi ý địa điểm trên bản đồ")}
     >
       {loading && (
         <div className="address-suggest__loading">
           <Loader2 size={14} className="spin" aria-hidden="true" />
-          <span>Đang tìm địa điểm “{trimmed}”…</span>
+          <span>{tr("Đang tìm địa điểm “")}{trimmed}”…</span>
         </div>
       )}
       {suggestions.map((item) => (

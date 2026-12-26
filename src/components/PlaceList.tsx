@@ -1,3 +1,4 @@
+import { tr } from '../i18n'
 import { useEffect, useRef, useState } from 'react'
 import type { Place, UserLocation } from '../types'
 import { haversineKm } from '../utils/distance'
@@ -48,7 +49,7 @@ export function PlaceList({
   if (loading) {
     return (
       <div className="station-list station-list--empty" aria-busy="true">
-        <p>Đang tải danh sách địa điểm…</p>
+        <p>{tr("Đang tải danh sách địa điểm…")}</p>
       </div>
     )
   }
@@ -56,11 +57,11 @@ export function PlaceList({
   if (places.length === 0) {
     return (
       <div className="station-list station-list--empty">
-        <p>{emptyMessage ?? 'Không tìm thấy địa điểm nào phù hợp.'}</p>
-        {!emptyActionLabel && <p>Thử đổi từ khóa hoặc bộ lọc.</p>}
+        <p>{tr(emptyMessage ?? 'Không tìm thấy địa điểm nào phù hợp.')}</p>
+        {!emptyActionLabel && <p>{tr("Thử đổi từ khóa hoặc bộ lọc.")}</p>}
         {emptyActionLabel && onEmptyAction && (
           <button type="button" className="station-list__action" onClick={onEmptyAction}>
-            {emptyActionLabel}
+            {tr(emptyActionLabel)}
           </button>
         )}
       </div>
@@ -89,7 +90,7 @@ export function PlaceList({
           className="station-list__more"
           onClick={() => setLimit((n) => n + PAGE_SIZE)}
         >
-          Xem thêm {Math.min(remaining, PAGE_SIZE)} địa điểm (còn {remaining})
+          {tr("Xem thêm")} {Math.min(remaining, PAGE_SIZE)} {tr("địa điểm (còn")} {remaining})
         </button>
       )}
     </div>

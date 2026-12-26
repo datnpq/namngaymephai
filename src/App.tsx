@@ -1,3 +1,5 @@
+import { LanguageButton } from './i18n/LanguageButton'
+import { tr, locale, language, englishLabel } from './i18n'
 import { isVetcPartner } from './utils/networks'
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { TripPlanner } from './components/TripPlanner'
@@ -7,7 +9,7 @@ import './styles/mobile.css'
 import './styles/desktop.css'
 import { release, showRelease } from './release'
 import './styles/motion.css'
-import { ChevronUp, ChevronDown, Route, Download, Palette, RotateCcw, Smartphone, WifiOff, Zap } from 'lucide-react'
+import { House, ChevronUp, ChevronDown, Route, Download, Palette, RotateCcw, Smartphone, WifiOff, Zap } from 'lucide-react'
 import type {
   AppMode,
   Place,
@@ -120,6 +122,12 @@ function readNearMeSession(): { on: boolean; km: number } {
 }
 
 export default function App() {
+  const [, refreshLanguage] = useState(0)
+  useEffect(() => {
+    const refresh = () => refreshLanguage(i => i + 1)
+    window.addEventListener('nnmp-language', refresh)
+    return () => window.removeEventListener('nnmp-language', refresh)
+  }, [])
   const [collapsed, setCollapsed] = useState(false)
   const [planning, setPlanning] = useState(() => new URLSearchParams(window.location.search).get('trip') === '1')
   const [tumlum, setTumlum] = useState(() => {
@@ -139,8 +147,8 @@ export default function App() {
     <button
       type="button"
       className="theme-switch"
-      aria-label={themeLabel}
-      title={themeLabel}
+      aria-label={tr(themeLabel)}
+      title={tr(themeLabel)}
       onClick={() => {
         track('change_theme')
         setTumlum(!tumlum)
@@ -208,8 +216,8 @@ export default function App() {
       {openChargingApps && <button
         type="button"
         className="apps-open-btn"
-        aria-label="Danh mục ứng dụng sạc"
-        title="Danh mục ứng dụng sạc xe điện"
+        aria-label={tr("Danh mục ứng dụng sạc")}
+        title={tr("Danh mục ứng dụng sạc xe điện")}
         onClick={openChargingApps}
       >
         <Smartphone size={16} strokeWidth={2.2} aria-hidden="true" />
@@ -562,7 +570,7 @@ export default function App() {
       map.set(
         p.id,
         normalizeText(
-          `${p.name} ${p.brand ?? ''} ${p.kind === 'swap' && p.brand === 'VinFast' ? 'V-Green VGreen' : ''} ${p.address} ${p.district ?? ''} ${p.province ?? ''} ${(p.tags ?? []).join(' ')}`
+          `${p.name} ${p.brand ?? ''} ${p.kind === 'swap' && p.brand === 'VinFast' ? 'V-Green VGreen' : ''} ${p.address} ${p.district ?? ''} ${p.province ?? ''} ${(p.tags ?? []).flatMap(tag => [tag, englishLabel(tag)]).join(' ')}`
         )
       )
     }
@@ -724,7 +732,7 @@ export default function App() {
   if (!placesPending) shownMapViewRef.current = liveMapView
   const mapView = shownMapViewRef.current
   const mapLoadingPill = placesPending ? (
-    <div className="map-loading-pill" role="status">Đang tải dữ liệu…</div>
+    <div className="map-loading-pill" role="status">{tr("Đang tải dữ liệu…")}</div>
   ) : null
 
   // Bỏ chọn nếu item đang chọn bị bộ lọc ẩn đi
@@ -1075,8 +1083,8 @@ export default function App() {
   )
 
   const versionButton = (
-    <button type="button" className="release-link" aria-haspopup="dialog" title="Có gì mới?" onClick={showRelease}>
-      {release}
+    <button type="button" className="release-link" aria-haspopup="dialog" title={tr("Có gì mới?")} onClick={showRelease}>
+      {isMobile && <span className="sheet-brand">{tr("Nằm Ngay Mé Phải")} · </span>}{release}
     </button>
   )
   const withPowerCount = useMemo(
@@ -1085,29 +1093,29 @@ export default function App() {
   )
 
   const activeCount = mode === 'stations' ? filteredStations.length : filteredPlaces.length
-  const unitLabel = mode === 'stations' ? 'trạm' : placeUnits[mode]
+  const unitLabel = tr(mode === 'stations' ? 'trạm' : placeUnits[mode])
   const isLoadingList = mode === 'stations' ? stations === null : activePlaces === null
 
   const countLabel = isLoadingList
-    ? 'Đang tải dữ liệu…'
+    ? tr('Đang tải dữ liệu…')
     : nearMeEffective && referenceOrigin
       ? anchorPoint
-        ? `${activeCount.toLocaleString('vi-VN')} ${unitLabel} quanh ${anchorPoint.label} (${nearMeRadiusKm} km)`
-        : `${activeCount.toLocaleString('vi-VN')} ${unitLabel} trong bán kính ${nearMeRadiusKm} km`
-      : `${activeCount.toLocaleString('vi-VN')} ${unitLabel}`
+        ? `${activeCount.toLocaleString(locale)} ${unitLabel} ${tr('quanh')} ${anchorPoint.label} (${nearMeRadiusKm} km)`
+        : `${activeCount.toLocaleString(locale)} ${unitLabel} ${tr('trong bán kính')} ${nearMeRadiusKm} km`
+      : `${activeCount.toLocaleString(locale)} ${unitLabel}`
 
   const emptyStateProps = (mode === 'fuel' || mode === 'swap' || mode === 'camping') && activePlaces?.length === 0
     ? {
-        emptyMessage: 'Chưa tải được dữ liệu ' + placeUnits[mode] + '. Kiểm tra kết nối rồi thử lại.',
+        emptyMessage: tr('Chưa tải được dữ liệu ') + tr(placeUnits[mode]) + tr('. Kiểm tra kết nối rồi thử lại.'),
         emptyActionLabel: 'Tải lại',
         onEmptyAction: () => setEnergy(prev => ({ ...prev, [mode]: undefined }))
       }
     : nearestFallback
     ? {
-        emptyMessage: `Không có ${unitLabel} nào trong bán kính ${nearMeRadiusKm} km (gần nhất cách ${formatKm(nearestFallback.closestKm)}).`,
+        emptyMessage: `${tr('Không có')} ${unitLabel} ${tr('nào trong bán kính')} ${nearMeRadiusKm} ${tr('km (gần nhất cách')} ${formatKm(nearestFallback.closestKm)}).`,
         emptyActionLabel: nearestFallback.nextRadius
           ? `Mở rộng ${nearestFallback.nextRadius} km`
-          : `Xem tất cả ${unitLabel}`,
+          : `${tr('Xem tất cả')} ${unitLabel}`,
         onEmptyAction: () => {
           if (nearestFallback.nextRadius) setNearMeRadiusKm(nearestFallback.nextRadius)
           else setNearMe(false)
@@ -1127,11 +1135,11 @@ export default function App() {
   if (loadError) {
     return (
       <div className="app-error">
-        <h1>Bản đồ trạm sạc &amp; Cà phê</h1>
-        <p>{loadError}</p>
+        <h1>{tr("Bản đồ trạm sạc & Cà phê")}</h1>
+        <p>{tr(loadError)}</p>
         <button type="button" className="btn btn--near-me btn--retry" onClick={loadStations}>
           <RotateCcw size={15} strokeWidth={2.2} aria-hidden="true" />
-          Thử lại
+          {tr("Thử lại")}
         </button>
       </div>
     )
@@ -1175,12 +1183,12 @@ export default function App() {
         </div>
         {temporary && (
           <div className="offline-pill" role="status">
-            Chỉ lưu được trong phiên này
+            {tr("Chỉ lưu được trong phiên này")}
           </div>
         )}
         {accountNotice && (
           <button type="button" className="offline-pill" role="status" onClick={() => { setVehicleError(''); auth.clearError() }}>
-            {accountNotice}
+            {tr(accountNotice)}
           </button>
         )}
         <MobileTopBar
@@ -1212,7 +1220,7 @@ export default function App() {
         {!isOnline && (
           <div className="offline-pill" role="status">
             <WifiOff size={13} strokeWidth={2.2} aria-hidden="true" />
-            <span>Ngoại tuyến — dữ liệu đã lưu</span>
+            <span>{tr("Ngoại tuyến — dữ liệu đã lưu")}</span>
           </div>
         )}
         <MobileSheet
@@ -1224,26 +1232,26 @@ export default function App() {
                 type="button"
                 className="m-sheet__install-btn"
                 onClick={pwa.triggerInstall}
-                aria-label="Lưu app về điện thoại"
+                aria-label={tr("Lưu app về điện thoại")}
               >
                 <Download size={13} strokeWidth={2.4} aria-hidden="true" />
-                <span>Lưu app</span>
+                <span>{tr("Lưu app")}</span>
               </button>
             ) : undefined
           }
           header={
             <div className="m-sheet__title">
               {activeTitle ? (
-                <strong>{mode === 'stations' ? 'Chi tiết trạm' : 'Chi tiết ' + placeUnits[mode]}</strong>
+                <strong>{mode === 'stations' ? tr('Chi tiết trạm') : tr('Chi tiết') + ' · ' + tr(placeUnits[mode])}</strong>
               ) : (
                 <>
-                  <strong>{countLabel}</strong>{versionButton}
+                  {versionButton}<strong>{countLabel}</strong>
                   {mode === 'stations' && stations !== null && (
                     <span className="m-sheet__sub">
-                      {withPowerCount.toLocaleString('vi-VN')} có công suất
+                      {withPowerCount.toLocaleString(locale)} {tr("có công suất")}
                     </span>
                   )}
-                  {geo.error && nearMe && <span className="m-sheet__error"> · {geo.error}</span>}
+                  {geo.error && nearMe && <span className="m-sheet__error"> · {tr(geo.error)}</span>}
                 </>
               )}
             </div>
@@ -1423,7 +1431,7 @@ export default function App() {
         )}
         {community.toast && (
           <div className="cm-toast" role="status" key={community.toast.id}>
-            {community.toast.text}
+            {tr(community.toast.text)}
           </div>
         )}
       </div>
@@ -1436,10 +1444,10 @@ export default function App() {
   return (
     <div className="app" data-theme={tumlum ? 'tumlum' : 'classic'}>
       <aside className="panel">
-        {temporary && <div role="status">Chỉ lưu được trong phiên này</div>}
+        {temporary && <div role="status">{tr("Chỉ lưu được trong phiên này")}</div>}
         {accountNotice && (
           <button type="button" className="account-notice" role="status" onClick={() => { setVehicleError(''); auth.clearError() }}>
-            {accountNotice}
+            {tr(accountNotice)}
           </button>
         )}
         <header className="panel__header">
@@ -1448,22 +1456,23 @@ export default function App() {
               <span className="panel__title-icon" aria-hidden="true">
                 <Zap size={17} strokeWidth={2.4} fill="currentColor" />
               </span>
-              <span>Nằm Ngay <span className="wordmark-end">Mé Phải</span></span>
+              <span>{tr("Nằm Ngay")} <span className="wordmark-end">{tr("Mé Phải")}</span></span>
             </h1>
+            <LanguageButton />
             {headerActions}
-            {!isNative && <a className="panel__home-link" href="/" title="Trang giới thiệu Nằm Ngay Mé Phải">
-              Trang chủ
+            {!isNative && <a className="panel__home-link" href={language === 'en' ? '/?lang=en' : '/'} title={tr("Trang giới thiệu Nằm Ngay Mé Phải")} aria-label={tr("Trang chủ")}>
+              <House size={17} aria-hidden="true" />
             </a>}
           </div>
 
-          <div className="mode-tabs" role="tablist" aria-label="Chọn loại địa điểm">
+          <div className="mode-tabs" role="tablist" aria-label={tr("Chọn loại địa điểm")}>
             <ModeTabs mode={mode} onChange={handleModeChange} />
           </div>
 
           {!isOnline && (
             <p className="panel__offline" role="status">
               <WifiOff size={13} strokeWidth={2.2} aria-hidden="true" />
-              <span>Đang ngoại tuyến — dùng dữ liệu đã lưu</span>
+              <span>{tr("Đang ngoại tuyến — dùng dữ liệu đã lưu")}</span>
             </p>
           )}
 
@@ -1474,10 +1483,10 @@ export default function App() {
               setCollapsed(!filtersHidden)
             }} aria-expanded={!filtersHidden} aria-controls="browse-filters">
               {filtersHidden ? <ChevronDown size={17} /> : <ChevronUp size={17} />}
-              {filtersHidden ? 'Hiện bộ lọc' : 'Thu bộ lọc'}
+              {tr(filtersHidden ? 'Hiện bộ lọc' : 'Thu bộ lọc')}
             </button>
             <button className="trip-launch" onClick={() => setPlanning(true)}>
-              <Route size={16} /> Lên lịch trình
+              <Route size={16} /> {tr("Lên lịch trình")}
             </button>
           </div>
           <div key={mode} id="browse-filters" hidden={filtersHidden}>
@@ -1527,7 +1536,7 @@ export default function App() {
             />
           )}
 
-          {geo.error && nearMe && <p className="panel__geo-error">{geo.error}</p>}
+          {geo.error && nearMe && <p className="panel__geo-error">{tr(geo.error)}</p>}
           </div>
           <p hidden={showingDetail} className="panel__count" aria-live="polite">
             {versionButton}
@@ -1535,7 +1544,7 @@ export default function App() {
             {data && mode === 'stations' && (
               <span className="panel__updated">
                 {' '}
-                · Tổng hợp {new Date(data.updatedAt).toLocaleDateString('vi-VN')} · Theo đợt
+                {tr("· Tổng hợp")} {new Date(data.updatedAt).toLocaleDateString(locale)} {tr("· Theo đợt")}
               </span>
             )}
           </p>
@@ -1586,7 +1595,7 @@ export default function App() {
             <div key={selectedStation.id}
               className="panel__detail-drawer"
               role="region"
-              aria-label={`Chi tiết ${selectedStation.name}`}
+              aria-label={`${tr('Chi tiết')} ${selectedStation.name}`}
             >
               <StationDetail
                 visitsSlot={visitsSlot} communitySlot={communitySlot}
@@ -1638,7 +1647,7 @@ export default function App() {
             <div key={selectedPlace.id}
               className="panel__detail-drawer"
               role="region"
-              aria-label={`Chi tiết ${selectedPlace.name}`}
+              aria-label={`${tr('Chi tiết')} ${selectedPlace.name}`}
             >
               <PlaceDetail
                 place={selectedPlace} campSlot={campSlot}
@@ -1752,7 +1761,7 @@ export default function App() {
       )}
       {community.toast && (
         <div className="cm-toast" role="status" key={community.toast.id}>
-          {community.toast.text}
+          {tr(community.toast.text)}
         </div>
       )}
     </div>

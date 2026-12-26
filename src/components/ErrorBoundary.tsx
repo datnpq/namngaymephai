@@ -1,3 +1,4 @@
+import { tr } from '../i18n'
 import { Component } from 'react'
 import type { ErrorInfo, ReactNode } from 'react'
 
@@ -40,10 +41,10 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
     if (this.state.error) {
       return (
         <div className="app-error">
-          <h1>Không thể hiển thị bản đồ trạm sạc</h1>
-          <p>Đã có lỗi xảy ra khi tải giao diện ({this.state.error.message}).</p>
+          <h1>{tr("Không thể hiển thị bản đồ trạm sạc")}</h1>
+          <p>{tr("Đã có lỗi xảy ra khi tải giao diện (")}{tr(this.state.error.message)}).</p>
           <button type="button" className="btn btn--near-me btn--retry" onClick={this.handleReload}>
-            Tải lại trang
+            {tr("Tải lại trang")}
           </button>
         </div>
       )

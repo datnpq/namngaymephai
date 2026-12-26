@@ -1,3 +1,5 @@
+import { language, setLanguage, localizeStatic } from './i18n'
+import './styles/language.css'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import 'maplibre-gl/dist/maplibre-gl.css'
@@ -19,6 +21,8 @@ window.addEventListener('vite:preloadError', () => {
   window.location.reload()
 })
 
+setLanguage(language)
+localizeStatic(document.getElementById('root')!)
 startMeasurement('app')
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

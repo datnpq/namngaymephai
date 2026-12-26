@@ -1,3 +1,4 @@
+import { tr } from '../i18n'
 import { useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { LogIn, UserRound, X } from 'lucide-react'
@@ -23,8 +24,8 @@ export function AccountButton({ user, busy, onSignIn, onOpenProfile }: AccountBu
         <button
           type="button"
           className="theme-switch account-btn"
-          aria-label={SIGN_IN_LABEL}
-          title={SIGN_IN_LABEL}
+          aria-label={tr(SIGN_IN_LABEL)}
+          title={tr(SIGN_IN_LABEL)}
           disabled={busy}
           onClick={() => onSignIn()}
         >
@@ -34,7 +35,7 @@ export function AccountButton({ user, busy, onSignIn, onOpenProfile }: AccountBu
       </>
     )
   }
-  const label = `Hồ sơ Community của ${user.name}`
+  const label = `${tr('Hồ sơ Community của')} ${user.name}`
   return (
     <button
       type="button"
@@ -86,24 +87,24 @@ function SignInChooser() {
       }}
     >
       <div className="signin-modal">
-        <button type="button" className="cm-close" aria-label="Đóng" onClick={() => choose(null)}>
+        <button type="button" className="cm-close" aria-label={tr("Đóng")} onClick={() => choose(null)}>
           <X size={18} />
         </button>
-        <p className="cm-kicker">Tài khoản</p>
-        <h2 id="signin-title">Đăng nhập để lưu trạm &amp; vào Community</h2>
-        <p className="signin-lead">Trạm đã lưu sẽ theo bạn sang máy khác, và bạn góp thông tin trạm để lên hạng.</p>
+        <p className="cm-kicker">{tr("Tài khoản")}</p>
+        <h2 id="signin-title">{tr("Đăng nhập để lưu trạm & vào Community")}</h2>
+        <p className="signin-lead">{tr("Trạm đã lưu sẽ theo bạn sang máy khác, và bạn góp thông tin trạm để lên hạng.")}</p>
         <div className="signin-actions">
           <button type="button" className="signin-btn signin-btn--apple" onClick={() => choose('apple')}>
             <AppleLogo />
-            <span>Đăng nhập bằng Apple</span>
+            <span>{tr("Đăng nhập bằng Apple")}</span>
           </button>
           <button type="button" className="signin-btn signin-btn--google" onClick={() => choose('google')}>
             <GoogleLogo />
-            <span>Đăng nhập bằng Google</span>
+            <span>{tr("Đăng nhập bằng Google")}</span>
           </button>
         </div>
-        <p className="signin-note">Với Apple, bạn có thể ẩn email của mình. Nằm Ngay Mé Phải không bao giờ hiện email của bạn.{' '}
-          <a href="https://namngaymephai.com/chinh-sach-bao-mat/" target="_blank" rel="noopener">Chính sách bảo mật</a></p>
+        <p className="signin-note">{tr("Với Apple, bạn có thể ẩn email của mình. Nằm Ngay Mé Phải không bao giờ hiện email của bạn.")}{' '}
+          <a href="https://namngaymephai.com/chinh-sach-bao-mat/" target="_blank" rel="noopener">{tr("Chính sách bảo mật")}</a></p>
       </div>
     </dialog>,
     document.body

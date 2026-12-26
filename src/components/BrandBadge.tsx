@@ -1,3 +1,4 @@
+import { tr } from '../i18n'
 import type { CSSProperties } from 'react'
 import { getBrandMeta } from '../utils/brands'
 
@@ -20,7 +21,7 @@ export function BrandBadge({ brand, size = 'sm', showName = true }: BrandBadgePr
       <img
         className="brand-badge__logo"
         src={meta.logo}
-        alt={showName ? '' : meta.name}
+        alt={tr(showName ? '' : meta.name)}
         aria-hidden={showName || undefined}
         loading="lazy"
       />

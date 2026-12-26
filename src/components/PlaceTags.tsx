@@ -1,3 +1,4 @@
+import { tr } from '../i18n'
 import { useState } from 'react'
 import { Check } from 'lucide-react'
 
@@ -19,15 +20,15 @@ export function PlaceTags({ tags, value, onChange, multi }: {
     onChange(next.join('|') || 'all')
   }
   if (!tags.length) return null
-  return <div className="place-tags" role="group" aria-label="Lọc theo đặc điểm">
+  return <div className="place-tags" role="group" aria-label={tr("Lọc theo đặc điểm")}>
     {['all', ...visible].map(tag =>
       <button type="button" key={tag} aria-pressed={selected.includes(tag)}
         onClick={() => pick(tag)}>
         {selected.includes(tag) && <Check size={14} />}
-        {tag === 'all' ? 'Tất cả' : tag}
+        {tr(tag === 'all' ? 'Tất cả' : tag)}
       </button>)}
     {multi && tags.length > 5 && <button type="button" aria-expanded={expanded} onClick={()=>setExpanded(!expanded)}>
-      {expanded ? 'Thu gọn' : 'Thêm tiện ích +'}
+      {tr(expanded ? 'Thu gọn' : 'Thêm tiện ích +')}
     </button>}
   </div>
 }

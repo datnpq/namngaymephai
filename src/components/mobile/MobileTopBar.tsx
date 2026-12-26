@@ -1,3 +1,5 @@
+import { tr, locale } from '../../i18n'
+import { LanguageButton } from '../../i18n/LanguageButton'
 import { PlaceTags } from '../PlaceTags'
 import { Route } from 'lucide-react'
 import { NetworkFilters } from '../NetworkFilters'
@@ -70,9 +72,9 @@ function ChipSelect({
   return (
     <label className={`m-chip ${active ? 'm-chip--active' : ''}`}>
       {prefix}
-      <span>{label}</span>
+      <span>{tr(label)}</span>
       <ChevronDown size={13} strokeWidth={2.4} aria-hidden="true" />
-      <select value={value} onChange={(e) => onChange(e.target.value)} aria-label={ariaLabel}>
+      <select value={value} onChange={(e) => onChange(e.target.value)} aria-label={tr(ariaLabel)}>
         {children}
       </select>
     </label>
@@ -156,36 +158,35 @@ export function MobileTopBar({
 
   return (
     <div className="m-topbar">
-      <div className="m-mode-bar" role="tablist" aria-label="Chọn loại địa điểm">
+      <div className="m-mode-bar" role="tablist" aria-label={tr("Chọn loại địa điểm")}>
         <ModeTabs mobile mode={mode} onChange={onModeChange} />
         <button type="button" className="m-mode-pill trip-launch" onClick={onTrip}>
-          <Route size={16} /> <span>Lịch trình</span>
+          <Route size={16} /> <span>{tr("Lịch trình")}</span>
         </button>
       </div>
 
       <div className="m-search">
+        <LanguageButton />
         <Search size={17} strokeWidth={2.2} aria-hidden="true" />
         <input
           type="text"
-          placeholder={
-            mode === 'stations'
+          placeholder={tr(mode === 'stations'
               ? 'Tìm trạm, mã…'
               : mode === 'fuel' ? 'Tìm cây xăng, hãng, nhiên liệu…'
               : mode === 'camping' ? 'Tìm bãi, tiện ích, tỉnh…' : mode === 'swap' ? 'Tìm VinFast, Selex, địa chỉ…'
               : mode === 'cafes'
                 ? 'Tìm cà phê, địa chỉ…'
-                : 'Tìm quán, món…'
-          }
+                : 'Tìm quán, món…')}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          aria-label="Tìm địa điểm"
+          aria-label={tr("Tìm địa điểm")}
         />
         {query && (
           <button
             type="button"
             className="m-search__clear"
             onClick={() => setQuery('')}
-            aria-label="Xóa từ khóa"
+            aria-label={tr("Xóa từ khóa")}
           >
             <X size={15} strokeWidth={2.4} aria-hidden="true" />
           </button>
@@ -197,27 +198,27 @@ export function MobileTopBar({
             <label className="quick-location quick-location--radius" aria-pressed="true">
               <LocateFixed size={16} />
               <span>{nearMeRadiusKm} km</span>
-              <select value={String(nearMeRadiusKm)} aria-label="Bán kính gần tôi"
+              <select value={String(nearMeRadiusKm)} aria-label={tr("Bán kính gần tôi")}
                 onChange={(e) => (e.target.value === 'off' ? onNearMeOff() : onRadiusChange(Number(e.target.value)))}>
                 {RADIUS_OPTIONS.map((km) => (
-                  <option key={km} value={km}>Bán kính {km} km</option>
+                  <option key={km} value={km}>{tr("Bán kính")} {km} km</option>
                 ))}
                 <option value="off">
-                  Xem tất cả {mode === 'stations' ? 'trạm' : placeUnits[mode]}
+                  {tr("Xem tất cả")} {tr(mode === 'stations' ? 'trạm' : placeUnits[mode])}
                 </option>
               </select>
             </label>
           ) : (
-            <button type="button" aria-label="Gần tôi" className="quick-location" aria-pressed={false}
+            <button type="button" aria-label={tr("Gần tôi")} className="quick-location" aria-pressed={false}
               onClick={onNearMe} disabled={locating}><LocateFixed size={16} />
-              <span>{locating ? '…' : 'Gần tôi'}</span></button>
+              <span>{tr(locating ? '…' : 'Gần tôi')}</span></button>
           )}
             <button
               className={`quick-filter ${count ? 'm-chip--active' : ''}`}
               onClick={() => dialog.current?.showModal()}
               aria-haspopup="dialog"
             >
-              <SlidersHorizontal size={15} /> Lọc{count > 0 ? ' · ' + count : ''}
+              <SlidersHorizontal size={15} /> {tr("Lọc")}{count > 0 ? ' · ' + count : ''}
             </button>
         </>
       </div>
@@ -236,7 +237,7 @@ export function MobileTopBar({
             type="button"
             className="m-chip m-chip--btn m-chip--anchor"
             onClick={onClearAnchor}
-            aria-label={`Bỏ khu vực ${anchorPoint.label}`}
+            aria-label={`${tr('Bỏ khu vực')} ${anchorPoint.label}`}
           >
             <MapPin size={13} strokeWidth={2.4} aria-hidden="true" />
             <span>{anchorPoint.label}</span>
@@ -247,14 +248,14 @@ export function MobileTopBar({
           <>
             <dialog ref={dialog} className="station-filters" aria-labelledby="filters-heading">
               <header>
-                <h2 id="filters-heading">Bộ lọc trạm sạc</h2>
+                <h2 id="filters-heading">{tr("Bộ lọc trạm sạc")}</h2>
                 {themeButton}
-                <button onClick={() => dialog.current?.close()} aria-label="Đóng bộ lọc">
+                <button onClick={() => dialog.current?.close()} aria-label={tr("Đóng bộ lọc")}>
                   <X />
                 </button>
               </header>
               <div className="station-filters__body">
-                <p>Chỉ hiện trạm có dữ liệu khớp với lựa chọn.</p>
+                <p>{tr("Chỉ hiện trạm có dữ liệu khớp với lựa chọn.")}</p>
                 <Vehicles value={stationFilter.vehicle}
                   onChange={vehicle => onStationFilterChange({ ...stationFilter, vehicle })} />
                 <Networks brands={brands} value={stationFilter.brand}
@@ -270,7 +271,7 @@ export function MobileTopBar({
                   >
                     {RADIUS_OPTIONS.map((km) => (
                       <option key={km} value={km}>
-                        Bán kính {km} km
+                        {tr("Bán kính")} {km} km
                       </option>
                     ))}
                   </ChipSelect>
@@ -282,7 +283,7 @@ export function MobileTopBar({
                     onStationFilterChange({ ...stationFilter, onlySaved: !stationFilter.onlySaved })
                   }
                 >
-                  <Heart size={16} /> Trạm đã lưu
+                  <Heart size={16} /> {tr("Trạm đã lưu")}
                 </button>
                 <button
                   type="button"
@@ -296,7 +297,7 @@ export function MobileTopBar({
                   }
                 >
                   <CheckCircle2 size={13} strokeWidth={2.4} aria-hidden="true" />
-                  <span>Có công suất</span>
+                  <span>{tr("Có công suất")}</span>
                 </button>
                 <ChipSelect
                   label={activeChargeOption ? activeChargeOption.shortLabel : 'Loại sạc'}
@@ -310,7 +311,7 @@ export function MobileTopBar({
                 >
                   {CHARGE_FILTER_OPTIONS.map((opt) => (
                     <option key={opt.value} value={opt.value}>
-                      {opt.label}
+                      {tr(opt.label)}
                     </option>
                   ))}
                 </ChipSelect>
@@ -328,10 +329,10 @@ export function MobileTopBar({
                     }
                     ariaLabel="Lọc theo quốc gia"
                   >
-                    <option value="all">Mọi quốc gia</option>
+                    <option value="all">{tr("Mọi quốc gia")}</option>
                     {countries.map((c) => (
                       <option key={c} value={c}>
-                        {COUNTRY_LABELS[c] ?? c}
+                        {tr(COUNTRY_LABELS[c] ?? c)}
                       </option>
                     ))}
                   </ChipSelect>
@@ -343,10 +344,10 @@ export function MobileTopBar({
                   onChange={(v) => onStationFilterChange({ ...stationFilter, province: v })}
                   ariaLabel="Lọc theo tỉnh thành"
                 >
-                  <option value="all">Mọi tỉnh / TP</option>
+                  <option value="all">{tr("Mọi tỉnh / TP")}</option>
                   {provinces.map((p) => (
                     <option key={p} value={p}>
-                      {p}
+                      {tr(p)}
                     </option>
                   ))}
                 </ChipSelect>
@@ -359,10 +360,10 @@ export function MobileTopBar({
                   }
                   ariaLabel="Lọc theo loại trạm"
                 >
-                  <option value="all">Mọi loại</option>
-                  <option value="Công cộng">Công cộng</option>
-                  <option value="Cá nhân">Cá nhân</option>
-                  <option value="Chưa rõ">Chưa rõ</option>
+                  <option value="all">{tr("Mọi loại")}</option>
+                  <option value="Công cộng">{tr("Công cộng")}</option>
+                  <option value="Cá nhân">{tr("Cá nhân")}</option>
+                  <option value="Chưa rõ">{tr("Chưa rõ")}</option>
                 </ChipSelect>
                 <ChipSelect
                   label={
@@ -377,17 +378,17 @@ export function MobileTopBar({
                 >
                   {SORT_OPTIONS.map((opt) => (
                     <option key={opt.value} value={opt.value}>
-                      {opt.label}
+                      {tr(opt.label)}
                     </option>
                   ))}
                 </ChipSelect>
               </div>
               <footer>
                 <button disabled={isDefault} onClick={onReset}>
-                  Đặt lại
+                  {tr("Đặt lại")}
                 </button>
                 <button onClick={() => dialog.current?.close()} aria-live="polite">
-                  Xem {localMatchCount.toLocaleString('vi-VN')} trạm
+                  {tr("Xem")} {localMatchCount.toLocaleString(locale)} {tr("trạm")}
                 </button>
               </footer>
             </dialog>
@@ -395,9 +396,9 @@ export function MobileTopBar({
         ) : (
           <dialog ref={dialog} className="station-filters" aria-labelledby="place-filters-heading">
             <header>
-              <h2 id="place-filters-heading">{'Lọc ' + placeUnits[mode]}</h2>
+              <h2 id="place-filters-heading">{tr('Lọc') + ' · ' + tr(placeUnits[mode])}</h2>
               {themeButton}
-              <button onClick={() => dialog.current?.close()} aria-label="Đóng bộ lọc"><X /></button>
+              <button onClick={() => dialog.current?.close()} aria-label={tr("Đóng bộ lọc")}><X /></button>
             </header>
             <div className="station-filters__body">
               <PlaceTags multi={mode === 'camping'} tags={placeTags} value={placeFilter.tag}
@@ -409,7 +410,7 @@ export function MobileTopBar({
               <button className={`m-chip m-chip--btn ${placeFilter.nearStationOnly ? 'm-chip--active' : ''}`}
                 aria-pressed={placeFilter.nearStationOnly}
                 onClick={() => onPlaceFilterChange({ ...placeFilter, nearStationOnly: !placeFilter.nearStationOnly })}>
-                <Zap size={15} /> Gần trạm sạc
+                <Zap size={15} /> {tr("Gần trạm sạc")}
               </button>
             <ChipSelect
               label={placeFilter.province === 'all' ? 'Tỉnh / TP' : placeFilter.province}
@@ -418,10 +419,10 @@ export function MobileTopBar({
               onChange={(v) => onPlaceFilterChange({ ...placeFilter, province: v })}
               ariaLabel="Lọc theo tỉnh thành"
             >
-              <option value="all">Mọi tỉnh / TP</option>
+              <option value="all">{tr("Mọi tỉnh / TP")}</option>
               {provinces.map((p) => (
                 <option key={p} value={p}>
-                  {p}
+                  {tr(p)}
                 </option>
               ))}
             </ChipSelect>
@@ -434,12 +435,12 @@ export function MobileTopBar({
               }
             >
               <Clock size={13} strokeWidth={2.4} aria-hidden="true" />
-              <span>Có giờ mở</span>
+              <span>{tr("Có giờ mở")}</span>
             </button>}
             </div>
             <footer>
-              <button disabled={isDefault} onClick={onReset}>Đặt lại</button>
-              <button onClick={() => dialog.current?.close()}>Xem {localMatchCount.toLocaleString('vi-VN')} {placeUnits[mode]}</button>
+              <button disabled={isDefault} onClick={onReset}>{tr("Đặt lại")}</button>
+              <button onClick={() => dialog.current?.close()}>{tr("Xem")} {localMatchCount.toLocaleString(locale)} {tr(placeUnits[mode])}</button>
             </footer>
           </dialog>
         )}

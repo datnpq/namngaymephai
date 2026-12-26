@@ -1,3 +1,4 @@
+import { tr } from '../i18n'
 import { track } from '../analytics'
 import { useEffect, useRef, useState } from 'react'
 import { CheckCircle2, X } from 'lucide-react'
@@ -67,63 +68,63 @@ export function ChargeVisits({ station, preferred, signedIn, enabled, onSignIn }
 
   const recent = data?.recent ?? []
   return <section className="visits">
-    <strong><CheckCircle2 size={18} /> Xác nhận từ cộng đồng</strong>
-    {failed ? <button onClick={() => setRetry(n => n + 1)}>Chưa tải được · Thử lại</button>
-      : !data ? <span>Đang tải xác nhận…</span>
-      : !recent.length ? <span>Chưa ai xác nhận sạc tại đây.</span>
+    <strong><CheckCircle2 size={18} /> {tr("Xác nhận từ cộng đồng")}</strong>
+    {failed ? <button onClick={() => setRetry(n => n + 1)}>{tr("Chưa tải được · Thử lại")}</button>
+      : !data ? <span>{tr("Đang tải xác nhận…")}</span>
+      : !recent.length ? <span>{tr("Chưa ai xác nhận sạc tại đây.")}</span>
       : <>
         {recent.slice(0, more ? 30 : 2).map((v, i) => <div className="visit-row" key={i}>
-          <b>{visitVehicle(v.vehicle)?.label} · {v.payment}</b>
-          <span>{v.access === 'unknown' ? 'Chưa rõ quyền vào' : accessLabels[v.access]} · Báo {v.day.split('-').reverse().join('/')}</span>
+          <b>{tr(visitVehicle(v.vehicle)?.label)} · {tr(v.payment)}</b>
+          <span>{tr(v.access === 'unknown' ? 'Chưa rõ quyền vào' : accessLabels[v.access])} {tr("· Báo")} {v.day.split('-').reverse().join('/')}</span>
         </div>)}
-        {recent.length > 2 && <button onClick={() => setMore(!more)}>{more ? 'Thu gọn' : 'Xem thêm ' + (recent.length - 2) + ' xác nhận'}</button>}
+        {recent.length > 2 && <button onClick={() => setMore(!more)}>{tr(more ? 'Thu gọn' : 'Xem thêm ' + (recent.length - 2) + ' xác nhận')}</button>}
       </>}
-    {notice && <span role="status">{notice}</span>}
+    {notice && <span role="status">{tr(notice)}</span>}
     {enabled && data && <button className="visit-main" onClick={() => {
       track(signedIn ? 'charge_form_open' : 'charge_login_prompt')
       if (!signedIn) return onSignIn()
       setError('')
       setRemoving(false)
       setDraft(data.mine ?? { vehicle: preferred ?? '', payment: '', access: 'unknown' })
-    }}>{data.mine ? 'Sửa xác nhận của tôi' : signedIn ? 'Tôi đã sạc thành công' : 'Đăng nhập để xác nhận đã sạc'}</button>}
+    }}>{tr(data.mine ? 'Sửa xác nhận của tôi' : signedIn ? 'Tôi đã sạc thành công' : 'Đăng nhập để xác nhận đã sạc')}</button>}
 
     {draft && <dialog className="visit-dialog" ref={dialog} aria-labelledby="visit-title"
       onKeyDown={e => e.stopPropagation()} onCancel={e => { e.preventDefault(); close() }}>
-      <div className="visit-head"><strong id="visit-title">Đã sạc thành công</strong>
-        <button aria-label="Đóng" onClick={close} disabled={busy}><X size={18}/></button></div>
+      <div className="visit-head"><strong id="visit-title">{tr("Đã sạc thành công")}</strong>
+        <button aria-label={tr("Đóng")} onClick={close} disabled={busy}><X size={18}/></button></div>
       <div>{station.name}</div>
       <fieldset disabled={busy}>
-        <label>Xe đã sạc
+        <label>{tr("Xe đã sạc")}
           <select value={draft.vehicle} onChange={e => setDraft({ ...draft, vehicle: e.target.value })}>
-            <option value="" disabled>Chọn xe</option>
-            {visitVehicles.map(v => <option key={v.id} value={v.id}>{v.label}</option>)}
+            <option value="" disabled>{tr("Chọn xe")}</option>
+            {visitVehicles.map(v => <option key={v.id} value={v.id}>{tr(v.label)}</option>)}
           </select>
         </label>
-        <b>Thanh toán bằng gì?</b>
+        <b>{tr("Thanh toán bằng gì?")}</b>
         <div className="visit-options">
           {quick.map(p => <button key={p} aria-pressed={draft.payment === p}
-            onClick={() => setDraft({ ...draft, payment: p })}>{p}</button>)}
+            onClick={() => setDraft({ ...draft, payment: p })}>{tr(p)}</button>)}
         </div>
-        <select aria-label="Ứng dụng hoặc cách thanh toán khác" value={quick.includes(draft.payment) ? '' : draft.payment}
+        <select aria-label={tr("Ứng dụng hoặc cách thanh toán khác")} value={quick.includes(draft.payment) ? '' : draft.payment}
           onChange={e => setDraft({ ...draft, payment: e.target.value })}>
-          <option value="" disabled>App khác hoặc cách khác…</option>
-          {payments.filter(p => !quick.includes(p)).map(p => <option key={p}>{p}</option>)}
+          <option value="" disabled>{tr("App khác hoặc cách khác…")}</option>
+          {payments.filter(p => !quick.includes(p)).map(p => <option key={p} value={p}>{tr(p)}</option>)}
         </select>
-        <b>Khách ngoài vào sạc được không?</b>
+        <b>{tr("Khách ngoài vào sạc được không?")}</b>
         <div className="visit-options access">
           {(['yes', 'no', 'ask', 'unknown'] as const).map((a, i) => <button key={a} aria-pressed={draft.access === a}
-            onClick={() => setDraft({ ...draft, access: a })}>{['Có', 'Không', 'Cần xin phép', 'Chưa rõ'][i]}</button>)}
+            onClick={() => setDraft({ ...draft, access: a })}>{tr(['Có', 'Không', 'Cần xin phép', 'Chưa rõ'][i])}</button>)}
         </div>
-        <small>Công khai xe, cách trả tiền, quyền vào và ngày báo tại trạm này. Tên bạn được ẩn.</small>
-        {error && <span role="alert">{error}</span>}
+        <small>{tr("Công khai xe, cách trả tiền, quyền vào và ngày báo tại trạm này. Tên bạn được ẩn.")}</small>
+        {error && <span role="alert">{tr(error)}</span>}
         {removing ? <div className="visit-options access">
-          <button onClick={() => setRemoving(false)}>Giữ lại</button>
-          <button onClick={() => submit('remove')}>Đồng ý gỡ</button>
+          <button onClick={() => setRemoving(false)}>{tr("Giữ lại")}</button>
+          <button onClick={() => submit('remove')}>{tr("Đồng ý gỡ")}</button>
         </div> : <>
           <button className="visit-main" disabled={!draft.vehicle || !draft.payment} onClick={() => submit(draft)}>
-            {busy ? 'Đang lưu…' : data?.mine ? 'Cập nhật xác nhận' : 'Gửi xác nhận'}
+            {tr(busy ? 'Đang lưu…' : data?.mine ? 'Cập nhật xác nhận' : 'Gửi xác nhận')}
           </button>
-          {data?.mine && <button onClick={() => setRemoving(true)}>Gỡ xác nhận</button>}
+          {data?.mine && <button onClick={() => setRemoving(true)}>{tr("Gỡ xác nhận")}</button>}
         </>}
       </fieldset>
     </dialog>}

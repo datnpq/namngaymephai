@@ -1,3 +1,4 @@
+import { tr } from '../i18n'
 import { Heart } from 'lucide-react'
 
 interface SaveStationProps {
@@ -10,8 +11,8 @@ export function SaveStation({ saved, onToggle, name }: SaveStationProps) {
   return (
     <button
       type="button"
-      aria-label={`Lưu trạm ${name}`}
-      title={saved ? 'Bỏ lưu trạm' : 'Lưu trên thiết bị này'}
+      aria-label={`${tr('Lưu trạm')} ${name}`}
+      title={tr(saved ? 'Bỏ lưu trạm' : 'Lưu trên thiết bị này')}
       aria-pressed={saved}
       onClick={onToggle}
       className="save-station"

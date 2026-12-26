@@ -1,3 +1,4 @@
+import { tr } from '../i18n'
 import { useState } from 'react'
 import type { Place, Station } from '../types'
 import { stationArtVehicle } from '../utils/spotArt'
@@ -14,9 +15,9 @@ export function SpotArt({ spot }: { spot: Station | Place }) {
   const accent = ['#ff7796', '#ffc642', '#3cd6ad', '#8fa1ff'][spot.id.charCodeAt(spot.id.length - 1) % 4]
   if (station && spot.image && failed !== spot.image) {
     return <img className="spot-art" loading="lazy" referrerPolicy="no-referrer"
-      src={spot.image} onError={() => setFailed(spot.image!)} alt={'Ảnh ' + spot.name} />
+      src={spot.image} onError={() => setFailed(spot.image!)} alt={tr('Ảnh ') + spot.name} />
   }
-  return <svg className="spot-art" role="img" aria-label={'Minh họa ' + (station ? 'trạm sạc' : cafe ? 'cà phê' : 'quán ăn')}
+  return <svg className="spot-art" role="img" aria-label={tr('Minh họa ') + tr(station ? 'trạm sạc' : cafe ? 'cà phê' : 'quán ăn')}
     viewBox="0 0 100 88" stroke="#1b1a3a" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
     <rect width="100" height="88" fill={night ? '#474598' : station ? '#bfe8ff' : cafe ? '#ffdcdf' : '#fff0bd'} stroke="none"/>
     <circle cx="78" cy="18" r="10" fill={night ? '#fff2bb' : '#ffce45'} stroke="none"/>

@@ -1,3 +1,4 @@
+import { tr } from '../i18n'
 import { PlaceTags } from './PlaceTags'
 import { ChevronDown, Clock, LocateFixed, MapPin, RotateCcw, Search, X, Zap } from 'lucide-react'
 import type { ReactNode, RefObject } from 'react'
@@ -42,7 +43,7 @@ function Select({
 }) {
   return (
     <label className={className}>
-      <select value={value} onChange={(e) => onChange(e.target.value)} aria-label={ariaLabel}>
+      <select value={value} onChange={(e) => onChange(e.target.value)} aria-label={tr(ariaLabel)}>
         {children}
       </select>
       <ChevronDown className="select__chevron" size={15} strokeWidth={2.2} aria-hidden="true" />
@@ -88,21 +89,19 @@ export function PlaceFilterBar({
           ref={searchInputRef}
           type="text"
           className="search-field__input"
-          placeholder={
-            kind === 'fuel' ? 'Tìm cây xăng, hãng, nhiên liệu…' : kind === 'camping' ? 'Tìm bãi, tiện ích, tỉnh…' : kind === 'swap' ? 'Tìm VinFast, Selex, địa chỉ…' : kind === 'cafes'
+          placeholder={tr(kind === 'fuel' ? 'Tìm cây xăng, hãng, nhiên liệu…' : kind === 'camping' ? 'Tìm bãi, tiện ích, tỉnh…' : kind === 'swap' ? 'Tìm VinFast, Selex, địa chỉ…' : kind === 'cafes'
               ? 'Tìm tên quán cafe, đường, quận, chuỗi… (/)'
-              : 'Tìm quán ăn, món ăn, đường, quận… (/)'
-          }
+              : 'Tìm quán ăn, món ăn, đường, quận… (/)')}
           value={filter.query}
           onChange={(e) => onChange({ ...filter, query: e.target.value })}
-          aria-label="Tìm địa điểm"
+          aria-label={tr("Tìm địa điểm")}
         />
         {filter.query && (
           <button
             type="button"
             className="search-field__clear"
             onClick={() => onChange({ ...filter, query: '' })}
-            aria-label="Xóa từ khóa tìm kiếm"
+            aria-label={tr("Xóa từ khóa tìm kiếm")}
           >
             <X size={14} strokeWidth={2.4} aria-hidden="true" />
           </button>
@@ -119,12 +118,12 @@ export function PlaceFilterBar({
       {anchorPoint && (
         <div className="anchor-pill">
           <MapPin size={13} strokeWidth={2.3} aria-hidden="true" />
-          <span>Quanh: {anchorPoint.label}</span>
+          <span>{tr('Quanh:')} {anchorPoint.label}</span>
           <button
             type="button"
             onClick={onClearAnchor}
-            aria-label="Bỏ khu vực đã chọn"
-            title="Bỏ khu vực đã chọn"
+            aria-label={tr("Bỏ khu vực đã chọn")}
+            title={tr("Bỏ khu vực đã chọn")}
           >
             <X size={12} strokeWidth={2.4} aria-hidden="true" />
           </button>
@@ -140,10 +139,10 @@ export function PlaceFilterBar({
             onChange={(v) => onChange({ ...filter, country: v, province: 'all' })}
             ariaLabel="Lọc theo quốc gia"
           >
-            <option value="all">Mọi quốc gia</option>
+            <option value="all">{tr("Mọi quốc gia")}</option>
             {countries.map((c) => (
               <option key={c} value={c}>
-                {COUNTRY_LABELS[c] ?? c}
+                {tr(COUNTRY_LABELS[c] ?? c)}
               </option>
             ))}
           </Select>
@@ -153,10 +152,10 @@ export function PlaceFilterBar({
           onChange={(v) => onChange({ ...filter, province: v })}
           ariaLabel="Lọc theo tỉnh thành"
         >
-          <option value="all">Mọi tỉnh / TP</option>
+          <option value="all">{tr("Mọi tỉnh / TP")}</option>
           {provinces.map((p) => (
             <option key={p} value={p}>
-              {p}
+              {tr(p)}
             </option>
           ))}
         </Select>
@@ -168,10 +167,10 @@ export function PlaceFilterBar({
           className={`toggle-pill toggle-pill--inline ${filter.nearStationOnly ? 'toggle-pill--active' : ''}`}
           aria-pressed={filter.nearStationOnly}
           onClick={() => onChange({ ...filter, nearStationOnly: !filter.nearStationOnly })}
-          title="Chỉ hiển thị địa điểm trong bán kính 800m quanh trạm sạc"
+          title={tr("Chỉ hiển thị địa điểm trong bán kính 800m quanh trạm sạc")}
         >
           <Zap size={13} strokeWidth={2.3} aria-hidden="true" />
-          Gần trạm sạc
+          {tr("Gần trạm sạc")}
         </button>
         {kind !== 'swap' && kind !== 'camping' && <button
           type="button"
@@ -180,7 +179,7 @@ export function PlaceFilterBar({
           onClick={() => onChange({ ...filter, hasHoursOnly: !filter.hasHoursOnly })}
         >
           <Clock size={13} strokeWidth={2.3} aria-hidden="true" />
-          Có giờ mở
+          {tr("Có giờ mở")}
         </button>}
       </div>
 
@@ -192,7 +191,7 @@ export function PlaceFilterBar({
           disabled={locating}
         >
           <LocateFixed size={15} strokeWidth={2.2} aria-hidden="true" />
-          {locating ? 'Đang định vị…' : 'Gần tôi'}
+          {tr(locating ? 'Đang định vị…' : 'Gần tôi')}
         </button>
         {nearMeActive && (
           <Select
@@ -213,11 +212,11 @@ export function PlaceFilterBar({
             type="button"
             className="btn btn--reset btn--compact"
             onClick={onReset}
-            title="Đặt lại bộ lọc"
-            aria-label="Đặt lại bộ lọc"
+            title={tr("Đặt lại bộ lọc")}
+            aria-label={tr("Đặt lại bộ lọc")}
           >
             <RotateCcw size={14} strokeWidth={2.2} aria-hidden="true" />
-            Đặt lại
+            {tr("Đặt lại")}
           </button>
         )}
       </div>
