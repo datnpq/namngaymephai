@@ -68,7 +68,7 @@ export function ExploreNearby({ station, onOpenPlace }: {
       <ul className="detail-nearby__list">
         {nearby.map(({place, distanceKm}) => <li className="detail-nearby__item" key={place.id}>
           <div className="detail-nearby__item-head"><strong>{place.name}</strong><span>{tr(formatKm(distanceKm))}</span></div>
-          <p className="detail-nearby__item-meta">{[place.brand, place.openHours, place.address || place.province].filter(Boolean).join(' · ')}</p>
+          <p className="detail-nearby__item-meta">{[place.brand, tr(place.openHours), place.address || place.province].filter(Boolean).join(' · ')}</p>
           <div className="detail-nearby__item-links">
             {onOpenPlace && <button className="detail-nearby__switch" onClick={() => onOpenPlace(tab, place.id)}>{tr("Xem")}</button>}
             <a className="detail-nearby__go" href={directionsUrl(place)} target="_blank" rel="noopener noreferrer">{tr("Chỉ đường")}</a>

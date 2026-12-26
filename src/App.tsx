@@ -1094,15 +1094,16 @@ export default function App() {
 
   const activeCount = mode === 'stations' ? filteredStations.length : filteredPlaces.length
   const unitLabel = tr(mode === 'stations' ? 'trạm' : placeUnits[mode])
+  const resultCount = tr(`${activeCount.toLocaleString(locale)} ${unitLabel}`)
   const isLoadingList = mode === 'stations' ? stations === null : activePlaces === null
 
   const countLabel = isLoadingList
     ? tr('Đang tải dữ liệu…')
     : nearMeEffective && referenceOrigin
       ? anchorPoint
-        ? `${activeCount.toLocaleString(locale)} ${unitLabel} ${tr('quanh')} ${anchorPoint.label} (${nearMeRadiusKm} km)`
-        : `${activeCount.toLocaleString(locale)} ${unitLabel} ${tr('trong bán kính')} ${nearMeRadiusKm} km`
-      : `${activeCount.toLocaleString(locale)} ${unitLabel}`
+        ? `${resultCount} ${tr('quanh')} ${anchorPoint.label} (${nearMeRadiusKm} km)`
+        : `${resultCount} ${tr('trong bán kính')} ${nearMeRadiusKm} km`
+      : resultCount
 
   const emptyStateProps = (mode === 'fuel' || mode === 'swap' || mode === 'camping') && activePlaces?.length === 0
     ? {

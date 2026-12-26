@@ -1,4 +1,4 @@
-import { tr, locale } from '../../i18n'
+import { tr, locale, language } from '../../i18n'
 import { LanguageButton } from '../../i18n/LanguageButton'
 import { PlaceTags } from '../PlaceTags'
 import { Route } from 'lucide-react'
@@ -170,7 +170,10 @@ export function MobileTopBar({
         <Search size={17} strokeWidth={2.2} aria-hidden="true" />
         <input
           type="text"
-          placeholder={tr(mode === 'stations'
+          placeholder={language === 'en' ? {
+            stations: 'Station, ID…', fuel: 'Fuel…', swap: 'Swap site…',
+            camping: 'Campsite…', cafes: 'Café…', food: 'Food…'
+          }[mode] : tr(mode === 'stations'
               ? 'Tìm trạm, mã…'
               : mode === 'fuel' ? 'Tìm cây xăng, hãng, nhiên liệu…'
               : mode === 'camping' ? 'Tìm bãi, tiện ích, tỉnh…' : mode === 'swap' ? 'Tìm VinFast, Selex, địa chỉ…'
@@ -388,7 +391,7 @@ export function MobileTopBar({
                   {tr("Đặt lại")}
                 </button>
                 <button onClick={() => dialog.current?.close()} aria-live="polite">
-                  {tr("Xem")} {localMatchCount.toLocaleString(locale)} {tr("trạm")}
+                  {tr("Xem")} {tr(localMatchCount.toLocaleString(locale) + ' trạm')}
                 </button>
               </footer>
             </dialog>
@@ -440,7 +443,7 @@ export function MobileTopBar({
             </div>
             <footer>
               <button disabled={isDefault} onClick={onReset}>{tr("Đặt lại")}</button>
-              <button onClick={() => dialog.current?.close()}>{tr("Xem")} {localMatchCount.toLocaleString(locale)} {tr(placeUnits[mode])}</button>
+              <button onClick={() => dialog.current?.close()}>{tr("Xem")} {tr(localMatchCount.toLocaleString(locale) + ' ' + placeUnits[mode])}</button>
             </footer>
           </dialog>
         )}

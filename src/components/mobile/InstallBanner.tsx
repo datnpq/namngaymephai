@@ -1,4 +1,4 @@
-import { tr } from '../../i18n'
+import { language, tr } from '../../i18n'
 import { useState } from 'react'
 import { Check, Copy, Download, ExternalLink, MoreVertical, Share, Smartphone, X } from 'lucide-react'
 import type { InstallPlatform } from '../../utils/pwa'
@@ -60,7 +60,7 @@ interface InstallGuideModalProps {
 
 export function InstallGuideModal({ platform, onClose }: InstallGuideModalProps) {
   const [copied, setCopied] = useState(false)
-  const appUrl = `${window.location.origin}/app/`
+  const appUrl = `${window.location.origin}/app/${language === 'en' ? '?lang=en' : ''}`
 
   const handleCopy = async () => {
     try {

@@ -1,4 +1,4 @@
-import { tr } from '../i18n'
+import { tr, placeName } from '../i18n'
 import { LanguageButton } from '../i18n/LanguageButton'
 import { campStatus } from '../community/camping'
 import { Tent } from 'lucide-react'
@@ -300,7 +300,7 @@ export function TripPlanner({ stations, camps, food, location, tumlum, preferred
             chargers.length + ' trạm sạc · ' + meals.length + ' quán ăn gợi ý')}</p>
           <div className="trip-tools ev-tools">
             <button onClick={() => { setDraft(battery); settings.current?.showModal() }}>
-              <Zap size={15} />{tr(battery.model ? (battery.model === 'custom' ? 'Xe khác' : battery.model) + ' · ' + battery.start + '%' : 'Chọn xe và pin')}
+              <Zap size={15} />{battery.model ? tr(battery.model === 'custom' ? 'Xe khác' : battery.model) + ' · ' + battery.start + '%' : tr('Chọn xe và pin')}
             </button>
             {planEV && <button onClick={() => { track(manual ? 'trip_auto' : 'trip_manual'); setManual(!manual); resetView() }}>{tr(manual ? 'Theo pin' : 'Tự chọn')}</button>}
           </div>
@@ -351,7 +351,7 @@ export function TripPlanner({ stations, camps, food, location, tumlum, preferred
                   return <div key={c.id} id={'trip-'+c.id} className={selection?.id===c.id ? 'camp-focus' : ''}>
                     <button className="camp-locate" onClick={()=>setSelection({id:c.id,origin:'list'})}>
                       <small>Km {Math.round(s.km)} {tr("· Cách tuyến")} {tr(formatKm(s.offset))}</small>
-                      <strong>{c.name}</strong>
+                      <strong>{placeName(c)}</strong>
                       <small>{tr("Lều:")} {tr(c.noTent ? 'Không' : campStatus(c.campFacts,'tent'))} {tr("· Ngủ xe:")} {tr(campStatus(c.campFacts,'sleeping'))}</small>
                       {c.campFacts && <small>{tr("Đỗ qua đêm:")} {tr(campStatus(c.campFacts,'parking'))}</small>}
                       <small>{tr(c.tags?.[0])} · {c.province} · {tr(c.charger ? 'Trạm sạc cách '+formatKm(c.charger.km) : 'Chưa rõ trạm gần nhất')}</small>
@@ -363,7 +363,7 @@ export function TripPlanner({ stations, camps, food, location, tumlum, preferred
               </div>
             </>}
             {night && <div id={'trip-'+night.site.id}>
-              <b>{tr("⛺ Nghỉ tại")} {night.site.name} · Km {Math.round(night.before.distanceMeters/1000)}</b>
+              <b>{tr("⛺ Nghỉ tại")} {placeName(night.site)} · Km {Math.round(night.before.distanceMeters/1000)}</b>
               <p>{tr("Đường ô tô có thể chỉ tới lối vào. Xác nhận với chủ bãi trước khi đi.")}</p>
               {automatic && overnight && <>
                 <label>{tr("Pin dùng qua đêm (tự ước tính)")}
@@ -396,7 +396,7 @@ export function TripPlanner({ stations, camps, food, location, tumlum, preferred
                 {tr("Thử mọi mạng sạc")}
               </button>}
             <small>{tr("Tầm chạy")} {battery.range} {tr("km. Chưa tính độ dốc và đường vòng thực tế. Kiểm tra giắc, quyền vào và tình trạng trụ.")}</small>
-            {!!meals.length && <small>{meals.length} {tr("quán ven đường để tham khảo, chưa tính vào lộ trình sạc.")}</small>}
+            {!!meals.length && <small>{tr(meals.length + ' quán ven đường để tham khảo, chưa tính vào lộ trình sạc.')}</small>}
             {!battery.model.startsWith('VinFast') && <small>{tr("Đã loại trạm VinFast cho xe này.")}</small>}
             {widened && battery.model.startsWith('VinFast') && <small>{tr("Xe VinFast nên tìm cả trạm VinFast, không theo bộ lọc \"Ngoài VinFast\" trên bản đồ.")}</small>}
           </div>}
@@ -445,7 +445,7 @@ export function TripPlanner({ stations, camps, food, location, tumlum, preferred
           {automatic && (automatic.arrival === null || itinerary.length > 3) ?
             <strong>{tr(automatic.arrival === null ? 'Chưa có lộ trình đủ pin' : 'Mở từng chặng bằng mũi tên ở mỗi trạm')}</strong> :
             <a className="trip-primary" target="_blank" rel="noreferrer" href={tripUrl(start,end,itinerary)}>
-              <Navigation size={17} /> Google Maps · {itinerary.length}{tr(automatic ? night ? ' điểm dừng' : ' trạm sạc' : '/3 điểm dừng')}
+              <Navigation size={17} /> Google Maps · {tr(itinerary.length + (automatic ? night ? ' điểm dừng' : ' trạm sạc' : '/3 điểm dừng'))}
             </a>}
         </footer>
       </>}

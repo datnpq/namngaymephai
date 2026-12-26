@@ -1,4 +1,4 @@
-import { tr, locale } from '../i18n'
+import { tr, locale, language } from '../i18n'
 import type { AppMode, Place, Station } from '../types'
 import { stationMaxPower } from '../utils/pillars'
 import { useCountUp } from '../hooks/useCountUp'
@@ -44,7 +44,9 @@ export function StatsBar({ mode, stations, places }: StatsBarProps) {
       {items.map((item, i) => (
         <div className="stats-bar__item" key={i}>
           <StatValue value={item.value} />
-          <span>{tr(item.label)}</span>
+          <span>{language === 'en' && i === 0
+            ? {stations:'Stations', swap:'Swap sites', fuel:'Fuel stops', camping:'Outdoor sites', cafes:'Cafés', food:'Places to eat'}[mode]
+            : tr(item.label)}</span>
         </div>
       ))}
     </div>

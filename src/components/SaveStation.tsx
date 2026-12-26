@@ -11,7 +11,7 @@ export function SaveStation({ saved, onToggle, name }: SaveStationProps) {
   return (
     <button
       type="button"
-      aria-label={`${tr('Lưu trạm')} ${name}`}
+      aria-label={`${tr(saved ? 'Bỏ lưu trạm' : 'Lưu trạm')} ${name}`}
       title={tr(saved ? 'Bỏ lưu trạm' : 'Lưu trên thiết bị này')}
       aria-pressed={saved}
       onClick={onToggle}

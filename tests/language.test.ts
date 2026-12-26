@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { resolveLanguage, setLanguage, tr, locale } from '../src/i18n/index.ts'
+import { resolveLanguage, setLanguage, tr, locale, placeName } from '../src/i18n/index.ts'
 import { stationShareUrl, placeShareUrl } from '../src/utils/share.ts'
 
 test('Explicit language takes precedence over preference, Vietnamese by default', () => {
@@ -33,4 +33,23 @@ test('Local Right translates charging, camping, filters, accessibility and route
   assert.equal(tr('Nằm Ngay Mé Phải'), 'Nằm Ngay Mé Phải')
   assert.equal(tr('Tạm dừng'), 'Tạm dừng')
   assert.match(stationShareUrl('abc'), /station=abc$/)
+})
+
+test('English UI handles compound station labels and generated campsite names', t => {
+  t.after(() => setLanguage('vi'))
+  setLanguage('en')
+  assert.equal(tr('Sạc ô tô · Mở 24/7 · chưa có số trụ, kW'),
+    'Car charging · Open 24/7 · Charger count and power unknown')
+  assert.equal(tr('1 trụ · AC 22 kW · cộng đồng báo'), '1 charger · AC 22 kW · community reported')
+  assert.equal(tr('1 trụ: 1 DC 120 kW'), '1 charger: 1 DC 120 kW')
+  assert.equal(tr('Sạc thường · tối đa 7,4 kW'), 'Standard charging · up to 7.4 kW')
+  assert.equal(tr('1 trạm sạc'), '1 charger')
+  assert.equal(tr('1 điểm dừng'), '1 stop')
+  assert.equal(tr('1,001 stations'), '1,001 stations')
+  assert.equal(tr('1 places to eat'), '1 place to eat')
+  const site = {kind: 'camping', name:'Điểm Camping · Lâm Đồng', province:'Lâm Đồng'}
+  assert.equal(placeName(site),'Campsite · Lâm Đồng')
+  assert.equal(placeName({...site,name:'Điểm Hẹn'}),'Điểm Hẹn')
+  setLanguage('vi')
+  assert.equal(placeName(site),site.name)
 })

@@ -72,7 +72,7 @@ export function StationCard({
           <PlugZap size={14} strokeWidth={2.2} aria-hidden="true" />
           <span>
             {tr(pillarSummary(station.pillars))}
-            {' · '}{stats.totalPillars} {tr("trụ")}
+            {' · '}{tr(stats.totalPillars + ' trụ')}
           </span>
         </p>
       ) : (

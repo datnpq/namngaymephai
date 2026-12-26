@@ -1,4 +1,4 @@
-import { tr } from '../i18n'
+import { tr, placeName } from '../i18n'
 import { SpotArt } from './SpotArt'
 import { Clock, Tent, BatteryPlus, Fuel, Coffee, Navigation, Utensils, Zap } from 'lucide-react'
 import type { Place } from '../types'
@@ -26,7 +26,7 @@ export function PlaceCard({ place, distanceKm, selected, onClick }: PlaceCardPro
         className="station-card__trigger"
         onClick={onClick}
         aria-pressed={selected}
-        aria-label={`${tr('Chọn')} ${place.name}`}
+        aria-label={`${tr('Chọn')} ${placeName(place)}`}
       />
       <div className="station-card__brand-row">
         <span className={`badge ${energy ? 'badge--active' : isCafe ? 'badge--cafe' : 'badge--food'}`}>
@@ -40,7 +40,7 @@ export function PlaceCard({ place, distanceKm, selected, onClick }: PlaceCardPro
       </div>
 
       {!energy && <SpotArt spot={place} />}
-      <h3 className="station-card__name">{place.name}</h3>
+      <h3 className="station-card__name">{placeName(place)}</h3>
 
       {(place.address || energy) && <p className="station-card__address">
         {place.address || [place.province, place.lat.toFixed(5) + ', ' + place.lng.toFixed(5)].filter(Boolean).join(' · ')}

@@ -1,4 +1,4 @@
-import { language, tr } from '../i18n'
+import { language, tr, placeName } from '../i18n'
 import { track } from '../analytics'
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import maplibregl from 'maplibre-gl'
@@ -107,7 +107,7 @@ function hardwareSummaryHtml(station: Station): string {
   if (station.status === 'Tạm dừng') {
     parts.push(`<span class="chip chip--unavailable">${tr('Tạm dừng')}</span>`)
   }
-  if (stats.totalPillars) parts.push(`<span class="chip">${stats.totalPillars} ${tr('trụ')}</span>`)
+  if (stats.totalPillars) parts.push(`<span class="chip">${tr(stats.totalPillars + ' trụ')}</span>`)
   return `<div class="popup__summary">${parts.join('')}</div>`
 }
 
@@ -155,9 +155,9 @@ function placePopupHtml(place: Place): string {
         <span class="badge ${badgeClass}">${tr(badgeText)}</span>
         ${place.brand ? `<span class="popup__code">${escapeHtml(place.brand)}</span>` : ''}
       </div>
-      <h3 class="popup__name">${escapeHtml(place.name)}</h3>
+      <h3 class="popup__name">${escapeHtml(placeName(place))}</h3>
       ${place.address ? `<p class="popup__address">${escapeHtml(place.address)}</p>` : ''}
-      ${place.openHours ? `<p class="popup__owner">${tr('Giờ mở:')} ${escapeHtml(place.openHours)}</p>` : ''}
+      ${place.openHours ? `<p class="popup__owner">${tr('Giờ mở:')} ${escapeHtml(tr(place.openHours))}</p>` : ''}
       ${tagsHtml ? `<div class="popup__summary">${tagsHtml}</div>` : ''}
       <div class="popup__actions">
         <a class="popup__directions" href="${directionsUrl(place)}" target="_blank" rel="noopener noreferrer">

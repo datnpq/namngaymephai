@@ -140,7 +140,7 @@ export function StationDetail({
     stats.currents.length > 0
       ? station.acPowerKw ? `DC ${stats.maxPowerKw} kW · AC ${station.acPowerKw} kW` : stats.currents.join(' & ')
       : fact
-        ? `${fact.pillars} trụ ${fact.current} · cộng đồng báo`
+        ? `${tr(fact.pillars + ' trụ')} ${fact.current} · ${tr('cộng đồng báo')}`
         : station.powerLabel || (station.chargers ? `${station.chargers} điểm sạc` : 'Nguồn chưa công bố trụ')
 
   const stationUpdatedLabel = formatDateTime(station.updatedAt) ?? formatDateTime(datasetUpdatedAt)
@@ -443,7 +443,7 @@ export function StationDetail({
 
           <ul className="m-detail__pillars">
             {pillars.map((p, i) => {
-              const connectorTypeLabel = formatConnectorType(p.connectorType)
+              const connectorTypeLabel = tr(formatConnectorType(p.connectorType))
               const detail = [p.vendor, p.model, connectorTypeLabel].filter(Boolean).join(' · ')
               return (
                 <li className="m-detail__pillar" key={i}>
@@ -458,7 +458,7 @@ export function StationDetail({
                     </span>
                   </div>
                   {detail && <p className="m-detail__pillar-detail">{tr(detail)}</p>}
-                  {p.connectors.length > 0 && <span>{p.connectors.length} {tr("cổng")}</span>}
+                  {p.connectors.length > 0 && <span>{tr(p.connectors.length + ' cổng')}</span>}
                 </li>
               )
             })}

@@ -45,7 +45,7 @@ export function CampPanel({ place, signedIn, signIn, update }: {
     <h3>{tr("Qua đêm được không?")}</h3>
     {place.noTent && <strong>{tr("Nguồn ghi không cho dựng lều.")}</strong>}
     {place.tags?.includes('Picnic') && <strong>{tr("Điểm picnic ban ngày, chưa có thông tin lưu trú.")}</strong>}
-    <p>{tr(facts ? facts.reports + ' người trong 180 ngày qua · Gần nhất ' + new Date(facts.updated).toLocaleDateString(locale)
+    <p>{tr(facts ? facts.reports + tr(' người trong 180 ngày qua · Gần nhất ') + new Date(facts.updated).toLocaleDateString(locale)
       : busy ? 'Đang tải xác nhận…' : data ? 'Chưa có xác nhận trong 180 ngày qua.' : 'Chưa rõ điều kiện tại bãi.')}</p>
     {editing ? <fieldset disabled={busy}>
       <legend>{tr("Chỉ báo điều bạn đã kiểm tra tại bãi")}</legend>

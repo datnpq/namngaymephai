@@ -1,7 +1,7 @@
 import { language, setLanguage } from './index'
 
 export function LanguageButton() {
-  const label = language === 'vi' ? 'Switch to English' : 'Chuyển sang tiếng Việt'
+  const label = language === 'vi' ? 'Switch to English' : 'Switch to Vietnamese'
   return <button type="button" className="language-toggle" aria-label={label} title={label}
     onClick={() => {
       setLanguage(language === 'en' ? 'vi' : 'en')

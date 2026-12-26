@@ -44,7 +44,7 @@ export function NetworkScope(props: NetworkScopeProps) {
           </button>
         ))}
       </div>
-      <button type="button" className="net-scope__car" onClick={onPickVehicle} title={tr(vehicle?.label ?? "Xe của tôi")} aria-label={tr(vehicle ? "Xe của tôi · " + vehicle.label : "Chọn xe")}>
+      <button type="button" className="net-scope__car" onClick={onPickVehicle} title={tr(vehicle?.label ?? "Xe của tôi")} aria-label={vehicle ? tr("Xe của tôi · ") + tr(vehicle.label) : tr("Chọn xe")}>
         <Car size={14} aria-hidden="true" />
         <span>{tr(carLabel)}</span>
       </button>

@@ -174,7 +174,7 @@ export function ChargingAppsModal({
                             onClose()
                           }}
                         >
-                          {tr("Xem")} {count.toLocaleString(locale)} {tr("trạm")}
+                          {tr("Xem")} {tr(count.toLocaleString(locale) + ' trạm')}
                         </button>
                       )}
                     </div>

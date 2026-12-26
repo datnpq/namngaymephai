@@ -57,11 +57,29 @@ export function tr(value: unknown): unknown {
     const match = english.get(text.trim().replace(/\s+/g, ' '))
     return match === undefined ? text : text.replace(text.trim(), () => match)
   }
-  if (english.has(value.trim())) return exact(value)
-  // Dynamic counts, distances, charge targets and dates keep their numeric parts.
-  return value.split(/(\bGoogle\b|\bApple\b|\d+(?:[.,]\d+)?(?: km\b| m\b)?)/).map(exact).join('')
-    .replace(/(\d)g\b/g, '$1h').replace(/(\d)p\b/g, '$1m')
-    .replace(/\b1 (charging stops|stations|chargers|reports|ports|stops)\b/g, (_, plural: string) => '1 ' + plural.slice(0,-1))
+  const translated = exact(value)
+  if (translated !== value) return translated
+
+  // Prefer whole phrases (including punctuation) before translating joined labels.
+  function interpolate(text: string): string {
+    return text.split(/(\bGoogle\b|\bApple\b|\d+(?:[.,]\d+)?(?: km\b| m\b)?)/).map(exact).join('')
+  }
+  const parts = interpolate(value)
+  const result = parts.includes(' · ') && /[ạ-ỹđĐà-ü]/u.test(parts)
+    ? parts.split(' · ').map(part => english.get(part) ?? interpolate(part)).join(' · ')
+    : parts
+  return result.replace(/(\d)g\b/g, '$1h').replace(/(\d)p\b/g, '$1m')
+    .replace(/(^|[^\d.,])1 (charging stops|charging points|stations|chargers|reports|ports|stops|contributors|cafés|places to eat|outdoor spots|swap stations|fuel stations|nearby sites|optional food stops|food suggestions|connectors)\b/g,
+      (_, before: string, plural: string) => before + '1 ' + (plural === 'places to eat' ? 'place to eat' : plural.slice(0,-1)))
+}
+
+// Only generated campsite labels are translated. Preserve the original province and business names.
+export function placeName(place: { name: string; kind: string; province?: string | null }) {
+  const { name, kind, province } = place
+  if (language !== 'en' || kind !== 'camping' || !province) return name
+  const label = name.split(' · ')[0]
+  return label.startsWith('Điểm ') && name === label + ' · ' + province
+    ? englishLabel(label) + ' · ' + province : name
 }
 
 // Static landing page and release dialog only. React uses tr() at render time.

@@ -421,7 +421,7 @@ export function CommunityProfile(props: CommunityProfileProps) {
                   <li key={l.rank} style={{ '--i': l.rank - 1 } as CSSProperties} className={l.rank <= 3 ? `is-top is-top-${l.rank}` : ''}>
                     <span className="cm-rank">{l.rank <= 3 ? ['🥇', '🥈', '🥉'][l.rank - 1] : l.rank}</span>
                           <LeaderName id={l.id} nickname={l.nickname} own={Boolean(l.id) && l.id === profile?.publicId} hidden={hiddenNames} onHide={hideName}>
-                            <small>{tr(l.level)} · {l.reportCount} {tr("trạm")}{l.vehicle ? ` · ${tr(l.vehicle)}` : ''}</small>
+                            <small>{tr(l.level)} · {tr(l.reportCount + ' trạm')}{l.vehicle ? ` · ${tr(l.vehicle)}` : ''}</small>
                           </LeaderName>
                     <strong>{l.points}</strong>
                   </li>

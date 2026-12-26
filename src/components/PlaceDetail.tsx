@@ -1,4 +1,4 @@
-import { tr } from '../i18n'
+import { tr, placeName } from '../i18n'
 import { NearbyLinks } from './ExploreNearby'
 import { EnergySource } from './EnergySource'
 import { SpotArt } from './SpotArt'
@@ -139,7 +139,7 @@ export function PlaceDetail({
       </div>
 
       {!energy && <SpotArt spot={place} />}
-      <h2 className="m-detail__name">{place.name}</h2>
+      <h2 className="m-detail__name">{placeName(place)}</h2>
 
       <EnergySource kind={place.kind} place={place} />
       {campSlot}

@@ -32,5 +32,12 @@ button.language-toggle:hover { background: #ffcf45; color: #211d35 }
   header:has(.logo) .header-cta { padding-inline: 8px; font-size: .73rem }
   header:has(.logo) .logo { font-size: 3.65vw }
 }
+html[lang=en] .m-app .m-sheet .station-card__address {
+  white-space: normal; overflow: visible; overflow-wrap: anywhere;
+}
 html[lang=en] .panel .mode-tab { padding-inline: 2px; gap: 3px }
-html[lang=en] .camp-picks select { min-width: 0; text-overflow: ellipsis }
+html[lang=en] .trip .camp-picks {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 222px), 1fr));
+}
+html[lang=en] .trip .camp-picks select { width: 100%; min-height: 42px }
+.trip .camp-trip label select { flex: 0 0 5.25rem; min-height: 42px }
