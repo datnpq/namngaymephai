@@ -231,19 +231,24 @@ export function authErrorMessage(error: unknown): string | null {
 
 // ---------- Đồng bộ trạm đã lưu (Firestore: users/{uid}) ----------
 
-async function userDoc(uid: string) {
-  const { getFirestore, doc } = await import('firebase/firestore/lite')
-  return doc(getFirestore(await getFirebaseApp()), 'users', uid)
-}
-
-export async function loadCloudSaved(uid: string): Promise<string[]> {
-  const { getDoc } = await import('firebase/firestore/lite')
-  const snap = await getDoc(await userDoc(uid))
-  const ids: unknown = snap.exists() ? snap.data().savedStations : []
-  return Array.isArray(ids) ? ids.filter((id): id is string => typeof id === 'string') : []
-}
-
-export async function saveCloudSaved(uid: string, ids: string[]): Promise<void> {
-  const { setDoc, serverTimestamp } = await import('firebase/firestore/lite')
-  await setDoc(await userDoc(uid), { savedStations: ids, updatedAt: serverTimestamp() }, { merge: true })
+export async function savedStationStore(uid: string) {
+  const { getFirestore, doc, onSnapshot, setDoc, arrayUnion, arrayRemove, serverTimestamp } =
+    await import('firebase/firestore')
+  const ref = doc(getFirestore(await getFirebaseApp()), 'users', uid)
+  return {
+    watch(receive: (ids: string[]) => void, error: () => void) {
+      return onSnapshot(ref, { includeMetadataChanges: true }, snap => {
+        // Không dùng bản cache cũ hoặc bản ghi tạm để xác nhận đã đồng bộ.
+        if (snap.metadata.fromCache || snap.metadata.hasPendingWrites) return
+        const ids: unknown = snap.data()?.savedStations
+        receive(Array.isArray(ids) ? ids.filter((id): id is string => typeof id === 'string') : [])
+      }, error)
+    },
+    change(ids: string[], add: boolean) {
+      return setDoc(ref, {
+        savedStations: add ? arrayUnion(...ids) : arrayRemove(...ids),
+        updatedAt: serverTimestamp()
+      }, { merge: true })
+    }
+  }
 }
