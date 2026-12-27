@@ -1,3 +1,6 @@
+import { BusinessPanel, useListings } from './components/Business'
+import { pilot } from './community/pilot'
+import { pilotTag } from './community/business'
 import { LanguageButton } from './i18n/LanguageButton'
 import { tr, locale, language, englishLabel } from './i18n'
 import { isVetcPartner } from './utils/networks'
@@ -173,10 +176,12 @@ export default function App() {
     ...DEFAULT_STATION_FILTER,
     network: defaultScope(readStoredVehicle())
   }))
-  const [placeFilter, setPlaceFilter] = useState<PlaceFilter>(DEFAULT_PLACE_FILTER)
+  const [placeFilter, setPlaceFilter] = useState<PlaceFilter>(() =>
+    (mode === 'cafes' || mode === 'food') && new URLSearchParams(location.search).get('pilot') === '1'
+      ? { ...DEFAULT_PLACE_FILTER, tag: pilotTag } : DEFAULT_PLACE_FILTER)
   const [selection, setSelection] = useState<Selection | null>(null)
   const [initialNearMe] = useState(readNearMeSession)
-  const [nearMe, setNearMe] = useState(initialNearMe.on)
+  const [nearMe, setNearMe] = useState(initialNearMe.on && placeFilter.tag !== pilotTag && !new URLSearchParams(location.search).has('place'))
   const [nearMeRadiusKm, setNearMeRadiusKm] = useState<number>(initialNearMe.km)
   const [anchorPoint, setAnchorPoint] = useState<AnchorPoint | null>(null)
   const [routePreview, setRoutePreview] = useState<RoutePreview | null>(null)
@@ -449,7 +454,19 @@ export default function App() {
     if (supported(facts,'road')) tags.push('Xe gầm thấp')
     return {...p, tags, campFacts:facts}
   }) ?? null, [energy.camping,campFacts])
-  const activePlaces = mode === 'camping' ? camps : mode === 'cafes' ? cafes : mode === 'food' ? food : mode === 'stations' ? null : energy[mode] ?? null
+  const rawPlaces = mode === 'camping' ? camps : mode === 'cafes' ? cafes : mode === 'food' ? food : mode === 'stations' ? null : energy[mode] ?? null
+  const { list: businesses, setList: setBusinesses } = useListings(mode === 'cafes' || mode === 'food')
+  const activePlaces = useMemo(() => {
+    if (!rawPlaces || (mode !== 'cafes' && mode !== 'food')) return rawPlaces
+    return rawPlaces.map(p => {
+      const target = pilot.get(p.id)
+      if (!target || target.name !== p.name || target.address !== p.address) return p
+      const business = businesses.find(row => row.place === p.id)
+      const tags = business?.hours ? (p.tags ?? []).filter(tag => tag !== '24/7') : p.tags
+      if (business?.hours === '24/7') tags?.push('24/7')
+      return { ...p, business, tags, openHours: business?.hours || p.openHours }
+    })
+  }, [mode, rawPlaces, businesses])
 
   // Đọc ?station=<id>, ?place=<id>, ?nearme=1 khi tải trang lần đầu
   useEffect(() => {
@@ -508,6 +525,8 @@ export default function App() {
   useEffect(() => {
     if (!initialUrlHandledRef.current) return
     const url = new URL(window.location.href)
+    if (placeFilter.tag === pilotTag) url.searchParams.set('pilot','1')
+    else url.searchParams.delete('pilot')
     if (!planning) url.searchParams.delete('trip')
     if (mode === 'stations') {
       url.searchParams.delete('mode')
@@ -523,7 +542,7 @@ export default function App() {
     const next = `${url.pathname}${url.search}${url.hash}`
     const current = `${window.location.pathname}${window.location.search}${window.location.hash}`
     if (next !== current) window.history.replaceState(null, '', next)
-  }, [mode, selection, planning])
+  }, [mode, selection, planning, placeFilter.tag])
 
   const countries = useMemo(() => {
     const list =
@@ -619,7 +638,9 @@ export default function App() {
         counts.set(t, (counts.get(t) ?? 0) + 1)
       }
     }
-    return [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([t]) => t)
+    const tags = [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([t]) => t)
+    if (activePlaces?.some(p => pilot.has(p.id))) tags.unshift(pilotTag)
+    return tags
   }, [activePlaces])
 
   const stationCandidates = useMemo(() => {
@@ -698,7 +719,8 @@ export default function App() {
     return activePlaces.filter((p) => {
       if (placeFilter.country !== 'all' && p.country !== placeFilter.country) return false
       if (placeFilter.province !== 'all' && p.province !== placeFilter.province) return false
-      if (placeFilter.tag !== 'all' && !placeFilter.tag.split('|').every(t => p.tags?.includes(t))) return false
+      if (placeFilter.tag === pilotTag && !pilot.has(p.id)) return false
+      if (placeFilter.tag !== pilotTag && placeFilter.tag !== 'all' && !placeFilter.tag.split('|').every(t => p.tags?.includes(t))) return false
       if (placeFilter.nearStationOnly && !p.nearStationId) return false
       if (placeFilter.hasHoursOnly && !p.openHours) return false
       if (query && !(placeSearchIndex.get(p.id) ?? '').includes(query)) return false
@@ -766,7 +788,12 @@ export default function App() {
   )
   const selectedPlace = selectedPlaceIndex >= 0 ? filteredPlaces[selectedPlaceIndex] : null
 
-  const campSlot = selectedPlace?.kind === 'camping' ? <CampPanel
+  const ownerSlot = selectedPlace && pilot.get(selectedPlace.id)?.name === selectedPlace.name &&
+    pilot.get(selectedPlace.id)?.address === selectedPlace.address ? <BusinessPanel
+      key={selectedPlace.id + ':' + (auth.user?.uid ?? '')} place={selectedPlace} signedIn={!!auth.user}
+      signIn={auth.enabled ? auth.signIn : undefined}
+      update={row => setBusinesses(prev => [...prev.filter(v => v.place !== row.place),row])} /> : null
+  const placeSlot = selectedPlace?.kind === 'camping' ? <CampPanel
     key={selectedPlace.id + ':' + (auth.user?.uid ?? '')} place={selectedPlace} signedIn={!!auth.user}
     signIn={auth.enabled ? auth.signIn : undefined}
     update={summary => setCampFacts(prev => {
@@ -1304,7 +1331,7 @@ export default function App() {
             />
           ) : selectedPlace ? (
             <PlaceDetail key={selectedPlace.id}
-              place={selectedPlace} campSlot={campSlot}
+              place={selectedPlace} communitySlot={placeSlot ?? ownerSlot}
               stations={stations ?? []}
               distanceKm={referenceOrigin ? haversineKm(referenceOrigin, selectedPlace) : undefined}
               canPreviewRoute={isRoutingConfigured() && isOnline}
@@ -1651,7 +1678,7 @@ export default function App() {
               aria-label={`${tr('Chi tiết')} ${selectedPlace.name}`}
             >
               <PlaceDetail
-                place={selectedPlace} campSlot={campSlot}
+                place={selectedPlace} communitySlot={placeSlot ?? ownerSlot}
                 stations={stations ?? []}
                 distanceKm={referenceOrigin ? haversineKm(referenceOrigin, selectedPlace) : undefined}
                 canPreviewRoute={isRoutingConfigured() && isOnline}

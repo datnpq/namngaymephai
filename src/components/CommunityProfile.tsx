@@ -1,3 +1,4 @@
+import { MyBusinesses } from './Business'
 import { BadgeShelf } from './BadgeShelf'
 import { tr } from '../i18n'
 import { useCallback, useEffect, useState, type CSSProperties, type FormEvent } from 'react'
@@ -163,6 +164,7 @@ export function CommunityProfile(props: CommunityProfileProps) {
             <h3>{tr("Sẽ bị xóa hẳn")}</h3>
             <ul className="cm-delete-list is-gone">
               <li>{tr("Các xác nhận camping của bạn")}</li>
+              <li>{tr("Quyền quản lý quán, yêu cầu, ảnh và giờ mở cửa bạn đã gửi")}</li>
               <li>{tr("Hồ sơ Community: tên hiển thị,")} {profile?.points ?? 0} {tr("điểm, cấp bậc, huy hiệu và vị trí trên bảng xếp hạng")}</li>
               <li>{tr("Xe đã khai báo trong hồ sơ")}</li>
               <li>{tr("Danh sách trạm đã lưu đang đồng bộ trên tài khoản")}</li>
@@ -271,6 +273,7 @@ export function CommunityProfile(props: CommunityProfileProps) {
         {tab === 'me' ? (
           <div className="cm-body">
             <h3>{tr("Xe của tôi")}</h3>
+            <MyBusinesses key={user.uid} />
             <button type="button" className="cm-vehicle" onClick={onPickVehicle}>
               <Car size={18} aria-hidden="true" />
               <span>

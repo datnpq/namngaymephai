@@ -1,0 +1,25 @@
+.biz-cover,.biz-thumb{position:relative;overflow:hidden;background:#e7ebff}
+.biz-cover{clear:both;margin:8px 0 12px;border:2px solid #1b1a3a;border-radius:16px}
+.biz-cover img,.biz-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.biz-cover img{height:clamp(125px,21vh,200px)}
+.biz-cover figcaption{padding:5px 10px;color:#343459;background:#f5f6ff;font-size:12px;overflow-wrap:anywhere}
+.biz-cover a,.biz-mine a{color:#273ebd;text-decoration:underline}
+.biz-thumb figcaption{position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:10px;line-height:1.5;color:white;background:#161735d9}
+.biz-tick{vertical-align:middle;display:inline-flex}
+.biz-panel,.biz-mine{clear:both;display:grid;gap:8px;background:#eef2ff;color:#191936;border-radius:14px;padding:10px;margin:10px 0;border:1px solid #c4ccff;overflow-wrap:anywhere}
+.biz-mine{display:block;font-size:14px}
+.biz-mine summary{font-weight:750;padding:6px;cursor:pointer}
+.biz-mine a{display:inline-block;padding:8px 2px}
+.biz-panel button{color:white;background:#303bd3;border:2px solid #171838;border-radius:12px;min-height:44px;font:inherit;font-weight:700;padding:8px;cursor:pointer}
+.biz-panel .biz-toggle{display:flex;align-items:center;gap:7px;justify-content:space-between;color:#191936;background:#ffcd46;font-size:14px}
+.biz-panel button:disabled{opacity:.6;cursor:default}
+.biz-editor,.biz-editor label{display:grid;gap:8px;min-width:0;line-height:1.45;font-size:14px}
+.biz-editor p{margin:0}
+.biz-editor input:not([type=checkbox]){box-sizing:border-box;width:100%;min-width:0;padding:9px;border:1px solid #657098;border-radius:10px;background:white;color:#181837;font-size:16px}
+.biz-editor input[type=file]{font-size:13px}
+.biz-editor .biz-check{display:flex;align-items:flex-start;font-size:13px}
+.biz-check input{width:20px;height:20px;flex-shrink:0;accent-color:#303bd3}
+.biz-editor code{padding:10px;background:#fff;border-radius:8px;text-align:center;font-weight:bold;user-select:all}
+.biz-preview{width:100%;max-height:145px;object-fit:contain}
+.biz-panel [role=status]{font-weight:600}
+.biz-editor a{color:#283ba9;font-size:13px;padding:6px 0}

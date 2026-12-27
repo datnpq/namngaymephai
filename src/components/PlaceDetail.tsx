@@ -1,6 +1,8 @@
 import { tr, placeName } from '../i18n'
 import { NearbyLinks } from './ExploreNearby'
 import { EnergySource } from './EnergySource'
+import { pilot } from '../community/pilot'
+import { PlacePhoto } from './Business'
 import { SpotArt } from './SpotArt'
 import { useEffect, useState } from 'react'
 import {
@@ -27,7 +29,7 @@ import { sharePlace } from '../utils/share'
 import { BrandBadge } from './BrandBadge'
 
 interface PlaceDetailProps {
-  campSlot?: import('react').ReactNode
+  communitySlot?: import('react').ReactNode
   place: Place
   stations: Station[]
   distanceKm?: number
@@ -46,7 +48,7 @@ interface PlaceDetailProps {
 
 export function PlaceDetail({
   place,
-  campSlot,
+  communitySlot,
   stations,
   distanceKm,
   canPreviewRoute = false,
@@ -138,11 +140,11 @@ export function PlaceDetail({
         )}
       </div>
 
-      {!energy && <SpotArt spot={place} />}
+      {!energy && (pilot.has(place.id) ? <PlacePhoto place={place} cover /> : <SpotArt spot={place} />)}
       <h2 className="m-detail__name">{placeName(place)}</h2>
 
       <EnergySource kind={place.kind} place={place} />
-      {campSlot}
+      {communitySlot}
       {!camping && <div className="detail-specs">
         <div className="detail-spec">
           <span className="detail-spec__label">{tr("Giờ mở cửa")}</span>
@@ -150,7 +152,7 @@ export function PlaceDetail({
             {tr(place.openHours || 'Chưa cập nhật')}
           </strong>
           <span className="detail-spec__sub">
-            {tr(place.tags?.includes('24/7') ? 'Mở xuyên đêm' : energy ? '' : 'Theo OpenStreetMap')}
+            {tr(place.business?.hours ? 'Chủ quán cập nhật' : place.tags?.includes('24/7') ? 'Mở xuyên đêm' : energy ? '' : 'Theo OpenStreetMap')}
           </span>
         </div>
         <div className="detail-spec">

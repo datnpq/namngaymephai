@@ -1,0 +1,86 @@
+{
+  "ph0": {
+    "src": "https://commons.wikimedia.org/wiki/File:Vietnamese_Ph%E1%BB%9F.jpg",
+    "author": "Vietnamese Phở · Wikimedia Commons",
+    "license": "CC0",
+    "href": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "cf1": {
+    "src": "https://commons.wikimedia.org/wiki/File:Ca_Phe_Sua_Da.jpg",
+    "author": "Clarin",
+    "license": "CC BY 2.5",
+    "href": "https://creativecommons.org/licenses/by/2.5"
+  },
+  "cf2": {
+    "src": "https://commons.wikimedia.org/wiki/File:Vietnamese_Iced_Coffee_Ba_Chi_Canteen.jpg",
+    "author": "Infrogmation of New Orleans",
+    "license": "CC BY 2.0",
+    "href": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "cf3": {
+    "src": "https://commons.wikimedia.org/wiki/File:Vietnamese_coffee_2.jpg",
+    "author": "ProjectManhattan",
+    "license": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "cf4": {
+    "src": "https://commons.wikimedia.org/wiki/File:Vietnamese_Hot_Drip_Coffee_-_The_Big_Bowl.jpg",
+    "author": "Andy Li",
+    "license": "CC0",
+    "href": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "cf6": {
+    "src": "https://commons.wikimedia.org/wiki/File:C%C3%80_PH%C3%8A_KEM_TR%E1%BB%A8NG_(Egg_cream_coffee).jpg",
+    "author": "Souradeep.Dasgupta",
+    "license": "CC BY 4.0",
+    "href": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "tam2": {
+    "src": "https://commons.wikimedia.org/wiki/File:C%C6%A1m_t%E1%BA%A5m_b%C3%AC_ch%E1%BA%A3.jpg",
+    "author": "Vietcuongdao",
+    "license": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "tam4": {
+    "src": "https://commons.wikimedia.org/wiki/File:C%C6%A1m_t%E1%BA%A5m_SG_(c%C6%A1m_s%C6%B0%E1%BB%9Dn)_ng27th9n2020_(3).jpg",
+    "author": "Phương Huy",
+    "license": "CC0",
+    "href": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "mi0": {
+    "src": "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_m%C3%AC.jpg",
+    "author": "Stu Spivack",
+    "license": "CC BY-SA 2.0",
+    "href": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "mi5": {
+    "src": "https://commons.wikimedia.org/wiki/File:Traditional_Viet_Pork_Sausage_B%C3%A1nh_M%C3%AC,_B%C3%A1nh_M%C3%AC_B%C3%A1nh_M%C3%AC_Westfield_Carousel,_2026_(01).jpg",
+    "author": "Bahnfrend",
+    "license": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "xeo0": {
+    "src": "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_x%C3%A8o_1.jpg",
+    "author": "Kent Wang from Austin, TX",
+    "license": "CC BY-SA 2.0",
+    "href": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "xeo2": {
+    "src": "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_x%C3%A8o_with_n%C6%B0%E1%BB%9Bc_m%E1%BA%AFm.jpg",
+    "author": "Vivian D Nguyen",
+    "license": "CC BY-SA 2.0",
+    "href": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "bun0": {
+    "src": "https://commons.wikimedia.org/wiki/File:B%C3%BAn_Th%E1%BB%8Bt_N%C6%B0%E1%BB%9Bng_Ch%E1%BA%A3_Gi%C3%B2.JPG",
+    "author": "Calvin Neonardi",
+    "license": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "bun2": {
+    "src": "https://commons.wikimedia.org/wiki/File:B%C3%BAn_th%E1%BB%8Bt_n%C6%B0%E1%BB%9Bng_of_Aosun%27sIMG_20220811_150325_HDR_02.jpg",
+    "author": "経済特区",
+    "license": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+}

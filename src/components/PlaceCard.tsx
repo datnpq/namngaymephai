@@ -1,4 +1,6 @@
 import { tr, placeName } from '../i18n'
+import { pilot } from '../community/pilot'
+import { PlacePhoto, Verified } from './Business'
 import { SpotArt } from './SpotArt'
 import { Clock, Tent, BatteryPlus, Fuel, Coffee, Navigation, Utensils, Zap } from 'lucide-react'
 import type { Place } from '../types'
@@ -39,8 +41,8 @@ export function PlaceCard({ place, distanceKm, selected, onClick }: PlaceCardPro
         )}
       </div>
 
-      {!energy && <SpotArt spot={place} />}
-      <h3 className="station-card__name">{placeName(place)}</h3>
+      {!energy && (pilot.has(place.id) ? <PlacePhoto place={place} /> : <SpotArt spot={place} />)}
+      <h3 className="station-card__name">{placeName(place)} {place.business && <Verified />}</h3>
 
       {(place.address || energy) && <p className="station-card__address">
         {place.address || [place.province, place.lat.toFixed(5) + ', ' + place.lng.toFixed(5)].filter(Boolean).join(' · ')}

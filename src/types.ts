@@ -93,6 +93,7 @@ export interface StationsData {
 export type PlaceKind = 'cafe' | 'restaurant' | 'fast_food' | 'fuel' | 'swap' | 'camping'
 
 export interface Place {
+  business?: import('./community/business.ts').Listing
   id: string
   country: string
   kind: PlaceKind
