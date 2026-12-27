@@ -1,7 +1,6 @@
 import { tr, locale, language } from '../../i18n'
 import { LanguageButton } from '../../i18n/LanguageButton'
 import { PlaceTags } from '../PlaceTags'
-import { Route } from 'lucide-react'
 import { NetworkFilters } from '../NetworkFilters'
 import {
   CheckCircle2,
@@ -24,8 +23,6 @@ import { ModeTabs, placeUnits } from '../ModeTabs'
 import { CHARGE_FILTER_OPTIONS, COUNTRY_LABELS, RADIUS_OPTIONS, SORT_OPTIONS } from '../FilterBar'
 
 interface MobileTopBarProps {
-  onTrip: () => void
-  renderHeaderActions: (closeFilters: () => void) => ReactNode
   mode: AppMode
   onModeChange: (mode: AppMode) => void
   stationFilter: StationFilter
@@ -82,8 +79,6 @@ function ChipSelect({
 }
 
 export function MobileTopBar({
-  onTrip,
-  renderHeaderActions,
   mode,
   onModeChange,
   stationFilter,
@@ -160,9 +155,6 @@ export function MobileTopBar({
     <div className="m-topbar">
       <div className="m-mode-bar" role="tablist" aria-label={tr("Chọn loại địa điểm")}>
         <ModeTabs mobile mode={mode} onChange={onModeChange} />
-        <button type="button" className="m-mode-pill trip-launch" onClick={onTrip}>
-          <Route size={16} /> <span>{tr("Lịch trình")}</span>
-        </button>
       </div>
 
       <div className="m-search">
@@ -252,7 +244,6 @@ export function MobileTopBar({
             <dialog ref={dialog} className="station-filters" aria-labelledby="filters-heading">
               <header>
                 <h2 id="filters-heading">{tr("Bộ lọc trạm sạc")}</h2>
-                {renderHeaderActions(() => dialog.current?.close())}
                 <button onClick={() => dialog.current?.close()} aria-label={tr("Đóng bộ lọc")}>
                   <X />
                 </button>
@@ -400,7 +391,6 @@ export function MobileTopBar({
           <dialog ref={dialog} className="station-filters" aria-labelledby="place-filters-heading">
             <header>
               <h2 id="place-filters-heading">{tr('Lọc') + ' · ' + tr(placeUnits[mode])}</h2>
-              {renderHeaderActions(() => dialog.current?.close())}
               <button onClick={() => dialog.current?.close()} aria-label={tr("Đóng bộ lọc")}><X /></button>
             </header>
             <div className="station-filters__body">

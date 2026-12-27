@@ -28,7 +28,6 @@
 .panel__header:has(.browse-actions) { max-height: calc(100dvh - 145px); overflow-y: auto }
 #browse-filters { padding-top: 10px }
 .m-topbar .m-mode-bar .m-mode-pill { padding-inline: 3px }
-.m-topbar .m-mode-bar .trip-launch { background: var(--mango, var(--accent-soft)) }
 @media(max-width: 410px) {
   .m-topbar .m-mode-bar { gap: 3px }
   .m-topbar .m-mode-bar .m-mode-pill svg { display: none }

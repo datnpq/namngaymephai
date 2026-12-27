@@ -58,7 +58,7 @@ export function AccountButton({ user, busy, onSignIn, onOpenProfile }: AccountBu
 // chữ "Đăng nhập bằng Apple", đứng trước và to bằng nút Google.
 // Dùng <dialog> + showModal() để hộp luôn nằm trên cùng: trên mobile nút tài khoản nằm trong hộp
 // bộ lọc (cũng là <dialog> modal), một lớp phủ thường sẽ bị che và không bấm được.
-function SignInChooser() {
+export function SignInChooser() {
   const { open, choose } = useSignInChooser()
   const dialog = useRef<HTMLDialogElement>(null)
 

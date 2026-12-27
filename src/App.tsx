@@ -28,6 +28,8 @@ import { fetchPlaces } from './data/places'
 import { formatKm, haversineKm } from './utils/distance'
 import { matchesCharge, stationMaxPower } from './utils/pillars'
 import { normalizeText } from './utils/text'
+import { BottomNav, type NavTab } from './components/mobile/BottomNav'
+import { MePage } from './components/mobile/MePage'
 import { useGeolocation } from './hooks/useGeolocation'
 import { LocationHelp } from './components/LocationHelp'
 import { browserProblem, type LocationProblem } from './utils/locationProblem'
@@ -36,7 +38,8 @@ import { useAppLinks, useBackHandler } from './native/back'
 import type { AppLink } from './native/links'
 import { useSavedStations } from './hooks/useSavedStations'
 import { useAuth } from './hooks/useAuth'
-import { AccountButton } from './components/AccountButton'
+import { AccountButton, SignInChooser } from './components/AccountButton'
+import { canSignInWithApple } from './firebase'
 import { CommunityProfile } from './components/CommunityProfile'
 import { CommunityReport } from './components/CommunityReport'
 import { useCommunity } from './hooks/useCommunity'
@@ -147,6 +150,15 @@ export default function App() {
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', tumlum ? '#eef1ff' : '#0f766e')
   }, [tumlum])
 
+  const toggleTheme = () => {
+    track('change_theme')
+    setTumlum(!tumlum)
+    try {
+      localStorage.setItem(THEME_KEY, tumlum ? 'classic' : 'tumlum')
+    } catch {
+      // Vẫn đổi được giao diện trong phiên này nếu trình duyệt chặn lưu trữ.
+    }
+  }
   const themeLabel = tumlum ? 'Chuyển sang giao diện cũ' : 'Dùng giao diện TùmLum'
   const themeButton = (
     <button
@@ -154,15 +166,7 @@ export default function App() {
       className="theme-switch"
       aria-label={tr(themeLabel)}
       title={tr(themeLabel)}
-      onClick={() => {
-        track('change_theme')
-        setTumlum(!tumlum)
-        try {
-          localStorage.setItem(THEME_KEY, tumlum ? 'classic' : 'tumlum')
-        } catch {
-          // Vẫn đổi được giao diện trong phiên này nếu trình duyệt chặn lưu trữ.
-        }
-      }}
+      onClick={toggleTheme}
     >
       <Palette size={19} strokeWidth={2.3} aria-hidden="true" />
     </button>
@@ -218,10 +222,10 @@ export default function App() {
   const openChargingApps = showsAppDirectory(nativePlatform)
     ? () => { track('charging_apps_open'); setAppsOpen(true) }
     : undefined
-  const headerActions = (closeFilters?: () => void) => (
+  const headerActions = () => (
     <>
       {auth.enabled && (
-        <AccountButton user={auth.user} busy={auth.busy} onSignIn={() => { closeFilters?.(); auth.signIn() }} onOpenProfile={() => { closeFilters?.(); track('community_open'); setProfileOpen(true) }} />
+        <AccountButton user={auth.user} busy={auth.busy} onSignIn={() => { auth.signIn() }} onOpenProfile={() => { track('community_open'); setProfileOpen(true) }} />
       )}
       {themeButton}
       {openChargingApps && <button
@@ -229,13 +233,14 @@ export default function App() {
         className="apps-open-btn"
         aria-label={tr("Danh mục ứng dụng sạc")}
         title={tr("Danh mục ứng dụng sạc xe điện")}
-        onClick={() => { closeFilters?.(); openChargingApps() }}
+        onClick={() => { openChargingApps() }}
       >
         <Smartphone size={16} strokeWidth={2.2} aria-hidden="true" />
       </button>}
     </>
   )
   const [profileOpen, setProfileOpen] = useState(false)
+  const [meOpen, setMeOpen] = useState(false)
   const community = useCommunity(auth.user, mode === 'stations')
   // Mở hồ sơ: vẽ ngay bằng số đã có, đồng thời lấy lại điểm mới nhất (có thể đã được người khác xác nhận).
   const refreshCommunityProfile = community.refreshProfile
@@ -976,7 +981,51 @@ export default function App() {
     if (!geo.location) setNearMe(false)
   }
 
+  // Tab "Đã lưu" là danh sách trạm chỉ lọc theo trái tim. Rời tab thì trả lại bộ lọc đang dùng trước đó.
+  const beforeSaved = useRef<{ filter: StationFilter; nearMe: boolean; anchor: AnchorPoint | null; mode: AppMode } | null>(null)
+  const savedOpen = mode === 'stations' && stationFilter.onlySaved
+
+  function openSaved() {
+    if (savedOpen) return setSelection(null)
+    beforeSaved.current = { filter: stationFilter, nearMe, anchor: anchorPoint, mode }
+    setMode('stations')
+    setSelection(null)
+    setNearMe(false)
+    setAnchorPoint(null)
+    setStationFilter({ ...DEFAULT_STATION_FILTER, network: 'all', onlySaved: true })
+    setSheetSnap('full')
+  }
+
+  function leaveSaved(nextMode?: AppMode) {
+    const before = beforeSaved.current
+    beforeSaved.current = null
+    setSelection(null)
+    setStationFilter({ ...(before?.filter ?? userDefaultFilter), onlySaved: false })
+    if (before) {
+      setNearMe(before.nearMe)
+      setAnchorPoint(before.anchor)
+    }
+    setMode(nextMode ?? before?.mode ?? 'stations')
+    setSheetSnap('half')
+  }
+
+  const navTab: NavTab = planning ? 'trip' : meOpen ? 'me' : savedOpen ? 'saved' : 'map'
+  function handleNav(tab: NavTab) {
+    track('nav_tab', { tab_name: tab })
+    setPlanning(tab === 'trip')
+    setMeOpen(tab === 'me')
+    if (tab === 'saved') openSaved()
+    if (tab !== 'map') return
+    if (savedOpen) leaveSaved()
+    else if (navTab === 'map') {
+      // Bấm lại tab đang mở: về danh sách.
+      setSelection(null)
+      setSheetSnap('half')
+    }
+  }
+
   const handleModeChange = (nextMode: AppMode) => {
+    if (savedOpen) return leaveSaved(nextMode)
     if (nextMode === mode) return
     setPlaceFilter(DEFAULT_PLACE_FILTER)
     setMode(nextMode)
@@ -995,6 +1044,7 @@ export default function App() {
   }
 
   const handleOpenStation = (stationId: string) => {
+    setMeOpen(false)
     setMode('stations')
     const target = stations?.find((s) => s.id === stationId)
     setStationFilter(target && !inScope(target.brand, userDefaultFilter.network)
@@ -1064,18 +1114,21 @@ export default function App() {
 
   // ---------- App iOS/Android (trên web các hook này không làm gì) ----------
   // Nút Back của Android đóng lớp mở sau cùng trước; hết lớp thì app mới lui về nền.
+  useBackHandler(isMobile && savedOpen && !planning, () => leaveSaved())
   useBackHandler(isMobile && sheetSnap === 'full' && !selection && !planning, () => setSheetSnap('half'))
   useBackHandler(selection !== null && !planning, () => {
     if (isMobile && selection?.origin === 'list') backToList()
     else handleClearSelection()
   })
   useBackHandler(planning, () => setPlanning(false))
+  useBackHandler(meOpen, () => setMeOpen(false))
   useBackHandler(profileOpen, () => setProfileOpen(false))
   useBackHandler(vehiclePickerOpen, () => setVehiclePickerOpen(false))
   useBackHandler(addOpen, () => setAddOpen(false))
   useBackHandler(appsOpen, () => setAppsOpen(false))
 
   const handleFilterBrandFromApps = (brand: string) => {
+    setMeOpen(false)
     setMode('stations')
     setSelection(null)
     setStationFilter((f) => ({
@@ -1094,6 +1147,7 @@ export default function App() {
     if (!appLink || !stations) return
     setAppLink(null)
     setProfileOpen(false)
+    setMeOpen(false)
     setVehiclePickerOpen(false)
     setAddOpen(false)
     setAppsOpen(false)
@@ -1220,8 +1274,9 @@ export default function App() {
             stationFilter.onlySaved && !saved.size
               ? 'Chạm vào trái tim trên thẻ trạm để lưu vào thiết bị này.'
               : 'Không có trạm khớp với bộ lọc. Một số trạm thiếu thông tin.',
-          emptyActionLabel: 'Xóa bộ lọc',
-          onEmptyAction: handleReset
+          ...(stationFilter.onlySaved && !saved.size && isMobile
+            ? { emptyActionLabel: 'Về bản đồ', onEmptyAction: () => leaveSaved() }
+            : { emptyActionLabel: 'Xóa bộ lọc', onEmptyAction: handleReset })
         }
       : {}
 
@@ -1238,19 +1293,26 @@ export default function App() {
     )
   }
 
+  const bottomNav = isMobile && <BottomNav active={navTab} photoUrl={auth.user?.photoUrl} onChange={handleNav} />
+
+  // Khung ngoài có cả ở máy tính để xoay ngang máy tính bảng không làm mất lịch trình đang xem.
   if (planning) return (
+    <div className="m-shell" data-theme={tumlum ? 'tumlum' : 'classic'}>
     <TripPlanner camps={camps} tumlum={tumlum} stations={stations} food={food} location={geo.location}
       preferredModel={vehicle?.tripModel}
       miniEV={vehicle?.id === 'wuling-mini'}
       initialNetwork={stationFilter.brand !== 'all' ? stationFilter.brand : stationFilter.vetcPartner ? 'vetc'
         : stationFilter.network === 'vinfast' ? 'VinFast' : stationFilter.network}
       onClose={() => setPlanning(false)} />
+    {bottomNav}
+    </div>
   )
 
   // ---------- Mobile: map fullscreen + topbar nổi + bottom sheet ----------
   if (isMobile) {
     const activeTitle = selectedStation?.name ?? selectedPlace?.name
     return (
+      <div className="m-shell" data-theme={tumlum ? 'tumlum' : 'classic'}>
       <div className="m-app" data-theme={tumlum ? 'tumlum' : 'classic'}>
         <div className="m-map">
           <MapView
@@ -1289,8 +1351,6 @@ export default function App() {
           </button>
         )}
         <MobileTopBar
-          onTrip={() => setPlanning(true)}
-          renderHeaderActions={headerActions}
           mode={mode}
           onModeChange={handleModeChange}
           stationFilter={stationFilter}
@@ -1478,6 +1538,22 @@ export default function App() {
               )}
           </div>
         </MobileSheet>
+        {meOpen && (
+          <MePage
+            user={auth.user}
+            loginEnabled={auth.enabled}
+            signInBusy={auth.busy}
+            vehicleLabel={vehicle?.label ?? null}
+            tumlum={tumlum}
+            onSignIn={() => void auth.signIn()}
+            onOpenProfile={() => { track('community_open'); setProfileOpen(true) }}
+            onPickVehicle={() => setVehiclePickerOpen(true)}
+            onToggleTheme={toggleTheme}
+            onOpenApps={openChargingApps}
+          />
+        )}
+        {/* Hộp chọn Apple / Google luôn phải có mặt, thiếu nó thì iOS chỉ còn đăng nhập Apple. */}
+        {auth.enabled && !auth.user && canSignInWithApple && <SignInChooser />}
         {pwa.guideOpen && <InstallGuideModal platform={pwa.platform} onClose={pwa.closeGuide} />}
         {profileOpen && auth.user && (
           <CommunityProfile
@@ -1532,6 +1608,8 @@ export default function App() {
             {tr(community.toast.text)}
           </div>
         )}
+      </div>
+      {bottomNav}
       </div>
     )
   }
