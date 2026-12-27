@@ -86,6 +86,11 @@ interface UseMapLibreOptions {
   onSelect: (selection: Selection) => void
   onClearSelection: () => void
   onUserLocation: (location: UserLocation) => void
+  onLocateError?: (code: number) => void
+  /** Có nút định vị riêng (app) thì không gắn nút của MapLibre. */
+  ownLocate?: boolean
+  /** Tăng lên mỗi lần bấm nút định vị riêng: bay về vị trí và chạy theo tới khi người dùng kéo bản đồ. */
+  recenter?: number
   isMobile: boolean
 }
 
@@ -661,6 +666,9 @@ export function useMapLibre({
   onSelect,
   onClearSelection,
   onUserLocation,
+  onLocateError,
+  ownLocate = false,
+  recenter = 0,
   isMobile
 }: UseMapLibreOptions) {
   const containerRef = useRef<HTMLDivElement>(null)
@@ -683,6 +691,9 @@ export function useMapLibre({
   onClearSelectionRef.current = onClearSelection
   const onUserLocationRef = useRef(onUserLocation)
   onUserLocationRef.current = onUserLocation
+  const onLocateErrorRef = useRef(onLocateError)
+  onLocateErrorRef.current = onLocateError
+  const followRef = useRef(false)
   const modeRef = useRef(mode)
   modeRef.current = mode
   const stationsRef = useRef(stations)
@@ -753,7 +764,9 @@ export function useMapLibre({
       trackUserLocation: true,
       showUserLocation: true
     })
-    map.addControl(geolocate, 'top-right')
+    if (!ownLocate) map.addControl(geolocate, 'top-right')
+    geolocate.on('error', (e) => onLocateErrorRef.current?.(e.code))
+    map.on('dragstart', () => { followRef.current = false })
     geolocate.on('trackuserlocationstart', () => track('map_locate'))
     geolocate.on('geolocate', (e) => {
       onUserLocationRef.current({ lat: e.coords.latitude, lng: e.coords.longitude })
@@ -1027,6 +1040,19 @@ export function useMapLibre({
     }
     wasNearMeActiveRef.current = nearMeActive
   }, [userLocation, nearMe, styleGeneration])
+
+  const recenteredRef = useRef(recenter)
+  useEffect(() => {
+    const map = mapRef.current
+    if (!map || !recenter) return
+    const pressed = recenteredRef.current !== recenter
+    if (pressed) followRef.current = true
+    if (!userLocation || !followRef.current) return
+    recenteredRef.current = recenter
+    const center: [number, number] = [userLocation.lng, userLocation.lat]
+    if (pressed) map.flyTo({ center, zoom: Math.max(map.getZoom(), 14), duration: 900, essential: true })
+    else map.easeTo({ center, duration: 500 })
+  }, [recenter, userLocation])
 
   useEffect(() => {
     const map = mapRef.current

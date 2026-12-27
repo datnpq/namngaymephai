@@ -29,6 +29,8 @@ import { formatKm, haversineKm } from './utils/distance'
 import { matchesCharge, stationMaxPower } from './utils/pillars'
 import { normalizeText } from './utils/text'
 import { useGeolocation } from './hooks/useGeolocation'
+import { LocationHelp } from './components/LocationHelp'
+import { browserProblem, type LocationProblem } from './utils/locationProblem'
 import { useIsMobile } from './hooks/useIsMobile'
 import { useAppLinks, useBackHandler } from './native/back'
 import type { AppLink } from './native/links'
@@ -204,6 +206,10 @@ export default function App() {
   } | null>(null)
   const searchInputRef = useRef<HTMLInputElement>(null)
   const geo = useGeolocation()
+  // Việc người dùng đang chờ vị trí, để bật quyền xong thì làm tiếp đúng việc đó.
+  const locateFor = useRef<(() => void) | null>(null)
+  const [locationHelp, setLocationHelp] = useState<LocationProblem | null>(null)
+  const [recenter, setRecenter] = useState(0)
   const isMobile = useIsMobile()
   const pwa = usePwaInstall()
   const auth = useAuth()
@@ -485,8 +491,10 @@ export default function App() {
     }
     if (params.get('nearme') === '1') {
       setNearMe(true)
+      locateFor.current = locateNearMe
       geo.locate()
     } else if (initialNearMe.on && !geo.location) {
+      locateFor.current = null
       geo.locate()
     }
   }, [stations, mode, geo, data, initialNearMe])
@@ -880,6 +888,54 @@ export default function App() {
     }
   }, [geo.location, geo.error, geo.locating, loadRoute])
 
+  // Không lấy được vị trí: hiện hướng dẫn thay vì để nút "Gần tôi" bấm mãi không có gì.
+  useEffect(() => {
+    if (!geo.failure) return
+    if (!anchorPoint && !geo.location) setNearMe(false)
+    if (locateFor.current) setLocationHelp(geo.failure.problem)
+  }, [geo.failure])
+  useEffect(() => {
+    if (!geo.location) return
+    locateFor.current = null
+    setLocationHelp(null)
+  }, [geo.location])
+  // Chỉ theo dõi sau khi đã có vị trí lần đầu, để máy không hỏi quyền hai lần.
+  const hasLocation = geo.location !== null
+  useEffect(() => {
+    if (recenter > 0 && hasLocation) void geo.watch()
+  }, [recenter, hasLocation])
+
+  function locateNearMe() {
+    setNearMe(true)
+    locateFor.current = locateNearMe
+    geo.locate()
+  }
+
+  // Nút định vị trên bản đồ của app: đưa bản đồ về chỗ mình đứng rồi chạy theo.
+  function locateOnMap() {
+    track('map_locate')
+    setRecenter((n) => n + 1)
+    if (geo.location) return
+    locateFor.current = locateOnMap
+    geo.locate()
+  }
+
+  const locationHelpDialog = locationHelp && (
+    <LocationHelp
+      problem={locationHelp}
+      locating={geo.locating}
+      onRetry={() => locateFor.current?.()}
+      onSearch={() => {
+        const input = isMobile ? document.querySelector<HTMLInputElement>('.m-search input') : searchInputRef.current
+        input?.focus()
+      }}
+      onClose={() => {
+        locateFor.current = null
+        setLocationHelp(null)
+      }}
+    />
+  )
+
   const handlePreviewRoute = (target: {
     id: string
     lat: number
@@ -893,6 +949,7 @@ export default function App() {
       pendingRouteTargetRef.current = target
       setRouteError(null)
       setRouteLoading(true)
+      locateFor.current = () => handlePreviewRoute(target)
       geo.locate()
     }
   }
@@ -954,8 +1011,8 @@ export default function App() {
       setNearMe(false)
       return
     }
-    setNearMe(true)
-    if (!geo.location) geo.locate()
+    if (geo.location) setNearMe(true)
+    else locateNearMe()
   }
 
   const handleNearMeOff = () => {
@@ -973,6 +1030,14 @@ export default function App() {
     setRouteError(null)
     setNearMe(false)
     setNearMeRadiusKm(RADIUS_OPTIONS[0])
+  }
+
+  // Nút định vị có sẵn của bản đồ (bản web).
+  const handleMapLocateError = (code: number) => {
+    // Chỉ báo khi bị chặn quyền; mất sóng GPS thoáng qua thì nút tự thử lại.
+    if (code !== 1) return
+    locateFor.current = locateOnMap
+    geo.fail(browserProblem(code))
   }
 
   const handleUserLocation = (location: UserLocation) => {
@@ -1045,7 +1110,7 @@ export default function App() {
       setAnchorPoint(null)
       setNearMe(true)
     }
-    if (appLink.nearMe && !geo.location) geo.locate()
+    if (appLink.nearMe && !geo.location) locateNearMe()
     setMode(appLink.mode)
     if (isMobile) setSheetSnap('half')
     if (appLink.mode === 'stations') {
@@ -1093,7 +1158,7 @@ export default function App() {
         location={geo.location}
         locating={geo.locating}
         locationError={geo.error}
-        onLocate={geo.locate}
+        onLocate={() => { locateFor.current = null; geo.locate() }}
         onSubmit={submitNewStation}
         onOpenExisting={(id) => {
           track('station_submit_existing')
@@ -1205,6 +1270,10 @@ export default function App() {
             onSelect={handleSelect}
             onClearSelection={handleClearSelection}
             onUserLocation={handleUserLocation}
+            onLocateError={handleMapLocateError}
+            onLocate={isNative ? locateOnMap : undefined}
+            locating={geo.locating}
+            recenter={recenter}
             onAddStation={auth.enabled ? () => openAddStation('map') : undefined}
           />
           {mapLoadingPill}
@@ -1438,6 +1507,7 @@ export default function App() {
           />
         )}
         {addStation}
+        {locationHelpDialog}
         {vehiclePickerOpen && (
           <VehiclePicker
             value={vehicle}
@@ -1736,6 +1806,7 @@ export default function App() {
           onSelect={setSelection}
           onClearSelection={handleClearSelection}
           onUserLocation={handleUserLocation}
+          onLocateError={handleMapLocateError}
           onAddStation={auth.enabled ? () => openAddStation('map') : undefined}
         />
         {mapLoadingPill}
@@ -1768,6 +1839,7 @@ export default function App() {
         />
       )}
       {addStation}
+      {locationHelpDialog}
       {vehiclePickerOpen && (
         <VehiclePicker
           value={vehicle}

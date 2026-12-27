@@ -1,43 +1,60 @@
 // Phần chỉ chạy trong app iOS/Android. main.tsx chỉ nạp file này ở bản build native,
 // nên các plugin Capacitor bên dưới không lọt vào bản web.
-import { SystemBars, SystemBarsStyle, SystemBarType } from '@capacitor/core'
+import { registerPlugin, SystemBars, SystemBarsStyle, SystemBarType } from '@capacitor/core'
 import { App } from '@capacitor/app'
 import { AppLauncher } from '@capacitor/app-launcher'
 import { Geolocation } from '@capacitor/geolocation'
 import { Share } from '@capacitor/share'
 import { nativePlatform } from '../platform.ts'
+import { LocationError, permissionProblem, pluginProblem } from '../utils/locationProblem.ts'
 import { handleBack } from './back.ts'
 import { emitAppLink, provideNative } from './bridge.ts'
 import { refreshData } from './freshData.ts'
 import { appleMapsUrl, isExternalHref, parseAppLink } from './links.ts'
 
-const GEO_DENIED = 'App chưa được cấp quyền vị trí. Bạn bật lại trong Cài đặt › Ứng dụng › Nằm Ngay Mé Phải › Quyền nhé'
-const GEO_OFF = 'Máy đang tắt định vị. Bạn bật Vị trí (GPS) rồi thử lại nhé'
-const GEO_TIMEOUT = 'Chưa bắt được vị trí. Bạn ra chỗ thoáng hơn rồi thử lại nhé'
-const GEO_FAILED = 'Không lấy được vị trí. Bạn thử lại sau ít phút nhé'
-
-// Mã lỗi của @capacitor/geolocation (OS-PLUG-GLOC-00xx).
-function geoMessage(err: unknown): string {
-  const e = err as { code?: string; message?: string } | null
-  const text = `${e?.code ?? ''} ${e?.message ?? ''}`
-  if (/GLOC-0003|denied/i.test(text) && !/GLOC-0009/.test(text)) return GEO_DENIED
-  if (/GLOC-00(07|09|16|17)|not enabled|disabled/i.test(text)) return GEO_OFF
-  if (/GLOC-0010|time/i.test(text)) return GEO_TIMEOUT
-  return GEO_FAILED
-}
+// Android: MainActivity đăng ký plugin nhỏ này (AppSettingsPlugin.java). iOS mở bằng app-settings: bên dưới.
+const AppSettings = registerPlugin<{ open(opts: { screen: 'app' | 'location' }): Promise<void> }>('AppSettings')
 
 async function locate(): Promise<{ lat: number; lng: number }> {
   try {
     // checkPermissions ném lỗi khi máy tắt hẳn dịch vụ định vị.
     let status = await Geolocation.checkPermissions()
-    const granted = () => status.location === 'granted' || status.coarseLocation === 'granted'
-    if (!granted()) status = await Geolocation.requestPermissions()
-    if (!granted()) throw new Error(GEO_DENIED)
+    if (permissionProblem(status)) status = await Geolocation.requestPermissions()
+    const problem = permissionProblem(status)
+    if (problem) throw new LocationError(problem)
     const pos = await Geolocation.getCurrentPosition({ enableHighAccuracy: true, timeout: 15000, maximumAge: 30000 })
     return { lat: pos.coords.latitude, lng: pos.coords.longitude }
   } catch (err) {
-    const known = [GEO_DENIED, GEO_OFF, GEO_TIMEOUT].includes((err as Error)?.message)
-    throw known ? err : new Error(geoMessage(err))
+    throw err instanceof LocationError ? err : new LocationError(pluginProblem(err))
+  }
+}
+
+async function watchLocation(onMove: (location: { lat: number; lng: number }) => void): Promise<() => void> {
+  const id = await Geolocation.watchPosition({ enableHighAccuracy: true, timeout: 15000 }, (pos) => {
+    if (pos) onMove({ lat: pos.coords.latitude, lng: pos.coords.longitude })
+  })
+  return () => void Geolocation.clearWatch({ id }).catch(() => {})
+}
+
+async function locationReady(): Promise<boolean> {
+  try {
+    return permissionProblem(await Geolocation.checkPermissions()) === null
+  } catch {
+    return false
+  }
+}
+
+async function openSettings(screen: 'app' | 'location'): Promise<boolean> {
+  try {
+    if (nativePlatform === 'ios') {
+      // Giá trị của UIApplication.openSettingsURLString: trang cài đặt của chính app này.
+      // iOS không cho app mở thẳng trang bật/tắt định vị chung.
+      return (await AppLauncher.openUrl({ url: 'app-settings:' })).completed
+    }
+    await AppSettings.open({ screen })
+    return true
+  } catch {
+    return false
   }
 }
 
@@ -137,6 +154,9 @@ export function initNative(): void {
   provideNative({
     share,
     locate,
+    watchLocation,
+    locationReady,
+    openSettings,
     setStatusBarDark(dark) {
       // Dải nền dưới thanh trạng thái (native.css) đổi màu theo bản đồ.
       document.documentElement.classList.toggle('status-dark', dark)

@@ -1,6 +1,6 @@
 import { tr } from '../i18n'
 import { useEffect, useRef, useState } from 'react'
-import { Check, Coffee, Compass, Globe2, Info, Layers, Map as MapIcon, MapPinPlus, Moon, Satellite, Sun } from 'lucide-react'
+import { Check, Coffee, Compass, Globe2, Info, Layers, LocateFixed, Map as MapIcon, MapPinPlus, Moon, Satellite, Sun } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { useMapLibre, type MapStyleKey, type Selection } from '../hooks/useMapLibre'
 import type { AppMode, Place, Station, UserLocation } from '../types'
@@ -27,6 +27,11 @@ interface MapViewProps {
   onSelect: (selection: Selection) => void
   onClearSelection: () => void
   onUserLocation: (location: UserLocation) => void
+  onLocateError?: (code: number) => void
+  /** App: nút định vị riêng, đi qua quyền của máy thay cho nút có sẵn của bản đồ. */
+  onLocate?: () => void
+  locating?: boolean
+  recenter?: number
   /** Mở form báo trạm mới; không truyền thì không hiện nút. */
   onAddStation?: () => void
   variant?: 'desktop' | 'mobile'
@@ -44,9 +49,10 @@ const STYLE_OPTIONS: { key: MapStyleKey; label: string; Icon: LucideIcon }[] = [
     : [])
 ]
 
-export function MapView({ variant = 'desktop', onAddStation, ...props }: MapViewProps) {
+export function MapView({ variant = 'desktop', onAddStation, onLocate, locating, ...props }: MapViewProps) {
   const { containerRef, styleKey, changeStyle, globe, toggleGlobe, mapError } = useMapLibre({
     ...props,
+    ownLocate: Boolean(onLocate),
     isMobile: variant === 'mobile'
   })
   const [layersOpen, setLayersOpen] = useState(false)
@@ -224,6 +230,12 @@ export function MapView({ variant = 'desktop', onAddStation, ...props }: MapView
           >
             <Layers size={21} strokeWidth={2} aria-hidden="true" />
           </button>
+          {onLocate && (
+            <button type="button" className="m-fab m-fab--locate" onClick={onLocate} disabled={locating}
+              aria-label={tr("Về vị trí của tôi")}>
+              <LocateFixed size={21} strokeWidth={2} aria-hidden="true" />
+            </button>
+          )}
           {onAddStation && props.mode === 'stations' && (
             <button type="button" className="m-fab m-fab--add" onClick={onAddStation} aria-label={tr("Báo trạm mới")}>
               <MapPinPlus size={21} strokeWidth={2} aria-hidden="true" />

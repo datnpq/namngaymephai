@@ -8,6 +8,12 @@ export interface NativeApi {
   share(opts: { title: string; text: string; url: string }): Promise<'shared' | 'cancelled'>
   /** Xin quyền rồi lấy vị trí. Lỗi ném ra có sẵn câu tiếng Việt để hiện cho người dùng. */
   locate(): Promise<{ lat: number; lng: number }>
+  /** Theo dõi vị trí khi đang đi. Trả về hàm để dừng. */
+  watchLocation(onMove: (location: { lat: number; lng: number }) => void): Promise<() => void>
+  /** Đã có quyền và máy đang bật định vị chưa (không hiện hộp xin quyền). */
+  locationReady(): Promise<boolean>
+  /** Mở trang cài đặt để bật quyền ('app') hoặc bật định vị của máy ('location'). */
+  openSettings(screen: 'app' | 'location'): Promise<boolean>
   /** Nền dưới thanh trạng thái đang tối (bản đồ tối, vệ tinh) hay sáng. */
   setStatusBarDark(dark: boolean): void
 }

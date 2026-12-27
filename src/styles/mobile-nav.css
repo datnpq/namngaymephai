@@ -1,0 +1,24 @@
+/* Hộp hướng dẫn bật vị trí */
+.loc-help {
+  width: min(400px, calc(100% - 28px)); max-height: 90dvh; margin: auto; padding: 0; overflow: auto;
+  color: #1b1a3a; background: #fff; border: 2px solid #1b1a3a; border-radius: 22px;
+  font-family: "Be Vietnam Pro", system-ui, sans-serif;
+}
+.loc-help::backdrop { background: rgb(27 26 58 / .5) }
+.loc-help__body { position: relative; display: flex; flex-direction: column; gap: 9px; padding: 20px 18px 18px }
+.loc-help__body > svg { color: #2f3bd6 }
+.loc-help h2 { margin: 0; padding-right: 36px; font-size: 1.15rem; line-height: 1.35 }
+.loc-help ol { margin: 0; padding-left: 1.3em; line-height: 1.5; font-size: .93rem }
+.loc-help ol:has(> li:only-child) { list-style: none; padding-left: 0 }
+.loc-help p { margin: 0 0 4px; font-size: .82rem; line-height: 1.45; color: #57577a }
+.loc-help button {
+  display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 6px 14px;
+  font: inherit; font-weight: 700; color: #1b1a3a; background: #eef1ff; border: 1.5px solid #1b1a3a; border-radius: 13px; cursor: pointer;
+}
+.loc-help button.loc-help__main { color: #fff; background: #2f3bd6 }
+.loc-help button:disabled { opacity: .6 }
+.loc-help .loc-help__close { position: absolute; top: 12px; right: 12px; width: 40px; min-height: 40px; padding: 0; border: 0; border-radius: 50% }
+
+/* Nút định vị riêng của app, đứng đúng chỗ nút của MapLibre. */
+.m-app .m-fab--locate { position: absolute; right: 0; top: calc(var(--map-control-size) + var(--map-control-gap)) }
+.m-app .m-fab--locate:disabled { opacity: .6 }
