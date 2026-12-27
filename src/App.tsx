@@ -499,7 +499,9 @@ export default function App() {
       locateFor.current = locateNearMe
       geo.locate()
     } else if (initialNearMe.on && !geo.location) {
-      locateFor.current = null
+      // Trang nạp lại lúc máy đang hỏi quyền cũng vào đây, nên bị từ chối vẫn phải hướng dẫn.
+      // Hỏng thì "Gần tôi" tự tắt, nên mỗi phiên chỉ hiện một lần.
+      locateFor.current = locateNearMe
       geo.locate()
     }
   }, [stations, mode, geo, data, initialNearMe])
@@ -1000,7 +1002,8 @@ export default function App() {
     const before = beforeSaved.current
     beforeSaved.current = null
     setSelection(null)
-    setStationFilter({ ...(before?.filter ?? userDefaultFilter), onlySaved: false })
+    // Bật "Trạm đã lưu" từ hộp bộ lọc thì không có bản cũ: giữ nguyên các lọc khác.
+    setStationFilter({ ...(before?.filter ?? stationFilter), onlySaved: false })
     if (before) {
       setNearMe(before.nearMe)
       setAnchorPoint(before.anchor)
@@ -1212,7 +1215,7 @@ export default function App() {
         location={geo.location}
         locating={geo.locating}
         locationError={geo.error}
-        onLocate={() => { locateFor.current = null; geo.locate() }}
+        onLocate={() => { if (!geo.locating) locateFor.current = null; geo.locate() }}
         onSubmit={submitNewStation}
         onOpenExisting={(id) => {
           track('station_submit_existing')
