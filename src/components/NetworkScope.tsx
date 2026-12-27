@@ -1,6 +1,6 @@
 import { tr, locale } from '../i18n'
 import { Car } from 'lucide-react'
-import { VETC_LOGO } from '../utils/brands'
+import { getBrandMeta, VETC_LOGO } from '../utils/brands'
 import type { NetworkScope as Scope, VehicleOption } from '../community/vehicles'
 
 interface NetworkScopeProps {
@@ -60,7 +60,7 @@ export function NetworkScope(props: NetworkScopeProps) {
         {['TMT-EGREEN', 'SolarEV', 'ESKY Charge', 'ChargeLink'].map(name => (
           <button key={name} type="button" aria-pressed={brand === name}
             title={tr(name)} onClick={() => onQuick(name)}>
-            {tr(name === 'TMT-EGREEN' ? 'TMT' : name === 'ESKY Charge' ? 'Esky' : name)}
+            <img className="vetc-logo" src={getBrandMeta(name).logo} alt="" /> {tr(name === 'TMT-EGREEN' ? 'TMT' : name === 'ESKY Charge' ? 'Esky' : name)}
           </button>
         ))}
       </div>

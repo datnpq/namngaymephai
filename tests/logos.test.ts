@@ -30,4 +30,11 @@ describe('logo các hãng', () => {
     assert.notEqual(getBrandMeta('Khmer EV').logo, getBrandMeta('Khác').logo)
     assert.ok(!SUBMISSION_BRANDS.some((b) => b.key === 'khmerev'))
   })
+  it('mọi nút lọc nhanh mạng sạc đều có logo thật', () => {
+    const source = readFileSync(new URL('../src/components/NetworkScope.tsx', import.meta.url), 'utf8')
+    const names = [...source.match(/\{\[(.*)\]\.map\(name/)![1].matchAll(/'([^']+)'/g)].map((m) => m[1])
+    assert.ok(names.length >= 4)
+    for (const name of names) assert.notEqual(getBrandMeta(name).logo, getBrandMeta('Khác').logo, name)
+    assert.match(source, /src=\{getBrandMeta\(name\)\.logo\}/)
+  })
 })
