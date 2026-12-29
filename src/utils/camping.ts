@@ -42,10 +42,10 @@ export function planNight(night: CampNight, stations: Station[], food: Place[], 
   // bắt đầu từ trạm gần bãi nhất để qua đêm còn nhiều pin nhất.
   for (const stop of chargeStops(stopsBefore,km,b,network,radius).reverse()) {
     const detour = 2 * stop.offset * 100 / b.range
-    const to = planBattery(stopsBefore.filter(s => s.km < stop.km),food,stop.km,b,network,radius)
-    if (to.arrival === null || to.arrival - detour < b.reserve) continue
     const arrival = Math.floor(b.target - detour - (km - stop.km) * 100 / b.range + 1e-8)
     if (arrival < b.reserve || arrival <= direct.atCamp) continue
+    const to = planBattery(stopsBefore.filter(s => s.km < stop.km),food,stop.km,b,network,radius)
+    if (to.arrival === null || to.arrival - detour < b.reserve) continue
     const plan = finish({ arrival, limit: km,
       charges: [...to.charges, { stop, arrival: Math.floor(to.arrival - detour), meal: mealNear(stop.point as Station,food) }] })
     if (plan.arrival !== null) return plan

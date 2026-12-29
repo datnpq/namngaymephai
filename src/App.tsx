@@ -290,7 +290,8 @@ export default function App() {
     vehicleSyncedFor.current = auth.user.uid
     // Lần trước đổi xe mà mất mạng: gửi lại lựa chọn đó thay vì để hồ sơ cũ ghi đè.
     const unsent = readUnsentVehicle(auth.user.uid)
-    if (unsent) return pushVehicle(auth.user.uid, unsent)
+    if (unsent && unsent.vehicle === (vehicle?.id ?? null)) return pushVehicle(auth.user.uid, unsent)
+    if (unsent) writeUnsentVehicle(auth.user.uid, null)
     if (!profile.vehicle || profile.vehicle === vehicle?.id) return
     setVehicle(profile.vehicle)
     if (!selection && !new URLSearchParams(window.location.search).has('station')) {

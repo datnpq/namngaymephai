@@ -97,7 +97,7 @@ interface Props {
 }
 
 export function TripPlanner({ stations, camps, food, location, tumlum, preferredModel, initialNetwork, miniEV, draft: kept, onClose }: Props) {
-  const [battery, setBatteryState] = useState<Battery>(() => kept.current?.battery ?? presetBattery(preferredModel))
+  const [battery, setBatteryState] = useState<Battery>(() => kept.current?.carTouched ? kept.current.battery : presetBattery(preferredModel))
   // Người dùng đã tự chọn xe trong Lịch trình (kể cả "Chỉ xem trạm và quán") thì không ghi đè nữa.
   const carTouched = useRef(kept.current?.carTouched ?? false)
   function setBattery(next: Battery) {
@@ -121,8 +121,11 @@ export function TripPlanner({ stations, camps, food, location, tumlum, preferred
   const [manual, setManual] = useState(false)
   const invalid = !!battery.model && !validBattery(battery)
   const gps = useGeolocation()
-  const [start, setStart] = useState<AnchorPoint | null>(kept.current?.start ?? (location ? { ...location, label: 'Vị trí của tôi' } : null))
-  const [end, setEnd] = useState<AnchorPoint | null>(kept.current?.end ?? null)
+  const here = location ? { ...location, label: 'Vị trí của tôi' } : null
+  // Điểm "Vị trí của tôi" giữ từ lần trước có thể là chỗ cũ: dùng vị trí mới nhất.
+  const fresh = (p: AnchorPoint | null) => here && p?.label === here.label ? here : p
+  const [start, setStart] = useState<AnchorPoint | null>(kept.current ? fresh(kept.current.start) : here)
+  const [end, setEnd] = useState<AnchorPoint | null>(fresh(kept.current?.end ?? null))
   const [route, setRoute] = useState<RoutePreview | null>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')

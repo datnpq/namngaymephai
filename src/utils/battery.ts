@@ -47,7 +47,16 @@ export interface Plan {
   limit: number
 }
 
+// Tính lịch qua đêm gọi lại nhiều lần cho cùng một trạm; quét hơn 12.000 quán mỗi lần sẽ làm đơ màn hình.
+const mealCache = new WeakMap<Place[], Map<Station, Charge['meal']>>()
 export function mealNear(station: Station, food: Place[]) {
+  let known = mealCache.get(food)
+  if (!known) mealCache.set(food, known = new Map())
+  if (!known.has(station)) known.set(station, findMeal(station, food))
+  return known.get(station)
+}
+
+function findMeal(station: Station, food: Place[]) {
   let meal: Charge['meal']
   for (const place of food) {
     if (Math.abs(station.lat - place.lat) > .008 || Math.abs(station.lng - place.lng) > .008) continue

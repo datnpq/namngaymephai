@@ -18,7 +18,8 @@ const UNSENT_KEY = 'nnmp.vehicleUnsent'
 export function readUnsentVehicle(uid: string): UnsentVehicle | null {
   try {
     const saved = JSON.parse(localStorage.getItem(UNSENT_KEY) ?? 'null')
-    if (saved?.uid !== uid || (saved.vehicle !== null && !vehicleById(saved.vehicle))) return null
+    // Quá một tuần thì bỏ: có thể đã đổi xe trên máy khác.
+    if (saved?.uid !== uid || !(Date.now() - saved.at < 7 * 86400000) || (saved.vehicle !== null && !vehicleById(saved.vehicle))) return null
     return { vehicle: saved.vehicle, vehiclePublic: saved.vehiclePublic === true }
   } catch {
     return null
@@ -27,7 +28,7 @@ export function readUnsentVehicle(uid: string): UnsentVehicle | null {
 
 export function writeUnsentVehicle(uid: string, choice: UnsentVehicle | null) {
   try {
-    if (choice) localStorage.setItem(UNSENT_KEY, JSON.stringify({ uid, ...choice }))
+    if (choice) localStorage.setItem(UNSENT_KEY, JSON.stringify({ uid, at: Date.now(), ...choice }))
     else localStorage.removeItem(UNSENT_KEY)
   } catch {
     // Không lưu được thì lần sau hồ sơ trên máy chủ được ưu tiên, như trước.
