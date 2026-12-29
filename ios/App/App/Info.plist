@@ -39,8 +39,14 @@
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>comgooglemaps</string>
+	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>Nằm Ngay Mé Phải dùng camera khi bạn chọn chụp ảnh mặt tiền quán để gửi yêu cầu quản lý địa điểm.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Nằm Ngay Mé Phải dùng vị trí của bạn để tìm trạm sạc, quán cà phê và quán ăn gần bạn khi bạn bấm "Gần tôi". Khi bạn lên lộ trình, vị trí còn được dùng làm điểm xuất phát.</string>
 	<key>UIApplicationSceneManifest</key>

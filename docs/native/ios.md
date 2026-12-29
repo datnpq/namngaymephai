@@ -1,8 +1,8 @@
 # App iOS (Capacitor 9 + Swift Package Manager)
 
-> **Trạng thái: CHƯA ĐƯỢC KIỂM CHỨNG.** Thư mục `ios/` được tạo và chỉnh tay trên Windows, nơi không có Xcode.
-> Chưa có dòng Swift, file `project.pbxproj`, scheme hay workflow nào từng được biên dịch hoặc chạy thử.
-> Chỉ coi là "build được" sau khi job **iOS build check** (`.github/workflows/ios.yml`) chạy xanh,
+> **Trạng thái:** thư mục `ios/` được tạo và chỉnh tay trên Windows, nơi không có Xcode.
+> Job iOS build check đã chạy xanh trên `main` ngày 27/12/2026 (bản Simulator, không ký). Các thay đổi sau đó phải chờ job chạy lại.
+> Chỉ coi một bản là "build được" sau khi job **iOS build check** (`.github/workflows/ios.yml`) chạy xanh,
 > và chỉ coi là "chạy được" sau khi mở trên máy thật hoặc Simulator.
 
 ## Đã có gì trong repo
@@ -12,6 +12,9 @@
 | Dự án Xcode | `ios/App/App.xcodeproj` | Tạo bằng `npx cap add ios` (mẫu SPM, SwiftUI `App.swift`), iOS tối thiểu 16.0, bundle ID `com.namngaymephai.app` |
 | Tên hiển thị | `Info.plist` → `CFBundleDisplayName` | "Nằm Ngay Mé Phải", vùng mặc định `vi` |
 | Quyền vị trí | `Info.plist` → `NSLocationWhenInUseUsageDescription` | Giải thích nút "Gần tôi" và điểm xuất phát của lộ trình |
+| Quyền camera | `Info.plist` → `NSCameraUsageDescription` | Bộ chọn ảnh của form "Địa điểm của tôi" có thể mở camera; thiếu khoá này app có thể thoát |
+| Nhận ra Google Maps | `Info.plist` → `LSApplicationQueriesSchemes` = `comgooglemaps` | Có Google Maps thì chỉ đường mở Google Maps, không có thì mở Apple Maps |
+| Privacy manifest | `ios/App/App/PrivacyInfo.xcprivacy` | Phải khớp `docs/store/app-store-privacy.md`; nằm trong Copy Bundle Resources |
 | Khai báo mã hoá | `Info.plist` → `ITSAppUsesNonExemptEncryption = false` | App chỉ dùng HTTPS của hệ điều hành, khỏi phải trả lời mỗi lần nộp bản |
 | URL scheme cho Google | `Info.plist` → `CFBundleURLTypes` = `$(GOOGLE_REVERSED_CLIENT_ID)` | Giá trị nằm ở build setting của target `App`, hiện là giá trị giữ chỗ (xem bước 2) |
 | Google Sign-In SDK | `capacitor.config.ts` → `experimental.ios.spm` | Plugin `@capacitor-firebase/authentication` 9 chỉ kéo SDK Google khi bật trait `Google`, cần Swift tools 6.1 (Xcode 16.3+) |
@@ -61,8 +64,8 @@ và nếu `npx cap migrate` bật `ENABLE_USER_SCRIPT_SANDBOXING` thì phải th
 2. Trong Xcode: target **App → Signing & Capabilities**, chọn Team. Với "Automatically manage signing", Xcode tự đăng ký
    App ID `com.namngaymephai.app` kèm hai capability đã khai trong `App.entitlements`.
 3. Sign in with Apple: App Store yêu cầu có khi app cho đăng nhập bằng Google (Guideline 4.8).
-   Entitlement đã có, nhưng **phần web chưa có nút "Đăng nhập với Apple"** và `capacitor.config.ts` chưa có `apple.com`
-   trong `providers`. Phải làm xong phần đó trước khi nộp duyệt.
+   Entitlement, nút "Đăng nhập bằng Apple" và `apple.com` trong `providers` của `capacitor.config.ts` đều đã có.
+   Các bước còn lại trên Apple Developer và Firebase: xem [`apple-signin.md`](apple-signin.md).
 4. Associated Domains: để link `https://namngaymephai.com/app/?station=…` mở thẳng app, site phải trả file
    `https://namngaymephai.com/.well-known/apple-app-site-association` (JSON, không đuôi, `Content-Type: application/json`):
 
@@ -99,10 +102,13 @@ Mỗi lần sửa code web: `npm run build:native` rồi Run lại. Đừng tr�
 - Mở app: màn hình mở nền kem có tô mì, không còn logo Capacitor; bản đồ hiện và tải được trạm.
 - "Gần tôi": hộp xin quyền hiện đúng câu tiếng Việt, cho phép rồi bản đồ nhảy về vị trí.
 - Đăng nhập Google: mở màn hình Google, quay lại app đã đăng nhập, lưu trạm đồng bộ được, gọi `/api/me` không lỗi CORS.
+- Đăng nhập Apple: cả khi cho và không cho tên, cả khi ẩn email.
 - Đăng xuất rồi đăng nhập lại.
+- Form nhận quán ("Địa điểm của tôi"): thử "Chụp ảnh" và chọn từ thư viện, app không được thoát.
+- Chỉ đường: thử cả khi máy có và không có Google Maps.
 - iPad và xoay ngang (dự án đang bật cả iPhone lẫn iPad; nếu không muốn hỗ trợ iPad, đổi `TARGETED_DEVICE_FAMILY` thành `1`).
 - Số phiên bản: `MARKETING_VERSION` đang là `1.0`, `CURRENT_PROJECT_VERSION` là `1`; tăng build number mỗi lần tải lên TestFlight.
-- App Store Connect: tạo app, khai báo quyền riêng tư (vị trí, tài khoản Google, Analytics), ảnh chụp màn hình iPhone và iPad.
+- App Store Connect: tạo app, khai báo quyền riêng tư theo `docs/store/app-store-privacy.md` (Google Analytics không chạy trong app: theo mã nguồn, chưa kiểm bằng DebugView), ảnh chụp màn hình iPhone và iPad.
 
 ## Ghi chú kỹ thuật
 

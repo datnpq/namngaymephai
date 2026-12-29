@@ -1,6 +1,6 @@
 # Xếp hạng nội dung và độ tuổi
 
-App là bản đồ tiện ích: không có bạo lực, tình dục, cờ bạc, chất kích thích, lời lẽ thô tục, quảng cáo hay mua bán. Điểm duy nhất cần cân nhắc là **nội dung do người dùng tạo**: tên hiển thị trên bảng xếp hạng công khai và số liệu trạm do cộng đồng góp.
+App là bản đồ tiện ích: không có bạo lực, tình dục, cờ bạc, chất kích thích, lời lẽ thô tục, quảng cáo hay mua bán. Điểm duy nhất cần cân nhắc là **nội dung do người dùng tạo**: tên hiển thị trên bảng xếp hạng công khai, số liệu trạm, xác nhận sạc và camping, ảnh mặt tiền và giờ mở cửa của quán.
 
 Trả lời giống nhau trên hai cửa hàng. Hai nơi trả lời lệch nhau là lý do hay bị hỏi lại.
 
@@ -13,7 +13,7 @@ Trả lời giống nhau trên hai cửa hàng. Hai nơi trả lời lệch nhau
 | Parental Controls | Không | |
 | Age Assurance | Không | |
 | Unrestricted Web Access | Không | Liên kết ngoài mở bằng trình duyệt của máy, app không có trình duyệt bên trong. Kiểm lại trên bản iOS thật |
-| User-Generated Content | **Có** | Tên hiển thị và số liệu trạm do người dùng góp, hiện công khai. Chỉ khi bật đăng nhập |
+| User-Generated Content | **Có** | Tên hiển thị, số liệu trạm, xác nhận sạc và camping, ảnh mặt tiền và giờ mở cửa của quán do người dùng góp, hiện công khai. Chỉ khi bật đăng nhập |
 | Social Media | Không | Không có bảng tin, không theo dõi nhau |
 | Messaging and Chat | Không | |
 | Shared Location | Không | Vị trí không được chia sẻ với người dùng khác |
@@ -42,7 +42,7 @@ Nếu bản phát hành chưa bật đăng nhập, trả lời User-Generated Co
 | Cờ bạc, kể cả mô phỏng | Không |
 | Lời lẽ thô tục, hài tục | Không |
 | Rượu bia, thuốc lá, ma tuý | Không |
-| Người dùng có tương tác hoặc trao đổi nội dung với nhau không? | **Có** khi bật đăng nhập (tên hiển thị công khai, số liệu trạm). Không có trò chuyện |
+| Người dùng có tương tác hoặc trao đổi nội dung với nhau không? | **Có** khi bật đăng nhập (tên hiển thị, số liệu trạm, xác nhận sạc và camping, ảnh và giờ mở cửa của quán). Không có trò chuyện |
 | App có chia sẻ vị trí hiện tại của người dùng với người dùng khác không? | Không |
 | App có cho mua hàng hoá số không? | Không |
 | App có cho truy cập internet không giới hạn (trình duyệt) không? | Không |
@@ -61,8 +61,8 @@ Nếu bản phát hành chưa bật đăng nhập, trả lời User-Generated Co
 
 | Apple đòi | Hiện có | Thiếu |
 | --- | --- | --- |
-| Cách lọc nội dung phản cảm trước khi đăng | `src/community/nickname.ts` lọc từ tục, mạo danh, liên kết, số điện thoại trong tên hiển thị. Trạm mới phải duyệt mới hiện | |
-| Cách báo cáo nội dung xúc phạm, và phản hồi kịp thời | Nút lá cờ cạnh tên trên bảng xếp hạng; đủ 3 người báo thì tự ẩn | Xem `node scripts/review-names.mjs --remote` đều đặn, vì chưa có thông báo tự động |
+| Cách lọc nội dung phản cảm trước khi đăng | `src/community/nickname.ts` lọc từ tục, mạo danh, liên kết, số điện thoại trong tên hiển thị. Trạm mới phải duyệt mới hiện. Ảnh quán phải duyệt tay mới hiện (`scripts/review-places.mjs`) | |
+| Cách báo cáo nội dung xúc phạm, và phản hồi kịp thời | Nút lá cờ cạnh tên trên bảng xếp hạng; đủ 3 người báo thì tự ẩn | Xem `node scripts/review-names.mjs --remote` đều đặn, vì chưa có thông báo tự động. Ảnh quán chưa có nút báo cáo riêng, chỉ có liên kết hỗ trợ trong khung quản lý địa điểm |
 | Chặn người dùng lạm dụng | Người báo thấy tên ẩn ngay; `review-names.mjs block` khoá tài khoản | Người bị khoá xoá tài khoản rồi đăng ký lại vẫn vào được |
 | Thông tin liên hệ công khai | Trang tác giả trên Unikorn | Email thật |
 

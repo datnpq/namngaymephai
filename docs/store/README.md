@@ -5,11 +5,11 @@ Thư mục này chứa mọi thứ cần dán vào Play Console và App Store Co
 - `public/chinh-sach-bao-mat/` → https://namngaymephai.com/chinh-sach-bao-mat/
 - `public/dieu-khoan/` → https://namngaymephai.com/dieu-khoan/
 
-Mọi câu trả lời về dữ liệu đều suy ra từ mã nguồn tại thời điểm viết (16/12/2026). **Khi mã thay đổi cách xử lý dữ liệu, sửa `data-flows.md` trước, rồi sửa trang chính sách và hai form cho khớp.** Người duyệt app sẽ so ba thứ đó với nhau.
+Mọi câu trả lời về dữ liệu đều suy ra từ mã nguồn tại thời điểm viết (cập nhật 29/12/2026). **Khi mã thay đổi cách xử lý dữ liệu, sửa `data-flows.md` trước, rồi sửa trang chính sách và hai form cho khớp.** Người duyệt app sẽ so ba thứ đó với nhau.
 
 ## Việc chủ dự án phải làm trước tiên
 
-Hai chỗ trống dưới đây xuất hiện trong trang chính sách, trang điều khoản và các file trong thư mục này. Tìm bằng `git grep "\[\["` rồi thay hết:
+Các chỗ trống dưới đây chỉ còn trong các file ở thư mục này; hai trang pháp lý đã điền xong. Tìm bằng `git grep "\[\["` rồi thay hết:
 
 | Chỗ trống | Điền gì |
 | --- | --- |

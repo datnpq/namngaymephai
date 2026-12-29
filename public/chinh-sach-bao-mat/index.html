@@ -201,15 +201,15 @@
     <main>
       <span class="kicker">Nói rõ cho dễ hiểu</span>
       <h1>Chính sách bảo mật</h1>
-      <p class="updated">Cập nhật lần cuối: 24/12/2026 · Áp dụng cho website namngaymephai.com và ứng dụng Nằm Ngay Mé Phải trên iOS, Android · <a href="#english" lang="en">English summary</a></p>
+      <p class="updated">Cập nhật lần cuối: 29/12/2026 · Áp dụng cho website namngaymephai.com và ứng dụng Nằm Ngay Mé Phải trên iOS, Android · <a href="#english" lang="en">English summary</a></p>
 
       <section class="card tldr" aria-labelledby="tom-tat">
         <h2 id="tom-tat">Tóm tắt trong một phút</h2>
         <ul>
           <li><strong>Không cần tài khoản.</strong> Bạn xem bản đồ, tìm trạm, lên lịch trình mà không phải đăng nhập.</li>
           <li><strong>Vị trí chỉ lấy khi bạn bấm.</strong> Toạ độ của bạn không được gửi về máy chủ của chúng tôi và không được lưu lại, trừ điểm ghim bạn tự đặt và bấm gửi khi báo trạm mới. Khi bạn xem đường đi hoặc tìm địa chỉ, toạ độ được gửi tới dịch vụ bản đồ (Goong hoặc Vietmap) để tính kết quả.</li>
-          <li><strong>Đăng nhập Google là tuỳ chọn.</strong> Đăng nhập để đồng bộ trạm đã lưu và góp số liệu trạm cho cộng đồng.</li>
-          <li><strong>Không quảng cáo, không bán dữ liệu.</strong> Chúng tôi có đo lượt dùng bằng Google Analytics, nhưng không gửi email, mã tài khoản hay toạ độ của bạn vào đó.</li>
+          <li><strong>Đăng nhập là tuỳ chọn.</strong> Đăng nhập bằng Google, hoặc Apple trong ứng dụng iPhone, để đồng bộ trạm đã lưu và góp số liệu trạm cho cộng đồng.</li>
+          <li><strong>Không quảng cáo, không bán dữ liệu.</strong> Chúng tôi có đo lượt dùng website bằng Google Analytics, nhưng không gửi email, mã tài khoản hay toạ độ của bạn vào đó.</li>
           <li><strong>Xoá được.</strong> Cách xoá tài khoản và dữ liệu đi kèm có ở trang <a href="/xoa-tai-khoan/">Xoá tài khoản</a>.</li>
         </ul>
       </section>
@@ -248,9 +248,9 @@
           <li><strong>Thống kê sử dụng:</strong> xem <a href="#thong-ke">mục 4</a>.</li>
         </ul>
 
-        <h3>Khi bạn đăng nhập bằng Google</h3>
+        <h3>Khi bạn đăng nhập bằng Google hoặc Apple</h3>
         <ul>
-          <li><strong>Tài khoản:</strong> việc đăng nhập do Firebase Authentication của Google xử lý. Firebase giữ địa chỉ email, tên hiển thị, ảnh đại diện Google của bạn và một mã tài khoản. Ứng dụng chỉ dùng tên, ảnh đại diện và mã tài khoản; chúng tôi không dùng email để gửi thư quảng cáo. Chúng tôi không bao giờ thấy mật khẩu Google của bạn.</li>
+          <li><strong>Tài khoản:</strong> việc đăng nhập do Firebase Authentication của Google xử lý. Firebase giữ địa chỉ email, tên hiển thị, ảnh đại diện Google của bạn và một mã tài khoản. Ứng dụng chỉ dùng tên, ảnh đại diện và mã tài khoản; chúng tôi không dùng email để gửi thư quảng cáo. Với Apple, chúng tôi nhận tên nếu bạn cho phép, và email của bạn hoặc địa chỉ chuyển tiếp do Apple tạo; Apple không gửi ảnh đại diện. Chúng tôi không bao giờ thấy mật khẩu Google hay Apple của bạn.</li>
           <li><strong>Trạm đã lưu:</strong> danh sách mã trạm bạn đã lưu và thời điểm cập nhật được đồng bộ lên Cloud Firestore của Google, gắn với mã tài khoản, để bạn thấy lại trên máy khác.</li>
         </ul>
 
@@ -258,34 +258,35 @@
         <p>Xác nhận camping gồm mã bãi, thời điểm, thông tin về đỗ xe, ngủ trong xe, dựng lều, đường vào và phí. Dữ liệu gắn với tài khoản trong D1, chỉ hiển thị tổng hợp trong 180 ngày. Bạn có thể gỡ báo cáo hoặc xóa tài khoản để xóa báo cáo.</p>
         <p>Hồ sơ và đóng góp của bạn nằm trong cơ sở dữ liệu D1 của Cloudflare, gắn với mã tài khoản:</p>
         <ul>
-          <li><strong>Hồ sơ:</strong> tên hiển thị, điểm, số lần góp, số lần được xác nhận, ngày tạo hồ sơ. Tên hiển thị mặc định là từ cuối trong tên Google của bạn (ví dụ “Nguyễn Văn An” thành “An”); bạn đổi được bất cứ lúc nào.</li>
+          <li><strong>Hồ sơ:</strong> tên hiển thị, điểm, số lần góp, số lần được xác nhận, ngày tạo hồ sơ. Tên hiển thị mặc định là từ cuối trong tên bạn dùng khi đăng nhập (ví dụ “Nguyễn Văn An” thành “An”), hoặc một tên chung nếu không có tên; bạn đổi được bất cứ lúc nào.</li>
           <li><strong>Báo cáo trạm:</strong> mã trạm, số trụ, công suất tối đa, loại dòng AC/DC bạn nhập, cùng thời điểm gửi.</li>
           <li><strong>Trạm mới bạn báo:</strong> điểm ghim trên bản đồ, tên trạm, mạng sạc, địa chỉ, số trụ, công suất, loại dòng, ghi chú cho người duyệt, thời điểm gửi và trạng thái duyệt. Nếu bạn báo trùng một trạm người khác đang chờ duyệt, chúng tôi lưu tên trạm và mạng sạc bạn nhập như một lần xác nhận. Chúng tôi xem từng trạm trước khi cho hiện; trạm chưa duyệt không hiện với ai khác.</li>
           <li><strong>Xác nhận sạc thành công</strong> do bạn chủ động gửi. Chúng tôi lưu theo tài khoản và trạm. Dòng xe, cách thanh toán, quyền vào của khách ngoài và ngày gửi hiển thị công khai tại trạm, kể cả khi xe trên hồ sơ được đặt riêng tư. Tên và mã tài khoản không hiển thị cùng xác nhận. Bạn có thể sửa hoặc gỡ tại trạm. Khi xóa tài khoản, các xác nhận này cũng bị xóa.</li>
           <li><strong>Báo cáo tên hiển thị:</strong> khi bạn báo một tên trên bảng xếp hạng, chúng tôi lưu ai báo, báo ai, tên lúc đó và thời điểm. Chỉ người duyệt thấy; người bị báo không biết ai đã báo. Báo cáo bị xoá khi một trong hai tài khoản bị xoá.</li>
           <li><strong>Xe của tôi:</strong> mã dòng xe bạn chọn trong danh sách có sẵn. Không có biển số hay số khung.</li>
+          <li><strong>Địa điểm của tôi:</strong> khi bạn yêu cầu quản lý một quán, chúng tôi lưu mã quán, liên kết trang công khai, ảnh mặt tiền, mã xác minh, trạng thái, thời điểm gửi và giờ mở cửa bạn nhập, gắn với mã tài khoản. Ảnh được nén lại trên máy bạn trước khi gửi. Ảnh và giờ mở cửa chỉ công khai sau khi yêu cầu được duyệt, không kèm tên hay mã tài khoản của bạn. Xem thêm <a href="#luu-giu">mục 7</a>.</li>
         </ul>
         <p><strong>Phần mọi người thấy được:</strong> bảng xếp hạng hiện tên hiển thị, điểm, cấp bậc và số lần góp của những người đứng đầu, kèm một mã ngẫu nhiên không suy ra được tài khoản, dùng cho nút báo cáo tên. Dòng xe chỉ hiện cạnh tên khi bạn tự bật. Số trụ và công suất bạn góp được hiện trên bản đồ, không kèm tên bạn. Trạm mới bạn báo, sau khi được duyệt, hiện tên trạm, mạng sạc, địa chỉ, vị trí ghim và thông số trụ, cũng không kèm tên bạn; ghi chú cho người duyệt không bao giờ hiện công khai. Thấy một trạm cộng đồng góp bị sai hoặc không phù hợp, bấm “Báo trạm sai” trong chi tiết trạm. Thống kê hãng xe của cộng đồng là số gộp, chỉ hiện khi có từ 5 thành viên chia sẻ.</p>
 
         <h3>Những thứ ứng dụng không hề lấy</h3>
-        <p>Danh bạ, ảnh, micro, camera, số điện thoại, thông tin thanh toán, biển số xe.</p>
+        <p>Danh bạ, micro, số điện thoại, số thẻ hay tài khoản ngân hàng, biển số xe. Ứng dụng chỉ nhận ảnh khi bạn tự chọn hoặc chụp ảnh mặt tiền quán để gửi yêu cầu quản lý địa điểm; ứng dụng không đọc các ảnh khác trên máy.</p>
       </section>
 
       <section class="card" aria-labelledby="vi-tri">
         <h2 id="vi-tri">3. Vị trí của bạn</h2>
-        <p>Ứng dụng chỉ hỏi vị trí khi bạn dùng tính năng cần tới nó: bấm “Gần tôi”, chọn “Vị trí của tôi” trong Lịch trình, xem đường đi tới một trạm, bấm “Dùng vị trí của tôi” khi báo trạm mới, hoặc mở ứng dụng bằng lối tắt “Tìm trạm gần tôi”. Ứng dụng không theo dõi vị trí khi đang chạy nền.</p>
+        <p>Ứng dụng chỉ hỏi vị trí khi bạn dùng tính năng cần tới nó: bấm “Gần tôi”, chọn “Vị trí của tôi” trong Lịch trình, xem đường đi tới một trạm, bấm “Dùng vị trí của tôi” khi báo trạm mới, bấm nút định vị trên bản đồ, hoặc mở ứng dụng bằng lối tắt “Tìm trạm gần tôi”. Sau khi bạn bấm nút định vị trên bản đồ, chấm vị trí được cập nhật liên tục trong lúc ứng dụng đang mở. Ứng dụng không theo dõi vị trí khi đang chạy nền.</p>
         <ul>
           <li><strong>Trên máy bạn:</strong> toạ độ được dùng để sắp xếp trạm và quán theo khoảng cách. Việc này diễn ra ngay trên máy. Toạ độ chỉ được giữ trong lúc ứng dụng đang mở.</li>
           <li><strong>Máy chủ của chúng tôi:</strong> không nhận và không lưu toạ độ của bạn, trừ một trường hợp: khi bạn báo trạm mới, điểm ghim bạn bấm gửi được lưu làm vị trí của trạm. Nếu bạn đặt ghim bằng “Dùng vị trí của tôi” thì điểm đó là chỗ bạn đang đứng. Ứng dụng chỉ gửi điểm ghim, và chỉ khi bạn bấm gửi.</li>
           <li><strong>Dịch vụ bản đồ Goong hoặc Vietmap:</strong> nhận toạ độ của bạn trong hai trường hợp: (1) khi bạn xem đường đi hoặc lên lịch trình từ vị trí hiện tại, toạ độ là điểm xuất phát để tính tuyến; (2) khi ứng dụng gợi ý địa chỉ cho chữ bạn gõ trong ô tìm kiếm và ứng dụng đang biết vị trí của bạn (bạn đã cho phép lấy vị trí trong lần dùng này, kể cả khi đã tắt “Gần tôi”), toạ độ được gửi kèm chữ đó để ưu tiên kết quả gần bạn. Yêu cầu đi thẳng từ máy bạn tới dịch vụ đó, không kèm tên hay tài khoản của bạn.</li>
-          <li><strong>Google Maps:</strong> khi bạn bấm mở chỉ đường, ứng dụng mở Google Maps với toạ độ trạm (và toạ độ điểm đi, điểm đến nếu là lịch trình). Từ lúc đó, chính sách của Google được áp dụng.</li>
+          <li><strong>Google Maps hoặc Apple Maps:</strong> khi bạn bấm mở chỉ đường, ứng dụng mở Google Maps (trên iPhone có thể là Apple Maps) với toạ độ trạm (và toạ độ điểm đi, điểm đến nếu là lịch trình). Từ lúc đó, chính sách của Google hoặc Apple được áp dụng.</li>
         </ul>
         <p>Bạn tắt quyền vị trí trong cài đặt của máy hoặc trình duyệt bất cứ lúc nào. Bản đồ vẫn dùng được: bạn tìm theo tên trạm, tỉnh thành hoặc địa chỉ.</p>
       </section>
 
       <section class="card" aria-labelledby="thong-ke">
         <h2 id="thong-ke">4. Thống kê sử dụng</h2>
-        <p>Chúng tôi dùng Google Analytics 4 (qua Firebase) để biết tính năng nào được dùng nhiều và chỗ nào cần sửa. Các sự kiện được ghi:</p>
+        <p>Chúng tôi dùng Google Analytics 4 (qua Firebase) trên website để biết tính năng nào được dùng nhiều và chỗ nào cần sửa. Các sự kiện được ghi:</p>
         <ul>
           <li>màn hình bạn mở (trạm sạc, cà phê, ăn uống) và mã của trạm hoặc quán bạn xem;</li>
           <li>lượt tìm và độ dài từ khóa (tối đa 50), không gửi nội dung tìm kiếm;</li>
@@ -295,7 +296,7 @@
         </ul>
         <p>Trên web, Google Analytics lưu một mã ngẫu nhiên trong cookie của namngaymephai.com (<code>_ga</code>, <code>_ga_…</code>); xoá cookie trong trình duyệt để đặt lại mã. Nếu bạn đăng nhập, phiên đăng nhập cũng được lưu trên máy bạn.</p>
         <p>Chúng tôi <strong>không</strong> gửi email, mã tài khoản hay toạ độ của bạn vào các sự kiện này, và không gắn tài khoản của bạn với Analytics. Google Analytics tự ghi thêm thông tin thiết bị, trình duyệt và khu vực ước chừng (cỡ thành phố) suy ra từ địa chỉ IP, kèm một mã ngẫu nhiên để phân biệt các lượt dùng.</p>
-        <p>Thống kê chỉ chạy trên bản phát hành chính thức. Trên web, trình chặn theo dõi sẽ chặn được nó và ứng dụng vẫn chạy bình thường.</p>
+        <p>Thống kê chỉ chạy trên website namngaymephai.com, không chạy trong ứng dụng iOS và Android. Trình chặn theo dõi trên trình duyệt sẽ chặn được nó và website vẫn chạy bình thường.</p>
       </section>
 
       <section class="card" aria-labelledby="ben-thu-ba">
@@ -308,12 +309,13 @@
             </thead>
             <tbody>
               <tr><td>Google (Firebase Authentication, Cloud Firestore)</td><td>Đăng nhập, đồng bộ trạm đã lưu</td><td>Email, tên, ảnh đại diện, mã tài khoản, danh sách trạm đã lưu, địa chỉ IP</td></tr>
-              <tr><td>Google Analytics 4</td><td>Thống kê sử dụng</td><td>Các sự kiện ở mục 4, thông tin thiết bị, khu vực ước chừng</td></tr>
-              <tr><td>Cloudflare (Pages, Functions, D1)</td><td>Đặt website, máy chủ và dữ liệu Community</td><td>Địa chỉ IP, mã đăng nhập do Firebase cấp (có chứa tên và email; chỉ dùng để xác thực, không lưu), hồ sơ, báo cáo và trạm mới bạn báo cho Community</td></tr>
+              <tr><td>Apple</td><td>Đăng nhập bằng Apple, thu hồi quyền khi xoá tài khoản</td><td>Yêu cầu đăng nhập, mã thu hồi quyền</td></tr>
+              <tr><td>Google Analytics 4</td><td>Thống kê sử dụng website</td><td>Các sự kiện ở mục 4, thông tin thiết bị, khu vực ước chừng</td></tr>
+              <tr><td>Cloudflare (Pages, Functions, D1)</td><td>Đặt website, máy chủ và dữ liệu Community</td><td>Địa chỉ IP, mã đăng nhập do Firebase cấp (có chứa tên và email; chỉ dùng để xác thực, không lưu), hồ sơ, báo cáo, trạm mới, xác nhận sạc, xác nhận camping và yêu cầu quản lý quán (liên kết, ảnh, giờ mở cửa)</td></tr>
               <tr><td>Goong, Vietmap</td><td>Bản đồ nền, tìm địa chỉ, tính đường đi</td><td>Địa chỉ IP, chữ bạn gõ trong ô tìm kiếm (khi ứng dụng gợi ý địa chỉ), toạ độ điểm đi và điểm đến, vùng bản đồ đang xem</td></tr>
               <tr><td>OpenFreeMap, Esri</td><td>Bản đồ nền và ảnh vệ tinh</td><td>Địa chỉ IP, vùng bản đồ đang xem</td></tr>
               <tr><td>Google Fonts</td><td>Phông chữ</td><td>Địa chỉ IP</td></tr>
-              <tr><td>Google Maps</td><td>Chỉ đường, khi bạn bấm mở</td><td>Toạ độ trong liên kết bạn mở</td></tr>
+              <tr><td>Google Maps, Apple Maps</td><td>Chỉ đường, khi bạn bấm mở</td><td>Toạ độ trong liên kết bạn mở</td></tr>
             </tbody>
           </table>
         </div>
@@ -374,13 +376,13 @@
 
       <section class="card" aria-labelledby="english" lang="en">
         <h2 id="english">English summary</h2>
-        <p>Business claims use a public page and storefront photo for manual verification. The proof link is removed after review. Photos and hours are public only after approval. Withdrawal, rejection or revocation removes the photo. Deleting your account removes your claims.</p>
+        <p>Business claims use a public page and a storefront photo you choose or take for manual verification. The app does not read your other photos. The proof link is removed after review. Photos and hours are public only after approval. Withdrawal, rejection or revocation removes the photo. Deleting your account removes your claims.</p>
         <p>Nằm Ngay Mé Phải is an independent map of EV charging stations in Vietnam, operated by REALITECH COMPANY LIMITED. This summary is provided for convenience; the Vietnamese text above is the full policy.</p>
         <ul>
           <li><strong>No account needed.</strong> Saved stations, your selected vehicle and display preferences are stored on your device.</li>
-          <li><strong>Optional Google sign-in.</strong> Firebase Authentication (Google) holds your email address, display name, profile photo and a user ID. Your saved station list is synced to Cloud Firestore. If you join the Community, your nickname, points, station reports (charger count, max kW, AC/DC), new stations you suggest (pin position, name, network, address, charger details, a note to the reviewer) and chosen vehicle model are stored in Cloudflare D1. Suggested stations are reviewed before they appear on the map, without your name; the note is never published. Your nickname, points and level can appear on a public leaderboard; your vehicle appears on that leaderboard only if you turn that on. Camping reports (site, timestamp, parking, sleeping, tent, road and fee choices) are linked to your account in D1 until withdrawn or your account is deleted. Only aggregates for the past 180 days are public. Optional charging confirmations publicly display the station, vehicle, payment method, visitor access and submission date without your name. They are linked to your account internally and removed when you withdraw them or delete your account.</li>
-          <li><strong>Location.</strong> Requested only when you use a location feature, never in the background. Your coordinates are not sent to or stored on our servers, except for the pin you choose to submit when suggesting a new station (which is your current position if you place it with “use my location”). They are sent directly from your device to our mapping providers (Goong or Vietmap) as the origin when you ask for a route, and, together with the text you type, to rank address suggestions in the search box. Opening directions hands the coordinates in the link to Google Maps.</li>
-          <li><strong>Analytics.</strong> Google Analytics 4 records feature usage: screens opened, station or place IDs viewed, search length only, traffic sources, filters, charge confirmation actions, web app installs and return milestones (days 1, 7 and 30 using locally stored dates), and actions such as saving, sharing or planning a trip. We do not send your email, user ID or coordinates in these events and do not link analytics to your account. Google Analytics also records device details and approximate, city-level location derived from your IP address.</li>
+          <li><strong>Optional sign-in with Google, or Apple in the iPhone app.</strong> Firebase Authentication (Google) holds your email address (with Apple, this may be a relay address), display name, profile photo (Google only) and a user ID. Your saved station list is synced to Cloud Firestore. If you join the Community, your nickname, points, station reports (charger count, max kW, AC/DC), new stations you suggest (pin position, name, network, address, charger details, a note to the reviewer) and chosen vehicle model are stored in Cloudflare D1. Suggested stations are reviewed before they appear on the map, without your name; the note is never published. Your nickname, points and level can appear on a public leaderboard; your vehicle appears on that leaderboard only if you turn that on. Camping reports (site, timestamp, parking, sleeping, tent, road and fee choices) are linked to your account in D1 until withdrawn or your account is deleted. Only aggregates for the past 180 days are public. Optional charging confirmations publicly display the station, vehicle, payment method, visitor access and submission date without your name. They are linked to your account internally and removed when you withdraw them or delete your account.</li>
+          <li><strong>Location.</strong> Requested only when you use a location feature, never in the background. Your coordinates are not sent to or stored on our servers, except for the pin you choose to submit when suggesting a new station (which is your current position if you place it with “use my location”). They are sent directly from your device to our mapping providers (Goong or Vietmap) as the origin when you ask for a route, and, together with the text you type, to rank address suggestions in the search box. Opening directions hands the coordinates in the link to Google Maps, or possibly Apple Maps on iPhone.</li>
+          <li><strong>Analytics.</strong> Google Analytics 4 runs only on the namngaymephai.com website, not in the iOS and Android apps. It records feature usage: screens opened, station or place IDs viewed, search length only, traffic sources, filters, charge confirmation actions, web app installs and return milestones (days 1, 7 and 30 using locally stored dates), and actions such as saving, sharing or planning a trip. We do not send your email, user ID or coordinates in these events and do not link analytics to your account. Google Analytics also records device details and approximate, city-level location derived from your IP address.</li>
           <li><strong>Other providers.</strong> Cloudflare (hosting and API), OpenFreeMap and Esri (map tiles) and Google Fonts receive your IP address as part of serving content.</li>
           <li><strong>No ads, no sale of data, no cross-app tracking.</strong></li>
           <li><strong>Deletion.</strong> You can request deletion of your account and associated data at <a href="/xoa-tai-khoan/">namngaymephai.com/xoa-tai-khoan/</a>, including after uninstalling the app.</li>

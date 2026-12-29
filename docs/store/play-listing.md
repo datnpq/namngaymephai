@@ -140,7 +140,7 @@ AN EASY-TO-READ MAP
 PLEASE NOTE
 Station information is for reference and may have changed. The app does not show live charger availability. Battery levels in trip plans are estimates. Check the station operator's own app before you go.
 
-Nằm Ngay Mé Phải is an independent project and is not affiliated with any vehicle maker or charging network. The app is free and has no ads. The interface is in Vietnamese.
+Nằm Ngay Mé Phải is an independent project and is not affiliated with any vehicle maker or charging network. The app is free and has no ads. The app is available in Vietnamese and English.
 
 Privacy policy: https://namngaymephai.com/chinh-sach-bao-mat/
 Terms of use: https://namngaymephai.com/dieu-khoan/

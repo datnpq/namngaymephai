@@ -72,7 +72,7 @@ TÌM TRẠM HỢP XE MÌNH
 LÊN LỊCH TRÌNH THEO MỨC PIN
 • Chọn dòng xe, nhập mức pin, điểm đi và điểm đến
 • Ứng dụng ước tính các điểm dừng sạc dọc đường và mức pin khi tới nơi
-• Mở chỉ đường trong Google Maps bằng một chạm
+• Mở chỉ đường trong ứng dụng bản đồ bằng một chạm
 
 ĐỢI SẠC, GHÉ QUÁN NÀO?
 • Hơn 8.000 quán cà phê và hơn 12.000 quán ăn
@@ -147,7 +147,7 @@ FIND A STATION THAT FITS YOUR VEHICLE
 PLAN A TRIP AROUND YOUR BATTERY
 • Choose your car model, enter your battery level, start and destination
 • Get estimated charging stops along the way and your battery level on arrival
-• Open turn-by-turn directions in Google Maps with one tap
+• Open turn-by-turn directions in your maps app with one tap
 
 SOMEWHERE TO GO WHILE YOU CHARGE
 • More than 8,000 cafés and more than 12,000 places to eat
@@ -169,7 +169,7 @@ AN EASY-TO-READ MAP
 PLEASE NOTE
 Station information is for reference and may have changed. The app does not show live charger availability. Battery levels in trip plans are estimates. Check the station operator's own app before you go.
 
-Nằm Ngay Mé Phải is an independent project and is not affiliated with any vehicle maker or charging network. The interface is in Vietnamese.
+Nằm Ngay Mé Phải is an independent project and is not affiliated with any vehicle maker or charging network. The app is available in Vietnamese and English.
 
 Terms of use: https://namngaymephai.com/dieu-khoan/
 ```
@@ -193,13 +193,13 @@ Viết bằng tiếng Anh, sửa lại cho đúng bản nộp:
 ```text
 Nằm Ngay Mé Phải is a map of EV charging stations in Vietnam. All core features (map, filters, near me, trip planner) work without an account.
 
-Sign-in is optional and only used to sync saved stations and to contribute charger details to the community leaderboard. A test account is provided above.
+Sign-in is optional. It syncs saved stations and lets members contribute charger details, new stations, charging confirmations and camping reports, or claim a venue they manage (pilot: 50 venues in Ho Chi Minh City). A test account is provided above.
 
 Location is requested only when the user taps “Gần tôi” (Near me) or asks for a route. It is used in the foreground only.
 
 Account deletion: sign in, tap the avatar at the top, scroll to the end of the "Của tôi" tab and tap "Xóa tài khoản". [Only after testing on a real iPhone with the Apple key set in Firebase: For Apple accounts the app also revokes the Sign in with Apple token.]
 
-User-generated content: public user text is limited to display names on the leaderboard and details of member-submitted stations. Names are filtered, the flag next to a name reports and hides it, and names reported by several members are hidden for everyone. Submitted stations are reviewed before they appear.
+User-generated content: display names on the leaderboard, details of member-submitted stations, and a storefront photo and opening hours for claimed venues. Charging confirmations and camping reports use fixed choices and are shown without names. Names are filtered, the flag next to a name reports and hides it, and names reported by several members are hidden for everyone. Submitted stations and storefront photos are reviewed before they appear. The camera and photo picker are used only when a venue owner attaches a storefront photo.
 
 Station data comes from charging network operators, OpenStreetMap and community reports. The app is not affiliated with any charging network.
 ```

@@ -71,7 +71,7 @@ jobs:
 
       - name: Validate plists
         run: |
-          plutil -lint ios/App/App/Info.plist ios/App/App/App.entitlements
+          plutil -lint ios/App/App/Info.plist ios/App/App/App.entitlements ios/App/App/PrivacyInfo.xcprivacy
           plutil -lint ios/App/App.xcodeproj/project.pbxproj
 
       # File thật bị gitignore (repo công khai). Bản giả này chỉ để Xcode có đủ file khi biên dịch.
@@ -160,12 +160,14 @@ jobs:
           test -d "$app"
           test -f "$app/public/index.html"
           test -f "$app/GoogleService-Info.plist"
+          test -f "$app/PrivacyInfo.xcprivacy"
           plutil -p "$app/Info.plist"
           check() { /usr/libexec/PlistBuddy -c "Print :$1" "$app/Info.plist"; }
           [ "$(check CFBundleIdentifier)" = "com.namngaymephai.app" ]
           [ "$(check CFBundleDisplayName)" = "Nằm Ngay Mé Phải" ]
           [ "$(check ITSAppUsesNonExemptEncryption)" = "false" ]
           check NSLocationWhenInUseUsageDescription
+          check NSCameraUsageDescription
           check CFBundleURLTypes:0:CFBundleURLSchemes:0 | grep -q '^com\.googleusercontent\.apps\.'
           # Icon nộp App Store không được có kênh alpha.
           [ "$(sips -g hasAlpha 'ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png' | awk '/hasAlpha/ {print $2}')" = "no" ]

@@ -2,7 +2,7 @@
 
 Đánh dấu từng dòng. Mục **[Chặn]** là thứ sẽ làm app bị từ chối hoặc không nộp được; mục **[Nên]** không chặn nhưng đáng làm.
 
-Trạng thái ghi theo mã nguồn ngày 16/12/2026.
+Trạng thái ghi theo mã nguồn ngày 29/12/2026.
 
 ## 1. Quyết định trước: bản đầu có bật đăng nhập không?
 
@@ -22,23 +22,24 @@ Nộp bản đầu với đăng nhập tắt thì bỏ được cả bảng trê
 
 ## 2. Chung cho cả hai cửa hàng
 
-- [ ] **[Chặn]** Thay `[[OPERATOR_LEGAL_NAME]]` và `[[CONTACT_EMAIL]]` ở mọi nơi (`git grep "\[\["`). Tên phải khớp tên nhà phát triển trên cửa hàng.
+- [ ] **[Chặn]** Thay các chỗ trống `[[…]]` còn lại trong `docs/store/` (`git grep "\[\["`). Các trang trong `public/` không còn chỗ trống. Tên phải khớp tên nhà phát triển trên cửa hàng.
 - [ ] **[Chặn]** Deploy website để hai trang này mở được, không lỗi, không cần đăng nhập:
   - https://namngaymephai.com/chinh-sach-bao-mat/
   - https://namngaymephai.com/dieu-khoan/
-- [ ] **[Chặn nếu bật đăng nhập]** Trang https://namngaymephai.com/xoa-tai-khoan/ mở được (nhánh khác làm). Hai trang pháp lý đã liên kết tới đó; trước khi nhánh kia được gộp, các liên kết này trả 404.
+- [ ] **[Chặn nếu bật đăng nhập]** Trang https://namngaymephai.com/xoa-tai-khoan/ mở được trên bản web đã deploy. Trang đã có trong `public/xoa-tai-khoan/`.
 - [x] **[Chặn nếu bật đăng nhập]** Xoá tài khoản làm được ngay trong app, không chỉ là một liên kết ra web.
 - [ ] **[Chặn]** Sau khi luồng xoá tài khoản xong, sửa mục 7 của trang chính sách cho khớp: xoá những gì, trong bao lâu, số liệu đã gộp vào `station_facts` có giữ lại không.
 - [ ] **[Chặn]** Có email hỗ trợ thật, hiện công khai. Apple đòi Support URL dẫn tới trang có thông tin liên hệ; trang chủ hiện chưa có.
 - [ ] **[Nên]** Nhờ người có chuyên môn pháp lý đọc hai trang pháp lý (do AI soạn từ mã nguồn).
 - [ ] **[Nên]** Thêm ba trang mới vào `public/sitemap.xml` (nhánh này không sửa file đó).
 - [ ] Google Analytics: **tắt Google signals**, không liên kết Google Ads. Ghi lại thời hạn lưu dữ liệu (Admin → Data retention).
-- [ ] Dùng DebugView kiểm xem bản app thật có gửi sự kiện Analytics không. Kết quả quyết định có giữ các dòng Analytics trong hai form.
+- [ ] **[Chặn]** Dùng DebugView xác nhận bản app thật **không** gửi sự kiện Analytics (theo mã nguồn là không, chưa kiểm bằng DebugView). Hai form và trang chính sách đang ghi như vậy; nếu có sự kiện thì phải sửa cả ba.
+- [ ] **[Chủ dự án quyết định]** Payment Info (đang khai) và Phone Number (không khai) trên nhãn App Store, xem `app-store-privacy.md`.
 - [ ] Đọc điều khoản dữ liệu của Goong và Vietmap; sửa hai form nếu cần (xem điều kiện trong `play-data-safety.md`, `app-store-privacy.md`).
 - [ ] Chạy `node docs/store/check-listing.mjs` sau lần sửa listing cuối.
 - [ ] Số liệu trong listing (“hơn 23.000 trạm”, “hơn 20 mạng sạc”, “hơn 8.000 quán cà phê”, “hơn 12.000 quán ăn”) còn đúng với `public/data/`.
 - [ ] Chụp ảnh theo [`screenshots.md`](screenshots.md).
-- [ ] Trên máy thật, từ bản build sẽ nộp: bản đồ hiện; “Gần tôi” hỏi quyền rồi chạy; **từ chối** quyền vị trí thì app vẫn dùng được; tìm địa chỉ; lịch trình; mở chỉ đường Google Maps; chia sẻ trạm; mở liên kết chính sách.
+- [ ] Trên máy thật, từ bản build sẽ nộp: bản đồ hiện; “Gần tôi” hỏi quyền rồi chạy; **từ chối** quyền vị trí thì app vẫn dùng được; tìm địa chỉ; lịch trình; mở chỉ đường (iPhone: thử cả khi có và không có Google Maps); chia sẻ trạm; mở liên kết chính sách.
 - [ ] Bản build gọi API ở `https://namngaymephai.com` và không còn khoá thử, địa chỉ `localhost`.
 
 ## 3. CH Play
@@ -53,7 +54,7 @@ Nộp bản đầu với đăng nhập tắt thì bỏ được cả bảng trê
 - [x] Target API: Google đòi app mới nhắm tới Android 16 (API 36) trở lên từ 31/8/2026. `android/variables.gradle` đang đặt `targetSdkVersion = 37`. Đạt.
 - [ ] **[Chặn]** Tạo khoá upload, bật Play App Signing, build `.aab` đã ký (`./gradlew bundleRelease`). Keystore và mật khẩu **không** đưa vào repo.
 - [ ] **[Chặn nếu bật đăng nhập]** Thêm vào Firebase console dấu vân tay SHA-1 **và SHA-256** của cả khoá upload lẫn khoá *App signing* do Google giữ (Play Console → Release → Setup → App signing). Thiếu khoá của Google thì đăng nhập chạy ở bản thử trên máy nhưng hỏng ở bản tải từ cửa hàng. Tải lại `google-services.json` sau khi thêm; file này không commit.
-- [ ] `versionCode` tăng mỗi lần tải lên (hiện là `1`, `versionName "1.0"`).
+- [ ] `versionCode` tăng mỗi lần tải lên. Số này tính từ `version` trong `package.json` (1.3.0 → `1030000`, xem `node scripts/android-version.mjs`); build lại cùng phiên bản thì tăng `NNMP_BUILD_NUMBER`.
 - [ ] Mở `android/app/build/outputs/logs/manifest-merger-release-report.txt`, xác nhận **không có** `com.google.android.gms.permission.AD_ID`. Chưa kiểm được trong nhánh này.
 - [ ] Bản release bật `minifyEnabled true`: thử đăng nhập và mở bản đồ trên chính bản release, không chỉ bản debug.
 
@@ -76,16 +77,18 @@ Nộp bản đầu với đăng nhập tắt thì bỏ được cả bảng trê
 
 ### Dự án Xcode
 
-- [ ] **[Chặn]** `Info.plist` có `NSLocationWhenInUseUsageDescription`. Câu chữ gợi ý ở `app-store-privacy.md`. Thiếu thì “Gần tôi” không chạy và bản build có thể bị từ chối.
+- [x] **[Chặn]** `Info.plist` có `NSLocationWhenInUseUsageDescription`.
+- [ ] **[Chặn]** `Info.plist` có `NSCameraUsageDescription` (đã thêm); thử “Chụp ảnh” và chọn ảnh từ thư viện trong form nhận quán trên iPhone thật.
+- [ ] **[Chặn]** `PrivacyInfo.xcprivacy` nằm trong Copy Bundle Resources (đã thêm, chờ job iOS build check xác nhận) và khớp `app-store-privacy.md`.
 - [ ] Biểu tượng 1024 × 1024 không alpha.
 - [ ] Quyết định có hỗ trợ iPad không. Có thì phải chụp ảnh iPad 13" và thử giao diện trên iPad.
 - [ ] Privacy manifest: sửa mọi cảnh báo về required reason API khi tải bản build lên.
-- [ ] Khai báo mã hoá xuất khẩu: app chỉ dùng HTTPS của hệ điều hành. Thường đặt `ITSAppUsesNonExemptEncryption = NO`; xác nhận lại với câu hỏi trong App Store Connect.
+- [x] Khai báo mã hoá xuất khẩu: `Info.plist` đã có `ITSAppUsesNonExemptEncryption = false` (app chỉ dùng HTTPS của hệ điều hành).
 
 ### Điểm dễ bị từ chối
 
-- [ ] **[Chặn nếu bật đăng nhập] Guideline 4.8.** App dùng đăng nhập Google thì phải có thêm một lựa chọn tương đương chỉ lấy tên và email, cho ẩn email, không thu thập tương tác để quảng cáo. Sign in with Apple đáp ứng. Hiện `capacitor.config.ts` chỉ có `providers: ['google.com']`. Khi thêm: máy chủ đang lấy tên hiển thị từ `name` trong ID token; tài khoản Apple có thể không có tên, cần kiểm `defaultNickname`.
-- [ ] **[Chặn nếu bật đăng nhập] Guideline 5.1.1(v).** Xoá tài khoản trong app. Nếu có Sign in with Apple, Apple còn yêu cầu thu hồi token khi xoá; xem trang hướng dẫn ở mục Nguồn.
+- [ ] **[Chặn nếu bật đăng nhập] Guideline 4.8.** App dùng đăng nhập Google thì phải có thêm một lựa chọn tương đương chỉ lấy tên và email, cho ẩn email, không thu thập tương tác để quảng cáo. Sign in with Apple đáp ứng và đã có trong mã (`capacitor.config.ts` có `providers: ['google.com', 'apple.com']`). Còn phải thử trên iPhone thật, kể cả tài khoản không cho tên. Xem `docs/native/apple-signin.md`.
+- [ ] **[Chặn nếu bật đăng nhập] Guideline 5.1.1(v).** Xoá tài khoản trong app. Apple còn yêu cầu thu hồi token Sign in with Apple khi xoá: mã đã có, cần khoá Apple trong Firebase và thử trên máy thật.
 - [ ] **[Chặn nếu bật đăng nhập] Guideline 1.2.** Xem bảng hiện trạng trong [`content-rating.md`](content-rating.md).
 - [ ] **Guideline 4.2 (không chỉ là website đóng gói).** App là một web view. Những thứ giúp qua: đăng nhập gốc, quyền vị trí gốc, bản đồ tương tác, không có thanh địa chỉ hay liên kết “Trang chủ”, không có lời mời cài PWA (đã ẩn qua `src/platform.ts`). Kiểm rằng không màn hình nào trông như trang web: không có chân trang web, không mở trang ngoài ngay trong web view.
 - [ ] **Guideline 5.1.5 (vị trí).** Chỉ xin quyền khi người dùng bấm tính năng cần vị trí, và app phải dùng được khi bị từ chối. Mã hiện làm đúng như vậy; thử lại trên máy.
