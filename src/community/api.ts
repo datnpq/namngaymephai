@@ -77,28 +77,32 @@ export async function request<T>(path: string, init: RequestInit = {}, auth = fa
     if (!token) throw new Error('Cần đăng nhập để dùng tính năng này')
     headers.set('authorization', `Bearer ${token}`)
   }
-  const res = await fetch(API_BASE + path, { ...init, headers })
+  // Mất mạng: fetch ném lỗi tiếng Anh của trình duyệt, đổi thành câu người dùng hiểu được.
+  const res = await fetch(API_BASE + path, { ...init, headers }).catch(() => {
+    throw new Error('Không kết nối được cộng đồng, thử lại sau.')
+  })
   const body = (await res.json().catch(() => null)) as (T & { error?: string }) | null
   if (!res.ok || !body) throw new Error(body?.error ?? 'Không kết nối được cộng đồng, thử lại sau.')
   return body
 }
 
-export async function fetchFacts(): Promise<Record<string, CommunityFact>> {
+/** null khi không tải được, để nơi gọi biết mà thử lại. */
+export async function fetchFacts(): Promise<Record<string, CommunityFact> | null> {
   try {
     return (await request<{ facts: Record<string, CommunityFact> }>('/api/facts')).facts
   } catch {
-    return {}
+    return null
   }
 }
 
-/** Trạm cộng đồng góp đã duyệt. Lỗi hoặc quá chậm thì coi như không có, bản đồ vẫn chạy bình thường. */
-export async function fetchCommunityStations(): Promise<PublicSubmission[]> {
+/** Trạm cộng đồng góp đã duyệt. Lỗi hoặc quá chậm thì trả null, bản đồ vẫn chạy bình thường. */
+export async function fetchCommunityStations(): Promise<PublicSubmission[] | null> {
   const abort = new AbortController()
   const timer = setTimeout(() => abort.abort(), 4000)
   try {
     return readPublicSubmissions((await request<{ stations: unknown }>('/api/community-stations', { signal: abort.signal })).stations)
   } catch {
-    return []
+    return null
   } finally {
     clearTimeout(timer)
   }

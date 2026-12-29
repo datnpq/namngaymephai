@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import maplibregl from 'maplibre-gl'
 import { LocateFixed, MapPin, Sparkles, X } from 'lucide-react'
 import type { Station, UserLocation } from '../types'
+import { useBackHandler } from '../native/back'
 import { newStationReward, POINTS, type Current } from '../community/rules'
 import {
   DAILY_SUBMISSION_LIMIT,
@@ -60,6 +61,8 @@ export function AddStation(props: AddStationProps) {
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [onClose, touched])
+  // Nút Back của Android: cùng quy tắc với Esc.
+  useBackHandler(touched || busy, () => {})
 
   async function send(submission: StationSubmission) {
     setBusy(true)

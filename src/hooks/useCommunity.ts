@@ -18,6 +18,8 @@ export function useCommunity(user: AuthUser | null, active: boolean) {
   // null: chưa biết; []: không có hoặc không tải được.
   const [contributed, setContributed] = useState<PublicSubmission[] | null>(null)
   const [factsLoaded, setFactsLoaded] = useState(false)
+  // Lần tải gần nhất của facts hoặc trạm cộng đồng bị hỏng.
+  const [factsFailed, setFactsFailed] = useState(false)
   const [profile, setProfile] = useState<Profile | null>(null)
   const [reports, setReports] = useState<MyReport[]>([])
   // `reports` đã là danh sách của máy chủ chưa (báo cáo / đổi tên trả về profile nhưng không kèm reports).
@@ -32,10 +34,26 @@ export function useCommunity(user: AuthUser | null, active: boolean) {
     setFactsLoaded(true)
     // Đặt cả hai trong một lần vẽ: mỗi lần danh sách trạm đổi, bản đồ phải dựng lại ~24.000 điểm.
     void Promise.all([fetchFacts(), fetchCommunityStations()]).then(([nextFacts, stations]) => {
-      setFacts(nextFacts)
-      setContributed(stations)
+      if (nextFacts) setFacts(nextFacts)
+      setFactsFailed(!nextFacts || !stations)
+      setContributed((prev) => stations ?? prev ?? [])
     })
   }, [active, factsLoaded])
+  // Tải hỏng: thử lại khi có mạng hoặc khi quay lại app, không hỏi dồn dập.
+  useEffect(() => {
+    if (!factsFailed) return
+    const retry = () => {
+      if (document.hidden || !navigator.onLine) return
+      setFactsFailed(false)
+      setFactsLoaded(false)
+    }
+    window.addEventListener('online', retry)
+    document.addEventListener('visibilitychange', retry)
+    return () => {
+      window.removeEventListener('online', retry)
+      document.removeEventListener('visibilitychange', retry)
+    }
+  }, [factsFailed])
 
   // Mở app và mở hồ sơ gần như cùng lúc thì chỉ gọi /api/me một lần.
   const inflight = useRef<{ uid: string; promise: Promise<void> } | null>(null)
@@ -128,5 +146,5 @@ export function useCommunity(user: AuthUser | null, active: boolean) {
   const mine = cached && cached.uid === user?.uid ? cached : null
   const displayProfile = profile ?? mine?.profile ?? null
   const displayReports = reportsLoaded ? reports : mine?.reports ?? []
-  return { facts, contributed, profile, reports, displayProfile, displayReports, toast, notify, report, refreshProfile, setProfile, saveProfile }
+  return { facts, contributed, failed: factsFailed, profile, reports, displayProfile, displayReports, toast, notify, report, refreshProfile, setProfile, saveProfile }
 }

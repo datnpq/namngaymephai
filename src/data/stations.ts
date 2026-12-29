@@ -11,7 +11,9 @@ export async function fetchStations(): Promise<StationsData> {
   // Trong app: ưu tiên bản mới hơn đã tải về từ lần mở trước (trên web luôn là null).
   let data = await loadFreshData<StationsData>('stations')
   if (!data) {
-    const res = await fetch('/data/stations.json')
+    const res = await fetch('/data/stations.json').catch(() => {
+      throw new Error('Không tải được dữ liệu trạm. Kiểm tra kết nối rồi thử lại.')
+    })
     if (!res.ok) throw new Error(`Không tải được dữ liệu trạm (HTTP ${res.status})`)
     data = (await res.json()) as StationsData
   }

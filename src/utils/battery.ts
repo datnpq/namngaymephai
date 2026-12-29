@@ -47,7 +47,7 @@ export interface Plan {
   limit: number
 }
 
-function mealNear(station: Station, food: Place[]) {
+export function mealNear(station: Station, food: Place[]) {
   let meal: Charge['meal']
   for (const place of food) {
     if (Math.abs(station.lat - place.lat) > .008 || Math.abs(station.lng - place.lng) > .008) continue
@@ -57,17 +57,22 @@ function mealNear(station: Station, food: Place[]) {
   return meal
 }
 
-// Mỗi lần rời tuyến ước tính đường vào và ra bằng hai lần khoảng cách vuông góc mỗi chiều.
-// Tính ngược từ đích. Ưu tiên đi xa nhất, ít lần sạc, rồi mới xét tiện ích.
-export function planBattery(stops: Stop[], food: Place[], total: number, b: Battery, network: string, radius: number): Plan {
-  if (!validBattery(b) || !(total > 0)) return { charges: [], arrival: null, limit: 0 }
-  const candidates = stops.filter(({point, km, offset}) => {
+/** Trạm trên tuyến mà xe này dừng sạc được. */
+export function chargeStops(stops: Stop[], total: number, b: Battery, network: string, radius: number) {
+  return stops.filter(({point, km, offset}) => {
     if (!('owner' in point) || km < 0 || km >= total || offset > radius ||
         point.access !== undefined || point.type === 'Cá nhân' || point.status === 'Tạm dừng' || point.availability === 'offline' ||
         (point.vehicle !== 'car' && point.vehicle !== 'all')) return false
     if (!b.model.startsWith('VinFast') && point.brand === 'VinFast') return false
     return matchesNetwork(point.brand, network)
   }).sort((a,b) => a.km - b.km)
+}
+
+// Mỗi lần rời tuyến ước tính đường vào và ra bằng hai lần khoảng cách vuông góc mỗi chiều.
+// Tính ngược từ đích. Ưu tiên đi xa nhất, ít lần sạc, rồi mới xét tiện ích.
+export function planBattery(stops: Stop[], food: Place[], total: number, b: Battery, network: string, radius: number): Plan {
+  if (!validBattery(b) || !(total > 0)) return { charges: [], arrival: null, limit: 0 }
+  const candidates = chargeStops(stops, total, b, network, radius)
   const usable = (soc: number) => (soc - b.reserve) * b.range / 100
   const remaining = (km: number) => Math.floor(b.reserve + km * 100 / b.range + 1e-8)
   const limit = Math.max(0, usable(b.start))

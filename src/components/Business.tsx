@@ -21,7 +21,7 @@ export function useListings(active: boolean) {
     let stopped = false
     const refresh = () => request<Listing[]>(endpoint).then(rows => {
       if (!stopped) setList(rows)
-    }).catch(() => { if (!stopped) setList([]) })
+    }).catch(() => {}) // giữ danh sách đang có khi mất mạng
     void refresh()
     window.addEventListener('focus',refresh)
     return () => { stopped = true; window.removeEventListener('focus',refresh) }

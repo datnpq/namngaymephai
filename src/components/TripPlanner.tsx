@@ -72,6 +72,15 @@ function Endpoint({ label, point, pick }: {
   </div>
 }
 
+export interface TripDraft {
+  start: AnchorPoint | null
+  end: AnchorPoint | null
+  battery: Battery
+  carTouched: boolean
+  acOnly: boolean
+  radius: number
+}
+
 interface Props {
   stations: Station[] | null
   camps: Place[] | null
@@ -82,13 +91,15 @@ interface Props {
   preferredModel?: string
   initialNetwork: string
   miniEV: boolean
+  /** Giữ những gì đã điền khi rời Lịch trình; nơi gọi sở hữu ref này. */
+  draft: { current: TripDraft | null }
   onClose: () => void
 }
 
-export function TripPlanner({ stations, camps, food, location, tumlum, preferredModel, initialNetwork, miniEV, onClose }: Props) {
-  const [battery, setBatteryState] = useState<Battery>(() => presetBattery(preferredModel))
+export function TripPlanner({ stations, camps, food, location, tumlum, preferredModel, initialNetwork, miniEV, draft: kept, onClose }: Props) {
+  const [battery, setBatteryState] = useState<Battery>(() => kept.current?.battery ?? presetBattery(preferredModel))
   // Người dùng đã tự chọn xe trong Lịch trình (kể cả "Chỉ xem trạm và quán") thì không ghi đè nữa.
-  const carTouched = useRef(false)
+  const carTouched = useRef(kept.current?.carTouched ?? false)
   function setBattery(next: Battery) {
     track(next.model ? 'battery_apply' : 'battery_clear')
     carTouched.current = true
@@ -110,8 +121,8 @@ export function TripPlanner({ stations, camps, food, location, tumlum, preferred
   const [manual, setManual] = useState(false)
   const invalid = !!battery.model && !validBattery(battery)
   const gps = useGeolocation()
-  const [start, setStart] = useState<AnchorPoint | null>(location ? { ...location, label: 'Vị trí của tôi' } : null)
-  const [end, setEnd] = useState<AnchorPoint | null>(null)
+  const [start, setStart] = useState<AnchorPoint | null>(kept.current?.start ?? (location ? { ...location, label: 'Vị trí của tôi' } : null))
+  const [end, setEnd] = useState<AnchorPoint | null>(kept.current?.end ?? null)
   const [route, setRoute] = useState<RoutePreview | null>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -119,8 +130,11 @@ export function TripPlanner({ stations, camps, food, location, tumlum, preferred
   const [pickedNetwork, setPickedNetwork] = useState<string | null>(null)
   const network = pickedNetwork ?? tripNetwork(initialNetwork, battery.model)
   const widened = pickedNetwork === null && network !== initialNetwork
-  const [acOnly, setAcOnly] = useState(miniEV)
-  const [radius, setRadius] = useState(1)
+  const [acOnly, setAcOnly] = useState(kept.current?.carTouched ? kept.current.acOnly : miniEV)
+  const [radius, setRadius] = useState(kept.current?.radius ?? 1)
+  useEffect(() => {
+    kept.current = { start, end, battery, carTouched: carTouched.current, acOnly, radius }
+  }, [kept, start, end, battery, acOnly, radius])
   const [selected, setSelected] = useState<Stop[]>([])
   const [selection, setSelection] = useState<Selection | null>(null)
   // App: Back lùi từng lớp (bỏ chọn điểm dừng, rồi về màn nhập tuyến) trước khi đóng cả Lịch trình.

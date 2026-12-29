@@ -772,7 +772,16 @@ export function useMapLibre({
       onUserLocationRef.current({ lat: e.coords.latitude, lng: e.coords.longitude })
     })
 
+    // Mở lúc mất mạng thì nền bản đồ không về được: báo cho biết, có mạng thì tải lại.
+    let styled = false
+    const retryStyle = () => {
+      if (!styled && navigator.onLine && mapRef.current === map) map.setStyle(MAP_STYLES[styleKeyRef.current])
+    }
+    window.addEventListener('online', retryStyle)
+    map.once('remove', () => window.removeEventListener('online', retryStyle))
     map.on('style.load', async () => {
+      styled = true
+      setMapError(null)
       map.setProjection({ type: globeRef.current ? 'globe' : 'mercator' })
       await setupLayers(
         map,
@@ -793,6 +802,7 @@ export function useMapLibre({
 
     map.on('error', (ev) => {
       const current = styleKeyRef.current
+      if (!styled) setMapError('Chưa tải được bản đồ nền. Có mạng lại bản đồ sẽ tự hiện, danh sách vẫn dùng được.')
       if (current !== 'vietmap' && current !== 'goong') return
       const err = ev?.error as { status?: number; message?: string } | undefined
       const status = err?.status

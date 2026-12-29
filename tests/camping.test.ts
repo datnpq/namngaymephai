@@ -7,7 +7,7 @@ import { readCamp, saveCamp } from '../server/camping.ts'
 import { blankReport, parseCamp, supported, campStatus } from '../src/community/camping.ts'
 import { campIds } from '../server/campIds.ts'
 import { campCandidates, planNight, type LegRoute } from '../src/utils/camping.ts'
-import type { Place } from '../src/types.ts'
+import type { Place, Station } from '../src/types.ts'
 
 const a = { uid:'camp-a', name:'Nguyễn An', authTime:1000, provider:null }
 const b = { ...a, uid:'camp-b' }
@@ -80,4 +80,24 @@ test('Camping excludes picnic and carries morning battery into the second leg', 
   const result = plan(10)
   assert.deepEqual([result.atCamp,result.morning,result.arrival],[60,50,30])
   assert.equal(plan(50).arrival,null)
+})
+
+test('Camping trip charges before the camp when the morning battery cannot finish the trip', () => {
+  const perKm = 1 / (111.32 * Math.cos(10 * Math.PI / 180))
+  const leg = (from: number, km: number): LegRoute => ({ distanceMeters: km * 1000,
+    coordinates: Array.from({ length: km + 1 }, (_, i) => [106 + (from + i) * perKm, 10] as [number, number]) })
+  const charger = (km: number) => ({ id: 'x' + km, owner: 'EverCharge', brand: 'EverCharge', vehicle: 'car', type: 'Công cộng',
+    status: 'Đang hoạt động', country: 'VN', pillars: [], lat: 10, lng: 106 + km * perKm }) as unknown as Station
+  const battery = { model: 'test', range: 300, start: 50, reserve: 15, target: 80 }
+  const plan = (chargers: Station[], start = 50) =>
+    planNight({ site, before: leg(0, 98), after: leg(98, 100) }, chargers, [], { ...battery, start }, 'all', 3, 5)
+  const none = plan([])
+  assert.equal(none.arrival, null)
+  assert.equal(none.charges.length, 0)
+  const night = plan([charger(40), charger(90)])
+  assert.deepEqual(night.charges.map(c => Math.round(c.stop.km)), [90])
+  assert.ok(night.charges[0].arrival >= battery.reserve)
+  assert.ok(night.atCamp! >= 76 && night.morning! >= 71 && night.arrival! >= 37)
+  // Đủ pin thì không ép ghé sạc.
+  assert.equal(plan([charger(90)], 100).charges.length, 0)
 })

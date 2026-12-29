@@ -6,6 +6,7 @@ import { Award, Car, Crown, LogOut, MapPinPlus, Pencil, Trash2, TriangleAlert, T
 import type { AuthUser } from '../firebase'
 import { LEVELS, POINTS, formatCommunityFact } from '../community/rules'
 import { useCountUp } from '../hooks/useCountUp'
+import { useBackHandler } from '../native/back'
 import { cachedLeaderboard, fetchMySubmissions, loadLeaderboard, type LeaderboardData, type MyReport, type Profile, type ProfilePatch } from '../community/api'
 import type { MySubmission, SubmissionStatus } from '../community/submissions'
 import { getBrandMeta } from '../utils/brands'
@@ -102,6 +103,8 @@ export function CommunityProfile(props: CommunityProfileProps) {
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [onClose, removal])
+  // Nút Back của Android: cùng quy tắc với Esc.
+  useBackHandler(removal !== 'idle', () => { if (removal === 'confirm') setRemoval('idle') })
 
   async function saveNickname(event: FormEvent) {
     event.preventDefault()
@@ -163,6 +166,7 @@ export function CommunityProfile(props: CommunityProfileProps) {
 
             <h3>{tr("Sẽ bị xóa hẳn")}</h3>
             <ul className="cm-delete-list is-gone">
+              <li>{tr("Các xác nhận sạc của bạn")}</li>
               <li>{tr("Các xác nhận camping của bạn")}</li>
               <li>{tr("Quyền quản lý quán, yêu cầu, ảnh và giờ mở cửa bạn đã gửi")}</li>
               <li>{tr("Hồ sơ Community: tên hiển thị,")} {profile?.points ?? 0} {tr("điểm, cấp bậc, huy hiệu và vị trí trên bảng xếp hạng")}</li>

@@ -1083,5 +1083,13 @@
   "Giao diện": "Theme",
   "Cổ điển": "Classic",
   "Ngôn ngữ": "Language",
-  "Về bản đồ": "Back to map"
+  "Về bản đồ": "Back to map",
+  "Chưa tải được bản đồ nền. Có mạng lại bản đồ sẽ tự hiện, danh sách vẫn dùng được.": "The base map didn't load. It will appear when you're back online; the list still works.",
+  "Không tìm thấy địa chỉ này. Thử thêm tên đường, quận hoặc tỉnh.": "No match for this address. Try adding the street, district or province.",
+  "Chưa tìm được địa chỉ. Kiểm tra kết nối rồi thử lại.": "Address search didn't work. Check your connection and try again.",
+  "Chưa lấy được vị trí của địa chỉ này. Thử lại hoặc chọn địa chỉ khác.": "Couldn't get this address's location. Try again or pick another.",
+  "Chưa tải được trạm này. Kiểm tra kết nối rồi mở lại liên kết.": "This station didn't load. Check your connection and open the link again.",
+  "Không tải được dữ liệu trạm. Kiểm tra kết nối rồi thử lại.": "Station data didn't load. Check your connection and try again.",
+  "Ghim trên bản đồ có thể sai vị trí. Hãy tìm theo địa chỉ và gọi trước khi đi.": "The map pin may be in the wrong place. Search by address and call before you go.",
+  "Các xác nhận sạc của bạn": "Your charging confirmations"
 }

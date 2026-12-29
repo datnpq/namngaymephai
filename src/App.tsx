@@ -5,7 +5,7 @@ import { LanguageButton } from './i18n/LanguageButton'
 import { tr, locale, language, englishLabel } from './i18n'
 import { isVetcPartner } from './utils/networks'
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { TripPlanner } from './components/TripPlanner'
+import { TripPlanner, type TripDraft } from './components/TripPlanner'
 import './styles/trip.css'
 import './styles/community.css'
 import './styles/mobile.css'
@@ -49,7 +49,7 @@ import type { StationSubmission } from './community/submissions'
 import { isCommunityStationId, withCommunityStations } from './data/communityStations'
 import { isNative, nativePlatform } from './platform'
 import { showsAppDirectory } from './utils/chargingApps'
-import { readStoredVehicle, useVehicle } from './hooks/useVehicle'
+import { readStoredVehicle, readUnsentVehicle, sameChoice, useVehicle, writeUnsentVehicle, type UnsentVehicle } from './hooks/useVehicle'
 import { NetworkScope } from './components/NetworkScope'
 import { VehiclePicker } from './components/VehiclePicker'
 import { ChargingAppsModal } from './components/ChargingAppsModal'
@@ -187,7 +187,11 @@ export default function App() {
       ? { ...DEFAULT_PLACE_FILTER, tag: pilotTag } : DEFAULT_PLACE_FILTER)
   const [selection, setSelection] = useState<Selection | null>(null)
   const [initialNearMe] = useState(readNearMeSession)
-  const [nearMe, setNearMe] = useState(initialNearMe.on && placeFilter.tag !== pilotTag && !new URLSearchParams(location.search).has('place'))
+  const [nearMe, setNearMe] = useState(() => {
+    // Link tới một trạm/quán: không khôi phục "Gần tôi", kẻo nơi được mở nằm ngoài bán kính và bị đóng ngay.
+    const params = new URLSearchParams(location.search)
+    return initialNearMe.on && placeFilter.tag !== pilotTag && !params.has('place') && !params.has('station')
+  })
   const [nearMeRadiusKm, setNearMeRadiusKm] = useState<number>(initialNearMe.km)
   const [anchorPoint, setAnchorPoint] = useState<AnchorPoint | null>(null)
   const [routePreview, setRoutePreview] = useState<RoutePreview | null>(null)
@@ -284,6 +288,9 @@ export default function App() {
     const profile = community.profile
     if (!profile || vehicleSyncedFor.current === auth.user.uid) return
     vehicleSyncedFor.current = auth.user.uid
+    // Lần trước đổi xe mà mất mạng: gửi lại lựa chọn đó thay vì để hồ sơ cũ ghi đè.
+    const unsent = readUnsentVehicle(auth.user.uid)
+    if (unsent) return pushVehicle(auth.user.uid, unsent)
     if (!profile.vehicle || profile.vehicle === vehicle?.id) return
     setVehicle(profile.vehicle)
     if (!selection && !new URLSearchParams(window.location.search).has('station')) {
@@ -340,8 +347,13 @@ export default function App() {
     setVehiclePickerOpen(false)
     track(id ? 'select_vehicle' : 'clear_vehicle')
     setStationFilter(f => ({ ...f, network: defaultScope(vehicleById(id)), vetcPartner: false, brand: 'all' }))
-    if (auth.user) void community.saveProfile({ vehicle: id, vehiclePublic: id ? vehiclePublic : false })
-      .catch(() => setVehicleError('Chưa đồng bộ được xe. Thay đổi chỉ áp dụng trên máy này.'))
+    if (auth.user) pushVehicle(auth.user.uid, { vehicle: id, vehiclePublic: id ? vehiclePublic : false })
+  }
+  function pushVehicle(uid: string, choice: UnsentVehicle) {
+    writeUnsentVehicle(uid, choice)
+    community.saveProfile(choice).then(
+      () => { if (sameChoice(readUnsentVehicle(uid), choice)) writeUnsentVehicle(uid, null) },
+      () => setVehicleError('Chưa đồng bộ được xe. Thay đổi chỉ áp dụng trên máy này.'))
   }
   const accountNotice = vehicleError || (auth.error ?? (syncError ? 'Chưa đồng bộ được trạm đã lưu, vẫn giữ trên máy này' : null))
 
@@ -395,6 +407,15 @@ export default function App() {
       fetchPlaces('food').then((res) => setFood(res.places))
     }
   }, [mode, showCafesOverlay, selection, cafes, food, planning])
+
+  // Danh sách rỗng nghĩa là lần tải trước hỏng: có mạng lại thì tải lại.
+  useEffect(() => {
+    if (!isOnline) return
+    setCafes((list) => (list?.length === 0 ? null : list))
+    setFood((list) => (list?.length === 0 ? null : list))
+    setEnergy((prev) => Object.values(prev).some((list) => list?.length === 0)
+      ? Object.fromEntries(Object.entries(prev).filter(([, list]) => list?.length)) : prev)
+  }, [isOnline])
 
   useEffect(() => {
     const onOnline = () => setIsOnline(true)
@@ -498,7 +519,7 @@ export default function App() {
       setNearMe(true)
       locateFor.current = locateNearMe
       geo.locate()
-    } else if (initialNearMe.on && !geo.location) {
+    } else if (nearMe && !geo.location) {
       // Trang nạp lại lúc máy đang hỏi quyền cũng vào đây, nên bị từ chối vẫn phải hướng dẫn.
       // Hỏng thì "Gần tôi" tự tắt, nên mỗi phiên chỉ hiện một lần.
       locateFor.current = locateNearMe
@@ -513,7 +534,9 @@ export default function App() {
     // Trong lúc đợi người dùng đã mở trạm khác hoặc chuyển tab thì thôi.
     if (selection || mode !== 'stations') return
     const target = stations.find((s) => s.id === id)
-    if (!target) return community.notify('Không mở được trạm này, có thể trạm đã được gỡ')
+    if (!target) return community.notify(community.failed
+      ? 'Chưa tải được trạm này. Kiểm tra kết nối rồi mở lại liên kết.'
+      : 'Không mở được trạm này, có thể trạm đã được gỡ')
     setStationFilter((f) => (inScope(target.brand, f.network) ? f : { ...f, network: 'all' }))
     setSelection({ id, origin: 'list' })
   }, [stations, community.contributed, selection, mode])
@@ -841,15 +864,28 @@ export default function App() {
     nearMeRadiusKm
   ])
 
+  // Chỉ nhận tuyến của lần hỏi mới nhất: đổi trạm giữa chừng thì hủy lần cũ.
+  const routeRequest = useRef<AbortController | null>(null)
+  const cancelRoute = useCallback(() => {
+    routeRequest.current?.abort()
+    routeRequest.current = null
+  }, [])
   const loadRoute = useCallback(
     async (
       origin: { lat: number; lng: number },
       target: { id: string; lat: number; lng: number; vehicle?: 'car' | 'bike' }
     ) => {
+      cancelRoute()
+      const ctrl = new AbortController()
+      routeRequest.current = ctrl
+      const timer = window.setTimeout(() => ctrl.abort(), 20000)
+      const current = () => routeRequest.current === ctrl
       setRouteLoading(true)
       setRouteError(null)
       try {
-        const res = await fetchBestRoute(target.id, origin, target, { vehicle: target.vehicle })
+        const res = await fetchBestRoute(target.id, origin, target, { vehicle: target.vehicle, signal: ctrl.signal })
+        if (!current()) return
+        if (ctrl.signal.aborted) throw new Error('timeout')
         if (!res) {
           setRoutePreview(null)
           track('route_error')
@@ -859,23 +895,26 @@ export default function App() {
           setRoutePreview(res)
         }
       } catch {
+        if (!current()) return
         setRoutePreview(null)
         track('route_error')
         setRouteError('Lỗi tải tuyến đường — thử lại hoặc mở Google Maps.')
       } finally {
-        setRouteLoading(false)
+        clearTimeout(timer)
+        if (current()) setRouteLoading(false)
       }
     },
-    []
+    [cancelRoute]
   )
 
   // Xóa tuyến cũ khi đổi item đang chọn
   useEffect(() => {
+    cancelRoute()
     setRoutePreview(null)
     setRouteError(null)
     setRouteLoading(false)
     pendingRouteTargetRef.current = null
-  }, [selection?.id, mode])
+  }, [selection?.id, mode, cancelRoute])
 
   useEffect(() => {
     if (isMobile && routePreview) setSheetSnap('peek')
@@ -884,11 +923,11 @@ export default function App() {
   // Hoàn tất vẽ tuyến nếu vừa xin GPS xong
   useEffect(() => {
     const pending = pendingRouteTargetRef.current
-    if (!pending) return
+    if (!pending || geo.locating) return
     if (geo.location) {
       pendingRouteTargetRef.current = null
       loadRoute(geo.location, pending)
-    } else if (geo.error && !geo.locating) {
+    } else if (geo.error) {
       pendingRouteTargetRef.current = null
       setRouteLoading(false)
       setRouteError(geo.error)
@@ -950,18 +989,20 @@ export default function App() {
     vehicle?: 'car' | 'bike'
   }) => {
     track('route_preview', { item_id: target.id })
-    if (referenceOrigin) {
-      loadRoute(referenceOrigin, target)
+    // Vị trí của máy đã cũ thì hỏi lại, kẻo vẽ đường từ chỗ mình đứng lúc nãy.
+    if (anchorPoint || (geo.location && !geo.isStale())) {
+      loadRoute(referenceOrigin!, target)
     } else {
       pendingRouteTargetRef.current = target
       setRouteError(null)
       setRouteLoading(true)
-      locateFor.current = () => handlePreviewRoute(target)
+      if (!geo.location) locateFor.current = () => handlePreviewRoute(target)
       geo.locate()
     }
   }
 
   const handleClearRoute = () => {
+    cancelRoute()
     pendingRouteTargetRef.current = null
     setRoutePreview(null)
     setRouteError(null)
@@ -982,6 +1023,9 @@ export default function App() {
     setAnchorPoint(null)
     if (!geo.location) setNearMe(false)
   }
+
+  // Điểm đi, điểm đến và xe đã điền trong Lịch trình, giữ lại khi chuyển qua tab khác rồi quay về.
+  const tripDraft = useRef<TripDraft | null>(null)
 
   // Tab "Đã lưu" là danh sách trạm chỉ lọc theo trái tim. Rời tab thì trả lại bộ lọc đang dùng trước đó.
   const beforeSaved = useRef<{ filter: StationFilter; nearMe: boolean; anchor: AnchorPoint | null; mode: AppMode } | null>(null)
@@ -1048,6 +1092,9 @@ export default function App() {
 
   const handleOpenStation = (stationId: string) => {
     setMeOpen(false)
+    // Như handleOpenPlace: trạm được mở có thể nằm ngoài bán kính đang lọc.
+    setNearMe(false)
+    setAnchorPoint(null)
     setMode('stations')
     const target = stations?.find((s) => s.id === stationId)
     setStationFilter(target && !inScope(target.brand, userDefaultFilter.network)
@@ -1064,8 +1111,10 @@ export default function App() {
       setNearMe(false)
       return
     }
-    if (geo.location) setNearMe(true)
-    else locateNearMe()
+    if (!geo.location) return locateNearMe()
+    // Hiện ngay theo chỗ đã biết, đồng thời hỏi lại: có thể đã đi xa từ lần trước.
+    setNearMe(true)
+    geo.locate()
   }
 
   const handleNearMeOff = () => {
@@ -1254,11 +1303,15 @@ export default function App() {
         : `${resultCount} ${tr('trong bán kính')} ${nearMeRadiusKm} km`
       : resultCount
 
-  const emptyStateProps = (mode === 'fuel' || mode === 'swap' || mode === 'camping') && activePlaces?.length === 0
+  const emptyStateProps = mode !== 'stations' && activePlaces?.length === 0
     ? {
         emptyMessage: tr('Chưa tải được dữ liệu ') + tr(placeUnits[mode]) + tr('. Kiểm tra kết nối rồi thử lại.'),
         emptyActionLabel: 'Tải lại',
-        onEmptyAction: () => setEnergy(prev => ({ ...prev, [mode]: undefined }))
+        onEmptyAction: () => {
+          if (mode === 'cafes') setCafes(null)
+          else if (mode === 'food') setFood(null)
+          else setEnergy(prev => ({ ...prev, [mode]: undefined }))
+        }
       }
     : nearestFallback
     ? {
@@ -1306,7 +1359,7 @@ export default function App() {
       miniEV={vehicle?.id === 'wuling-mini'}
       initialNetwork={stationFilter.brand !== 'all' ? stationFilter.brand : stationFilter.vetcPartner ? 'vetc'
         : stationFilter.network === 'vinfast' ? 'VinFast' : stationFilter.network}
-      onClose={() => setPlanning(false)} />
+      draft={tripDraft} onClose={() => setPlanning(false)} />
     {bottomNav}
     </div>
   )

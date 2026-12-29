@@ -7,6 +7,10 @@ import { browserProblem, LocationError, LOCATION_MESSAGES, locationProblemOf, ty
 
 export function useGeolocation() {
   const [location, setLocation] = useState<UserLocation | null>(null)
+  // Lúc nhận vị trí gần nhất; chỉ để hỏi "còn mới không", không cần vẽ lại.
+  const locatedAt = useRef(0)
+  useEffect(() => { if (location) locatedAt.current = Date.now() }, [location])
+  const isStale = useCallback(() => Date.now() - locatedAt.current > 3 * 60000, [])
   const [error, setError] = useState<string | null>(null)
   // Object mới cho mỗi lần hỏng, nên hỏng hai lần liền vẫn báo được hai lần.
   const [failure, setFailure] = useState<{ problem: LocationProblem } | null>(null)
@@ -78,5 +82,5 @@ export function useGeolocation() {
     }
   }, [])
 
-  return { location, setLocation, error, failure, fail, locating, locate, watch }
+  return { location, setLocation, error, failure, fail, locating, locate, watch, isStale }
 }

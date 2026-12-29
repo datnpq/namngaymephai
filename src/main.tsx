@@ -19,6 +19,13 @@ import { isNative } from './platform'
 if (isNative) document.documentElement.classList.add('native')
 
 window.addEventListener('vite:preloadError', () => {
+  // Bản mới vừa lên thì tải lại một lần là đủ; tệp hỏng hẳn thì không được tải lại mãi.
+  try {
+    if (Date.now() - Number(sessionStorage.getItem('nnmp.chunkReload')) < 60000) return
+    sessionStorage.setItem('nnmp.chunkReload', String(Date.now()))
+  } catch {
+    return
+  }
   window.location.reload()
 })
 
