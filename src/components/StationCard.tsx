@@ -5,7 +5,7 @@ import { VETC_LOGO } from '../utils/brands'
 import { SaveStation } from './SaveStation'
 import { Navigation, PlugZap } from 'lucide-react'
 import type { Station } from '../types'
-import { directionsUrl } from '../utils/directions'
+import { stationDirectionsUrl } from '../utils/directions'
 import { formatKm } from '../utils/distance'
 import { knownChargeFacts, pillarSummary, stationStats } from '../utils/pillars'
 import { formatCommunityFact } from '../community/rules'
@@ -97,7 +97,7 @@ export function StationCard({
         {station.is24h && <span className="badge badge--neutral">24/7</span>}
         <a
           className="station-card__directions"
-          href={directionsUrl(station)}
+          href={stationDirectionsUrl(station)}
           target="_blank"
           rel="noopener noreferrer"
         >

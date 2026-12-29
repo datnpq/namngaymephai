@@ -71,6 +71,8 @@ export interface Station {
   venueBrand?: string
   access?: 'internal' | 'unverified'
   accessNote?: string
+  /** Ghim gần như chắc chắn sai chỗ: chỉ đường theo địa chỉ, không đưa vào Lịch trình */
+  pinSuspect?: boolean
   /** Trạm do thành viên báo và đã được duyệt (mã cm-…) */
   contributed?: boolean
   /** Trạm DC có thêm cổng AC nhưng chưa rõ công suất AC */

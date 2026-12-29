@@ -73,6 +73,10 @@ export function loadDiLab(rawDir, existingStations = []) {
     return false
   }
 
+  // Trạm có ghim nằm khác tỉnh với cả tên, địa chỉ và nhãn tỉnh, hoặc ghim mặc định dùng chung cho hàng chục trạm
+  // (đối chiếu 29/12/2026). Chỉ áp dụng khi tọa độ còn y nguyên, nên DiLab sửa ghim là tự hết.
+  const wrongPins = existsSync(join(rawDir, 'dilab-wrong-pins.json')) ? readRawJson(rawDir, 'dilab-wrong-pins.json') : {}
+
   const stations = []
   for (const item of raw.items || []) {
     if (!item.lat || !item.lng || !item.name) continue
@@ -137,6 +141,10 @@ export function loadDiLab(rawDir, existingStations = []) {
         ? item.sockets.reduce((sum, s) => sum + s.count, 0)
         : null,
       ...(pillars.length > 0 ? { pillars } : {})
+    }
+    if (wrongPins[base.id] === `${base.lat},${base.lng}`) {
+      Object.assign(base, { pinSuspect: true, access: 'unverified',
+        accessNote: 'Ghim trên bản đồ có thể sai vị trí. Hãy tìm theo địa chỉ và gọi trước khi đi.' })
     }
     if (brand === 'Omoda & Jaecoo') {
       Object.assign(base, { venueBrand: brand, brand: 'Khác', owner: 'Chưa rõ', type: 'Chưa rõ' })

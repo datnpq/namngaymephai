@@ -22,7 +22,7 @@ import {
 } from 'lucide-react'
 import type { AppMode, Station } from '../types'
 import { ExploreNearby } from './ExploreNearby'
-import { directionsUrl } from '../utils/directions'
+import { stationDirectionsUrl } from '../utils/directions'
 import { formatKm } from '../utils/distance'
 import { formatRouteSummary, type RoutePreview } from '../utils/navigation'
 import { shareStation } from '../utils/share'
@@ -202,17 +202,18 @@ export function StationDetail({
       </div>
 
       <h2 className="m-detail__name">{station.name}</h2>
+      {station.pinSuspect && <p className="m-detail__pin-warning" role="note">{tr(station.accessNote)}</p>}
       <div className="m-detail__actions">
         <a
           className="m-detail__directions"
-          href={directionsUrl(station)}
+          href={stationDirectionsUrl(station)}
           target="_blank"
           rel="noopener noreferrer"
         >
           <Navigation size={16} strokeWidth={2.2} aria-hidden="true" />
           {tr("Chỉ đường")}
         </a>
-        {canPreviewRoute && onPreviewRoute && (
+        {canPreviewRoute && onPreviewRoute && !station.pinSuspect && (
           <button
             type="button"
             className={`m-detail__route ${routePreview ? 'm-detail__route--active' : ''}`}
@@ -256,7 +257,7 @@ export function StationDetail({
           <strong>{tr("Trạm do cộng đồng góp")}</strong>{tr(", đã xem qua trước khi hiện nhưng chưa được nhà vận hành xác nhận. Kiểm tra trước khi đi.")}{' '}
           {tr("Thấy sai hoặc không phù hợp?")} <a href={CONTACT_URL} target="_blank" rel="noopener noreferrer">{tr("Báo trạm sai")}</a> {tr("(mã")} {station.id}).
         </>}
-        {station.accessNote && <>{tr(station.accessNote)}<br /></>}
+        {station.accessNote && !station.pinSuspect && <>{tr(station.accessNote)}<br /></>}
         {isVetcPartner(station.brand) && <>
           <img className="vetc-logo" src={VETC_LOGO} alt="" /> {tr("Mạng đối tác VETC. Kiểm tra trụ này trong")} <a href="https://vetc.com.vn/huong-dan-su-dung-tinh-nang-vetc-tram-sac-tren-ung-dung-vetc-n361.html" target="_blank" rel="noreferrer">{tr("ứng dụng VETC")}</a> {tr("trước khi đi.")}<br />
         </>}
