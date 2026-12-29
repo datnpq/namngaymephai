@@ -1,4 +1,4 @@
-import { HttpError, json, requireUser, route, preflight } from '../../server/lib.ts'
+import { edgeCached, HttpError, json, requireUser, route, preflight } from '../../server/lib.ts'
 import { readCamp, saveCamp } from '../../server/camping.ts'
 import { parseCamp } from '../../src/community/camping.ts'
 import { campIds } from '../../server/campIds.ts'
@@ -9,9 +9,10 @@ function siteOf(request: Request) {
   return site
 }
 
-export const onRequestGet = route(async ({request, env}) => {
+export const onRequestGet = route(async (context) => {
+  const {request, env} = context
   if (!new URL(request.url).searchParams.has('site')) {
-    return json(await readCamp(env), 200, {'cache-control':'public, max-age=60'})
+    return edgeCached(context, async () => json(await readCamp(env), 200, {'cache-control':'public, max-age=60'}))
   }
   const site = siteOf(request)
   const user = request.headers.has('authorization') ? await requireUser(request,env) : null

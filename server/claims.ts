@@ -4,7 +4,8 @@ import { pilot } from '../src/community/pilot.ts'
 import { proofPage, validHours, validPhoto, type Claim, type Listing } from '../src/community/business.ts'
 
 export async function listings(env: Env) {
-  const { results } = await env.DB.prepare("SELECT id,place,hours FROM place_claims WHERE status='verified'").all<Listing>()
+  const { results } = await env.DB.prepare(`SELECT id,place,hours FROM place_claims
+    WHERE status='verified' AND uid IN (SELECT uid FROM users WHERE blocked=0)`).all<Listing>()
   return results.filter(r => pilot.has(r.place))
 }
 

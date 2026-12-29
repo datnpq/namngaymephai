@@ -60,6 +60,48 @@ export function route(handler: Handler): Handler {
   return async (context) => withCors(context.request, await run(handler, context))
 }
 
+/** Đọc JSON có giới hạn dung lượng, đếm byte thật vì header content-length có thể không có. */
+export async function readJson(request: Request, maxBytes: number, tooLarge: string): Promise<unknown> {
+  if (Number(request.headers.get('content-length')) > maxBytes) throw new HttpError(413, tooLarge)
+  if (!request.body) return null
+  const reader = request.body.getReader()
+  const decoder = new TextDecoder()
+  let size = 0
+  let text = ''
+  for (;;) {
+    const { done, value } = await reader.read()
+    if (done) break
+    size += value.byteLength
+    if (size > maxBytes) {
+      await reader.cancel()
+      throw new HttpError(413, tooLarge)
+    }
+    text += decoder.decode(value, { stream: true })
+  }
+  try {
+    return JSON.parse(text + decoder.decode())
+  } catch {
+    return null
+  }
+}
+
+/**
+ * Giữ phản hồi GET công khai trong bộ nhớ đệm của Cloudflare theo `max-age` của nó, để gọi dồn dập
+ * không đốt hạn mức đọc D1. Chỉ dùng cho dữ liệu giống nhau với mọi người. Khóa bỏ query string nên
+ * không lách được bằng tham số lạ; CORS được `route()` thêm sau nên không lẫn vào bản lưu.
+ */
+export async function edgeCached(context: Parameters<Handler>[0], build: () => Promise<Response>): Promise<Response> {
+  if (typeof caches === 'undefined') return build()
+  const url = new URL(context.request.url)
+  const key = new Request(url.origin + url.pathname)
+  const cache = (caches as unknown as { default: Cache }).default
+  const hit = await cache.match(key).catch(() => undefined)
+  if (hit) return hit
+  const response = await build()
+  if (response.ok) context.waitUntil(cache.put(key, response.clone()).catch(() => undefined))
+  return response
+}
+
 async function run(handler: Handler, context: Parameters<Handler>[0]): Promise<Response> {
   try {
     return await handler(context)

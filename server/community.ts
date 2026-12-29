@@ -42,6 +42,7 @@ interface ReportRow {
   pillars: number
   max_kw: number
   current: Current
+  /** 0 chưa từng khớp, 1 đang khớp với người khác, 2 từng khớp (đã thưởng) nhưng số liệu vừa đổi. */
   confirmed: number
   updated_at: number
 }
@@ -59,6 +60,13 @@ export function vnDayKey(now = Date.now()): string {
 async function uidHash(uid: string): Promise<string> {
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(uid))
   return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('')
+}
+
+const DELETED_MARK_TTL_MS = 2 * 24 * 3600 * 1000
+
+/** Dọn dấu vết tài khoản đã xóa quá 2 ngày. Chạy cùng các thao tác ghi thường gặp, không đợi có người xóa tiếp. */
+function purgeDeletedMarks(env: Env, now = Date.now()) {
+  return env.DB.prepare('DELETE FROM deleted_accounts WHERE deleted_at < ?').bind(now - DELETED_MARK_TTL_MS)
 }
 
 interface DeletedMark {
@@ -81,6 +89,7 @@ export async function ensureUser(env: Env, user: VerifiedUser): Promise<UserRow>
   if (mark && user.authTime * 1000 <= mark.deleted_at) {
     throw new HttpError(401, 'Tài khoản này đã được xóa. Đăng nhập lại nếu bạn muốn tạo hồ sơ mới.')
   }
+  await purgeDeletedMarks(env).run()
   await env.DB.prepare('INSERT OR IGNORE INTO users (uid, nickname, created_at, day_key, day_count, submit_day, submit_count) VALUES (?, ?, ?, ?, ?, ?, ?)')
     .bind(user.uid, defaultNickname(user.name, user.provider), Date.now(), mark?.day_key ?? '', mark?.day_count ?? 0,
       mark?.submit_day ?? '', mark?.submit_count ?? 0)
@@ -146,7 +155,7 @@ export async function recentReports(env: Env, uid: string) {
     pillars: r.pillars,
     maxKw: r.max_kw,
     current: r.current,
-    confirmed: Boolean(r.confirmed),
+    confirmed: r.confirmed === 1,
     updatedAt: r.updated_at
   }))
 }
@@ -157,13 +166,21 @@ export interface ReportOutcome {
   updated: boolean
 }
 
-export async function submitReport(env: Env, user: VerifiedUser, report: PillarReport): Promise<ReportOutcome> {
-  const me = await requireActiveUser(env, user)
+// Kiểm tra và trừ lượt trong cùng một câu lệnh để gửi song song không vượt được hạn mức.
+async function claimReportSlot(env: Env, uid: string) {
   const today = vnDayKey()
-  const usedToday = me.day_key === today ? me.day_count : 0
-  if (usedToday >= DAILY_REPORT_LIMIT) {
+  const claim = await env.DB.prepare(
+    `UPDATE users SET day_count = CASE WHEN day_key = ? THEN day_count + 1 ELSE 1 END, day_key = ?
+     WHERE uid = ? AND (day_key <> ? OR day_count < ?)`
+  ).bind(today, today, uid, today, DAILY_REPORT_LIMIT).run()
+  if (!claim.meta.changes) {
     throw new HttpError(429, `Hôm nay bạn đã góp ${DAILY_REPORT_LIMIT} lần rồi, mai góp tiếp nhé!`)
   }
+}
+
+export async function submitReport(env: Env, user: VerifiedUser, report: PillarReport): Promise<ReportOutcome> {
+  await requireActiveUser(env, user)
+  await claimReportSlot(env, user.uid)
 
   const now = Date.now()
   const { results: existing } = await env.DB.prepare('SELECT * FROM reports WHERE station_id = ?')
@@ -175,51 +192,44 @@ export async function submitReport(env: Env, user: VerifiedUser, report: PillarR
   // xóa tài khoản rồi tự khớp với chính báo cáo cũ của mình.
   const match = others.filter((r) => !r.uid.startsWith(DELETED_UID_PREFIX)).find((r) => reportsMatch(report, { pillars: r.pillars, maxKw: r.max_kw, current: r.current }))
 
-  const statements: D1PreparedStatement[] = []
-  let pointsEarned = 0
-  let confirmedCount = 0
-  let firstCount = 0
-
-  if (mine) {
-    // Sửa báo cáo cũ: không cộng điểm báo cáo lần nữa.
-    statements.push(
-      env.DB.prepare('UPDATE reports SET pillars = ?, max_kw = ?, current = ?, confirmed = ?, updated_at = ? WHERE id = ?')
-        .bind(report.pillars, report.maxKw, report.current, match ? 1 : 0, now, mine.id)
-    )
-  } else {
-    pointsEarned += POINTS.report
-    if (existing.length === 0) firstCount = 1
+  // Điểm chỉ được cộng khi chính batch này (một transaction) thấy báo cáo chưa được thưởng, nên các câu
+  // cộng điểm phải chạy TRƯỚC câu ghi báo cáo. Gửi song song hoặc sửa qua sửa lại không nhận thưởng lần hai.
+  const statements: D1PreparedStatement[] = [
+    env.DB.prepare(
+      `UPDATE users SET points = points + ?, report_count = report_count + 1,
+         first_count = first_count + (CASE WHEN EXISTS (SELECT 1 FROM reports WHERE station_id = ?) THEN 0 ELSE 1 END)
+       WHERE uid = ? AND NOT EXISTS (SELECT 1 FROM reports WHERE station_id = ? AND uid = ?)`
+    ).bind(POINTS.report, report.stationId, user.uid, report.stationId, user.uid)
+  ]
+  if (match) {
+    // Lần đầu khớp với báo cáo của người khác: cả hai được thưởng, mỗi báo cáo một lần duy nhất.
     statements.push(
       env.DB.prepare(
-        'INSERT INTO reports (uid, station_id, pillars, max_kw, current, confirmed, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
-      ).bind(user.uid, report.stationId, report.pillars, report.maxKw, report.current, match ? 1 : 0, now, now)
+        `UPDATE users SET points = points + ?, confirmed_count = confirmed_count + 1
+         WHERE uid = ? AND NOT EXISTS (SELECT 1 FROM reports WHERE station_id = ? AND uid = ? AND confirmed <> 0)`
+      ).bind(POINTS.confirmed, user.uid, report.stationId, user.uid),
+      env.DB.prepare(
+        `UPDATE users SET points = points + ?, confirmed_count = confirmed_count + 1
+         WHERE uid = ? AND EXISTS (SELECT 1 FROM reports WHERE id = ? AND confirmed = 0)`
+      ).bind(POINTS.confirmed, match.uid, match.id),
+      env.DB.prepare('UPDATE reports SET confirmed = 1 WHERE id = ?').bind(match.id)
     )
   }
-
-  // Lần đầu khớp với báo cáo của người khác: cả hai được thưởng.
-  const newlyConfirmed = Boolean(match) && !mine?.confirmed
-  if (match && newlyConfirmed) {
-    pointsEarned += POINTS.confirmed
-    confirmedCount = 1
-    if (!match.confirmed) {
-      statements.push(
-        env.DB.prepare('UPDATE reports SET confirmed = 1 WHERE id = ?').bind(match.id),
-        env.DB.prepare('UPDATE users SET points = points + ?, confirmed_count = confirmed_count + 1 WHERE uid = ?')
-          .bind(POINTS.confirmed, match.uid)
-      )
-    }
-  }
-
+  // INSERT ... SELECT FROM users: tài khoản vừa bị xóa thì không ghi lại uid.
   statements.push(
     env.DB.prepare(
-      `UPDATE users SET points = points + ?, report_count = report_count + ?, confirmed_count = confirmed_count + ?,
-        first_count = first_count + ?, day_key = ?, day_count = ? WHERE uid = ?`
-    ).bind(pointsEarned, mine ? 0 : 1, confirmedCount, firstCount, today, usedToday + 1, user.uid)
+      `INSERT INTO reports (uid, station_id, pillars, max_kw, current, confirmed, created_at, updated_at)
+       SELECT uid, ?, ?, ?, ?, ?, ?, ? FROM users WHERE uid = ?
+       ON CONFLICT(uid, station_id) DO UPDATE SET pillars = excluded.pillars, max_kw = excluded.max_kw,
+         current = excluded.current, updated_at = excluded.updated_at,
+         confirmed = CASE WHEN excluded.confirmed = 1 THEN 1 WHEN reports.confirmed = 0 THEN 0 ELSE 2 END`
+    ).bind(report.stationId, report.pillars, report.maxKw, report.current, match ? 1 : 0, now, now, user.uid),
+    purgeDeletedMarks(env, now)
   )
 
   // Thông tin hiển thị: ưu tiên dữ liệu đã xác nhận, nếu chưa có thì dùng báo cáo mới nhất.
   const shown = match ?? null
-  const isConfirmed = Boolean(match) || others.some((r) => r.confirmed)
+  const isConfirmed = Boolean(match) || others.some((r) => r.confirmed === 1)
   const factSource = shown
     ? { pillars: report.pillars, maxKw: Math.max(report.maxKw, shown.max_kw), current: report.current }
     : isConfirmed
@@ -242,7 +252,8 @@ export async function submitReport(env: Env, user: VerifiedUser, report: PillarR
     )
   }
 
-  await env.DB.batch(statements)
+  const done = await env.DB.batch(statements)
+  const pointsEarned = (done[0].meta.changes ? POINTS.report : 0) + (match && done[1].meta.changes ? POINTS.confirmed : 0)
   return { pointsEarned, confirmed: Boolean(match), updated: Boolean(mine) }
 }
 
@@ -329,10 +340,9 @@ export interface ProfilePatch {
 
 /** Cập nhật hồ sơ; khai báo xe lần đầu được thưởng một lần. Trả về số điểm vừa nhận. */
 export async function updateProfile(env: Env, user: VerifiedUser, patch: ProfilePatch): Promise<number> {
-  const me = await requireActiveUser(env, user)
+  await requireActiveUser(env, user)
   const sets: string[] = []
   const values: (string | number | null)[] = []
-  let bonus = 0
   if (patch.nickname !== undefined) {
     // Tên mới thì phải xét lại từ đầu; tên đang bị ẩn thì đổi tên không tự hiện lại.
     sets.push('nickname = ?', 'name_state = CASE name_state WHEN 2 THEN 0 ELSE name_state END')
@@ -341,19 +351,22 @@ export async function updateProfile(env: Env, user: VerifiedUser, patch: Profile
   if (patch.vehicle !== undefined) {
     sets.push('vehicle = ?')
     values.push(patch.vehicle)
-    if (patch.vehicle && !me.vehicle_bonus) {
-      bonus = POINTS.vehicle
-      sets.push('vehicle_bonus = 1', 'points = points + ?')
-      values.push(bonus)
-    }
   }
   if (patch.vehiclePublic !== undefined) {
     sets.push('vehicle_public = ?')
     values.push(patch.vehiclePublic ? 1 : 0)
   }
   if (!sets.length) return 0
-  await env.DB.prepare(`UPDATE users SET ${sets.join(', ')} WHERE uid = ?`).bind(...values, user.uid).run()
-  return bonus
+  const statements = [env.DB.prepare(`UPDATE users SET ${sets.join(', ')} WHERE uid = ?`).bind(...values, user.uid)]
+  if (patch.vehicle) {
+    // Điều kiện nằm trong SQL để gửi song song vẫn chỉ thưởng một lần.
+    statements.push(
+      env.DB.prepare('UPDATE users SET points = points + ?, vehicle_bonus = 1 WHERE uid = ? AND vehicle_bonus = 0')
+        .bind(POINTS.vehicle, user.uid)
+    )
+  }
+  const done = await env.DB.batch(statements)
+  return done[1]?.meta.changes ? POINTS.vehicle : 0
 }
 
 // ---------- Báo cáo tên hiển thị ----------
@@ -373,9 +386,10 @@ export async function reportName(env: Env, user: VerifiedUser, publicId: unknown
   if ((used?.n ?? 0) >= DAILY_NAME_REPORT_LIMIT) throw new HttpError(429, 'Hôm nay bạn đã báo nhiều tên rồi, mai báo tiếp nhé.')
   await env.DB.batch([
     env.DB.prepare(
-      `INSERT INTO name_reports (target_uid, reporter_uid, nickname, created_at) VALUES (?, ?, ?, ?)
+      `INSERT INTO name_reports (target_uid, reporter_uid, nickname, created_at)
+       SELECT t.uid, u.uid, ?, ? FROM users t JOIN users u ON u.uid = ? WHERE t.uid = ?
        ON CONFLICT(target_uid, reporter_uid) DO UPDATE SET nickname = excluded.nickname, created_at = excluded.created_at`
-    ).bind(target.uid, user.uid, target.nickname, now),
+    ).bind(target.nickname, now, user.uid, target.uid),
     env.DB.prepare(
       `UPDATE users SET name_state = 1 WHERE uid = ? AND name_state = 0 AND (
          SELECT COUNT(*) FROM name_reports r WHERE r.target_uid = users.uid AND r.nickname = users.nickname) >= ?`
@@ -419,7 +433,6 @@ export interface DeleteOutcome {
  *
  * Hàm này không gọi ensureUser: gọi lặp lại không tạo lại hồ sơ.
  */
-const DELETED_MARK_TTL_MS = 2 * 24 * 3600 * 1000
 
 export async function deleteAccount(env: Env, uid: string): Promise<DeleteOutcome> {
   const now = Date.now()
@@ -432,7 +445,7 @@ export async function deleteAccount(env: Env, uid: string): Promise<DeleteOutcom
     env.DB.prepare("UPDATE reports SET uid = ? || lower(hex(randomblob(16))) WHERE uid = ?").bind(DELETED_UID_PREFIX, uid),
     env.DB.prepare('DELETE FROM users WHERE uid = ?').bind(uid),
     env.DB.prepare('DELETE FROM name_reports WHERE target_uid = ? OR reporter_uid = ?').bind(uid, uid),
-    env.DB.prepare('DELETE FROM deleted_accounts WHERE deleted_at < ?').bind(now - DELETED_MARK_TTL_MS),
+    purgeDeletedMarks(env, now),
     // Gọi lặp lại (không còn hồ sơ) chỉ cập nhật thời điểm, giữ hạn mức đã ghi.
     me
       ? env.DB.prepare(
