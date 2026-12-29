@@ -37,10 +37,6 @@ export function PlaceList({
 
   useEffect(() => {
     if (selectedId === null) return
-    const idx = places.findIndex((p) => p.id === selectedId)
-    if (idx >= limit) {
-      setLimit(idx + PAGE_SIZE)
-    }
     listRef.current
       ?.querySelector(`[data-place-id="${selectedId}"]`)
       ?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
@@ -68,7 +64,11 @@ export function PlaceList({
     )
   }
 
-  const visible = places.slice(0, limit)
+  // Mục đang mở nằm sâu trong danh sách thì đưa lên đầu. Đừng nới danh sách tới chỗ nó:
+  // link chia sẻ tới trạm thứ 20.000 từng vẽ hơn một triệu phần tử và làm sập trang.
+  const at = selectedId === null ? -1 : places.findIndex((p) => p.id === selectedId)
+  const page = places.slice(0, limit)
+  const visible = at >= limit ? [places[at], ...page] : page
   const remaining = places.length - visible.length
 
   return (
