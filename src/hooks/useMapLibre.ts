@@ -316,11 +316,13 @@ function clusterTextFontForStyle(styleKey: MapStyleKey): string[] {
   return styleKey === 'goong' ? ['OpenSans Bold'] : ['Noto Sans Bold']
 }
 
+// Các nguồn trạm/quán khởi đầu rỗng. Effect chạy theo styleGeneration nạp dữ liệu ngay sau đó:
+// gửi ~24.000 điểm ở cả hai chỗ là làm hai lần cùng một việc nặng nhất trên luồng chính.
+const NO_POINTS: StationCollection = { type: 'FeatureCollection', features: [] }
+
 async function setupLayers(
   map: maplibregl.Map,
   disposed: () => boolean,
-  stationsData: StationCollection,
-  placesData: GeoJSON.GeoJSON,
   mode: AppMode,
   showCafesOverlay: boolean,
   userLoc: UserLocation | null,
@@ -430,7 +432,7 @@ async function setupLayers(
 
   map.addSource(PLACE_SOURCE_ID, {
     type: 'geojson',
-    data: placesData,
+    data: NO_POINTS,
     cluster: true,
     clusterMaxZoom: 15,
     clusterRadius: 48
@@ -475,12 +477,11 @@ async function setupLayers(
     }
   })
 
-  const { others, vinfast, selected } = splitStationSources(stationsData, selectedId)
-  addVinFastLayers(map, vinfast, styleKey)
+  addVinFastLayers(map, NO_POINTS, styleKey)
 
   map.addSource(SOURCE_ID, {
     type: 'geojson',
-    data: others,
+    data: NO_POINTS,
     cluster: true,
     clusterMaxZoom: 14,
     clusterRadius: 50
@@ -540,11 +541,8 @@ async function setupLayers(
     }
   })
 
-  addSelectedLayers(map, selected)
-
-  const hasVinFast = vinfast.features.length > 0 || selected.features.some((f) => f.properties?.brandKey === 'vinfast')
-  const hasOthers = others.features.length > 0 || selected.features.some((f) => f.properties?.brandKey !== 'vinfast')
-  applyModeVisibility(map, mode, showCafesOverlay, hasVinFast, hasOthers)
+  addSelectedLayers(map, NO_POINTS)
+  applyModeVisibility(map, mode, showCafesOverlay, true, true)
   applySelectedStyle(map, selectedId)
 }
 
@@ -786,8 +784,6 @@ export function useMapLibre({
       await setupLayers(
         map,
         () => mapRef.current !== map,
-        toGeoJSON(stationsRef.current),
-        placesToGeoJSON(placesRef.current),
         modeRef.current,
         showCafesOverlayRef.current,
         userLocationRef.current,

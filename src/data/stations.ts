@@ -1,6 +1,6 @@
 import type { Station, StationsData } from '../types'
 import { brandKey, REGISTERED_BRAND_KEYS } from '../utils/brands.ts'
-import { isStationAvailable, stationMaxPower } from '../utils/pillars.ts'
+import { isStationAvailable } from '../utils/pillars.ts'
 import { loadFreshData } from '../native/freshData.ts'
 
 export { brandKey }
@@ -98,15 +98,10 @@ function buildGeoJSON(stations: Station[]): StationCollection {
         id: s.id,
         geometry: { type: 'Point', coordinates: offsets.get(s.id) ?? [s.lng, s.lat] },
         properties: {
+          // Chỉ để những gì lớp bản đồ dùng: MapLibre chép từng thuộc tính của ~24.000 điểm
+          // mỗi lần gửi cho worker. Tên, địa chỉ... tra theo id.
           id: s.id,
-          brand: s.brand,
           brandKey: iconKey,
-          name: s.name,
-          address: s.address,
-          status: s.status,
-          type: s.type,
-          chargers: s.chargers,
-          maxPower: stationMaxPower(s),
           active,
           pinState
         }

@@ -34,6 +34,7 @@ import { useGeolocation } from './hooks/useGeolocation'
 import { LocationHelp } from './components/LocationHelp'
 import { browserProblem, type LocationProblem } from './utils/locationProblem'
 import { useIsMobile } from './hooks/useIsMobile'
+import { useSettledQuery } from './hooks/useSettledQuery'
 import { useAppLinks, useBackHandler } from './native/back'
 import type { AppLink } from './native/links'
 import { useSavedStations } from './hooks/useSavedStations'
@@ -604,7 +605,9 @@ export default function App() {
 
   // Chỉ mục tìm kiếm chỉ dựng khi có chữ trong ô tìm: dựng cho ~24.000 trạm tốn vài trăm ms
   // trên điện thoại, không đáng để chặn lần hiện danh sách đầu tiên.
-  const stationSearchActive = stationFilter.query.trim() !== ''
+  const stationQuery = useSettledQuery(stationFilter.query)
+  const placeQuery = useSettledQuery(placeFilter.query)
+  const stationSearchActive = stationQuery.trim() !== ''
   const stationSearchIndex = useMemo(() => {
     const map = new Map<string, string>()
     if (!stationSearchActive) return map
@@ -682,9 +685,11 @@ export default function App() {
     return tags
   }, [activePlaces])
 
+  // Mọi lựa chọn trừ chữ đang gõ: gõ thêm một chữ chưa phải lọc lại.
+  const stationFilterKey = JSON.stringify({ ...stationFilter, query: '' })
   const stationCandidates = useMemo(() => {
     if (!stations) return []
-    const query = normalizeText(stationFilter.query.trim())
+    const query = normalizeText(stationQuery.trim())
     return stations.filter((s) => {
       if (stationFilter.country !== 'all' && s.country !== stationFilter.country) return false
       if (stationFilter.onlySaved && !saved.has(s.id)) return false
@@ -702,7 +707,7 @@ export default function App() {
       if (query && !(stationSearchIndex.get(s.id) ?? '').includes(query)) return false
       return true
     })
-  }, [stations, stationFilter, stationSearchIndex, saved])
+  }, [stations, stationFilterKey, stationQuery, stationSearchIndex, saved])
 
   const referenceOrigin = anchorPoint ?? geo.location
   const nearMeEffective = nearMe || !!anchorPoint
@@ -752,9 +757,10 @@ export default function App() {
     return list.sort((a, b) => rank(b) - rank(a))
   }, [baseStations, nearMeEffective, nearMeRadiusKm, referenceOrigin, stationFilter.sort])
 
+  const placeFilterKey = JSON.stringify({ ...placeFilter, query: '' })
   const basePlaces = useMemo(() => {
     if (!activePlaces) return []
-    const query = normalizeText(placeFilter.query.trim())
+    const query = normalizeText(placeQuery.trim())
     return activePlaces.filter((p) => {
       if (placeFilter.country !== 'all' && p.country !== placeFilter.country) return false
       if (placeFilter.province !== 'all' && p.province !== placeFilter.province) return false
@@ -765,7 +771,7 @@ export default function App() {
       if (query && !(placeSearchIndex.get(p.id) ?? '').includes(query)) return false
       return true
     })
-  }, [activePlaces, placeFilter, placeSearchIndex])
+  }, [activePlaces, placeFilterKey, placeQuery, placeSearchIndex])
 
   const filteredPlaces = useMemo(() => {
     const from = referenceOrigin
