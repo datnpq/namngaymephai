@@ -1182,7 +1182,9 @@ export function useMapLibre({
     if (!isMobileRef.current) {
       closePopup()
       const html = station ? stationPopupHtml(station) : place ? placePopupHtml(place) : ''
-      const popup = new maplibregl.Popup({ anchor: 'bottom', offset: 18, maxWidth: '340px', className: 'selection-popup' })
+      // closeOnClick mặc định đóng hộp sau khi bấm ghim khác, kéo theo xóa luôn trạm vừa chọn.
+      // Bấm chỗ trống đã có map.on('click') lo.
+      const popup = new maplibregl.Popup({ closeOnClick: false, anchor: 'bottom', offset: 18, maxWidth: '340px', className: 'selection-popup' })
         .setLngLat([target.lng, target.lat])
         .setHTML(html)
         .addTo(map)
