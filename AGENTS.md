@@ -36,7 +36,8 @@ Never hand-edit `public/data/*.json`; change raw snapshots / provider adapters a
 1. Primary providers (`solarev`, `evercharge`, `evone`, `evpower`) read `scripts/raw/<name>.json`.
 2. Extra nationwide coverage: `dilab.mjs` if `raw/dilab-charging.json` exists, otherwise `osm_vn.mjs` (`raw/osm-stations-vn.json`); both dedupe against primary stations.
 3. `survey.mjs` (`addSurvey`) merges hand-verified network lists (`hm`, `futa`, `tmt`, `oj`, `df`, `evia`, `esky`), throwing on inconsistent rows. IDs are prefixed per source and appear in shared `?station=` links, so **don't renumber IDs**; merged duplicates are kept as aliases so old links still resolve.
-4. Shared helpers in `scripts/lib/normalize.mjs` (country bounds, test-record filtering, accent folding, province extraction).
+4. `raw/dilab-wrong-pins.json` lists DiLab stations whose pin is certainly wrong (another province, or a default pin shared by dozens). While the coordinates are unchanged they get `pinSuspect`: a warning, directions by address (`stationDirectionsUrl`), and no place in trip plans.
+5. Shared helpers in `scripts/lib/normalize.mjs` (country bounds, test-record filtering, accent folding, province extraction).
 
 Source notes for the survey networks live in `docs/khao-sat-mang-sac.md`.
 
@@ -48,7 +49,8 @@ Source notes for the survey networks live in `docs/khao-sat-mang-sac.md`.
 - Map: `src/hooks/useMapLibre.ts` + `MapView.tsx`. Styles: OpenFreeMap `light`/`dark`, Esri `satellite`, and `vietmap` / `goong` (each falls back to OpenFreeMap when its key is missing). `setStyle` wipes sources/layers, so `style.load` re-runs layer setup and bumps `styleGeneration`. `toGeoJSON()` in `src/data/stations.ts` fans out coincident points so they stay clickable and computes `pinState`.
 - Brands: `src/utils/brands.ts` is the single registry (`BRAND_TABLE`, `brandKey()` slugifier, `getBrandMeta()`). Unregistered brands render with the `khac` icon on the map. To add a brand with its own pin, add it to `BRAND_TABLE` (or the mark list) and provide the icon under `public/icons/brands/` or `public/icons/marks/`.
 - Trip planner (`TripPlanner.tsx`): `src/utils/navigation.ts` abstracts address search + routing over Goong and Vietmap (`goong.ts`, `vietmap.ts`, `polyline.ts`); `trip.ts` (`alongRoute`) projects stations/places onto the route via a grid index, skipping private/paused/offline/bike-only stations; `battery.ts` (car range presets with sources) plans charging stops; `networks.ts` flags VETC partner networks.
-- Styles: `src/styles/app.css` (core), `trip.css`, `discover.css`, `tumlum.css`.
+- Div-based dialogs (`role="dialog"`) use `useModalFocus()` for focus; components that must not be dismissed halfway register `useBackHandler`.
+- Styles: `a11y.css` (touch targets, loaded last), `src/styles/app.css` (core), `trip.css`, `discover.css`, `tumlum.css`.
 
 ### Environment
 
@@ -64,6 +66,8 @@ Firebase lives in `src/firebase.ts`: the SDK is loaded via dynamic `import()` so
 
 - `functions/api/*` holds the routes: `me`, `reports`, `submissions`, `community-stations`, `facts`, `leaderboard`, `stations/[id]`. Shared server code lives in `server/` (`lib.ts`: Firebase ID-token RS256 verification via WebCrypto, `route()` error and D1-quota wrapper; `community.ts`: queries and scoring). It lives outside `functions/` so it doesn't become a route.
 - Rules shared by client and server (points, levels Lính mới → Trùm sò, badges, validation, report matching) are in `src/community/rules.ts`, covered by `tests/community.test.ts`. Points are only ever awarded server-side.
+- Parallel requests must not double-award: claim the slot or award points inside one SQL statement or D1 batch (`claimReportSlot`, `submitReport`), never read-then-write. `reports.confirmed` is 0 (never matched), 1 (matches now) or 2 (was rewarded, then the data changed). Covered by `tests/points-integrity.test.ts`.
+- In `server/lib.ts`, read bodies with `readJson()` (counts real bytes) and wrap public GET lists in `edgeCached()`. Its cache key ignores the query string, so never use it for a route whose answer depends on the query or the user.
 - `wrangler.jsonc` (with `pages_build_output_dir`) is the **source of truth** for the Pages project's bindings and vars and overrides the dashboard. Binding `DB` → D1 `namngaymephai-community`. Never put secrets there.
 - Schema lives in `migrations/`. Apply with `npx wrangler d1 migrations apply namngaymephai-community --local`, or `--remote` for production.
 - Local dev: `npm run build && npx wrangler pages dev dist`. `node --experimental-strip-types scripts/community-smoke.mts` runs the scoring flow against local D1 without a Google login.

@@ -62,7 +62,7 @@ Nếu bản phát hành chưa bật đăng nhập, trả lời User-Generated Co
 | Apple đòi | Hiện có | Thiếu |
 | --- | --- | --- |
 | Cách lọc nội dung phản cảm trước khi đăng | `src/community/nickname.ts` lọc từ tục, mạo danh, liên kết, số điện thoại trong tên hiển thị. Trạm mới phải duyệt mới hiện. Ảnh quán phải duyệt tay mới hiện (`scripts/review-places.mjs`) | |
-| Cách báo cáo nội dung xúc phạm, và phản hồi kịp thời | Nút lá cờ cạnh tên trên bảng xếp hạng; đủ 3 người báo thì tự ẩn | Xem `node scripts/review-names.mjs --remote` đều đặn, vì chưa có thông báo tự động. Ảnh quán chưa có nút báo cáo riêng, chỉ có liên kết hỗ trợ trong khung quản lý địa điểm |
+| Cách báo cáo nội dung xúc phạm, và phản hồi kịp thời | Nút lá cờ cạnh tên trên bảng xếp hạng; đủ 3 người báo thì tự ẩn | Xem `node scripts/review-names.mjs --remote` đều đặn, vì chưa có thông báo tự động. Ảnh quán có liên kết "Báo ảnh sai" ngay dưới ảnh, dẫn tới trang liên hệ; gỡ ảnh bằng `node scripts/review-places.mjs` |
 | Chặn người dùng lạm dụng | Người báo thấy tên ẩn ngay; `review-names.mjs block` khoá tài khoản | Người bị khoá xoá tài khoản rồi đăng ký lại vẫn vào được |
 | Thông tin liên hệ công khai | Trang tác giả trên Unikorn | Email thật |
 

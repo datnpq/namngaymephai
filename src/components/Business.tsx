@@ -49,6 +49,8 @@ export function PlacePhoto({ place, cover = false }: { place: Place; cover?: boo
     <figcaption>{cover ? label : tr(real ? 'Ảnh quán' : 'Minh họa')}
       {cover && !real && <> · <a href={credit.src} target="_blank" rel="noreferrer">{credit.author}</a>
         {' · '}<a href={credit.href} target="_blank" rel="noreferrer">{credit.license}</a></>}
+      {/* Ảnh do người dùng gửi: App Store và Google Play yêu cầu có chỗ báo cáo ngay tại ảnh. */}
+      {cover && real && <> · <a href={CONTACT_URL} target="_blank" rel="noreferrer">{tr('Báo ảnh sai')}</a> {tr('(mã')} {place.id})</>}
     </figcaption>
   </figure>
 }
