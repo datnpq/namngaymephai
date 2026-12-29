@@ -1,4 +1,5 @@
 import { tr } from '../i18n'
+import { useModalFocus } from '../hooks/useModalFocus'
 import { useEffect, useState } from 'react'
 import { Bike, Car, Check, X } from 'lucide-react'
 import { VEHICLES, isVinFastVehicle, type VehicleOption } from '../community/vehicles'
@@ -27,6 +28,7 @@ export function VehiclePicker(props: VehiclePickerProps) {
     return () => window.removeEventListener('keydown', onKey)
   }, [onClose])
 
+  const modal = useModalFocus()
   const pickedOption = VEHICLES.find((v) => v.id === picked) ?? null
   const groups: { kind: VehicleOption['kind']; title: string }[] = [
     { kind: 'car', title: 'Ô tô điện' },
@@ -34,7 +36,7 @@ export function VehiclePicker(props: VehiclePickerProps) {
   ]
 
   return (
-    <div className="cm-backdrop" role="dialog" aria-modal="true" aria-labelledby="vp-title" onClick={onClose}>
+    <div ref={modal} className="cm-backdrop" role="dialog" aria-modal="true" aria-labelledby="vp-title" onClick={onClose}>
       <div className="cm-modal vp-modal" onClick={(e) => e.stopPropagation()}>
         <button type="button" className="cm-close" aria-label={tr("Đóng")} onClick={onClose}>
           <X size={18} />

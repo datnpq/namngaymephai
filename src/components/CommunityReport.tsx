@@ -85,14 +85,14 @@ export function CommunityReport({ station, signedIn, loginEnabled, startOpen = f
         </button>
       ) : (
         <form className="community-form" onSubmit={submit}>
-          <label className="community-form__row">
-            <span>{tr("Số trụ")}</span>
+          <div className="community-form__row" role="group" aria-labelledby="cm-pillars">
+            <span id="cm-pillars">{tr("Số trụ")}</span>
             <span className="community-stepper">
               <button type="button" aria-label={tr("Bớt một trụ")} onClick={() => setPillars((p) => Math.max(1, p - 1))}>−</button>
               <output aria-live="polite" key={pillars}>{pillars}</output>
               <button type="button" aria-label={tr("Thêm một trụ")} onClick={() => setPillars((p) => Math.min(50, p + 1))}>+</button>
             </span>
-          </label>
+          </div>
 
           <fieldset className="community-form__row">
             <legend>{tr("Công suất lớn nhất")}</legend>

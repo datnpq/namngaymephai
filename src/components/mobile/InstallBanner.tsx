@@ -1,5 +1,6 @@
 import { language, tr } from '../../i18n'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { useModalFocus } from '../../hooks/useModalFocus'
 import { Check, Copy, Download, ExternalLink, MoreVertical, Share, Smartphone, X } from 'lucide-react'
 import type { InstallPlatform } from '../../utils/pwa'
 
@@ -60,6 +61,12 @@ interface InstallGuideModalProps {
 
 export function InstallGuideModal({ platform, onClose }: InstallGuideModalProps) {
   const [copied, setCopied] = useState(false)
+  const modal = useModalFocus()
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [onClose])
   const appUrl = `${window.location.origin}/app/${language === 'en' ? '?lang=en' : ''}`
 
   const handleCopy = async () => {
@@ -74,6 +81,7 @@ export function InstallGuideModal({ platform, onClose }: InstallGuideModalProps)
 
   return (
     <div
+      ref={modal}
       className="install-modal-backdrop"
       role="dialog"
       aria-modal="true"

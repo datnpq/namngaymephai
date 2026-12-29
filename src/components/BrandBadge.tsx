@@ -25,7 +25,7 @@ export function BrandBadge({ brand, size = 'sm', showName = true }: BrandBadgePr
         aria-hidden={showName || undefined}
         loading="lazy"
       />
-      {showName && <span className="brand-badge__name">{meta.name}</span>}
+      {showName && <span className="brand-badge__name">{meta.name === 'Khác' || meta.name === 'Chưa rõ mạng' ? tr(meta.name) : meta.name}</span>}
     </span>
   )
 }

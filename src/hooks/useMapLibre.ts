@@ -7,7 +7,7 @@ import type { AppMode, Place, Station, UserLocation } from '../types'
 import { splitStationSources, toGeoJSON } from '../data/stations'
 import { placesToGeoJSON } from '../data/places'
 import { getBrandMeta, REGISTERED_BRANDS } from '../utils/brands'
-import { directionsUrl } from '../utils/directions'
+import { directionsUrl, stationDirectionsUrl } from '../utils/directions'
 import { sharePlace, shareStation } from '../utils/share'
 import { stationStats } from '../utils/pillars'
 import { vietmapStyleUrl } from '../utils/vietmap'
@@ -124,7 +124,7 @@ function stationPopupHtml(station: Station): string {
       <div class="popup__brand-row">
         <span class="brand-badge brand-badge--sm" style="--brand-color:${brand.color};--brand-bg:${brand.softBg};--brand-border:${brand.border}">
           <img class="brand-badge__logo" src="${brand.logo}" alt="" aria-hidden="true" />
-          <span class="brand-badge__name">${escapeHtml(brand.name)}</span>
+          <span class="brand-badge__name">${escapeHtml(brand.name === 'Khác' ? tr('Khác') : brand.name)}</span>
         </span>
         ${station.code ? `<span class="popup__code">${escapeHtml(station.code)}</span>` : ''}
         ${station.contributed ? `<span class="popup__code">${tr('Cộng đồng góp')}</span>` : ''}
@@ -134,7 +134,7 @@ function stationPopupHtml(station: Station): string {
       ${showOwner ? `<p class="popup__owner">${tr('Vận hành:')} ${escapeHtml(station.owner)}</p>` : ''}
       ${hardwareSummaryHtml(station)}
       <div class="popup__actions">
-        <a class="popup__directions" href="${directionsUrl(station)}" target="_blank" rel="noopener noreferrer">
+        <a class="popup__directions" href="${stationDirectionsUrl(station)}" target="_blank" rel="noopener noreferrer">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
           ${tr('Chỉ đường')}
         </a>
@@ -1045,7 +1045,6 @@ export function useMapLibre({
         center: [userLocation.lng, userLocation.lat],
         zoom: 12.6,
         duration: 1200,
-        essential: true
       })
     }
     wasNearMeActiveRef.current = nearMeActive
@@ -1060,7 +1059,7 @@ export function useMapLibre({
     if (!userLocation || !followRef.current) return
     recenteredRef.current = recenter
     const center: [number, number] = [userLocation.lng, userLocation.lat]
-    if (pressed) map.flyTo({ center, zoom: Math.max(map.getZoom(), 14), duration: 900, essential: true })
+    if (pressed) map.flyTo({ center, zoom: Math.max(map.getZoom(), 14), duration: 900 })
     else map.easeTo({ center, duration: 500 })
   }, [recenter, userLocation])
 
@@ -1126,7 +1125,6 @@ export function useMapLibre({
         center: [anchorPoint.lng, anchorPoint.lat],
         zoom: 13.4,
         duration: 1100,
-        essential: true
       })
     }
   }, [anchorPoint, styleGeneration])
@@ -1170,7 +1168,6 @@ export function useMapLibre({
         bearing: -16,
         duration: 2000,
         curve: 1.5,
-        essential: true,
         offset,
         padding
       })
@@ -1228,7 +1225,7 @@ export function useMapLibre({
     if (points.length === 0) return
 
     if (points.length === 1) {
-      map.flyTo({ center: [points[0].lng, points[0].lat], zoom: 13.5, duration: 900, essential: true })
+      map.flyTo({ center: [points[0].lng, points[0].lat], zoom: 13.5, duration: 900 })
       return
     }
 

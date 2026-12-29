@@ -5,6 +5,7 @@ import { App } from '@capacitor/app'
 import { AppLauncher } from '@capacitor/app-launcher'
 import { Geolocation } from '@capacitor/geolocation'
 import { Share } from '@capacitor/share'
+import { tr } from '../i18n/index.ts'
 import { nativePlatform } from '../platform.ts'
 import { LocationError, permissionProblem, pluginProblem } from '../utils/locationProblem.ts'
 import { handleBack } from './back.ts'
@@ -60,7 +61,7 @@ async function openSettings(screen: 'app' | 'location'): Promise<boolean> {
 
 async function share(opts: { title: string; text: string; url: string }): Promise<'shared' | 'cancelled'> {
   try {
-    await Share.share({ ...opts, dialogTitle: 'Chia sẻ' })
+    await Share.share({ ...opts, dialogTitle: tr('Chia sẻ') })
     return 'shared'
   } catch (err) {
     if (/cancel/i.test((err as Error)?.message ?? '')) return 'cancelled'

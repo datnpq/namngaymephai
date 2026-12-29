@@ -213,7 +213,7 @@ export function PlaceDetail({
             className={`m-detail__route ${routePreview ? 'm-detail__route--active' : ''}`}
             onClick={routePreview && onClearRoute ? onClearRoute : onPreviewRoute}
             disabled={routeLoading}
-            aria-label={tr("Xem lộ trình trên bản đồ")}
+            aria-label={tr(routePreview ? 'Ẩn tuyến' : 'Xem lộ trình trên bản đồ')}
             title={tr("Xem trước lộ trình trên bản đồ")}
           >
             <Route size={16} strokeWidth={2.2} aria-hidden="true" />
@@ -257,7 +257,7 @@ export function PlaceDetail({
         </div>
       )}
 
-      {routeError && <p className="detail-route-error">{tr(routeError)}</p>}
+      {routeError && <p className="detail-route-error" role="alert">{tr(routeError)}</p>}
 
       <NearbyLinks origin={place} />
       {nearestStation && (

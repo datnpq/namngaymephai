@@ -1,4 +1,5 @@
 import { tr, locale, englishLabel } from '../i18n'
+import { useModalFocus } from '../hooks/useModalFocus'
 import { useEffect, useMemo, useState } from 'react'
 import { ExternalLink, Search, Smartphone, X } from 'lucide-react'
 import { CHARGING_APPS, appStoreLinks } from '../utils/chargingApps'
@@ -31,6 +32,7 @@ export function ChargingAppsModal({
     return () => window.removeEventListener('keydown', onKey)
   }, [onClose])
 
+  const modal = useModalFocus()
   const filtered = useMemo(() => {
     const q = normalizeText(query.trim())
     return CHARGING_APPS.filter((app) => {
@@ -46,6 +48,7 @@ export function ChargingAppsModal({
 
   return (
     <div
+      ref={modal}
       className="cm-backdrop"
       role="dialog"
       aria-modal="true"

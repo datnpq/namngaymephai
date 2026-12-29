@@ -207,7 +207,7 @@ body {
 .panel__geo-error {
   margin: 10px 0 0;
   font-size: 0.8rem;
-  color: #d0342c;
+  color: #b42318;
 }
 
 /* ---------- Stats ---------- */
@@ -816,7 +816,7 @@ body {
 }
 
 .station-card__availability--busy {
-  color: #b45309;
+  color: #92400e;
 }
 
 .station-card__availability--faulted,
@@ -926,7 +926,7 @@ body {
 .chip--busy,
 .chip--charging {
   background: rgba(245, 158, 11, 0.16);
-  color: #b45309;
+  color: #92400e;
 }
 
 .chip--power {
@@ -1872,7 +1872,7 @@ body {
 }
 
 .m-sheet__error {
-  color: #d0342c;
+  color: #b42318;
 }
 
 .m-sheet__sub {
@@ -2199,7 +2199,7 @@ body {
 .detail-route-error {
   margin: -4px 0 14px;
   font-size: 0.78rem;
-  color: #b45309;
+  color: #92400e;
 }
 
 .m-detail__section-row {

@@ -20,6 +20,7 @@
 //
 // File này được test trong Node: import cùng thư mục phải có đuôi .ts, SDK Firebase chỉ nạp bằng
 // import() bên trong hàm.
+import { tr } from './i18n/index.ts'
 import { canSignInWithApple, getAuthInstance, getFirebaseApp, signOutUser, type SignInMethod } from './firebase.ts'
 import { isNative } from './platform.ts'
 import { deleteMe } from './community/api.ts'
@@ -168,7 +169,7 @@ export function deletionErrorMessage(error: unknown, method: SignInMethod = 'goo
   if (stage === 'community') {
     return offline || !message
       ? 'Chưa kết nối được máy chủ nên chưa xóa được. Bạn kiểm tra mạng rồi thử lại nhé.'
-      : `${message} Chưa xóa được, bạn thử lại sau nhé.`
+      : `${tr(message)} ${tr('Chưa xóa được, bạn thử lại sau nhé.')}`
   }
   // Bước xác nhận lại bằng Google / Apple.
   if (code === 'auth/user-mismatch') {

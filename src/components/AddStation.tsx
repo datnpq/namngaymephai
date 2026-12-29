@@ -1,4 +1,5 @@
 import { tr } from '../i18n'
+import { useModalFocus } from '../hooks/useModalFocus'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import maplibregl from 'maplibre-gl'
 import { LocateFixed, MapPin, Sparkles, X } from 'lucide-react'
@@ -54,6 +55,7 @@ export function AddStation(props: AddStationProps) {
   // Khác null: đang hỏi "có phải một trong các trạm này không".
   const [asking, setAsking] = useState<{ submission: StationSubmission; nearby: ReturnType<typeof stationsAround> } | null>(null)
 
+  const modal = useModalFocus()
   const touched = Boolean(name || address || note)
   useEffect(() => {
     // Đã gõ dở thì Esc không làm mất nội dung; vẫn đóng được bằng nút X.
@@ -94,7 +96,7 @@ export function AddStation(props: AddStationProps) {
   }
 
   return (
-    <div className="cm-backdrop" role="dialog" aria-modal="true" aria-labelledby="as-title">
+    <div ref={modal} className="cm-backdrop" role="dialog" aria-modal="true" aria-labelledby="as-title">
       <div className="cm-modal vp-modal">
         <button type="button" className="cm-close" aria-label={tr("Đóng")} onClick={onClose}>
           <X size={18} />

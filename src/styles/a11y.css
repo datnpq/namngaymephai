@@ -1,0 +1,22 @@
+/* Vùng chạm và cỡ chữ ô nhập trên điện thoại. Nạp sau cùng để đè các file khác. */
+.cm-backdrop:focus, .install-modal-backdrop:focus { outline: none }
+
+@media (max-width: 900px) {
+  /* Nút biểu tượng nhỏ: giữ nguyên hình, chỉ nới vùng chạm. */
+  .detail-route-card__close, .cm-edit, .cm-flag { position: relative }
+  .detail-route-card__close::after, .cm-edit::after, .cm-flag::after, .cm-close::after {
+    content: '';
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: 44px;
+    height: 44px;
+    transform: translate(-50%, -50%);
+  }
+  .community-stepper button { min-width: 44px; min-height: 44px }
+  .net-quick button, .cm-flag-ask button, .net-scope__btn, .trip .ev-tools button { min-height: 44px }
+}
+
+/* iPhone tự phóng to trang khi chạm vào ô nhập có chữ nhỏ hơn 16px. */
+@supports (-webkit-touch-callout: none) {
+  input:not([type='checkbox']):not([type='radio']):not([type='range']), textarea { font-size: 16px !important }
+}

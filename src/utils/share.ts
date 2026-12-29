@@ -1,4 +1,4 @@
-import { language, tr } from '../i18n/index.ts'
+import { language, placeName, tr } from '../i18n/index.ts'
 import { publicAppUrl } from '../platform.ts'
 import type { Place, Station } from '../types'
 import { track } from '../analytics.ts'
@@ -55,8 +55,8 @@ export async function shareStation(station: Station): Promise<'shared' | 'copied
 
 export async function sharePlace(place: Place): Promise<'shared' | 'copied' | 'cancelled'> {
   const result = await shareUrl(
-    place.name,
-    `${place.name} — ${place.address || place.province || ''}`,
+    placeName(place),
+    `${placeName(place)} — ${place.address || place.province || ''}`,
     placeShareUrl(place)
   )
   if (result !== 'cancelled') track('share', { content_type: place.kind, item_id: place.id, method: result })

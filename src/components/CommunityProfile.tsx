@@ -1,6 +1,7 @@
 import { MyBusinesses } from './Business'
 import { BadgeShelf } from './BadgeShelf'
 import { tr } from '../i18n'
+import { useModalFocus } from '../hooks/useModalFocus'
 import { useCallback, useEffect, useState, type CSSProperties, type FormEvent } from 'react'
 import { Award, Car, Crown, LogOut, MapPinPlus, Pencil, Trash2, TriangleAlert, Trophy, X } from 'lucide-react'
 import type { AuthUser } from '../firebase'
@@ -143,12 +144,13 @@ export function CommunityProfile(props: CommunityProfileProps) {
     onDeleted(outcome)
   }
 
+  const modal = useModalFocus()
   const levelIndex = profile ? LEVELS.findIndex((l) => l.name === profile.level) : 0
   const shownPoints = useCountUp(profile?.points ?? 0, 900)
   const toNext = profile?.nextLevel ? profile.nextLevel.min - profile.points : 0
 
   return (
-    <div className="cm-backdrop" role="dialog" aria-modal="true" aria-labelledby={removal === 'idle' ? 'cm-title' : 'cm-delete-title'}
+    <div ref={modal} className="cm-backdrop" role="dialog" aria-modal="true" aria-labelledby={removal === 'idle' ? 'cm-title' : 'cm-delete-title'}
       onClick={removing ? undefined : onClose}>
       <div className="cm-modal cm-profile" onClick={(e) => e.stopPropagation()}>
         <button type="button" className="cm-close" aria-label={tr("Đóng hồ sơ")} onClick={onClose} disabled={removing}>
@@ -253,7 +255,7 @@ export function CommunityProfile(props: CommunityProfileProps) {
           <div className="cm-points">
             {profile ? <strong>{shownPoints}</strong> : <span className="cm-skel cm-skel--score" aria-hidden="true" />} {tr("điểm")}
           </div>
-          <div className="cm-progress" role="progressbar" aria-valuemin={0} aria-valuemax={100}
+          <div className="cm-progress" role="progressbar" aria-label={tr("Tiến độ lên cấp")} aria-valuemin={0} aria-valuemax={100}
             aria-valuenow={Math.round((profile?.progress ?? 0) * 100)}>
             <span style={{ width: `${Math.round((profile?.progress ?? 0) * 100)}%` }} />
           </div>

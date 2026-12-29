@@ -1402,9 +1402,9 @@ export default function App() {
           </div>
         )}
         {accountNotice && (
-          <button type="button" className="offline-pill" role="status" onClick={() => { setVehicleError(''); auth.clearError() }}>
+          <div role="status"><button type="button" className="offline-pill" onClick={() => { setVehicleError(''); auth.clearError() }}>
             {tr(accountNotice)}
-          </button>
+          </button></div>
         )}
         <MobileTopBar
           mode={mode}
@@ -1678,9 +1678,9 @@ export default function App() {
       <aside className="panel">
         {temporary && <div role="status">{tr("Chỉ lưu được trong phiên này")}</div>}
         {accountNotice && (
-          <button type="button" className="account-notice" role="status" onClick={() => { setVehicleError(''); auth.clearError() }}>
+          <div role="status"><button type="button" className="account-notice" onClick={() => { setVehicleError(''); auth.clearError() }}>
             {tr(accountNotice)}
-          </button>
+          </button></div>
         )}
         <header className="panel__header">
           <div className="panel__brand-row">
