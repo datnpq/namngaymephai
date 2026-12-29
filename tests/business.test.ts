@@ -27,6 +27,9 @@ test('pilot contains 25 cafes and 25 eateries with public charging and illustrat
       const info = pilot.get(p.id)!
       assert.equal(p.name, info.name)
       assert.equal(p.address, info.address)
+      assert.equal(p.district, info.district)
+      assert.match(p.address!, /^[^,]+, phường [^,]+, TP\. Hồ Chí Minh$/)
+      assert.doesNotMatch(p.address!, /Hũư|Xis|Ð|yên thế Yên/i)
       assert.match(p.province ?? '',/Hồ Chí Minh/)
       assert.ok(p.nearStationKm! <= 0.3)
       assert.equal(sites.find(s => s.id === p.nearStationId)?.type,'Công cộng')

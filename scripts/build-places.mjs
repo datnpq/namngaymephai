@@ -1,6 +1,7 @@
 // Build public/data/cafes.json and public/data/food.json from HOTOSM Vietnam POIs
 // Usage: node scripts/build-places.mjs [path/to/points_of_interest.geojson]
 
+import { applyPilot } from './lib/pilot.mjs'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -241,6 +242,7 @@ for (const f of geo.features || []) {
     ...(nearStationId && minKm <= 0.8 ? { nearStationId, nearStationKm: Number(minKm.toFixed(2)) } : {})
   }
 
+  applyPilot(place)
   if (isCafe) cafes.push(place)
   else food.push(place)
 }
