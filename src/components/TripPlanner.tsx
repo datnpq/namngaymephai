@@ -124,7 +124,7 @@ export function TripPlanner({ stations, camps, food, location, tumlum, preferred
   const here = location ? { ...location, label: 'Vị trí của tôi' } : null
   // Điểm "Vị trí của tôi" giữ từ lần trước có thể là chỗ cũ: dùng vị trí mới nhất.
   const fresh = (p: AnchorPoint | null) => here && p?.label === here.label ? here : p
-  const [start, setStart] = useState<AnchorPoint | null>(kept.current ? fresh(kept.current.start) : here)
+  const [start, setStart] = useState<AnchorPoint | null>(fresh(kept.current?.start ?? null) ?? here)
   const [end, setEnd] = useState<AnchorPoint | null>(fresh(kept.current?.end ?? null))
   const [route, setRoute] = useState<RoutePreview | null>(null)
   const [busy, setBusy] = useState(false)
